@@ -506,13 +506,19 @@ def write_source_control_stage(
         from .source_control_h13 import write_source_control_stage_h13
 
         return write_source_control_stage_h13(config, outdir, probes, mode=mode)
-    token = source_control_policy_version(config)
-    if token is not None and token not in KNOWN_SOURCE_POLICY_VERSIONS:
-        raise ValueError(
-            f"unknown source_control.policy_version={token!r}; "
-            f"known tokens are {sorted(KNOWN_SOURCE_POLICY_VERSIONS)}, "
-            "and an absent policy_version selects the H12 path"
-        )
+    policy_raw = config.raw.get("source_control", {})
+    raw_token = None
+    if isinstance(policy_raw, dict) and "policy_version" in policy_raw:
+        value = policy_raw.get("policy_version")
+        if value is not None:
+            raw_token = str(value)
+    if raw_token is not None and raw_token.strip() != "":
+        if raw_token not in KNOWN_SOURCE_POLICY_VERSIONS:
+            raise ValueError(
+                f"unknown source_control.policy_version={raw_token!r}; "
+                f"known tokens are {sorted(KNOWN_SOURCE_POLICY_VERSIONS)}, "
+                "exact spelling is required, and an absent policy_version selects the H12 path"
+            )
 
     arm = build_positive_control_arm(config.geometry)
     budgets = resolve_stage_budgets(config, mode)

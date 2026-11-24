@@ -140,6 +140,17 @@ def test_unknown_nonempty_policy_version_is_rejected(tmp_path: Path) -> None:
         write_source_control_stage(config, tmp_path, [config.probe("P1_DEEP_COMPLETE")], mode="ci")
 
 
+def test_whitespace_altered_known_policy_version_is_rejected(tmp_path: Path) -> None:
+    h12 = load_campaign_config(H12_CONFIG)
+    raw = copy.deepcopy(h12.raw)
+    source = dict(raw.get("source_control") or {})
+    source["policy_version"] = "h13g_evidence_safe_v1 "
+    raw["source_control"] = source
+    config = replace(h12, raw=raw)
+    with pytest.raises(ValueError, match="unknown source_control.policy_version"):
+        write_source_control_stage(config, tmp_path, [config.probe("P1_DEEP_COMPLETE")], mode="ci")
+
+
 def test_source_only_continuation_max_steps_per_ray_is_opt_in(tmp_path: Path) -> None:
     h13g = load_campaign_config(H13G_CONFIG)
     assert load_h13g_source_policy(h13g, "full").continuation_max_steps_per_ray is None

@@ -111,6 +111,27 @@ def test_selection_is_deterministic_and_keeps_distinct_failure_categories() -> N
     assert counts["singular_or_corrector"] == 1
 
 
+def test_budget_selection_requires_final_budget_exhausted_termination() -> None:
+    probes = [
+        {
+            "probe_id": "P1_DEEP_COMPLETE",
+            "c_records": [_record(0.1, "RETURNED_SET_FOUND")],
+            "fibers": [
+                _fiber(
+                    "P1_DEEP_COMPLETE_c0_t0",
+                    c=0.1,
+                    termination="RETURNED_TO_SEED",
+                    raster_complete=True,
+                    budget=True,
+                )
+            ],
+        }
+    ]
+    selected, counts = select_diagnostic_cases(probes)
+    assert "budget_exhausted" not in selected
+    assert counts["budget_exhausted"] == 0
+
+
 def test_selection_omits_singular_category_when_absent() -> None:
     probes = [
         {
@@ -131,7 +152,7 @@ def test_selection_omits_singular_category_when_absent() -> None:
     assert counts["singular_or_corrector"] == 0
 
 
-def _report(hits: list[bool], *, commit: str = "abc") -> dict[str, object]:
+def _report(hits: list[bool], *, commit: str = "abc", config_hash: str | None = None) -> dict[str, object]:
     column = {
         "missed_covered_fraction": 0.0,
         "missed_covered_fraction_state": "VALUE",
@@ -160,11 +181,19 @@ def _report(hits: list[bool], *, commit: str = "abc") -> dict[str, object]:
         },
     }
     labels = ["STRICT_COVERED", "STRICT_COVERED"]
+    identity = {"architecture": "positive_control", "seed": 1}
     return {
         "schema_version": REPORT_SCHEMA,
-        "config_hash": "left-hash" if hits[0] else "right-hash",
+        "mode": "full",
+        "config_hash": config_hash or ("left-hash" if hits[0] else "right-hash"),
         "producer_git": {"git_commit": commit},
         "probe_ids": ["P1_DEEP_COMPLETE"],
+        "scientific_reference_identity": identity,
+        "source_evaluator_identity": {
+            "producer_git_commit": commit,
+            "mode": "full",
+            "probe_ids": ["P1_DEEP_COMPLETE"],
+        },
         "probes": [
             {
                 "probe_id": "P1_DEEP_COMPLETE",
@@ -178,6 +207,11 @@ def _report(hits: list[bool], *, commit: str = "abc") -> dict[str, object]:
                     "coarse_direct_labels": labels,
                     "fine_source_hits": hits,
                     "coarse_source_hits": hits,
+                    "fine_direct_hits": hits,
+                },
+                "grid_fingerprints": {
+                    "fine": {"level": 3, "label_count": 2, "hit_count": 2},
+                    "coarse": {"level": 2, "label_count": 2, "hit_count": 2},
                 },
             }
         ],
@@ -187,14 +221,17 @@ def _report(hits: list[bool], *, commit: str = "abc") -> dict[str, object]:
 def test_cross_run_comparison_detects_moving_holes_with_equal_scalars(tmp_path: Path) -> None:
     left = tmp_path / "left.json"
     right = tmp_path / "right.json"
-    left.write_text(json.dumps(_report([True, False])), encoding="utf-8")
-    right.write_text(json.dumps(_report([False, True], commit="abc")), encoding="utf-8")
-    # The helper above changes config hash when the first hit is false. Force equal code and different hashes.
-    payload = json.loads(right.read_text(encoding="utf-8"))
-    payload["config_hash"] = "right-hash"
-    payload["producer_git"] = {"git_commit": "abc"}
-    right.write_text(json.dumps(payload), encoding="utf-8")
-    result = compare_source_reports(left_path=left, right_path=right, outdir=tmp_path / "out")
+    left.write_text(json.dumps(_report([True, False], config_hash="left-hash")), encoding="utf-8")
+    right.write_text(
+        json.dumps(_report([False, True], commit="abc", config_hash="right-hash")),
+        encoding="utf-8",
+    )
+    result = compare_source_reports(
+        left_path=left,
+        right_path=right,
+        outdir=tmp_path / "out",
+        declared_source_numerical_diff={"continuation_max_steps_per_ray": {"left": 48, "right": 96}},
+    )
     assert result["compatible_convergence_pair"] is True
     assert result["left_config_hash"] != result["right_config_hash"]
     occupancy = result["probes"][0]["occupancy_disagreement"]["source_vs_direct"]["fine"]
@@ -212,6 +249,19 @@ def test_cross_run_comparison_refuses_different_producer_code(tmp_path: Path) ->
     result = compare_source_reports(left_path=left, right_path=right, outdir=tmp_path / "out")
     assert result["compatible_convergence_pair"] is False
     assert "producer code differs" in result["problems"]
+
+
+def test_cross_run_comparison_refuses_missing_scientific_identity(tmp_path: Path) -> None:
+    left = tmp_path / "left.json"
+    right = tmp_path / "right.json"
+    left_payload = _report([True, True], config_hash="same")
+    right_payload = _report([True, True], config_hash="same")
+    del right_payload["scientific_reference_identity"]
+    left.write_text(json.dumps(left_payload), encoding="utf-8")
+    right.write_text(json.dumps(right_payload), encoding="utf-8")
+    result = compare_source_reports(left_path=left, right_path=right, outdir=tmp_path / "out")
+    assert result["compatible_convergence_pair"] is False
+    assert "scientific identity absent" in result["problems"]
 
 
 def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:

@@ -123,3 +123,31 @@ def test_run_level_gates_pass_on_covered_bin() -> None:
     gate = evaluate_source_run_level_gates(config=config, probe_report=report, source_blob=source)
     assert gate["passed"] is True
     assert gate["implicates_continuation_effort"] is False
+
+
+def test_run_level_gates_require_direct_complete() -> None:
+    config = load_campaign_config(H13G)
+    columns = {
+        "direct_vs_oracle": _metrics(),
+        "source_vs_direct": _metrics(),
+        "source_vs_oracle": _metrics(),
+    }
+    report = {"probe_id": "P1_DEEP_COMPLETE", "direct_complete": False, "columns": columns}
+    source = {
+        "c_records": [
+            {
+                "c": 0.0,
+                "required": True,
+                "parameter_interval_status": "RETURNED_SET_FOUND",
+                "budget_exhausted_count": 0,
+                "rasterization_incomplete_count": 0,
+                "candidate_budget_exhausted": False,
+                "trace_budget_exhausted": False,
+                "unexplained_projected_seed_count": 0,
+            }
+        ],
+        "fibers": [],
+    }
+    gate = evaluate_source_run_level_gates(config=config, probe_report=report, source_blob=source)
+    assert gate["passed"] is False
+    assert gate["direct_complete"] is False

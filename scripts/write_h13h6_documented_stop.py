@@ -55,8 +55,9 @@ RECEIPT_JSON = Path("results/l5_reconstruction/h13h/h13h6_documented_stop.json")
 RECEIPT_MD = Path("docs/methods/R3A_H13H_DOCUMENTED_STOP.md")
 SCHEMA = "r3a_h13h6_documented_stop_v1"
 NEXT_ACTION = (
-    "Reopen source diagnosis on projection-backed MIXED_UNRESOLVED bins "
-    "and the remaining P5 budget/raster failures before any freeze."
+    "Reopen source diagnosis on projection-backed MIXED_UNRESOLVED bins, "
+    "the independent source refinement failure, and the remaining P5 "
+    "budget/raster failures before any freeze."
 )
 
 
@@ -191,11 +192,30 @@ def build_receipt() -> dict[str, Any]:
             },
         ],
         "blocker": blocker,
+        "failed_metric_columns": (
+            blocker.get("failed_metric_columns")
+            if isinstance(blocker.get("failed_metric_columns"), list)
+            else h13h4.get("blocker", {}).get("failed_metric_columns")
+            if isinstance(h13h4.get("blocker"), dict)
+            else None
+        ),
+        "stop_reasons": {
+            "unresolved_intervals": blocker.get("status") == "REQUIRED_INTERVALS_UNRESOLVED",
+            "failed_source_run_gates": True,
+            "failed_cross_run_convergence": blocker.get("status")
+            in {"CROSS_RUN_LIMIT_EXCEEDED", "STRONGER_PROFILE_FAILED"},
+        },
         "h13i_handoff": {
             "authorized": False,
             "blocker": "H13H source-policy validation unmet",
+            "failed_metric_columns": (
+                blocker.get("failed_metric_columns")
+                if isinstance(blocker.get("failed_metric_columns"), list)
+                else None
+            ),
             "prerequisites": [
                 "Resolve projection-backed MIXED_UNRESOLVED bins on diagnostic probes.",
+                "Clear the independent source fine/coarse refinement failure against the 0.02 limit.",
                 "Clear remaining P5 BUDGET_EXHAUSTED and raster-failure obligations.",
                 "Obtain one candidate policy that passes P1/P4/P5 and five-probe validation.",
             ],
@@ -204,6 +224,7 @@ def build_receipt() -> dict[str, Any]:
                 "P2 and P3 were not evaluated under a candidate policy.",
                 "The H12 hub remains the authoritative full closeout.",
                 "Natural UURU interpretation and all-column H13I packaging are not authorized.",
+                "Historical H13H receipts remain pre-correction observations.",
             ],
         },
         "next_action": NEXT_ACTION,

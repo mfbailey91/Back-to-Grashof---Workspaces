@@ -14,6 +14,7 @@ from grashof_workspace.spatial_experiments.l5_reconstruction.source_diagnostics 
     RASTER_NO_FAILURE,
     RASTER_NONLOCAL,
     RASTER_RESIDUAL,
+    RASTER_UNRESOLVED,
     RASTER_UNTRACED_CLOSING,
     classify_raster_observation,
 )
@@ -132,6 +133,21 @@ def test_nonlocal_correction_and_hidden_excursion_are_distinct() -> None:
         }
     )
     assert hidden["demonstrated_cause"] == RASTER_HIDDEN
+    failed_interior = classify_raster_observation(
+        {
+            "segments": [_segment("within_declared_gap")],
+            "rasterization_complete": True,
+            "max_position_residual_m": 1e-12,
+            "max_h_residual": 1e-12,
+            "position_tolerance_m": 1e-8,
+            "h_tolerance": 1e-8,
+            "max_segment_rad": 0.08,
+            "interior_probes": [{"correction_ok": False, "pointing_excursion_rad": None}],
+        }
+    )
+    assert failed_interior["demonstrated_cause"] == RASTER_UNRESOLVED
+    assert failed_interior["failed_interior_correction_count"] == 1
+    assert failed_interior["hidden_interior_count"] == 0
 
 
 def test_clean_raster_and_uncovered_interval_contract() -> None:

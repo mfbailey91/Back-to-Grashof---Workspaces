@@ -29,6 +29,7 @@ from grashof_workspace.spatial_experiments.l5_reconstruction.source_diagnostics 
     audit_source_campaign,
     compare_source_reports,
     evaluate_source_run_level_gates,
+    scientific_reference_identity,
 )
 
 PROBE_IDS = ("P1_DEEP_COMPLETE", "P4_OUTER_COMPLETE", "P5_OUTER_INCOMPLETE")
@@ -110,42 +111,35 @@ def _stage_done(outdir: Path, stage_file: str) -> bool:
 
 
 def _scientific_config_fingerprint(config_path: Path) -> dict[str, Any]:
-    raw = json.loads(config_path.read_text(encoding="utf-8"))
-    modes = raw.get("campaign_modes", {})
-    mode_full = modes.get("full", {}) if isinstance(modes, dict) else {}
-    return {
-        "source_architecture": raw.get("source_architecture"),
-        "analytical_oracle": raw.get("analytical_oracle"),
-        "probes": raw.get("probes"),
-        "tolerances": raw.get("tolerances"),
-        "set_acceptance": raw.get("set_acceptance"),
-        "full_discovery": {
-            "discovery_icosphere_level": mode_full.get("discovery_icosphere_level"),
-            "confirmation_icosphere_level": mode_full.get("confirmation_icosphere_level"),
-            "sobol_seed_count_per_target": mode_full.get("sobol_seed_count_per_target"),
-            "max_nfev_per_start": mode_full.get("max_nfev_per_start"),
-            "source_c_value_count": mode_full.get("source_c_value_count"),
-        },
-        "sobol_seed_discovery": raw.get("sobol_seed_discovery"),
-        "sobol_seed_confirmation": raw.get("sobol_seed_confirmation"),
-        "sobol_scramble": raw.get("sobol_scramble"),
-    }
+    return scientific_reference_identity(load_campaign_config(config_path))
+
+
+def _profile_config_path(name: str) -> Path:
+    return ROOT / PROFILES[name]["config"]
+
+
+def _donor_config_for(outdir: Path) -> Path:
+    try:
+        relative = outdir.resolve().relative_to((ROOT / OUT_ROOT).resolve())
+    except ValueError as exc:
+        raise StudyError(f"donor {outdir} is outside the study root") from exc
+    name = relative.parts[0] if relative.parts else ""
+    if name in PROFILES:
+        return _profile_config_path(name)
+    marker = outdir / "study_config.json"
+    if marker.is_file():
+        return Path(json.loads(marker.read_text(encoding="utf-8"))["config"])
+    raise StudyError(f"cannot resolve donor config for {outdir}")
 
 
 def _reuse_truth(config_path: Path, outdir: Path, donor: Path) -> None:
-    from grashof_workspace.spatial_experiments.l5_reconstruction.artifacts import finalize_stage
+    from grashof_workspace.spatial_experiments.l5_reconstruction.stages import finalize_stage
     from grashof_workspace.spatial_experiments.l5_reconstruction.models import (
         file_sha256,
         stage_envelope,
     )
 
-    donor_config = None
-    for meta in PROFILES.values():
-        if (ROOT / OUT_ROOT / "baseline") == donor:
-            donor_config = ROOT / H13G_CONFIG
-            break
-    if donor_config is None:
-        donor_config = ROOT / H13G_CONFIG
+    donor_config = _donor_config_for(donor)
     if _scientific_config_fingerprint(config_path) != _scientific_config_fingerprint(donor_config):
         raise StudyError(
             f"cannot reuse truth from {donor}: scientific fingerprint differs from {config_path}"
@@ -186,11 +180,55 @@ def _reuse_truth(config_path: Path, outdir: Path, donor: Path) -> None:
     )
 
 
-def ensure_profile(name: str, *, reuse_truth_from: Path | None = None) -> Path:
-    meta = PROFILES[name]
-    config_path = ROOT / meta["config"]
-    outdir = ROOT / OUT_ROOT / name
+def _outdir_matches_config(outdir: Path, config_path: Path) -> bool:
+    config = load_campaign_config(config_path)
+    for stage_name in ("manifest.json", "fixture.json", "truth.json", "source_control.json"):
+        path = outdir / stage_name
+        if not path.is_file():
+            return False
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        if blob.get("config_hash") != config.config_hash:
+            return False
+        git_blob = blob.get("git")
+        if isinstance(git_blob, dict) and git_blob.get("dirty") is True:
+            return False
+    return True
+
+
+def ensure_profile(
+    name: str,
+    *,
+    reuse_truth_from: Path | None = None,
+    config_path: Path | None = None,
+    outdir: Path | None = None,
+    declared: dict[str, Any] | None = None,
+) -> Path:
+    if name in PROFILES:
+        meta = PROFILES[name]
+        config_path = ROOT / meta["config"] if config_path is None else config_path
+        outdir = ROOT / OUT_ROOT / name if outdir is None else outdir
+        if declared is None:
+            declared = dict(meta["declared"])
+    elif config_path is None or outdir is None:
+        raise StudyError(f"profile {name} requires an explicit config and outdir")
     outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "study_config.json").write_text(
+        json_dumps_strict(
+            {
+                "profile": name,
+                "config": config_path.as_posix(),
+                "declared": declared or {},
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if not _outdir_matches_config(outdir, config_path):
+        for stage_name in ("manifest.json", "fixture.json", "truth.json", "source_control.json"):
+            path = outdir / stage_name
+            if path.is_file():
+                path.unlink()
+        shutil.rmtree(outdir / "diagnostic_report", ignore_errors=True)
     if not _stage_done(outdir, "manifest.json"):
         _run_cli(config_path, outdir, "manifest")
     if not _stage_done(outdir, "fixture.json"):
@@ -205,12 +243,11 @@ def ensure_profile(name: str, *, reuse_truth_from: Path | None = None) -> Path:
     return outdir
 
 
-def audit_profile(name: str, outdir: Path) -> dict[str, Any]:
-    config_path = ROOT / PROFILES[name]["config"]
+def audit_profile(name: str, outdir: Path, *, config_path: Path | None = None) -> dict[str, Any]:
+    if config_path is None:
+        config_path = ROOT / PROFILES[name]["config"]
     report_dir = outdir / "diagnostic_report"
-    report_path = report_dir / "source_diagnostic_report.json"
-    if report_path.is_file():
-        return json.loads(report_path.read_text(encoding="utf-8"))
+    shutil.rmtree(report_dir, ignore_errors=True)
     print(f"auditing {name}", flush=True)
     return audit_source_campaign(
         config_path=config_path,
@@ -219,12 +256,24 @@ def audit_profile(name: str, outdir: Path) -> dict[str, Any]:
     )
 
 
-def gate_profile(name: str, outdir: Path, report: dict[str, Any]) -> dict[str, Any]:
-    config = load_campaign_config(ROOT / PROFILES[name]["config"])
+def gate_profile(
+    name: str,
+    outdir: Path,
+    report: dict[str, Any],
+    *,
+    config_path: Path | None = None,
+    declared: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    if config_path is None:
+        config_path = ROOT / PROFILES[name]["config"]
+    if declared is None:
+        declared = dict(PROFILES[name]["declared"])
+    config = load_campaign_config(config_path)
     probes = []
     all_pass = True
     continuation = False
     discovery = False
+    failed_metric_columns: list[dict[str, Any]] = []
     for item in report.get("probes") or []:
         source_blob = json.loads((outdir / str(item["probe_id"]) / "source_control.json").read_text())
         gate = evaluate_source_run_level_gates(
@@ -236,34 +285,83 @@ def gate_profile(name: str, outdir: Path, report: dict[str, Any]) -> dict[str, A
         all_pass = all_pass and gate["passed"] is True
         continuation = continuation or gate["implicates_continuation_effort"] is True
         discovery = discovery or gate["implicates_discovery_cap"] is True
+        for column in gate.get("failed_metric_columns") or []:
+            failed_metric_columns.append({"probe_id": gate.get("probe_id"), "column": column})
     return {
         "profile": name,
-        "config": PROFILES[name]["config"].as_posix(),
+        "config": config_path.as_posix(),
         "config_hash": config.config_hash,
-        "axis": PROFILES[name]["axis"],
-        "declared": PROFILES[name]["declared"],
+        "axis": PROFILES.get(name, {}).get("axis", name),
+        "declared": declared,
         "passed": all_pass,
         "implicates_continuation_effort": continuation,
         "implicates_discovery_cap": discovery,
+        "failed_metric_columns": failed_metric_columns,
         "probes": probes,
         "report_path": (outdir / "diagnostic_report" / "source_diagnostic_report.json").as_posix(),
     }
 
 
-def compare_pair(left_name: str, right_name: str, left_gate: dict[str, Any], right_gate: dict[str, Any]) -> dict[str, Any]:
-    left_report = ROOT / OUT_ROOT / left_name / "diagnostic_report" / "source_diagnostic_report.json"
-    right_report = ROOT / OUT_ROOT / right_name / "diagnostic_report" / "source_diagnostic_report.json"
+def _declared_diff(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+    keys = sorted(set(left) | set(right))
+    return {
+        key: {"left": left.get(key), "right": right.get(key)}
+        for key in keys
+        if left.get(key) != right.get(key)
+    }
+
+
+def compare_pair(
+    left_name: str,
+    right_name: str,
+    left_gate: dict[str, Any],
+    right_gate: dict[str, Any],
+    *,
+    left_outdir: Path | None = None,
+    right_outdir: Path | None = None,
+) -> dict[str, Any]:
+    left_outdir = ROOT / OUT_ROOT / left_name if left_outdir is None else left_outdir
+    right_outdir = ROOT / OUT_ROOT / right_name if right_outdir is None else right_outdir
+    left_report = left_outdir / "diagnostic_report" / "source_diagnostic_report.json"
+    right_report = right_outdir / "diagnostic_report" / "source_diagnostic_report.json"
     outdir = ROOT / OUT_ROOT / "comparisons" / f"{left_name}_vs_{right_name}"
-    result = compare_source_reports(left_path=left_report, right_path=right_report, outdir=outdir)
+    declared = _declared_diff(left_gate.get("declared") or {}, right_gate.get("declared") or {})
+    result = compare_source_reports(
+        left_path=left_report,
+        right_path=right_report,
+        outdir=outdir,
+        declared_source_numerical_diff=declared or None,
+    )
     result["run_level_gates_evaluated"] = True
     result["left_run_level_passed"] = left_gate["passed"]
     result["right_run_level_passed"] = right_gate["passed"]
-    result["pair_eligible"] = bool(left_gate["passed"] and right_gate["passed"] and result.get("compatible_convergence_pair"))
+    result["pair_eligible"] = bool(
+        left_gate["passed"] and right_gate["passed"] and result.get("compatible_convergence_pair")
+    )
     result["within_cross_run_limit"] = bool(
         result["pair_eligible"] and result.get("within_cross_run_limit")
     )
     (outdir / "source_run_comparison.json").write_text(json_dumps_strict(result), encoding="utf-8")
     return result
+
+
+def _materialize_stronger_from_candidate(candidate: str) -> tuple[str, Path, Path, dict[str, Any]]:
+    candidate_config = _profile_config_path(candidate)
+    raw = json.loads(candidate_config.read_text(encoding="utf-8"))
+    source = dict(raw.get("source_control") or {})
+    declared = dict(PROFILES[candidate]["declared"])
+    source["c_slice_max_angular_spacing_cell_fraction"] = 0.50
+    source["curve_segment_fraction"] = 0.25
+    declared["c_slice_max_angular_spacing_cell_fraction"] = 0.50
+    declared["curve_segment_fraction"] = 0.25
+    raw["source_control"] = source
+    raw["schema_version"] = f"r3a_l5_positive_control_h13h4_stronger_from_{candidate}_v1"
+    name = f"stronger_from_{candidate}"
+    outdir = ROOT / OUT_ROOT / name
+    outdir.mkdir(parents=True, exist_ok=True)
+    config_path = outdir / "generated_config.json"
+    config_path.write_text(json_dumps_strict(raw) + "\n", encoding="utf-8")
+    return name, config_path, outdir, declared
 
 
 def run_study(*, refresh_audit: bool = False) -> dict[str, Any]:
@@ -359,10 +457,8 @@ def run_study(*, refresh_audit: bool = False) -> dict[str, Any]:
         }
 
     if candidate is not None:
-        # Between-slice after a passing candidate.
+        surviving_candidate = candidate
         c50_dir = ensure_profile("c50", reuse_truth_from=baseline_dir)
-        if refresh_audit:
-            shutil.rmtree(c50_dir / "diagnostic_report", ignore_errors=True)
         gates["c50"] = gate_profile("c50", c50_dir, audit_profile("c50", c50_dir))
         executed.append("c50")
         if not gates["c50"]["passed"]:
@@ -370,35 +466,81 @@ def run_study(*, refresh_audit: bool = False) -> dict[str, Any]:
                 "status": "SPACING_PROFILE_FAILED",
                 "after_profile": "c50",
                 "detail": "Between-slice 0.50 profile did not pass run-level gates",
+                "failed_metric_columns": gates["c50"].get("failed_metric_columns"),
             }
             candidate = None
         else:
-            comparisons.append(compare_pair(candidate, "c50", gates[candidate], gates["c50"]))
-            stronger_dir = ensure_profile("stronger", reuse_truth_from=baseline_dir)
-            if refresh_audit:
-                shutil.rmtree(stronger_dir / "diagnostic_report", ignore_errors=True)
-            gates["stronger"] = gate_profile(
-                "stronger", stronger_dir, audit_profile("stronger", stronger_dir)
+            comparisons.append(compare_pair(surviving_candidate, "c50", gates[surviving_candidate], gates["c50"]))
+            curve_dir = ensure_profile("curve25", reuse_truth_from=baseline_dir)
+            gates["curve25"] = gate_profile(
+                "curve25", curve_dir, audit_profile("curve25", curve_dir)
             )
-            executed.append("stronger")
-            if not gates["stronger"]["passed"]:
+            executed.append("curve25")
+            if not gates["curve25"]["passed"]:
                 blocker = {
-                    "status": "STRONGER_PROFILE_FAILED",
-                    "after_profile": "stronger",
-                    "detail": "Combined stronger profile did not pass run-level gates",
+                    "status": "CURVE_PROFILE_FAILED",
+                    "after_profile": "curve25",
+                    "detail": "Within-curve 0.25 profile did not pass run-level gates",
+                    "failed_metric_columns": gates["curve25"].get("failed_metric_columns"),
                 }
                 candidate = None
             else:
                 comparisons.append(
-                    compare_pair(candidate, "stronger", gates[candidate], gates["stronger"])
+                    compare_pair(
+                        surviving_candidate,
+                        "curve25",
+                        gates[surviving_candidate],
+                        gates["curve25"],
+                    )
                 )
-                if not comparisons[-1].get("within_cross_run_limit"):
+                strong_name, strong_config, strong_dir, strong_declared = (
+                    _materialize_stronger_from_candidate(surviving_candidate)
+                )
+                ensure_profile(
+                    strong_name,
+                    reuse_truth_from=baseline_dir,
+                    config_path=strong_config,
+                    outdir=strong_dir,
+                    declared=strong_declared,
+                )
+                gates[strong_name] = gate_profile(
+                    strong_name,
+                    strong_dir,
+                    audit_profile(strong_name, strong_dir, config_path=strong_config),
+                    config_path=strong_config,
+                    declared=strong_declared,
+                )
+                executed.append(strong_name)
+                if not gates[strong_name]["passed"]:
                     blocker = {
-                        "status": "CROSS_RUN_LIMIT_EXCEEDED",
-                        "after_profile": "stronger",
-                        "detail": "Candidate versus stronger profile exceeded Section 3.3 limits",
+                        "status": "STRONGER_PROFILE_FAILED",
+                        "after_profile": strong_name,
+                        "detail": (
+                            "Combined stronger profile from the surviving candidate "
+                            "did not pass run-level gates"
+                        ),
+                        "failed_metric_columns": gates[strong_name].get("failed_metric_columns"),
+                        "preserved_candidate_steps": gates[surviving_candidate]["declared"],
                     }
                     candidate = None
+                else:
+                    comparisons.append(
+                        compare_pair(
+                            surviving_candidate,
+                            strong_name,
+                            gates[surviving_candidate],
+                            gates[strong_name],
+                            right_outdir=strong_dir,
+                        )
+                    )
+                    if not comparisons[-1].get("within_cross_run_limit"):
+                        blocker = {
+                            "status": "CROSS_RUN_LIMIT_EXCEEDED",
+                            "after_profile": strong_name,
+                            "detail": "Candidate versus stronger profile exceeded Section 3.3 limits",
+                            "preserved_candidate_steps": gates[surviving_candidate]["declared"],
+                        }
+                        candidate = None
 
     if candidate is None and blocker is None:
         blocker = {
@@ -406,6 +548,10 @@ def run_study(*, refresh_audit: bool = False) -> dict[str, Any]:
             "after_profile": executed[-1] if executed else "none",
             "detail": "No three-probe candidate survived the bounded matrix",
         }
+    if isinstance(blocker, dict):
+        after = blocker.get("after_profile")
+        if isinstance(after, str) and after in gates and "failed_metric_columns" not in blocker:
+            blocker["failed_metric_columns"] = gates[after].get("failed_metric_columns")
 
     head = _git_text(["rev-parse", "HEAD"])
     receipt = {

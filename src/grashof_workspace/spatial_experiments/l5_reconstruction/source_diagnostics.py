@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import math
 import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -55,9 +57,11 @@ from .source_control_h13g import (
 from .sphere_grid import build_sphere_grid, pointing_geodesic
 
 REPORT_SCHEMA = "r3a_h13h_source_diagnostic_report_v1"
-TRACE_SCHEMA = "r3a_h13h_selected_trace_diagnostics_v1"
+TRACE_SCHEMA = "r3a_h13h_selected_trace_diagnostics_v2"
 RASTER_SCHEMA = "r3a_h13h_selected_raster_segments_v1"
 COMPARE_SCHEMA = "r3a_h13h_source_run_comparison_v1"
+FULL_MODE_FINE_LEVEL = 3
+FULL_MODE_COARSE_LEVEL = 2
 FIBER_ID_RE = re.compile(r"_c(\d+)_t(\d+)$")
 SELECTION_ORDER = (
     "passing_regular",
@@ -242,17 +246,17 @@ def _rank_evidence(step: Mapping[str, Any]) -> bool:
 
 
 def _rejection_counts(observation: Mapping[str, Any]) -> dict[str, int]:
+    """Count each rejected continuation step once from the step list.
+
+    Ray-local ``rejection_reason_counts`` summaries are derived from the same
+    steps and must not be added again.
+    """
+
     counts: Counter[str] = Counter()
     for step in _mapping_items(_branch_trace(observation).get("steps")):
         reason = step.get("rejection_reason")
         if step.get("accepted") is not True and isinstance(reason, str) and reason:
             counts[reason] += 1
-    for record in _mapping_items(_branch_trace(observation).get("ray_records")):
-        raw = record.get("rejection_reason_counts")
-        if isinstance(raw, Mapping):
-            for reason, count in raw.items():
-                if isinstance(count, int) and not isinstance(count, bool):
-                    counts[str(reason)] += count
     return dict(counts)
 
 
@@ -470,10 +474,19 @@ def classify_raster_observation(observation: Mapping[str, Any]) -> dict[str, Any
             nonlocal_segments.append(item)
     probes = [item for item in observation.get("interior_probes") or [] if isinstance(item, Mapping)]
     max_segment = _positive_float(observation.get("max_segment_rad"))
+    failed_interior = []
     hidden = []
     for item in probes:
+        if item.get("correction_ok") is False:
+            failed_interior.append(item)
+            continue
         excursion = _positive_float(item.get("pointing_excursion_rad"))
-        if item.get("correction_ok") is False or excursion is not None and max_segment is not None and excursion > max_segment:
+        if (
+            item.get("correction_ok") is True
+            and excursion is not None
+            and max_segment is not None
+            and excursion > max_segment
+        ):
             hidden.append(item)
     complete = observation.get("rasterization_complete") is True
     position = _positive_float(observation.get("max_position_residual_m"))
@@ -528,6 +541,11 @@ def classify_raster_observation(observation: Mapping[str, Any]) -> dict[str, Any
     elif nonlocal_segments:
         cause = RASTER_NONLOCAL
         explanation = "A corrected midpoint moved farther than its wrapped endpoint chord."
+    elif failed_interior:
+        cause = RASTER_UNRESOLVED
+        explanation = (
+            "An interior midpoint correction failed, so pointing excursion was not established."
+        )
     elif hidden:
         cause = RASTER_HIDDEN
         explanation = "An accepted short segment has an interior sample outside the declared gap."
@@ -561,6 +579,7 @@ def classify_raster_observation(observation: Mapping[str, Any]) -> dict[str, Any
         "traced_segment_failures": len(traced_failures),
         "closing_segment_failures": len(closing_failures),
         "nonlocal_correction_count": len(nonlocal_segments),
+        "failed_interior_correction_count": len(failed_interior),
         "hidden_interior_count": len(hidden),
         "open_ray": open_ray,
         "interval_blocked": interval_blocked,
@@ -575,7 +594,7 @@ def _categories(fiber: Mapping[str, Any], record: Mapping[str, Any]) -> set[str]
     raster_complete = fiber.get("rasterization_complete")
     if termination in {"RETURNED_TO_SEED", "PLUS_MINUS_ENDPOINTS_CLOSED"} and raster_complete is True:
         found.add("passing_regular")
-    if termination == "BUDGET_EXHAUSTED" or fiber.get("budget_exhausted") is True:
+    if termination == "BUDGET_EXHAUSTED":
         found.add("budget_exhausted")
     if str(record.get("parameter_interval_status")) == "MIXED_UNRESOLVED":
         found.add("mixed_bin")
@@ -637,6 +656,8 @@ def _case_identity(
     category: str,
     config_hash: str | None = None,
     source_commit: str | None = None,
+    ordered_probe_scope: Sequence[str] | None = None,
+    input_hashes: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     fiber_id = str(fiber.get("fiber_id"))
     match = FIBER_ID_RE.search(fiber_id)
@@ -648,6 +669,8 @@ def _case_identity(
         "mode": mode,
         "config_hash": config_hash,
         "source_commit": source_commit,
+        "ordered_probe_scope": list(ordered_probe_scope) if ordered_probe_scope is not None else None,
+        "input_hashes": dict(input_hashes) if input_hashes is not None else None,
         "probe_id": probe_id,
         "category": category,
         "c": fiber.get("c"),
@@ -712,6 +735,12 @@ def select_stored_continuation_cases(
             category=category,
             config_hash=config.config_hash,
             source_commit=source_commit,
+            ordered_probe_scope=probe_ids,
+            input_hashes={
+                f"{probe_id}/fixture.json": file_sha256(campaign_root / probe_id / "fixture.json"),
+                f"{probe_id}/direct_truth.json": file_sha256(campaign_root / probe_id / "direct_truth.json"),
+                f"{probe_id}/source_control.json": file_sha256(campaign_root / probe_id / "source_control.json"),
+            },
         )
         case["stored_interval_status"] = record.get("parameter_interval_status")
         kinds = record.get("closure_kind_counts")
@@ -833,6 +862,12 @@ def select_stored_raster_cases(
             category=category,
             config_hash=config.config_hash,
             source_commit=source_commit,
+            ordered_probe_scope=probe_ids,
+            input_hashes={
+                f"{probe_id}/fixture.json": file_sha256(campaign_root / probe_id / "fixture.json"),
+                f"{probe_id}/direct_truth.json": file_sha256(campaign_root / probe_id / "direct_truth.json"),
+                f"{probe_id}/source_control.json": file_sha256(campaign_root / probe_id / "source_control.json"),
+            },
         )
         case["stored_interval_status"] = record.get("parameter_interval_status")
         case["stored_interval_evidence"] = _interval_evidence(record)
@@ -870,6 +905,62 @@ def _parity(stored: Mapping[str, Any] | None, fresh: Mapping[str, Any]) -> dict[
         if stored.get(name) != fresh.get(name)
     ]
     return {"state": "MATCH" if not mismatches else "MISMATCH", "matches": not mismatches, "columns": mismatches}
+
+
+def _payload_sha256(payload: Any) -> str:
+    return hashlib.sha256(json_dumps_strict(payload).encode("utf-8")).hexdigest()
+
+
+def scientific_reference_identity(config: Any) -> dict[str, Any]:
+    """Scientific inputs that must match across a convergence pair."""
+
+    raw = dict(config.raw)
+    source_control = dict(raw.get("source_control") or {})
+    for key in (
+        "continuation_max_steps_per_ray",
+        "c_slice_max_angular_spacing_cell_fraction",
+        "curve_segment_fraction",
+        "kinematic_refinement_max_depth",
+        "continuation_step_size",
+        "max_seed_candidates_per_c",
+        "max_source_traces_per_c",
+    ):
+        source_control.pop(key, None)
+    reproducibility = dict(raw.get("reproducibility") or {})
+    modes = raw.get("campaign_modes", {})
+    mode_full = dict(modes.get("full", {}) if isinstance(modes, Mapping) else {})
+    mode_full.pop("continuation_steps", None)
+    return {
+        "source_architecture": raw.get("source_architecture"),
+        "analytical_oracle": raw.get("analytical_oracle"),
+        "probes": raw.get("probes"),
+        "tolerances": raw.get("tolerances"),
+        "set_acceptance": raw.get("set_acceptance"),
+        "chart_atlas_policy": raw.get("chart_atlas_policy"),
+        "reproducibility": reproducibility,
+        "campaign_mode_full": mode_full,
+        "source_control_scientific": source_control,
+    }
+
+
+def _grid_fingerprint(level: object, labels: object, hits: object) -> dict[str, Any]:
+    return {
+        "level": level,
+        "label_count": len(labels) if isinstance(labels, list) else None,
+        "hit_count": len(hits) if isinstance(hits, list) else None,
+        "labels_sha256": _payload_sha256(labels) if isinstance(labels, list) else None,
+        "hits_sha256": _payload_sha256(hits) if isinstance(hits, list) else None,
+    }
+
+
+def _finite_metric_ok(blob: Mapping[str, Any], key: str) -> bool:
+    state = str(blob.get(f"{key}_state") or "")
+    if state == "NOT_APPLICABLE":
+        return True
+    if state != "VALUE":
+        return False
+    value = blob.get(key)
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
 
 
 def _sphere_plot(path: Path, raw: Sequence[Sequence[float]], raster: Sequence[Sequence[float]]) -> bool:
@@ -987,6 +1078,7 @@ def audit_source_campaign(
             if record.get("required") is True
             and record.get("parameter_interval_status") not in {"RETURNED_SET_FOUND", "COMPONENT_COMPLETE"}
         ]
+        masks = _mask_payload(columns)
         probe_reports.append(
             {
                 "probe_id": probe_id,
@@ -997,7 +1089,19 @@ def audit_source_campaign(
                 "unresolved_c_intervals": [list(item) for item in columns.unresolved_c_intervals],
                 "interval_blockers": blockers,
                 "columns": fresh,
-                "masks": _mask_payload(columns),
+                "masks": masks,
+                "grid_fingerprints": {
+                    "fine": _grid_fingerprint(
+                        columns.fine_level,
+                        masks.get("fine_oracle_labels"),
+                        masks.get("fine_source_hits"),
+                    ),
+                    "coarse": _grid_fingerprint(
+                        columns.coarse_level,
+                        masks.get("coarse_oracle_labels"),
+                        masks.get("coarse_source_hits"),
+                    ),
+                },
                 "parity": parity,
             }
         )
@@ -1029,6 +1133,12 @@ def audit_source_campaign(
             category=category,
             config_hash=config.config_hash,
             source_commit=source_commit,
+            ordered_probe_scope=probe_ids,
+            input_hashes={
+                key: value
+                for key, value in input_hashes.items()
+                if key.startswith(f"{probe_id}/")
+            },
         )
         cases.append(case)
         (case_dir / f"{category}.json").write_text(json_dumps_strict(case), encoding="utf-8")
@@ -1037,6 +1147,7 @@ def audit_source_campaign(
         plot_name = f"{category}_pointing.png"
         if _sphere_plot(outdir / plot_name, raw_samples, raster_samples):
             plot_names[category] = plot_name
+    manifest = _read_json(campaign_root / "manifest.json")
     report = {
         "schema_version": REPORT_SCHEMA,
         "diagnostic_only": True,
@@ -1050,6 +1161,22 @@ def audit_source_campaign(
         "producer_git": summary.get("git"),
         "inspection_git": git_provenance(campaign_root),
         "input_hashes": input_hashes,
+        "stage_dependencies": {
+            "manifest_config_hash": manifest.get("config_hash"),
+            "fixture_config_hash": _read_json(campaign_root / "fixture.json").get("config_hash"),
+            "truth_config_hash": _read_json(campaign_root / "truth.json").get("config_hash"),
+            "source_config_hash": summary.get("config_hash"),
+        },
+        "scientific_reference_identity": scientific_reference_identity(config),
+        "scientific_reference_sha256": _payload_sha256(scientific_reference_identity(config)),
+        "source_evaluator_identity": {
+            "producer_git_commit": source_commit,
+            "policy_version": (config.raw.get("source_control") or {}).get("policy_version")
+            if isinstance(config.raw.get("source_control"), Mapping)
+            else None,
+            "mode": mode,
+            "probe_ids": list(probe_ids),
+        },
         "category_counts": category_counts,
         "probes": probe_reports,
     }
@@ -1089,15 +1216,48 @@ def replay_selected_case(
 ) -> dict[str, Any]:
     """Replay one selected fiber and record its seed, BranchTrace, and raster segments.
 
-    Tracing stops at the selected trace index. Later cover traces do not change
-    that fiber. Raster recording stays on unless a continuation-only caller
-    passes ``include_raster=False``.
+    Preceding trace-and-cover work always uses the campaign's original budget so
+    the covered seed identity is unchanged. A diagnostic step override applies
+    only to the target trace index. Later cover traces do not change that fiber.
+    Raster recording stays on unless a continuation-only caller passes
+    ``include_raster=False``.
     """
 
     case = _read_json(case_path)
     config = load_campaign_config(Path(str(case["config"])))
     campaign_root = Path(str(case["campaign_root"]))
     mode = str(case["mode"])
+    summary = _read_json(campaign_root / "source_control.json")
+    if case.get("config_hash") not in (None, config.config_hash):
+        raise DiagnosticError("case config_hash does not match the selected configuration")
+    if summary.get("config_hash") != config.config_hash:
+        raise DiagnosticError("campaign source-control config hash does not match the selected configuration")
+    if str(summary.get("mode") or "") != mode:
+        raise DiagnosticError("case mode does not match the campaign source-control mode")
+    probe_scope = _probe_scope(campaign_root)
+    if list(probe_scope) != list(case.get("ordered_probe_scope") or probe_scope):
+        if case.get("ordered_probe_scope") is not None and list(case["ordered_probe_scope"]) != list(probe_scope):
+            raise DiagnosticError("case ordered probe scope does not match the campaign")
+    if str(case["probe_id"]) not in probe_scope:
+        raise DiagnosticError(f"case probe {case['probe_id']} is outside the campaign scope")
+    validate_campaign_tree(
+        campaign_root,
+        probe_scope,
+        expected_config_hash=config.config_hash,
+        expected_mode=mode,
+        require_all_stages=False,
+    )
+    input_hashes = {
+        relative: file_sha256(campaign_root / relative)
+        for relative in (
+            f"{case['probe_id']}/fixture.json",
+            f"{case['probe_id']}/direct_truth.json",
+            f"{case['probe_id']}/source_control.json",
+        )
+    }
+    stored_hashes = case.get("input_hashes")
+    if isinstance(stored_hashes, Mapping) and dict(stored_hashes) != input_hashes:
+        raise DiagnosticError("case input hashes do not match the campaign artifacts")
     probe = config.probe(str(case["probe_id"]))
     arm = build_positive_control_arm(config.geometry)
     policy = load_h13g_source_policy(config, mode)
@@ -1128,16 +1288,23 @@ def replay_selected_case(
     )
     projection = discover_projected_source_seeds(arm, probe, n, c_value, configs, policy=policy)
     observations: list[Mapping[str, Any]] = []
-    if steps_per_ray is not None:
-        steps = int(steps_per_ray)
-    elif policy.continuation_max_steps_per_ray is not None:
-        steps = policy.continuation_max_steps_per_ray
+    if policy.continuation_max_steps_per_ray is not None:
+        baseline_steps = int(policy.continuation_max_steps_per_ray)
     else:
-        steps = budgets.continuation_steps
+        baseline_steps = int(budgets.continuation_steps)
+    override_steps = int(steps_per_ray) if steps_per_ray is not None else None
     target_index = int(case["trace_index"])
+    target_seed_box: dict[str, Any] = {"seed": None}
 
     def trace_builder(seed: tuple[float, ...], trace_index: int) -> Any:
         observer = observations.append if trace_index == target_index else None
+        if trace_index == target_index:
+            target_seed_box["seed"] = list(seed)
+        steps = (
+            override_steps
+            if override_steps is not None and trace_index == target_index
+            else baseline_steps
+        )
         return continue_source_fiber_h13g(
             arm,
             probe,
@@ -1163,6 +1330,9 @@ def replay_selected_case(
     observation = dict(observations[0])
     seed = observation.get("trace_cover_seed")
     continuation_seed = observation.get("continuation_seed")
+    captured_seed = target_seed_box["seed"]
+    if captured_seed is None and isinstance(seed, list):
+        captured_seed = list(seed)
     samples = fiber.q_samples
     if isinstance(seed, list) and samples:
         first = list(samples[0])
@@ -1197,22 +1367,64 @@ def replay_selected_case(
         raster_budget = raster.depth_budget_exhausted
         max_position_residual_m = raster.max_position_residual_m
         max_h_residual = raster.max_h_residual
-    stored_match = None
+    summary_agreement = None
+    ordered_sample_agreement = None
     if steps_per_ray is None:
-        stored_match = (
+        summary_agreement = (
             fiber.termination_status == case.get("stored_termination_status")
             and fiber.positive_accepted_steps == case.get("stored_positive_accepted_steps")
             and fiber.negative_accepted_steps == case.get("stored_negative_accepted_steps")
         )
         if include_raster:
-            stored_match = stored_match and raster_complete == case.get("stored_rasterization_complete")
+            summary_agreement = summary_agreement and raster_complete == case.get(
+                "stored_rasterization_complete"
+            )
+        stored_samples = case.get("stored_q_samples")
+        if isinstance(stored_samples, list):
+            ordered_sample_agreement = list(samples) == stored_samples
+    seed_status = "captured"
+    if case.get("trace_cover_seed") is None and case.get("seed_status") == "requires_replay":
+        seed_status = "captured_from_baseline_cover"
+    replay_trace_hash = _payload_sha256(
+        {
+            "termination_status": fiber.termination_status,
+            "q_samples": list(samples),
+            "positive_accepted_steps": fiber.positive_accepted_steps,
+            "negative_accepted_steps": fiber.negative_accepted_steps,
+        }
+    )
+    baseline_trace_hash = case.get("baseline_trace_hash")
     outdir.mkdir(parents=True, exist_ok=True)
     trace_doc = {
         "schema_version": TRACE_SCHEMA,
         "diagnostic_overrides": {"steps_per_ray": steps_per_ray, "include_raster": include_raster},
-        "baseline_steps_per_ray": steps_per_ray is None,
-        "stored_fiber_agreement": stored_match,
-        "case": {**case, **observation, "branch_trace": observation.get("branch_trace")},
+        "baseline_steps_per_ray": baseline_steps,
+        "target_steps_per_ray": override_steps if override_steps is not None else baseline_steps,
+        "preceding_traces_used_baseline_budget": True,
+        "replay_identity": {
+            "config": str(case["config"]),
+            "config_hash": config.config_hash,
+            "mode": mode,
+            "ordered_probe_scope": list(probe_scope),
+            "input_hashes": input_hashes,
+            "producer_git": summary.get("git"),
+            "inspection_git": git_provenance(campaign_root),
+        },
+        "captured_baseline_seed": captured_seed,
+        "seed_status": seed_status,
+        "baseline_trace_hash": baseline_trace_hash,
+        "replay_trace_hash": replay_trace_hash,
+        "summary_agreement": summary_agreement,
+        "ordered_configuration_sample_agreement": ordered_sample_agreement,
+        "stored_fiber_agreement": summary_agreement,
+        "historical_seed_identity_certified": ordered_sample_agreement is True
+        and case.get("trace_cover_seed") is not None,
+        "case": {
+            **case,
+            **observation,
+            "trace_cover_seed": captured_seed,
+            "branch_trace": observation.get("branch_trace"),
+        },
     }
     raster_doc = {
         "schema_version": RASTER_SCHEMA,
@@ -1342,23 +1554,36 @@ def evaluate_source_run_level_gates(
     for name in ("direct_vs_oracle", "source_vs_direct", "source_vs_oracle"):
         blob = columns.get(name)
         if not isinstance(blob, Mapping):
-            metric_results[name] = {"present": False, "passed": False}
+            metric_results[name] = {"present": False, "passed": False, "finite": False}
             metric_ok = False
             continue
         metrics = PointingSetMetrics.from_json_dict(blob)
-        passed = reconstruction_pass(metrics, config)
+        finite = all(
+            _finite_metric_ok(blob, key)
+            for key in ("missed_covered_fraction", "false_positive_fraction", "hausdorff_rad")
+        )
+        if metrics.refinement is not None:
+            ref_state = metrics.refinement.state.value if hasattr(metrics.refinement.state, "value") else str(metrics.refinement.state)
+            if ref_state == "VALUE":
+                finite = finite and metrics.refinement_delta is not None and math.isfinite(
+                    float(metrics.refinement_delta)
+                )
+            elif ref_state not in {"NOT_APPLICABLE", "VALUE"}:
+                finite = False
+        passed = bool(finite and reconstruction_pass(metrics, config))
         metric_results[name] = {
             "present": True,
             "passed": passed,
+            "finite": finite,
             "missed_covered_fraction": metrics.missed_covered_fraction,
             "false_positive_fraction": metrics.false_positive_fraction,
             "hausdorff_rad": metrics.hausdorff_rad,
             "refinement_delta": metrics.refinement_delta,
         }
-        if name != "direct_vs_oracle" and not passed:
+        if not passed:
             metric_ok = False
-    direct_ok = metric_results.get("direct_vs_oracle", {}).get("passed") is True
-    if not direct_ok:
+    direct_complete = probe_report.get("direct_complete") is True
+    if not direct_complete:
         metric_ok = False
     open_ray_incomplete = any(
         item.get("positive_ray_termination") in _OPEN_RASTER_RAYS
@@ -1369,20 +1594,22 @@ def evaluate_source_run_level_gates(
         str(item.get("status")) == "BUDGET_EXHAUSTED" or int(item.get("budget_exhausted_count") or 0) > 0
         for item in interval_blockers
     )
-    passed = (
-        metric_ok
-        and not interval_blockers
-        and not required_raster_failures
-        and not cap_flags
-    )
+    required_source_resolved = not interval_blockers and not required_raster_failures and not cap_flags
+    passed = bool(metric_ok and direct_complete and required_source_resolved)
     return {
         "probe_id": probe_report.get("probe_id"),
         "passed": passed,
         "direct_complete": probe_report.get("direct_complete"),
+        "required_source_evidence_resolved": required_source_resolved,
         "metric_gates": metric_results,
         "interval_blockers": interval_blockers,
         "required_raster_failures": required_raster_failures,
         "cap_flags": cap_flags,
+        "failed_metric_columns": [
+            name
+            for name, item in metric_results.items()
+            if not isinstance(item, Mapping) or item.get("passed") is not True
+        ],
         "implicates_continuation_effort": bool(budget_blocker or open_ray_incomplete),
         "implicates_spacing": False,
         "implicates_curve_resolution": False,
@@ -1395,6 +1622,7 @@ def compare_source_reports(
     left_path: Path,
     right_path: Path,
     outdir: Path,
+    declared_source_numerical_diff: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compare two source diagnostic reports on fixed grids."""
 
@@ -1403,17 +1631,33 @@ def compare_source_reports(
     problems: list[str] = []
     if left.get("schema_version") != REPORT_SCHEMA or right.get("schema_version") != REPORT_SCHEMA:
         problems.append("report schema mismatch")
+    if left.get("scientific_reference_identity") is None or right.get("scientific_reference_identity") is None:
+        problems.append("scientific identity absent")
+    elif left.get("scientific_reference_identity") != right.get("scientific_reference_identity"):
+        problems.append("scientific reference contents differ")
+    left_eval = left.get("source_evaluator_identity")
+    right_eval = right.get("source_evaluator_identity")
+    if not isinstance(left_eval, Mapping) or not isinstance(right_eval, Mapping):
+        problems.append("source evaluator identity absent")
+    else:
+        for key in ("producer_git_commit", "mode", "probe_ids"):
+            if left_eval.get(key) != right_eval.get(key):
+                problems.append(f"source evaluator {key} differs")
     left_git = str((left.get("producer_git") or {}).get("git_commit"))
     right_git = str((right.get("producer_git") or {}).get("git_commit"))
     if left_git != right_git:
         problems.append("producer code differs")
     left_ids = left.get("probe_ids")
     right_ids = right.get("probe_ids")
-    if left_ids != right_ids:
+    if left_ids != right_ids or not isinstance(left_ids, list) or not left_ids:
         problems.append("probe scope differs")
+    if left.get("mode") != "full" or right.get("mode") != "full":
+        problems.append("full-mode reports required")
     probes: list[dict[str, Any]] = []
     if isinstance(left_ids, list) and left_ids == right_ids:
         right_by_id = {str(item.get("probe_id")): item for item in right.get("probes") or []}
+        if len(right_by_id) != len(left_ids):
+            problems.append("ordered probe rows incomplete")
         for item in left.get("probes") or []:
             if not isinstance(item, Mapping):
                 continue
@@ -1421,14 +1665,35 @@ def compare_source_reports(
             if not isinstance(other, Mapping):
                 problems.append(f"missing probe {item.get('probe_id')}")
                 continue
+            if item.get("fine_level") != FULL_MODE_FINE_LEVEL or item.get("coarse_level") != FULL_MODE_COARSE_LEVEL:
+                problems.append(f"{item.get('probe_id')} is not a full-mode 3/2 grid")
+            if other.get("fine_level") != FULL_MODE_FINE_LEVEL or other.get("coarse_level") != FULL_MODE_COARSE_LEVEL:
+                problems.append(f"{other.get('probe_id')} is not a full-mode 3/2 grid")
             if item.get("fine_level") != other.get("fine_level") or item.get("coarse_level") != other.get("coarse_level"):
                 problems.append(f"{item.get('probe_id')} grid identity differs")
                 continue
+            if item.get("grid_fingerprints") != other.get("grid_fingerprints"):
+                if item.get("grid_fingerprints") is None or other.get("grid_fingerprints") is None:
+                    problems.append(f"{item.get('probe_id')} grid fingerprint absent")
+                else:
+                    problems.append(f"{item.get('probe_id')} grid fingerprints differ")
             left_masks = _as_mapping(item.get("masks"))
             right_masks = _as_mapping(other.get("masks"))
             for label_name in ("fine_oracle_labels", "coarse_oracle_labels", "fine_direct_labels", "coarse_direct_labels"):
                 if left_masks.get(label_name) != right_masks.get(label_name):
                     problems.append(f"{item.get('probe_id')} {label_name} differ")
+                labels = left_masks.get(label_name)
+                if not isinstance(labels, list) or not labels:
+                    problems.append(f"{item.get('probe_id')} {label_name} missing or empty")
+            for hit_name, label_name in (
+                ("fine_source_hits", "fine_oracle_labels"),
+                ("coarse_source_hits", "coarse_oracle_labels"),
+                ("fine_direct_hits", "fine_direct_labels"),
+            ):
+                hits = left_masks.get(hit_name)
+                labels = left_masks.get(label_name)
+                if isinstance(hits, list) and isinstance(labels, list) and len(hits) != len(labels):
+                    problems.append(f"{item.get('probe_id')} {hit_name} size mismatch")
             column_changes: dict[str, Any] = {}
             occupancy: dict[str, Any] = {}
             left_columns = _as_mapping(item.get("columns"))
@@ -1488,6 +1753,8 @@ def compare_source_reports(
                     "occupancy_disagreement": occupancy,
                 }
             )
+    if declared_source_numerical_diff is None and left.get("config_hash") != right.get("config_hash"):
+        problems.append("config hashes differ without declared source numerical diff")
     compatible = not problems
     limit_ok = compatible
     for probe in probes:
@@ -1513,7 +1780,10 @@ def compare_source_reports(
         "problems": problems,
         "left_config_hash": left.get("config_hash"),
         "right_config_hash": right.get("config_hash"),
-        "config_hashes_may_differ": True,
+        "declared_source_numerical_diff": (
+            dict(declared_source_numerical_diff) if declared_source_numerical_diff is not None else None
+        ),
+        "config_hashes_may_differ": declared_source_numerical_diff is not None,
         "probes": probes,
     }
     outdir.mkdir(parents=True, exist_ok=True)

@@ -77,9 +77,22 @@ def build_receipt() -> dict[str, Any]:
             "executed_profiles": h13h4.get("executed_profiles"),
         },
         "blocker": blocker,
+        "failed_metric_columns": h13h4.get("blocker", {}).get("failed_metric_columns")
+        if isinstance(h13h4.get("blocker"), dict)
+        else None,
+        "stop_reasons": {
+            "unresolved_intervals": blocker.get("status") == "REQUIRED_INTERVALS_UNRESOLVED",
+            "failed_source_run_gates": bool(
+                isinstance(h13h4.get("blocker"), dict)
+                and h13h4["blocker"].get("failed_metric_columns")
+            ),
+            "failed_cross_run_convergence": blocker.get("status")
+            in {"CROSS_RUN_LIMIT_EXCEEDED", "STRONGER_PROFILE_FAILED"},
+        },
         "next_action": (
-            "Reopen source diagnosis on projection-backed MIXED_UNRESOLVED bins "
-            "and the remaining P5 budget/raster failures before any freeze."
+            "Reopen source diagnosis on projection-backed MIXED_UNRESOLVED bins, "
+            "the independent source refinement failure, and the remaining P5 "
+            "budget/raster failures before any freeze."
         ),
         "configured_probe_order": [
             "P1_DEEP_COMPLETE",

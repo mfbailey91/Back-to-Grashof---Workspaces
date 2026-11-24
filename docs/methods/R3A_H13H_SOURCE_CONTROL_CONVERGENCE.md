@@ -14,6 +14,8 @@
 
 **H13H-6 closeout:** [R3A_H13H_DOCUMENTED_STOP.md](R3A_H13H_DOCUMENTED_STOP.md) packages the stop evidence and leaves H13I unauthorized (ADR-063).
 
+**Review corrections:** [R3A_H13H_REVIEW_CORRECTIONS.md](R3A_H13H_REVIEW_CORRECTIONS.md) corrects diagnostic software trustworthiness without regenerating historical receipts or authorizing a freeze.
+
 **Authority:** [ROADMAP.md](../ROADMAP.md) owns future dependency gates. [CURRENT_STATUS.md](../CURRENT_STATUS.md) owns scientific status. This document is the detailed H13H execution plan.
 
 | Field | Value |
