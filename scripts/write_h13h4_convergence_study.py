@@ -33,9 +33,12 @@ from grashof_workspace.spatial_experiments.l5_reconstruction.source_diagnostics 
 )
 
 PROBE_IDS = ("P1_DEEP_COMPLETE", "P4_OUTER_COMPLETE", "P5_OUTER_INCOMPLETE")
-OUT_ROOT = Path("outputs/r3a_h13h4_convergence")
-RECEIPT_JSON = Path("results/l5_reconstruction/h13h/h13h4_convergence_study.json")
-RECEIPT_MD = Path("docs/methods/R3A_H13H_CONVERGENCE_STUDY.md")
+DEFAULT_OUT_ROOT = Path("outputs/r3a_h13h4_convergence")
+DEFAULT_RECEIPT_JSON = Path("results/l5_reconstruction/h13h/h13h4_convergence_study.json")
+DEFAULT_RECEIPT_MD = Path("docs/methods/R3A_H13H_CONVERGENCE_STUDY.md")
+OUT_ROOT = DEFAULT_OUT_ROOT
+RECEIPT_JSON = DEFAULT_RECEIPT_JSON
+RECEIPT_MD = DEFAULT_RECEIPT_MD
 SCHEMA = "r3a_h13h4_convergence_study_v1"
 H13G_CONFIG = Path("configs/l5_positive_control_h13g_source_pilot_v1.json")
 
@@ -620,13 +623,30 @@ def render_markdown(receipt: dict[str, Any]) -> str:
             "[R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md](R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md) "
             "remains the sprint plan. [CURRENT_STATUS.md](../CURRENT_STATUS.md) remains the "
             "scientific status ledger. Machine-readable copy: "
-            "[h13h4_convergence_study.json](../../results/l5_reconstruction/h13h/h13h4_convergence_study.json)."
+            f"[{RECEIPT_JSON.name}](../../{RECEIPT_JSON.as_posix()})."
         ),
         "",
         "Regenerate with:",
         "",
         "```bash",
-        "PYTHONPATH=src python scripts/write_h13h4_convergence_study.py",
+        (
+            "PYTHONPATH=src python scripts/write_h13h4_convergence_study.py"
+            + (
+                f" --out-root {OUT_ROOT.as_posix()}"
+                if OUT_ROOT != DEFAULT_OUT_ROOT
+                else ""
+            )
+            + (
+                f" --receipt-json {RECEIPT_JSON.as_posix()}"
+                if RECEIPT_JSON != DEFAULT_RECEIPT_JSON
+                else ""
+            )
+            + (
+                f" --receipt-md {RECEIPT_MD.as_posix()}"
+                if RECEIPT_MD != DEFAULT_RECEIPT_MD
+                else ""
+            )
+        ),
         "```",
         "",
         "## 1. Scope",
@@ -691,16 +711,40 @@ def write_receipt(receipt: dict[str, Any]) -> None:
     json_path = ROOT / RECEIPT_JSON
     md_path = ROOT / RECEIPT_MD
     json_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json_dumps_strict(receipt) + "\n", encoding="utf-8")
     md_path.write_text(render_markdown(receipt), encoding="utf-8")
     print(f"wrote {RECEIPT_JSON}")
     print(f"wrote {RECEIPT_MD}")
 
 
+def configure_paths(
+    *,
+    out_root: Path | None = None,
+    receipt_json: Path | None = None,
+    receipt_md: Path | None = None,
+) -> None:
+    global OUT_ROOT, RECEIPT_JSON, RECEIPT_MD
+    if out_root is not None:
+        OUT_ROOT = out_root
+    if receipt_json is not None:
+        RECEIPT_JSON = receipt_json
+    if receipt_md is not None:
+        RECEIPT_MD = receipt_md
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh-audit", action="store_true")
+    parser.add_argument("--out-root", type=Path, default=None)
+    parser.add_argument("--receipt-json", type=Path, default=None)
+    parser.add_argument("--receipt-md", type=Path, default=None)
     args = parser.parse_args()
+    configure_paths(
+        out_root=args.out_root,
+        receipt_json=args.receipt_json,
+        receipt_md=args.receipt_md,
+    )
     write_receipt(run_study(refresh_audit=args.refresh_audit))
 
 

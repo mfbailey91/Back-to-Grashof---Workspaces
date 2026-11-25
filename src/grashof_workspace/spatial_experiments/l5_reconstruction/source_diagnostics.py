@@ -33,6 +33,7 @@ from .models import (
     file_sha256,
     git_provenance,
     json_dumps_strict,
+    json_safe,
     load_campaign_config,
     resolve_stage_budgets,
 )
@@ -799,8 +800,9 @@ def select_stored_raster_cases(
     if summary.get("config_hash") != config.config_hash:
         raise DiagnosticError("source-control config hash does not match the supplied config")
     mode = str(summary.get("mode") or "")
+    probe_ids = _probe_scope(campaign_root)
     probes: list[dict[str, Any]] = []
-    for probe_id in _probe_scope(campaign_root):
+    for probe_id in probe_ids:
         blob = _read_json(campaign_root / probe_id / "source_control.json")
         probes.append(
             {
@@ -908,7 +910,8 @@ def _parity(stored: Mapping[str, Any] | None, fresh: Mapping[str, Any]) -> dict[
 
 
 def _payload_sha256(payload: Any) -> str:
-    return hashlib.sha256(json_dumps_strict(payload).encode("utf-8")).hexdigest()
+    encoded = json.dumps(json_safe(payload), allow_nan=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def scientific_reference_identity(config: Any) -> dict[str, Any]:

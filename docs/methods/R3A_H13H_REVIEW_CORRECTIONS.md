@@ -100,12 +100,26 @@ Example study command, after the corrected code is committed:
 
 ```bash
 PYTHONPATH=src python scripts/write_h13h4_convergence_study.py \
-  --out-root outputs/r3a_h13h4_review_corrected
+  --out-root outputs/r3a_h13h4_review_corrected \
+  --receipt-json results/l5_reconstruction/h13h/h13h4_review_corrected_convergence_study.json \
+  --receipt-md docs/methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md
 ```
 
-The study writes a newly generated H13H-4 receipt. Review that new receipt and
-its provenance before regenerating dependent closeout documents. A patched
-test suite is software verification; it does not replace a full numerical study.
+Review-corrected diagnosis/study receipts (do not replace historical H13H-0…6
+identities for the documented stop):
+
+- H13H-2: [h13h2_review_corrected_continuation_diagnosis.json](../../results/l5_reconstruction/h13h/h13h2_review_corrected_continuation_diagnosis.json) /
+  [R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md](R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md)
+- H13H-3: [h13h3_review_corrected_raster_diagnosis.json](../../results/l5_reconstruction/h13h/h13h3_review_corrected_raster_diagnosis.json) /
+  [R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md](R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md)
+- H13H-4: [h13h4_review_corrected_convergence_study.json](../../results/l5_reconstruction/h13h/h13h4_review_corrected_convergence_study.json) /
+  [R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md](R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md)
+
+Review the new H13H-4 receipt and its provenance before regenerating dependent
+closeout documents. A patched test suite is software verification; it does not
+replace a full numerical study. Historical receipts under
+`results/l5_reconstruction/h13h/h13h0`–`h13h6` remain authoritative for the
+H13H stop.
 
 The status ledger is [CURRENT_STATUS.md](../CURRENT_STATUS.md). The original
 closeout, with this correction attached, is

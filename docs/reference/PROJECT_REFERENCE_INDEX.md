@@ -130,6 +130,18 @@ H13H-6 documented stop package. No frozen config. H13I not authorized. ADR-063. 
 
 H13H diagnostic software corrections attached to the documented stop. Historical receipts keep their original bytes. Source policy is not validated.
 
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md`](../methods/R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md)
+
+Review-corrected H13H-2 continuation diagnosis under corrected selection. Historical H13H-2 JSON remains the stop observation. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md`](../methods/R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md)
+
+Review-corrected H13H-3 raster diagnosis under corrected classification. Historical H13H-3 JSON remains the stop observation. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md`](../methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md)
+
+Review-corrected H13H-4 convergence study under corrected fingerprint/resume software into a fresh out-root. Historical H13H-4 JSON remains authoritative for the H13H stop. Source policy is not validated.
+
 ### [`../methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md`](../methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md)
 
 R3C source-derived 5R → mechanism → atlas → 5R falsification program (ADR-052). A0 is infrastructure only.

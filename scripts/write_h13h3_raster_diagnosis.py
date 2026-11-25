@@ -46,9 +46,14 @@ from grashof_workspace.spatial_experiments.parent_level_sets import correct_to_l
 
 CONFIG_RELATIVE = Path("configs/l5_positive_control_h13g_source_pilot_v1.json")
 PILOT_RELATIVE = Path("outputs/r3a_h13g_source_pilot")
-REPLAY_RELATIVE = Path("outputs/r3a_h13h3_raster")
-RECEIPT_JSON_RELATIVE = Path("results/l5_reconstruction/h13h/h13h3_raster_diagnosis.json")
-RECEIPT_MD_RELATIVE = Path("docs/methods/R3A_H13H_RASTER_DIAGNOSIS.md")
+DEFAULT_REPLAY_RELATIVE = Path("outputs/r3a_h13h3_raster")
+DEFAULT_RECEIPT_JSON_RELATIVE = Path(
+    "results/l5_reconstruction/h13h/h13h3_raster_diagnosis.json"
+)
+DEFAULT_RECEIPT_MD_RELATIVE = Path("docs/methods/R3A_H13H_RASTER_DIAGNOSIS.md")
+REPLAY_RELATIVE = DEFAULT_REPLAY_RELATIVE
+RECEIPT_JSON_RELATIVE = DEFAULT_RECEIPT_JSON_RELATIVE
+RECEIPT_MD_RELATIVE = DEFAULT_RECEIPT_MD_RELATIVE
 SCHEMA = "r3a_h13h3_raster_diagnosis_v1"
 
 
@@ -261,13 +266,30 @@ def render_markdown(receipt: dict[str, Any]) -> str:
             "[R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md](R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md) "
             "remains the sprint plan. [CURRENT_STATUS.md](../CURRENT_STATUS.md) remains the "
             "scientific status ledger. Machine-readable copy: "
-            "[h13h3_raster_diagnosis.json](../../results/l5_reconstruction/h13h/h13h3_raster_diagnosis.json)."
+            f"[{RECEIPT_JSON_RELATIVE.name}](../../{RECEIPT_JSON_RELATIVE.as_posix()})."
         ),
         "",
         "Regenerate from the gitignored historical pilot with:",
         "",
         "```bash",
-        "PYTHONPATH=src python scripts/write_h13h3_raster_diagnosis.py",
+        (
+            "PYTHONPATH=src python scripts/write_h13h3_raster_diagnosis.py"
+            + (
+                f" --replay-root {REPLAY_RELATIVE.as_posix()}"
+                if REPLAY_RELATIVE != DEFAULT_REPLAY_RELATIVE
+                else ""
+            )
+            + (
+                f" --receipt-json {RECEIPT_JSON_RELATIVE.as_posix()}"
+                if RECEIPT_JSON_RELATIVE != DEFAULT_RECEIPT_JSON_RELATIVE
+                else ""
+            )
+            + (
+                f" --receipt-md {RECEIPT_MD_RELATIVE.as_posix()}"
+                if RECEIPT_MD_RELATIVE != DEFAULT_RECEIPT_MD_RELATIVE
+                else ""
+            )
+        ),
         "```",
         "",
         "## 1. Scope",
@@ -358,16 +380,40 @@ def write_receipt(receipt: dict[str, Any]) -> None:
     json_path = ROOT / RECEIPT_JSON_RELATIVE
     md_path = ROOT / RECEIPT_MD_RELATIVE
     json_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json_dumps_strict(receipt) + "\n", encoding="utf-8")
     md_path.write_text(render_markdown(receipt), encoding="utf-8")
     print(f"wrote {RECEIPT_JSON_RELATIVE}")
     print(f"wrote {RECEIPT_MD_RELATIVE}")
 
 
+def configure_paths(
+    *,
+    replay_root: Path | None = None,
+    receipt_json: Path | None = None,
+    receipt_md: Path | None = None,
+) -> None:
+    global REPLAY_RELATIVE, RECEIPT_JSON_RELATIVE, RECEIPT_MD_RELATIVE
+    if replay_root is not None:
+        REPLAY_RELATIVE = replay_root
+    if receipt_json is not None:
+        RECEIPT_JSON_RELATIVE = receipt_json
+    if receipt_md is not None:
+        RECEIPT_MD_RELATIVE = receipt_md
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh-replays", action="store_true")
+    parser.add_argument("--replay-root", type=Path, default=None)
+    parser.add_argument("--receipt-json", type=Path, default=None)
+    parser.add_argument("--receipt-md", type=Path, default=None)
     args = parser.parse_args()
+    configure_paths(
+        replay_root=args.replay_root,
+        receipt_json=args.receipt_json,
+        receipt_md=args.receipt_md,
+    )
     write_receipt(build_receipt(refresh_replays=args.refresh_replays))
 
 

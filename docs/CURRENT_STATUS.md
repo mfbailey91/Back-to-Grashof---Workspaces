@@ -1,7 +1,7 @@
 # Current Scientific Status
 
 **Status:** ACTIVE ledger (snapshot, not a plan)
-**Last updated:** 2026-11-23 (H13H remains a documented stop; review corrections landed for diagnostic trustworthiness; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
+**Last updated:** 2026-11-24 (H13H remains a documented stop; corrected diagnostic software was exercised into review-corrected H13H-2/3/4 receipts under separate paths; historical H13H-0…6 receipts remain authoritative for the stop; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
 
 This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP.md).
 
@@ -58,6 +58,7 @@ H13G evidence-safe corrective software exists;
 H13E P1/P4/P5, H13F P1–P5, and H13G P1/P4/P5 diagnostic campaigns remain `STITCHING_CONTROL_BLOCKED` under gitignored `outputs/`;
 H13H closed as a documented stop with `REQUIRED_INTERVALS_UNRESOLVED`;
 H13H review corrections landed for replay/gate/study trustworthiness without regenerating historical receipts;
+corrected software was exercised into review-corrected H13H-2/3/4 receipts (separate paths); historical H13H-0…6 identities remain the stop authority;
 an independent source fine/coarse refinement failure (~0.5229 versus the 0.02 limit) remains alongside unresolved intervals;
 source policy is not validated; no frozen H13H config was created;
 H13I remains blocked on source-policy validation;
@@ -67,7 +68,7 @@ R3B and L6 remain held;
 V07A held pending parent/continuation completion.
 ```
 
-See ADR-047, ADR-051, ADR-055, ADR-056, ADR-057, ADR-058, ADR-059, ADR-060, ADR-061, ADR-062, and ADR-063 in [reference/DECISIONS.md](reference/DECISIONS.md). Package authority: [methods/R3A_H11_ACCEPTANCE_AUTHORITY_HARDENING.md](methods/R3A_H11_ACCEPTANCE_AUTHORITY_HARDENING.md). Metric repair: [methods/R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md](methods/R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md). H13 locked invariants and H13A–H13F source-control work: [methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md](methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md). H13G corrective follow-up: [methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md](methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md). H13H documented stop: [methods/R3A_H13H_DOCUMENTED_STOP.md](methods/R3A_H13H_DOCUMENTED_STOP.md). H13H review corrections: [methods/R3A_H13H_REVIEW_CORRECTIONS.md](methods/R3A_H13H_REVIEW_CORRECTIONS.md). Hub: [results/l5_reconstruction/r3a/index.html](../results/l5_reconstruction/r3a/index.html).
+See ADR-047, ADR-051, ADR-055, ADR-056, ADR-057, ADR-058, ADR-059, ADR-060, ADR-061, ADR-062, and ADR-063 in [reference/DECISIONS.md](reference/DECISIONS.md). Package authority: [methods/R3A_H11_ACCEPTANCE_AUTHORITY_HARDENING.md](methods/R3A_H11_ACCEPTANCE_AUTHORITY_HARDENING.md). Metric repair: [methods/R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md](methods/R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md). H13 locked invariants and H13A–H13F source-control work: [methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md](methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md). H13G corrective follow-up: [methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md](methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md). H13H documented stop: [methods/R3A_H13H_DOCUMENTED_STOP.md](methods/R3A_H13H_DOCUMENTED_STOP.md). H13H review corrections: [methods/R3A_H13H_REVIEW_CORRECTIONS.md](methods/R3A_H13H_REVIEW_CORRECTIONS.md). Review-corrected study: [methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md](methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md). Hub: [results/l5_reconstruction/r3a/index.html](../results/l5_reconstruction/r3a/index.html).
 
 ## What is not claimed
 

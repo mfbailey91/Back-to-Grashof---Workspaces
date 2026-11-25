@@ -4,7 +4,7 @@
 
 **Authority:** This file is the H13H-6 documented-stop receipt. [R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md](R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md) is the sprint plan. [CURRENT_STATUS.md](../CURRENT_STATUS.md) is the scientific status ledger. Decision: [ADR-063](../reference/DECISIONS.md#adr-063--h13h-closes-as-a-documented-source-control-stop). Machine-readable copy: [h13h6_documented_stop.json](../../results/l5_reconstruction/h13h/h13h6_documented_stop.json).
 
-**Review corrections:** [R3A_H13H_REVIEW_CORRECTIONS.md](R3A_H13H_REVIEW_CORRECTIONS.md) records diagnostic software corrections attached to this stop. Committed H13H JSON receipts retain their original bytes as historical observations. An independent source refinement failure (~0.5229 versus the 0.02 limit) joins unresolved intervals as a required clear before any freeze.
+**Review corrections:** [R3A_H13H_REVIEW_CORRECTIONS.md](R3A_H13H_REVIEW_CORRECTIONS.md) records diagnostic software corrections attached to this stop. Committed H13H JSON receipts retain their original bytes as historical observations. Review-corrected H13H-2/3/4 receipts are indexed from that note and do not replace the historical stop identities below. An independent source refinement failure (~0.5229 versus the 0.02 limit) joins unresolved intervals as a required clear before any freeze.
 
 Regenerate with:
 
