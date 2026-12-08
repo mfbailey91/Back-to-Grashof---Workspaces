@@ -1003,4 +1003,39 @@ remains blocked on source-policy validation. Natural UURU remains not interprete
 Next action is reopen source diagnosis on the remaining projection MIXED bins and
 P5 budget/raster failures before any freeze attempt.
 
+## ADR-064 — Standalone spatial four-bar family solutions
 
+**Status:** AUTHORIZED PLAN (2026-12-08; implementation and scientific acceptance
+pending)
+
+**Decision:** Execute a separate mechanism-analysis program for `UUUR`, `UURU`,
+`URUU`, `USRR`, `URSR`, and `URRS` on
+`research/spatial-fourbar-family-solvers`, following the
+[SF4 execution plan](../methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md).
+The current user request authorizes autonomous implementation, numerical
+experiments, standalone geometry/descriptor study, conservative behavior maps,
+and analytical investigation on a new branch. Begin with the existing all-six
+closure/local-continuation kernel and add independent validation and explicit
+global configuration-domain accounting.
+
+**Reason:** The user requested a concrete plan to let Codex work toward solutions
+for these mechanisms independently. Existing reconstruction sequencing and the
+descriptor deferral in research-code rule 28 govern the workspace program. This
+new standalone scope permits mechanism research now; it does not assert that
+the blocked parent-reconstruction prerequisite has been met. Preserve the rule
+and document this scope explicitly rather than editing it to manufacture
+permission or scientific acceptance.
+
+**Consequence:** Standalone results remain `mechanism_explorer_only` with
+`accepted_for_reconstruction=false`. Preserve role/ground/axis maps and any
+source-derived control's original provenance. Numerical benchmark validation,
+specimen-domain certification, parameter-region certification, and proved
+analytical criteria have separate evidence requirements. A finite specimen bank
+cannot authorize a universal family theorem or workspace classification.
+
+R3A/H13 source-policy gates, R3C source round-trip requirements, R7 workspace
+promotion, and L6 prerequisites remain unchanged. H13H remains a documented stop;
+H13I remains blocked; L5 remains `parent_incomplete`; L6 remains `scaffold_only`.
+SF4 needs no H13H rerun and cannot replace historical configs, thresholds or
+results. This planning decision contains no new solved-family evidence and does
+not change the scientific status ledger.

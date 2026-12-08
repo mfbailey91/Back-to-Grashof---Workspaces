@@ -273,3 +273,45 @@ Detailed program: [methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md](methods/L5_BEHAVIOR_
 **Pass/fail gate:** No rule is promoted beyond the mechanism and architecture domain on which parent reconstruction has been validated.
 
 **Blockers:** R3C round-trip evidence and subsequent reconstruction gates. Broad mathematical coverage of arbitrary spatial four-bars remains downstream of source-derived support.
+
+---
+
+## SF4 — Standalone spatial four-bar family solutions (parallel)
+
+**Status:** AUTHORIZED PLAN; implementation and scientific acceptance pending.
+
+**Question:** For explicit standalone geometry in `UUUR`, `UURU`, `URUU`, `USRR`,
+`URSR`, and `URRS`, which assemblies and motion components exist, what are the
+designated U-axis ranges/windings/driveability, and what scope can be independently
+verified or certified?
+
+**Authority and scope:** [ADR-064](reference/DECISIONS.md#adr-064--standalone-spatial-four-bar-family-solutions)
+records the current user-requested parallel mechanism program. Standalone
+geometry, descriptor and behavior-map investigation may proceed independently
+of the blocked reconstruction program. The R7 and research-code descriptor
+deferrals continue to govern workspace use and promotion; SF4 does not satisfy
+those prerequisites.
+
+**Required inputs:** Existing all-six geometry/closure kernel, adaptive branch
+engine, family/role registry, explicit geometry/domain contracts and an
+independent constraint/global-search path. H13H completion is not a prerequisite.
+
+**Deliverable:** Six runnable family paths, twelve designated-axis readouts,
+frozen numerical benchmarks, globally checked specimen controls, conservative
+mechanism behavior maps, and six equation/analytical-result notes with exact open
+questions. Implement through the ordered
+[SF4 execution plan](methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md),
+[Codex runbook](methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md), and
+[machine-readable queue](methods/SF4_WORK_QUEUE.json).
+
+**Pass/fail gate:** Every reported claim has independently inspectable evidence
+and a stated geometry/joint domain. Numerical validation, specimen completeness,
+parameter-region certification and analytical proof remain distinct. Missing
+components, chart seams, unresolved regions and failed cases remain visible.
+One blocked family does not prevent work on another; all-six acceptance requires
+every corresponding family gate. Planning documents are not implementation or
+scientific evidence.
+
+**Workspace boundary:** Standalone records retain `mechanism_explorer_only` and
+`accepted_for_reconstruction=false`. R3A/H13H, R3C, R7 and L6 scientific gates and
+historical evidence remain as recorded above.

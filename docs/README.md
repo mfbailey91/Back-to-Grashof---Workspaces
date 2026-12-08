@@ -30,6 +30,8 @@ implementation authority.
 
 | Document | Label | Role |
 |---|---|---|
+| [methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md](methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md) | AUTHORIZED STANDALONE PLAN | Six-family mechanism solvers, component accounting, behavior maps and analytical investigation; no workspace promotion |
+| [methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md](methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md) | CODEX HANDOFF | Start/resume instructions, autonomous work queue and scoped acceptance |
 | [methods/NATURAL_LEAF_FAMILY_CONTRACT.md](methods/NATURAL_LEAF_FAMILY_CONTRACT.md) | ACTIVE METHOD | Source-derived natural mechanism leaves and stitching gates |
 | [methods/R3A_L5_FIVE_POINT_EXECUTION.md](methods/R3A_L5_FIVE_POINT_EXECUTION.md) | ACTIVE EXECUTION | Five-point L5 positive-control implementation program |
 | [methods/R3A_HARDENING_EXECUTION.md](methods/R3A_HARDENING_EXECUTION.md) | H0–H6 CONTRACT | Evidence semantics, real family audits, independent comparison, and closeout |
