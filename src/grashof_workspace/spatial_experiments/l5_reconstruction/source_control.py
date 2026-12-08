@@ -40,6 +40,7 @@ Array = NDArray[np.floating]
 Vec3 = tuple[float, float, float]
 DEDUP_Q_TOL = 0.35
 H13_POLICY_VERSION = "h13_component_closure_v1"
+H13G_POLICY_VERSION = "h13g_evidence_safe_v1"
 COVERED_SOURCE_INTERVAL_STATUSES = frozenset(
     {
         SourceIntervalStatus.RETURNED_COMPONENT_FOUND,
@@ -73,6 +74,32 @@ def h13_source_policy_requested(config: CampaignConfig) -> bool:
         isinstance(policy_raw, dict)
         and policy_raw.get("policy_version") == H13_POLICY_VERSION
     )
+
+
+def h13g_source_policy_requested(config: CampaignConfig) -> bool:
+    """True only for the evidence-safe H13G corrective policy."""
+
+    policy_raw = config.raw.get("source_control", {})
+    return (
+        isinstance(policy_raw, dict)
+        and policy_raw.get("policy_version") == H13G_POLICY_VERSION
+    )
+
+
+def source_control_policy_version(config: CampaignConfig) -> str | None:
+    """Return the nonempty source-control policy token, if any."""
+
+    policy_raw = config.raw.get("source_control", {})
+    if not isinstance(policy_raw, dict):
+        return None
+    value = policy_raw.get("policy_version")
+    if value is None:
+        return None
+    token = str(value).strip()
+    return token or None
+
+
+KNOWN_SOURCE_POLICY_VERSIONS = frozenset({H13_POLICY_VERSION, H13G_POLICY_VERSION})
 
 
 def radial_normal(p_star: Vec3 | Array) -> Vec3:
@@ -127,6 +154,14 @@ class SourceControlFiber:
     endpoint_state_distance: float | None = None
     endpoint_tangent_abs_dot: float | None = None
     rejection_reason_counts: dict[str, int] | None = None
+    positive_ray_termination: str | None = None
+    negative_ray_termination: str | None = None
+    rasterized_pointing_samples: tuple[Vec3, ...] | None = None
+    rasterization_complete: bool | None = None
+    rasterization_failure_count: int = 0
+    rasterization_budget_exhausted: bool = False
+    max_rasterized_position_residual_m: float | None = None
+    max_rasterized_h_residual: float | None = None
 
     def to_json_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -153,6 +188,29 @@ class SourceControlFiber:
                     "endpoint_state_distance": self.endpoint_state_distance,
                     "endpoint_tangent_abs_dot": self.endpoint_tangent_abs_dot,
                     "rejection_reason_counts": dict(self.rejection_reason_counts or {}),
+                }
+            )
+        if self.positive_ray_termination is not None or self.negative_ray_termination is not None:
+            payload.update(
+                {
+                    "positive_ray_termination": self.positive_ray_termination,
+                    "negative_ray_termination": self.negative_ray_termination,
+                }
+            )
+        if self.rasterization_complete is not None:
+            payload.update(
+                {
+                    "rasterized_pointing_samples": [
+                        list(direction)
+                        for direction in (self.rasterized_pointing_samples or ())
+                    ],
+                    "rasterization_complete": self.rasterization_complete,
+                    "rasterization_failure_count": self.rasterization_failure_count,
+                    "rasterization_budget_exhausted": self.rasterization_budget_exhausted,
+                    "max_rasterized_position_residual_m": (
+                        self.max_rasterized_position_residual_m
+                    ),
+                    "max_rasterized_h_residual": self.max_rasterized_h_residual,
                 }
             )
         return json_object(payload)
@@ -440,10 +498,27 @@ def write_source_control_stage(
 ) -> dict[str, Any]:
     import json
 
+    if h13g_source_policy_requested(config):
+        from .source_control_h13g import write_source_control_stage_h13g
+
+        return write_source_control_stage_h13g(config, outdir, probes, mode=mode)
     if h13_source_policy_requested(config):
         from .source_control_h13 import write_source_control_stage_h13
 
         return write_source_control_stage_h13(config, outdir, probes, mode=mode)
+    policy_raw = config.raw.get("source_control", {})
+    raw_token = None
+    if isinstance(policy_raw, dict) and "policy_version" in policy_raw:
+        value = policy_raw.get("policy_version")
+        if value is not None:
+            raw_token = str(value)
+    if raw_token is not None and raw_token.strip() != "":
+        if raw_token not in KNOWN_SOURCE_POLICY_VERSIONS:
+            raise ValueError(
+                f"unknown source_control.policy_version={raw_token!r}; "
+                f"known tokens are {sorted(KNOWN_SOURCE_POLICY_VERSIONS)}, "
+                "exact spelling is required, and an absent policy_version selects the H12 path"
+            )
 
     arm = build_positive_control_arm(config.geometry)
     budgets = resolve_stage_budgets(config, mode)

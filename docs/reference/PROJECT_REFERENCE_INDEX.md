@@ -2,7 +2,7 @@
 
 **Status:** REFERENCE evidence / provenance index (not the entry page)
 **Project:** Characterization of Manipulator Workspaces
-**Last updated:** 2026-08-17
+**Last updated:** 2026-11-19
 **Start here instead:** [`../README.md`](../README.md) → thesis → current status → ladder → roadmap
 
 ---
@@ -93,6 +93,54 @@ Recorded H12 repair: same-grid strict Hausdorff, ambiguous-boundary exclusion, r
 ### [`../methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md`](../methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md)
 
 R3A-H13 §1 locked invariants (ADR-055) and H13A–H13F (ADR-056–ADR-061): H12 compact hub and frozen config remain the recorded closeout; freeze not claimed; L5 remains `parent_incomplete`. Not a new scientific closeout.
+
+### [`../methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md`](../methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md)
+
+H13G evidence-safe source-control corrections exist as a diagnostic opt-in (`h13g_evidence_safe_v1`). Diagnostic P1/P4/P5 remains `STITCHING_CONTROL_BLOCKED` under `outputs/`. Not a freeze, not a hub replacement, not a new scientific closeout.
+
+### [`../methods/R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md`](../methods/R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md)
+
+Proposed H13H source-control diagnosis and convergence sprint. Diagnostic only. The H12 hub stays current.
+
+### [`../methods/R3A_H13H_BASELINE_RECEIPT.md`](../methods/R3A_H13H_BASELINE_RECEIPT.md)
+
+H13H-0 baseline receipt for the historical dirty-producer H13G pilot. Source policy is not validated.
+
+### [`../methods/R3A_H13H_CONTINUATION_DIAGNOSIS.md`](../methods/R3A_H13H_CONTINUATION_DIAGNOSIS.md)
+
+H13H-2 continuation diagnosis for the selected historical fibers. No solver defect was demonstrated. Source policy is not validated.
+
+### [`../methods/R3A_H13H_RASTER_DIAGNOSIS.md`](../methods/R3A_H13H_RASTER_DIAGNOSIS.md)
+
+H13H-3 raster diagnosis for the selected historical fibers. Nonlocal closing-chord corrections are rejected. Source policy is not validated.
+
+### [`../methods/R3A_H13H_CONVERGENCE_STUDY.md`](../methods/R3A_H13H_CONVERGENCE_STUDY.md)
+
+H13H-4 P1/P4/P5 convergence study. No candidate source policy. Required intervals remain unresolved after bounded continuation escalation. Source policy is not validated.
+
+### [`../methods/R3A_H13H_FIVE_PROBE_VALIDATION.md`](../methods/R3A_H13H_FIVE_PROBE_VALIDATION.md)
+
+H13H-5 blocked five-probe validation. No frozen policy. P2/P3 were not evaluated. Retains `REQUIRED_INTERVALS_UNRESOLVED` from H13H-4. Source policy is not validated.
+
+### [`../methods/R3A_H13H_DOCUMENTED_STOP.md`](../methods/R3A_H13H_DOCUMENTED_STOP.md)
+
+H13H-6 documented stop package. No frozen config. H13I not authorized. ADR-063. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTIONS.md`](../methods/R3A_H13H_REVIEW_CORRECTIONS.md)
+
+H13H diagnostic software corrections attached to the documented stop. Historical receipts keep their original bytes. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md`](../methods/R3A_H13H_REVIEW_CORRECTED_CONTINUATION_DIAGNOSIS.md)
+
+Review-corrected H13H-2 continuation diagnosis under corrected selection. Historical H13H-2 JSON remains the stop observation. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md`](../methods/R3A_H13H_REVIEW_CORRECTED_RASTER_DIAGNOSIS.md)
+
+Review-corrected H13H-3 raster diagnosis under corrected classification. Historical H13H-3 JSON remains the stop observation. Source policy is not validated.
+
+### [`../methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md`](../methods/R3A_H13H_REVIEW_CORRECTED_CONVERGENCE_STUDY.md)
+
+Review-corrected H13H-4 convergence study under corrected fingerprint/resume software into a fresh out-root. Historical H13H-4 JSON remains authoritative for the H13H stop. Source policy is not validated.
 
 ### [`../methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md`](../methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md)
 

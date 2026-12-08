@@ -150,9 +150,37 @@ Execution: [methods/R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md](methods/R3A_H12_
 
 #### R3A-H13 — Source-control component and coverage closure (queued)
 
-H13A–H13F source-control work exists on separate diagnostic configs; the H12 compact hub and frozen config remain authoritative. The §23 freeze rule is not claimed. L5 stays `parent_incomplete`. Direct-column metrics and natural-leaf parameters are not retuned while source control is blocked. `RETURNED_SET_FOUND` is declared-budget evidence; `COMPONENT_COMPLETE` stays reserved.
+H13A–H13F source-control work exists on separate diagnostic configs. H13G evidence-safe corrective software exists as a diagnostic opt-in (`h13g_evidence_safe_v1`); its P1/P4/P5 tree remains `STITCHING_CONTROL_BLOCKED`. The H12 compact hub and frozen config remain authoritative. The §23 freeze rule is not claimed. L5 stays `parent_incomplete`. Direct-column metrics and natural-leaf parameters are not retuned while source control is blocked. `RETURNED_SET_FOUND` is declared-budget evidence; `COMPONENT_COMPLETE` stays reserved.
 
-Execution: [methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md](methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md).
+Execution: [methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md](methods/R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md), [methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md](methods/R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md).
+
+#### R3A-H13H — Source-control failure localization and convergence (documented stop)
+
+Closed as a documented stop. Source-only diagnostics, continuation/raster
+diagnosis, and a P1/P4/P5 convergence study are recorded. Continuation effort
+through 192 steps left required intervals unresolved
+(`REQUIRED_INTERVALS_UNRESOLVED`). No three-probe candidate existed, so no
+numerical policy was frozen and P2/P3 were not evaluated. Source policy is not
+validated. The H12 hub was not replaced.
+
+**Recorded closeout:** [methods/R3A_H13H_DOCUMENTED_STOP.md](methods/R3A_H13H_DOCUMENTED_STOP.md)
+(ADR-063). Execution plan:
+[methods/R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md](methods/R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md).
+
+#### R3A-H13I — Frozen-source natural-family rerun (conditional follow-on)
+
+After H13H validates a source policy, run all five probes through the direct,
+source, and natural columns using the frozen source settings and unchanged natural
+settings. Recheck direct and source validity before interpreting natural UURU.
+
+**Pass/fail gate:** The existing first-failing-column law and strict semantic
+full-closeout validation determine the result. Source success alone does not imply
+an accepted natural reconstruction, complete parent, or global foliation.
+
+**Blocker:** H13H source-policy validation remains unmet after the documented stop.
+Handoff details:
+[H13I handoff](methods/R3A_H13H_SOURCE_CONTROL_CONVERGENCE.md#11-h13i-handoff-and-subsequent-roadmap);
+stop package: [methods/R3A_H13H_DOCUMENTED_STOP.md](methods/R3A_H13H_DOCUMENTED_STOP.md).
 
 ### R3B — Transfer and falsification
 
