@@ -261,10 +261,25 @@ class OverlapEvidence:
     left_covered_fraction: float
     right_covered_fraction: float
     tolerance: float
+    minimum_coverage: float = 0.8
 
     @property
     def mutually_recovered(self) -> bool:
-        return self.left_covered_fraction >= 0.8 and self.right_covered_fraction >= 0.8
+        return (
+            self.left_covered_fraction >= self.minimum_coverage
+            and self.right_covered_fraction >= self.minimum_coverage
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class _PhysicalSamples:
+    translations: Array
+    rotations: Array
+    u_cross_rotations: Array
+
+    @property
+    def count(self) -> int:
+        return int(self.translations.shape[0])
 
 
 @dataclass(frozen=True, slots=True)
@@ -281,6 +296,27 @@ class _StepOutcome:
     tangent: Array
     step: BranchStep | None
     rejections: tuple[StepRejection, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class _SingularEndpointEvidence:
+    coordinates: tuple[float, ...]
+    fast_rank: int
+    fast_sigma_min: float
+    fast_residual_norm: float
+    independent_body_rank: int
+
+
+@dataclass(frozen=True, slots=True)
+class _SingularBracketEvidence:
+    initial_left_coordinates: tuple[float, ...]
+    initial_right_coordinates: tuple[float, ...]
+    left: _SingularEndpointEvidence
+    right: _SingularEndpointEvidence
+    initial_width: float
+    width: float
+    iterations: int
+    localization: str
 
 
 def correct_arbitrary_seed(
@@ -409,28 +445,100 @@ def _trace_ray(
                     if last.candidate_coordinates is None
                     else _array(last.candidate_coordinates)
                 )
-                status, reason = _rank_loss_status(
-                    problem, independent, candidate, settings
-                )
-                if status is SeedStatus.CHART_TRANSITION_REQUIRED:
-                    ids = _s_chart_joint_ids(problem, candidate, settings)
+                chart_ids = _s_chart_joint_ids(problem, candidate, settings)
+                body_rank = _independent_body_rank(independent, candidate)
+                if chart_ids and body_rank == 20:
                     events.append(
                         _event(
                             EventKind.S_CHART_TRANSITION_REQUIRED,
                             arclength,
                             candidate,
-                            joint_ids=",".join(ids),
-                            reason=reason,
+                            joint_ids=",".join(chart_ids),
+                            body_rank=str(body_rank),
+                            reason=(
+                                "S Euler chart is near its seam while the "
+                                "independent physical body rank is regular"
+                            ),
                         )
                     )
                     termination = TerminationReason.CHART_TRANSITION_REQUIRED
                 else:
+                    bracket = _localize_singular_bracket(
+                        problem,
+                        independent,
+                        q_current,
+                        candidate,
+                        settings,
+                    )
+                    right = _array(bracket.right.coordinates)
                     events.append(
                         _event(
                             EventKind.SINGULAR_BRACKET,
-                            arclength,
-                            candidate,
-                            reason=reason,
+                            arclength
+                            + float(
+                                np.linalg.norm(
+                                    wrapped_delta(
+                                        right,
+                                        q_current,
+                                        problem.periodic_coordinates,
+                                    )
+                                )
+                            ),
+                            right,
+                            classification=_singular_bracket_classification(bracket),
+                            localization=bracket.localization,
+                            localization_iterations=str(bracket.iterations),
+                            initial_left_coordinates=_format_coordinates(
+                                bracket.initial_left_coordinates
+                            ),
+                            initial_right_coordinates=_format_coordinates(
+                                bracket.initial_right_coordinates
+                            ),
+                            left_coordinates=_format_coordinates(
+                                bracket.left.coordinates
+                            ),
+                            right_coordinates=_format_coordinates(
+                                bracket.right.coordinates
+                            ),
+                            initial_bracket_width=f"{bracket.initial_width:.17g}",
+                            bracket_width=f"{bracket.width:.17g}",
+                            target_width=(
+                                f"{settings.event_localization_tolerance:.17g}"
+                            ),
+                            singular_value_threshold=(
+                                f"{settings.singular_value_absolute_threshold:.17g}"
+                            ),
+                            left_fast_rank=str(bracket.left.fast_rank),
+                            right_fast_rank=str(bracket.right.fast_rank),
+                            left_fast_sigma_min=(
+                                f"{bracket.left.fast_sigma_min:.17g}"
+                            ),
+                            right_fast_sigma_min=(
+                                f"{bracket.right.fast_sigma_min:.17g}"
+                            ),
+                            left_fast_residual_norm=(
+                                f"{bracket.left.fast_residual_norm:.17g}"
+                            ),
+                            right_fast_residual_norm=(
+                                f"{bracket.right.fast_residual_norm:.17g}"
+                            ),
+                            left_independent_body_rank=(
+                                str(bracket.left.independent_body_rank)
+                            ),
+                            right_independent_body_rank=(
+                                str(bracket.right.independent_body_rank)
+                            ),
+                            left_s_chart_joint_ids=",".join(
+                                _s_chart_joint_ids(
+                                    problem,
+                                    _array(bracket.left.coordinates),
+                                    settings,
+                                )
+                            ),
+                            right_s_chart_joint_ids=",".join(
+                                _s_chart_joint_ids(problem, right, settings)
+                            ),
+                            reason=_singular_bracket_reason(bracket),
                         )
                     )
                     termination = TerminationReason.SINGULAR_NEIGHBORHOOD
@@ -1033,8 +1141,7 @@ def _rank_loss_status(
     settings: SF4ContinuationSettings,
 ) -> tuple[SeedStatus, str]:
     chart_ids = _s_chart_joint_ids(problem, coordinates, settings)
-    pose_vector = independent.pose_vector_from_coordinates(coordinates)
-    body_rank = rank_summary(independent.jacobian(pose_vector, step=1e-6)).rank
+    body_rank = _independent_body_rank(independent, coordinates)
     if chart_ids and body_rank == 20:
         return (
             SeedStatus.CHART_TRANSITION_REQUIRED,
@@ -1044,6 +1151,184 @@ def _rank_loss_status(
         SeedStatus.PHYSICAL_SINGULAR,
         f"fast rank loss with independent body rank {body_rank}",
     )
+
+
+def _independent_body_rank(
+    independent: IndependentBodyProblem,
+    coordinates: Array,
+) -> int:
+    pose_vector = independent.pose_vector_from_coordinates(coordinates)
+    return rank_summary(independent.jacobian(pose_vector, step=1e-6)).rank
+
+
+def _localize_singular_bracket(
+    problem: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    accepted_left: Array,
+    corrected_right: Array,
+    settings: SF4ContinuationSettings,
+) -> _SingularBracketEvidence:
+    left = _array(wrap_state(accepted_left, problem.periodic_coordinates))
+    right = _array(wrap_state(corrected_right, problem.periodic_coordinates))
+    initial_left = tuple(float(value) for value in left)
+    initial_right = tuple(float(value) for value in right)
+    initial_width = _singular_bracket_width(problem, left, right)
+    left_rank, left_sigma = _fast_rank_and_sigma(problem, left)
+    right_rank, right_sigma = _fast_rank_and_sigma(problem, right)
+    left_regular = _is_regular_singular_endpoint(
+        left_rank,
+        left_sigma,
+        settings,
+    )
+    right_regular = _is_regular_singular_endpoint(
+        right_rank,
+        right_sigma,
+        settings,
+    )
+    localization = "invalid_initial_bracket"
+    iterations = 0
+    if left_regular and not right_regular:
+        localization = "iteration_budget"
+        maximum_iterations = max(32, 2 * settings.newton_max_iterations)
+        for _ in range(maximum_iterations):
+            width = _singular_bracket_width(problem, left, right)
+            if width <= settings.event_localization_tolerance:
+                localization = "converged"
+                break
+            chord = wrapped_delta(right, left, problem.periodic_coordinates)
+            predictor = _array(
+                wrap_state(left + 0.5 * chord, problem.periodic_coordinates)
+            )
+            correction = correct_pseudo_arclength(
+                _shared_problem(problem),
+                predictor,
+                chord,
+                max_iter=settings.newton_max_iterations,
+                residual_tol=settings.corrector_residual_tolerance,
+                gauge_tol=settings.corrector_gauge_tolerance,
+            )
+            iterations += 1
+            if not correction.accepted or correction.x is None:
+                localization = "corrector_failed"
+                break
+            midpoint = _array(correction.x)
+            from_left = wrapped_delta(
+                midpoint,
+                left,
+                problem.periodic_coordinates,
+            )
+            left_distance = float(np.linalg.norm(from_left))
+            right_distance = _singular_bracket_width(problem, midpoint, right)
+            fraction = float(np.dot(from_left, chord) / np.dot(chord, chord))
+            if (
+                not math.isfinite(fraction)
+                or not 0.0 < fraction < 1.0
+                or left_distance >= width
+                or right_distance >= width
+            ):
+                localization = "corrector_left_bracket"
+                break
+            midpoint_rank, midpoint_sigma = _fast_rank_and_sigma(problem, midpoint)
+            if _is_regular_singular_endpoint(
+                midpoint_rank,
+                midpoint_sigma,
+                settings,
+            ):
+                left = midpoint
+            else:
+                right = midpoint
+            if _singular_bracket_width(problem, left, right) >= width:
+                localization = "no_bracket_contraction"
+                break
+        final_width = _singular_bracket_width(problem, left, right)
+        if final_width <= settings.event_localization_tolerance:
+            localization = "converged"
+    left_evidence = _singular_endpoint_evidence(problem, independent, left)
+    right_evidence = _singular_endpoint_evidence(problem, independent, right)
+    return _SingularBracketEvidence(
+        initial_left_coordinates=initial_left,
+        initial_right_coordinates=initial_right,
+        left=left_evidence,
+        right=right_evidence,
+        initial_width=initial_width,
+        width=_singular_bracket_width(problem, left, right),
+        iterations=iterations,
+        localization=localization,
+    )
+
+
+def _singular_endpoint_evidence(
+    problem: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    coordinates: Array,
+) -> _SingularEndpointEvidence:
+    fast_rank, fast_sigma = _fast_rank_and_sigma(problem, coordinates)
+    return _SingularEndpointEvidence(
+        coordinates=tuple(float(value) for value in coordinates),
+        fast_rank=fast_rank,
+        fast_sigma_min=fast_sigma,
+        fast_residual_norm=float(np.linalg.norm(problem.residual(coordinates))),
+        independent_body_rank=_independent_body_rank(independent, coordinates),
+    )
+
+
+def _fast_rank_and_sigma(
+    problem: FastLoopProblem,
+    coordinates: Array,
+) -> tuple[int, float]:
+    report = rank_summary(problem.jacobian(coordinates))
+    sigma = report.singular_values[-1] if report.singular_values else 0.0
+    return report.rank, sigma
+
+
+def _is_regular_singular_endpoint(
+    fast_rank: int,
+    fast_sigma_min: float,
+    settings: SF4ContinuationSettings,
+) -> bool:
+    return (
+        fast_rank == 6
+        and fast_sigma_min > settings.singular_value_absolute_threshold
+    )
+
+
+def _singular_bracket_width(
+    problem: FastLoopProblem,
+    left: Array,
+    right: Array,
+) -> float:
+    return float(
+        np.linalg.norm(wrapped_delta(right, left, problem.periodic_coordinates))
+    )
+
+
+def _singular_bracket_classification(bracket: _SingularBracketEvidence) -> str:
+    if bracket.right.fast_rank != 6:
+        return "fast_rank_loss_candidate"
+    if bracket.localization == "invalid_initial_bracket":
+        return "unbracketed_tangent_failure"
+    return "numerical_singular_value_threshold"
+
+
+def _singular_bracket_reason(bracket: _SingularBracketEvidence) -> str:
+    if bracket.right.fast_rank != 6:
+        return (
+            "fast rank loss candidate with independent body rank "
+            f"{bracket.right.independent_body_rank}"
+        )
+    if bracket.localization != "invalid_initial_bracket":
+        return (
+            "fast singular-value threshold crossing; a numerical threshold "
+            "alone does not certify a physical singularity"
+        )
+    return (
+        "singular-candidate rejection did not establish a regular-to-near-"
+        "singular threshold bracket"
+    )
+
+
+def _format_coordinates(coordinates: Sequence[float]) -> str:
+    return ",".join(f"{value:.17g}" for value in coordinates)
 
 
 def _s_chart_joint_ids(
@@ -1194,19 +1479,48 @@ def compare_trace_overlap(
     right: SF4ComponentTrace,
     *,
     tolerance: float = 1e-4,
+    minimum_coverage: float = 0.8,
 ) -> OverlapEvidence:
+    left_coordinates = tuple(
+        point.coordinates for ray in left.rays for point in ray.points
+    )
+    right_coordinates = tuple(
+        point.coordinates for ray in right.rays for point in ray.points
+    )
+    return compare_physical_coordinate_sets(
+        problem,
+        left_coordinates,
+        right_coordinates,
+        tolerance=tolerance,
+        minimum_coverage=minimum_coverage,
+    )
+
+
+def compare_physical_coordinate_sets(
+    problem: FastLoopProblem,
+    left_coordinates: Sequence[Sequence[float]],
+    right_coordinates: Sequence[Sequence[float]],
+    *,
+    tolerance: float = 1e-4,
+    minimum_coverage: float = 0.8,
+) -> OverlapEvidence:
+    """Compare every supplied state against the other physical-state set."""
+
     if not math.isfinite(tolerance) or tolerance <= 0.0:
         raise ValueError("overlap tolerance must be finite and positive")
-    left_points = _sample_trace_coordinates(left)
-    right_points = _sample_trace_coordinates(right)
+    if not math.isfinite(minimum_coverage) or not 0.0 < minimum_coverage <= 1.0:
+        raise ValueError("minimum overlap coverage must lie in (0, 1]")
+    left_points = _physical_samples_from_coordinates(problem, left_coordinates)
+    right_points = _physical_samples_from_coordinates(problem, right_coordinates)
     left_fraction = _covered_fraction(problem, left_points, right_points, tolerance)
     right_fraction = _covered_fraction(problem, right_points, left_points, tolerance)
     return OverlapEvidence(
-        len(left_points),
-        len(right_points),
+        left_points.count,
+        right_points.count,
         left_fraction,
         right_fraction,
         tolerance,
+        minimum_coverage,
     )
 
 
@@ -1215,10 +1529,17 @@ def verify_reversal_overlap(
     trace: SF4ComponentTrace,
     *,
     tolerance: float = 1e-4,
+    minimum_coverage: float = 0.8,
 ) -> OverlapEvidence:
     positive = replace(trace, rays=(trace.rays[0], trace.rays[0]))
     negative = replace(trace, rays=(trace.rays[1], trace.rays[1]))
-    return compare_trace_overlap(problem, positive, negative, tolerance=tolerance)
+    return compare_trace_overlap(
+        problem,
+        positive,
+        negative,
+        tolerance=tolerance,
+        minimum_coverage=minimum_coverage,
+    )
 
 
 def retrace_from_point(
@@ -1282,31 +1603,98 @@ def run_refinement_schedule(
     )
 
 
-def _sample_trace_coordinates(trace: SF4ComponentTrace) -> tuple[tuple[float, ...], ...]:
-    values = [point.coordinates for ray in trace.rays for point in ray.points]
+def _physical_samples_from_coordinates(
+    problem: FastLoopProblem,
+    coordinates: Sequence[Sequence[float]],
+) -> _PhysicalSamples:
+    values = tuple(coordinates)
     if not values:
-        return ()
-    stride = max(1, len(values) // 120)
-    return tuple(values[::stride])
+        u_count = sum(joint.kind is JointKind.U for joint in problem.geometry.joints)
+        return _PhysicalSamples(
+            np.empty((0, 4, 3), dtype=np.float64),
+            np.empty((0, 4, 3, 3), dtype=np.float64),
+            np.empty((0, u_count, 3, 3), dtype=np.float64),
+        )
+    translations: list[Array] = []
+    rotations: list[Array] = []
+    crosses: list[Array] = []
+    for state_coordinates in values:
+        q = _array(state_coordinates)
+        poses = problem.reconstruct_body_poses(q)
+        translations.append(
+            np.asarray(
+                [pose.world_from_body.translation for pose in poses],
+                dtype=np.float64,
+            )
+        )
+        rotations.append(
+            np.asarray(
+                [pose.world_from_body.rotation for pose in poses],
+                dtype=np.float64,
+            )
+        )
+        crosses.append(np.asarray(_u_cross_rotations(problem, poses, q), dtype=np.float64))
+    return _PhysicalSamples(
+        np.stack(translations),
+        np.stack(rotations),
+        np.stack(crosses),
+    )
 
 
 def _covered_fraction(
     problem: FastLoopProblem,
-    source: tuple[tuple[float, ...], ...],
-    target: tuple[tuple[float, ...], ...],
+    source: _PhysicalSamples,
+    target: _PhysicalSamples,
     tolerance: float,
 ) -> float:
-    if not source or not target:
+    if source.count == 0 or target.count == 0:
         return 0.0
     covered = 0
-    for coordinates in source:
-        nearest = min(
-            physical_state_distance(problem, coordinates, candidate).maximum
-            for candidate in target
+    for index in range(source.count):
+        translation = np.max(
+            np.linalg.norm(
+                target.translations - source.translations[index],
+                axis=2,
+            ),
+            axis=1,
+        ) / problem.geometry.reference_length
+        rotation = _maximum_rotation_distance(
+            source.rotations[index],
+            target.rotations,
         )
+        cross = _maximum_rotation_distance(
+            source.u_cross_rotations[index],
+            target.u_cross_rotations,
+        )
+        nearest = float(np.min(np.maximum(np.maximum(translation, rotation), cross)))
         if nearest <= tolerance:
             covered += 1
-    return covered / len(source)
+    return covered / source.count
+
+
+def _maximum_rotation_distance(left: Array, right: Array) -> Array:
+    if left.shape[0] == 0:
+        return np.zeros(right.shape[0], dtype=np.float64)
+    relative = np.einsum(
+        "bij,mbjk->mbik",
+        np.swapaxes(left, 1, 2),
+        right,
+    )
+    cosine = np.clip(
+        0.5 * (np.trace(relative, axis1=2, axis2=3) - 1.0),
+        -1.0,
+        1.0,
+    )
+    skew = np.stack(
+        (
+            relative[:, :, 2, 1] - relative[:, :, 1, 2],
+            relative[:, :, 0, 2] - relative[:, :, 2, 0],
+            relative[:, :, 1, 0] - relative[:, :, 0, 1],
+        ),
+        axis=2,
+    )
+    angles = np.arctan2(0.5 * np.linalg.norm(skew, axis=2), cosine)
+    return np.max(angles, axis=1)
 
 
 def _array(values: object) -> Array:
@@ -1366,6 +1754,7 @@ __all__ = [
     "SeedStatus",
     "StepRejection",
     "TerminationReason",
+    "compare_physical_coordinate_sets",
     "compare_trace_overlap",
     "correct_arbitrary_seed",
     "physical_state_distance",

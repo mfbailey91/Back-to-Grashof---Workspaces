@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import replace
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -185,6 +186,53 @@ def test_reversal_reseed_and_refinement_helpers_preserve_arc_evidence() -> None:
     assert refinement.divisors == (1, 2, 4)
     assert refinement.return_labels_stable
     assert refinement.termination_labels_stable
+    assert all(
+        compare_trace_overlap(
+            fast,
+            refinement.traces[0],
+            item,
+            tolerance=0.2,
+        ).mutually_recovered
+        for item in refinement.traces
+    )
+
+
+def test_overlap_comparison_does_not_alias_shifted_sample_grids() -> None:
+    geometry = make_planted_reference(OrderedFamily.UUUR).geometry
+    fast = FastLoopProblem(geometry)
+    independent = IndependentBodyProblem(geometry)
+    trace = trace_component(
+        fast,
+        independent,
+        np.zeros(7),
+        SF4ContinuationSettings(maximum_steps_per_ray=8),
+    )
+    first = trace.rays[0].points[0]
+    second = trace.rays[0].points[-1]
+    assert physical_state_distance(fast, first.coordinates, second.coordinates).maximum > 0.1
+    left_points = (first, second) * 61
+    right_points = (second, first) * 61
+    left = replace(
+        trace,
+        rays=(
+            replace(trace.rays[0], points=left_points),
+            replace(trace.rays[1], points=left_points),
+        ),
+    )
+    right = replace(
+        trace,
+        rays=(
+            replace(trace.rays[0], points=right_points),
+            replace(trace.rays[1], points=right_points),
+        ),
+    )
+
+    overlap = compare_trace_overlap(fast, left, right, tolerance=1e-8)
+
+    assert overlap.left_point_count == 244
+    assert overlap.right_point_count == 244
+    assert overlap.left_covered_fraction == 1.0
+    assert overlap.right_covered_fraction == 1.0
 
 
 def test_joint_limit_is_localized_and_not_reported_as_solver_failure() -> None:
@@ -281,6 +329,89 @@ def test_s_chart_seam_is_not_mislabeled_as_physical_singularity() -> None:
     assert correction.status is SeedStatus.CHART_TRANSITION_REQUIRED
     assert correction.reason is not None
     assert "physical body rank is regular" in correction.reason
+
+
+def test_real_usrr_singular_threshold_bracket_is_stable_at_h_h2_h4() -> None:
+    geometry = make_planted_reference(OrderedFamily.USRR).geometry
+    fast = FastLoopProblem(geometry)
+    independent = IndependentBodyProblem(geometry)
+    threshold = 0.2
+    tolerance = 1e-8
+    refinement = run_refinement_schedule(
+        fast,
+        independent,
+        np.zeros(7),
+        SF4ContinuationSettings(
+            initial_step=0.04,
+            maximum_step=0.04,
+            maximum_steps_per_ray=20,
+            singular_value_absolute_threshold=threshold,
+            event_localization_tolerance=tolerance,
+        ),
+    )
+
+    assert refinement.divisors == (1, 2, 4)
+    localized_brackets: list[tuple[np.ndarray, np.ndarray]] = []
+    for trace in refinement.traces:
+        ray = trace.rays[0]
+        assert ray.termination is TerminationReason.SINGULAR_NEIGHBORHOOD
+        assert not any(
+            event.kind is EventKind.S_CHART_TRANSITION_REQUIRED
+            for event in ray.events
+        )
+        event = next(
+            event for event in ray.events if event.kind is EventKind.SINGULAR_BRACKET
+        )
+        details = dict(event.details)
+        initial_left = np.fromstring(details["initial_left_coordinates"], sep=",")
+        initial_right = np.fromstring(details["initial_right_coordinates"], sep=",")
+        left = np.fromstring(details["left_coordinates"], sep=",")
+        right = np.fromstring(details["right_coordinates"], sep=",")
+
+        assert details["classification"] == "numerical_singular_value_threshold"
+        assert details["localization"] == "converged"
+        assert float(details["bracket_width"]) <= tolerance
+        assert float(details["initial_bracket_width"]) > float(
+            details["bracket_width"]
+        )
+        assert int(details["left_fast_rank"]) == 6
+        assert int(details["right_fast_rank"]) == 6
+        assert float(details["left_fast_sigma_min"]) > threshold
+        assert float(details["right_fast_sigma_min"]) <= threshold
+        assert float(details["left_fast_residual_norm"]) <= 1e-10
+        assert float(details["right_fast_residual_norm"]) <= 1e-10
+        assert int(details["left_independent_body_rank"]) == 20
+        assert int(details["right_independent_body_rank"]) == 20
+        assert details["left_s_chart_joint_ids"] == ""
+        assert details["right_s_chart_joint_ids"] == ""
+        assert "does not certify a physical singularity" in details["reason"]
+        assert initial_left == pytest.approx(ray.points[-1].coordinates)
+        assert initial_right == pytest.approx(
+            ray.rejections[-1].candidate_coordinates
+        )
+        assert left.shape == (7,)
+        assert right.shape == (7,)
+        assert event.coordinates == pytest.approx(right)
+        localized_brackets.append((left, right))
+
+    assert refinement.termination_labels_stable
+    for left_bracket, right_bracket in pairwise(localized_brackets):
+        assert (
+            physical_state_distance(
+                fast,
+                left_bracket[0],
+                right_bracket[0],
+            ).maximum
+            < 1e-6
+        )
+        assert (
+            physical_state_distance(
+                fast,
+                left_bracket[1],
+                right_bracket[1],
+            ).maximum
+            < 1e-6
+        )
 
 
 def test_declared_physical_rank_loss_is_not_called_a_chart_transition() -> None:

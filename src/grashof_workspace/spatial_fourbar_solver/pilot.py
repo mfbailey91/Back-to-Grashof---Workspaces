@@ -9,6 +9,7 @@ import platform
 import time
 from collections import Counter
 from dataclasses import dataclass, replace
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -22,9 +23,12 @@ from .constraints import (
     joint_motion_rotation,
 )
 from .continuation import (
+    EventKind,
     SF4ComponentTrace,
     SF4ContinuationSettings,
+    TerminationReason,
     compare_trace_overlap,
+    physical_state_distance,
     retrace_from_point,
     run_refinement_schedule,
     trace_component,
@@ -38,7 +42,12 @@ from .provenance import source_tree_identity
 from .reduced_recovery import (
     ReducedRecoverySettings,
     ReducedRecoveryTrace,
+    compare_reduced_trace_overlap,
+    retrace_reduced_from_point,
+    run_reduced_refinement_schedule,
     trace_spherical_center_component,
+    verify_full_reduced_chart_overlap,
+    verify_reduced_reversal_overlap,
 )
 
 
@@ -74,18 +83,68 @@ class PilotCaseRun:
 
 
 @dataclass(frozen=True, slots=True)
+class ContinuationEvidencePolicy:
+    normalized_translation_max: float
+    body_rotation_rad_max: float
+    u_cross_rotation_rad_max: float
+    minimum_bidirectional_coverage: float
+    refinement_step_divisors: tuple[int, ...]
+    sample_every_accepted_point: bool
+    nearest_physical_state_matching: bool
+    arclength_phase_pairing_required: bool
+    require_stable_return_labels: bool
+    require_stable_termination_labels: bool
+    require_bidirectional_physical_overlap: bool
+
+    @property
+    def overlap_tolerance(self) -> float:
+        tolerances = {
+            self.normalized_translation_max,
+            self.body_rotation_rad_max,
+            self.u_cross_rotation_rad_max,
+        }
+        if len(tolerances) != 1:
+            raise ValueError(
+                "the current physical-overlap comparator requires equal channel ceilings"
+            )
+        return self.normalized_translation_max
+
+    def to_json_dict(self) -> dict[str, object]:
+        return {
+            "normalized_translation_max": self.normalized_translation_max,
+            "body_rotation_rad_max": self.body_rotation_rad_max,
+            "u_cross_rotation_rad_max": self.u_cross_rotation_rad_max,
+            "minimum_bidirectional_coverage": self.minimum_bidirectional_coverage,
+            "refinement_step_divisors": list(self.refinement_step_divisors),
+            "sample_every_accepted_point": self.sample_every_accepted_point,
+            "nearest_physical_state_matching": self.nearest_physical_state_matching,
+            "arclength_phase_pairing_required": self.arclength_phase_pairing_required,
+            "require_stable_return_labels": self.require_stable_return_labels,
+            "require_stable_termination_labels": self.require_stable_termination_labels,
+            "require_bidirectional_physical_overlap": (
+                self.require_bidirectional_physical_overlap
+            ),
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class PilotSuite:
     cases: tuple[PilotCaseRun, ...]
     recovery_controls: tuple[dict[str, object], ...]
     deep_controls: tuple[dict[str, object], ...]
     settings: SF4ContinuationSettings
+    evidence_policy: ContinuationEvidencePolicy | None = None
 
     def report(self, repo_root: Path, code_commit: str) -> dict[str, object]:
         _validate_commit(code_commit)
         root = repo_root.resolve()
         config_path = root / "configs/sf4/solver_v1.json"
+        evidence_config_path = root / "configs/sf4/continuation_evidence_v1.json"
         heldout_path = root / "configs/sf4/corpus_v1/heldout_manifest.json"
         heldout = _load_object(heldout_path)
+        evidence_policy = self.evidence_policy or _load_evidence_policy(
+            evidence_config_path
+        )
         by_family: list[dict[str, object]] = []
         for family in OrderedFamily:
             runs = tuple(item for item in self.cases if item.case.family is family)
@@ -116,6 +175,8 @@ class PilotSuite:
             "code_commit": code_commit,
             "source_tree": source_tree_identity(root, code_commit),
             "solver_config_sha256": _sha256(config_path),
+            "continuation_evidence_config_sha256": _sha256(evidence_config_path),
+            "continuation_evidence_policy": evidence_policy.to_json_dict(),
             "program_seed": 20261208,
             "input_split": CorpusSplit.PILOT.value,
             "heldout_freeze": {
@@ -156,6 +217,9 @@ def run_pilot_suite(
     root = repo_root.resolve()
     policy = settings or SF4ContinuationSettings.from_solver_config(
         _load_object(root / "configs/sf4/solver_v1.json")
+    )
+    evidence_policy = _load_evidence_policy(
+        root / "configs/sf4/continuation_evidence_v1.json"
     )
     runs: list[PilotCaseRun] = []
     for family in OrderedFamily:
@@ -214,7 +278,11 @@ def run_pilot_suite(
             )
     recovery_controls = _run_recovery_controls(policy)
     deep_controls = (
-        tuple(_run_deep_control(item, policy) for item in runs if item.case.case_index == 0)
+        tuple(
+            _run_deep_control(item, policy, evidence_policy)
+            for item in runs
+            if item.case.case_index == 0
+        )
         if include_deep_controls
         else ()
     )
@@ -223,6 +291,7 @@ def run_pilot_suite(
         recovery_controls=recovery_controls,
         deep_controls=deep_controls,
         settings=policy,
+        evidence_policy=evidence_policy,
     )
 
 
@@ -328,7 +397,103 @@ def _run_recovery_controls(
                 ),
             }
         )
+    records.append(_singular_threshold_recovery_control(settings))
     return tuple(records)
+
+
+def _singular_threshold_recovery_control(
+    settings: SF4ContinuationSettings,
+) -> dict[str, object]:
+    geometry = make_planted_reference(OrderedFamily.USRR).geometry
+    fast = FastLoopProblem(geometry)
+    independent = IndependentBodyProblem(geometry)
+    threshold = 0.2
+    localization_tolerance = 1e-8
+    refinement = run_refinement_schedule(
+        fast,
+        independent,
+        np.zeros(7),
+        replace(
+            settings,
+            initial_step=0.04,
+            maximum_step=0.04,
+            maximum_steps_per_ray=20,
+            singular_value_absolute_threshold=threshold,
+            event_localization_tolerance=localization_tolerance,
+        ),
+    )
+    scale_records: list[dict[str, object]] = []
+    brackets: list[tuple[tuple[float, ...], tuple[float, ...]]] = []
+    for divisor, trace in zip(
+        refinement.divisors,
+        refinement.traces,
+        strict=True,
+    ):
+        ray = next(
+            item
+            for item in trace.rays
+            if item.termination is TerminationReason.SINGULAR_NEIGHBORHOOD
+        )
+        event = next(
+            item for item in ray.events if item.kind is EventKind.SINGULAR_BRACKET
+        )
+        details = dict(event.details)
+        left = tuple(float(value) for value in details["left_coordinates"].split(","))
+        right = tuple(float(value) for value in details["right_coordinates"].split(","))
+        brackets.append((left, right))
+        scale_records.append(
+            {
+                "step_divisor": divisor,
+                "termination": ray.termination.value,
+                "classification": details["classification"],
+                "localization": details["localization"],
+                "localization_iterations": int(details["localization_iterations"]),
+                "initial_bracket_width": float(details["initial_bracket_width"]),
+                "bracket_width": float(details["bracket_width"]),
+                "left_coordinates": list(left),
+                "right_coordinates": list(right),
+                "left_fast_rank": int(details["left_fast_rank"]),
+                "right_fast_rank": int(details["right_fast_rank"]),
+                "left_fast_sigma_min": float(details["left_fast_sigma_min"]),
+                "right_fast_sigma_min": float(details["right_fast_sigma_min"]),
+                "left_fast_residual_norm": float(
+                    details["left_fast_residual_norm"]
+                ),
+                "right_fast_residual_norm": float(
+                    details["right_fast_residual_norm"]
+                ),
+                "left_independent_body_rank": int(
+                    details["left_independent_body_rank"]
+                ),
+                "right_independent_body_rank": int(
+                    details["right_independent_body_rank"]
+                ),
+                "left_s_chart_joint_ids": details["left_s_chart_joint_ids"],
+                "right_s_chart_joint_ids": details["right_s_chart_joint_ids"],
+                "reason": details["reason"],
+            }
+        )
+    agreement = [
+        max(
+            physical_state_distance(fast, left[0], right[0]).maximum,
+            physical_state_distance(fast, left[1], right[1]).maximum,
+        )
+        for left, right in pairwise(brackets)
+    ]
+    return {
+        "control_id": "usrr_singular_threshold_h_h2_h4",
+        "family": OrderedFamily.USRR.value,
+        "fixture": "real planted USRR geometry",
+        "singular_value_threshold": threshold,
+        "event_localization_tolerance": localization_tolerance,
+        "refinement_divisors": list(refinement.divisors),
+        "termination_labels_stable": refinement.termination_labels_stable,
+        "scale_records": scale_records,
+        "maximum_adjacent_bracket_physical_distance": max(agreement, default=0.0),
+        "classification_scope": (
+            "numerical threshold bracket; does not certify a physical singularity"
+        ),
+    }
 
 
 def _exact_s_seam_fixture(
@@ -370,46 +535,153 @@ def _exact_s_seam_fixture(
 def _run_deep_control(
     run: PilotCaseRun,
     settings: SF4ContinuationSettings,
+    evidence_policy: ContinuationEvidencePolicy,
 ) -> dict[str, object]:
     fast = FastLoopProblem(run.case.geometry)
+    overlap_tolerance = evidence_policy.overlap_tolerance
+    minimum_coverage = evidence_policy.minimum_bidirectional_coverage
+    if run.reduced_recovery is not None and run.reduced_recovery.returned:
+        reduced_trace = run.reduced_recovery
+        cross_chart = verify_full_reduced_chart_overlap(
+            run.case.geometry,
+            run.direct_trace,
+            reduced_trace,
+            tolerance=overlap_tolerance,
+            minimum_coverage=minimum_coverage,
+        )
+        reversal = verify_reduced_reversal_overlap(
+            run.case.geometry,
+            reduced_trace,
+            tolerance=overlap_tolerance,
+            minimum_coverage=minimum_coverage,
+        )
+        reduced_positive = reduced_trace.rays[0]
+        reduced_point_index = min(
+            max(1, len(reduced_positive.points) // 3),
+            len(reduced_positive.points) - 1,
+        )
+        reduced_reseeded = retrace_reduced_from_point(
+            run.case.geometry,
+            reduced_trace,
+            ray_index=0,
+            point_index=reduced_point_index,
+        )
+        reduced_reseed_overlap = compare_reduced_trace_overlap(
+            run.case.geometry,
+            reduced_trace,
+            reduced_reseeded,
+            tolerance=overlap_tolerance,
+            minimum_coverage=minimum_coverage,
+        )
+        reduced_refinement = run_reduced_refinement_schedule(
+            run.case.geometry,
+            reduced_trace.seed_full_coordinates,
+            reduced_trace.settings,
+            divisors=evidence_policy.refinement_step_divisors,
+            overlap_tolerance=overlap_tolerance,
+            minimum_overlap_coverage=minimum_coverage,
+        )
+        return {
+            "case_id": run.case.case_id,
+            "family": run.case.family.value,
+            "formulation": "reduced_spherical_center_overlap",
+            "cross_chart_overlap": {
+                "direct_sample_count": cross_chart.direct_sample_count,
+                "reduced_sample_count": cross_chart.reduced_sample_count,
+                "reduced_seam_sample_count": cross_chart.reduced_seam_sample_count,
+                "direct_covered_fraction": cross_chart.direct_covered_fraction,
+                "reduced_seam_covered_fraction": cross_chart.reduced_seam_covered_fraction,
+                "seed_physical_distance": cross_chart.seed_physical_distance,
+                "tolerance": cross_chart.tolerance,
+                "minimum_coverage": cross_chart.minimum_coverage,
+                "identity_verified": cross_chart.identity_verified,
+            },
+            "reversal_overlap": _overlap_payload(reversal),
+            "reseed_point_index": reduced_point_index,
+            "reseed_overlap": _overlap_payload(reduced_reseed_overlap),
+            "refinement_divisors": list(reduced_refinement.divisors),
+            "refinement_return_labels": [
+                item.returned for item in reduced_refinement.traces
+            ],
+            "refinement_termination_labels": [
+                [ray.termination.value for ray in item.rays]
+                for item in reduced_refinement.traces
+            ],
+            "refinement_physical_overlaps": [
+                _overlap_payload(item) for item in reduced_refinement.overlaps_to_base
+            ],
+            "return_labels_stable": reduced_refinement.return_labels_stable,
+            "termination_labels_stable": reduced_refinement.termination_labels_stable,
+            "physical_overlaps_stable": reduced_refinement.physical_overlaps_stable,
+        }
     independent = IndependentBodyProblem(run.case.geometry)
-    reversal = verify_reversal_overlap(fast, run.direct_trace, tolerance=0.1)
-    positive = run.direct_trace.rays[0]
-    point_index = min(max(1, len(positive.points) // 3), len(positive.points) - 1)
-    reseeded = retrace_from_point(
+    direct_reversal = verify_reversal_overlap(
+        fast,
+        run.direct_trace,
+        tolerance=overlap_tolerance,
+        minimum_coverage=minimum_coverage,
+    )
+    direct_positive = run.direct_trace.rays[0]
+    direct_point_index = min(
+        max(1, len(direct_positive.points) // 3),
+        len(direct_positive.points) - 1,
+    )
+    direct_reseeded = retrace_from_point(
         fast,
         independent,
         run.direct_trace,
         ray_index=0,
-        point_index=point_index,
+        point_index=direct_point_index,
         settings=settings,
     )
-    reseed_overlap = compare_trace_overlap(
+    direct_reseed_overlap = compare_trace_overlap(
         fast,
         run.direct_trace,
-        reseeded,
-        tolerance=0.1,
+        direct_reseeded,
+        tolerance=overlap_tolerance,
+        minimum_coverage=minimum_coverage,
     )
-    refinement = run_refinement_schedule(
+    direct_refinement = run_refinement_schedule(
         fast,
         independent,
         np.zeros(7),
         settings,
+        divisors=evidence_policy.refinement_step_divisors,
+    )
+    direct_refinement_overlaps = tuple(
+        compare_trace_overlap(
+            fast,
+            direct_refinement.traces[0],
+            item,
+            tolerance=overlap_tolerance,
+            minimum_coverage=minimum_coverage,
+        )
+        for item in direct_refinement.traces
     )
     return {
         "case_id": run.case.case_id,
         "family": run.case.family.value,
-        "reversal_overlap": _overlap_payload(reversal),
-        "reseed_point_index": point_index,
-        "reseed_overlap": _overlap_payload(reseed_overlap),
-        "refinement_divisors": list(refinement.divisors),
-        "refinement_return_labels": [trace.returned for trace in refinement.traces],
-        "refinement_termination_labels": [
-            [ray.termination.value for ray in trace.rays]
-            for trace in refinement.traces
+        "formulation": "full_seven_coordinate",
+        "cross_chart_overlap": None,
+        "reversal_overlap": _overlap_payload(direct_reversal),
+        "reseed_point_index": direct_point_index,
+        "reseed_overlap": _overlap_payload(direct_reseed_overlap),
+        "refinement_divisors": list(direct_refinement.divisors),
+        "refinement_return_labels": [
+            item.returned for item in direct_refinement.traces
         ],
-        "return_labels_stable": refinement.return_labels_stable,
-        "termination_labels_stable": refinement.termination_labels_stable,
+        "refinement_termination_labels": [
+            [ray.termination.value for ray in item.rays]
+            for item in direct_refinement.traces
+        ],
+        "return_labels_stable": direct_refinement.return_labels_stable,
+        "termination_labels_stable": direct_refinement.termination_labels_stable,
+        "refinement_physical_overlaps": [
+            _overlap_payload(item) for item in direct_refinement_overlaps
+        ],
+        "physical_overlaps_stable": all(
+            item.mutually_recovered for item in direct_refinement_overlaps
+        ),
     }
 
 
@@ -550,6 +822,7 @@ def _overlap_payload(value: object) -> dict[str, object]:
         "left_covered_fraction": value.left_covered_fraction,
         "right_covered_fraction": value.right_covered_fraction,
         "tolerance": value.tolerance,
+        "minimum_coverage": value.minimum_coverage,
         "mutually_recovered": value.mutually_recovered,
     }
 
@@ -589,6 +862,91 @@ def _load_object(path: Path) -> dict[str, object]:
     return {str(key): item for key, item in value.items()}
 
 
+def _load_evidence_policy(path: Path) -> ContinuationEvidencePolicy:
+    payload = _load_object(path)
+    if payload.get("schema_version") != "sf4_continuation_evidence_config_v1":
+        raise ValueError("continuation evidence config schema mismatch")
+    if payload.get("config_id") != "sf4_continuation_evidence_v1":
+        raise ValueError("continuation evidence config id mismatch")
+    physical = payload.get("physical_overlap")
+    refinement = payload.get("refinement")
+    if not isinstance(physical, dict) or not isinstance(refinement, dict):
+        raise TypeError("continuation evidence config requires physical_overlap and refinement objects")
+
+    def number(source: dict[object, object], key: str) -> float:
+        value = source.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError(f"continuation evidence {key} must be numeric")
+        parsed = float(value)
+        if not math.isfinite(parsed) or parsed <= 0.0:
+            raise ValueError(f"continuation evidence {key} must be finite and positive")
+        return parsed
+
+    def boolean(source: dict[object, object], key: str) -> bool:
+        value = source.get(key)
+        if not isinstance(value, bool):
+            raise TypeError(f"continuation evidence {key} must be Boolean")
+        return value
+
+    divisors_value = refinement.get("step_divisors")
+    if (
+        not isinstance(divisors_value, list)
+        or not divisors_value
+        or any(isinstance(value, bool) or not isinstance(value, int) or value <= 0 for value in divisors_value)
+    ):
+        raise TypeError("continuation evidence refinement step_divisors must be positive integers")
+    policy = ContinuationEvidencePolicy(
+        normalized_translation_max=number(physical, "normalized_translation_max"),
+        body_rotation_rad_max=number(physical, "body_rotation_rad_max"),
+        u_cross_rotation_rad_max=number(physical, "u_cross_rotation_rad_max"),
+        minimum_bidirectional_coverage=number(
+            physical,
+            "minimum_bidirectional_coverage",
+        ),
+        refinement_step_divisors=tuple(int(value) for value in divisors_value),
+        sample_every_accepted_point=boolean(
+            physical,
+            "sample_every_accepted_point",
+        ),
+        nearest_physical_state_matching=boolean(
+            physical,
+            "nearest_physical_state_matching",
+        ),
+        arclength_phase_pairing_required=boolean(
+            physical,
+            "arclength_phase_pairing_required",
+        ),
+        require_stable_return_labels=boolean(
+            refinement,
+            "require_stable_return_labels",
+        ),
+        require_stable_termination_labels=boolean(
+            refinement,
+            "require_stable_termination_labels",
+        ),
+        require_bidirectional_physical_overlap=boolean(
+            refinement,
+            "require_bidirectional_physical_overlap",
+        ),
+    )
+    if policy.minimum_bidirectional_coverage > 1.0:
+        raise ValueError("minimum bidirectional overlap coverage must not exceed one")
+    _ = policy.overlap_tolerance
+    if not policy.sample_every_accepted_point:
+        raise ValueError("SF4-03 evidence requires every accepted overlap point")
+    if not policy.nearest_physical_state_matching:
+        raise ValueError("SF4-03 evidence requires nearest physical-state matching")
+    if policy.arclength_phase_pairing_required:
+        raise ValueError("SF4-03 set-valued overlap must not require arclength phase pairing")
+    if not (
+        policy.require_stable_return_labels
+        and policy.require_stable_termination_labels
+        and policy.require_bidirectional_physical_overlap
+    ):
+        raise ValueError("SF4-03 refinement requires labels and physical overlap")
+    return policy
+
+
 def _validate_commit(value: str) -> None:
     if len(value) != 40 or any(character not in "0123456789abcdef" for character in value):
         raise ValueError("code commit must be a lowercase 40-character Git SHA")
@@ -606,6 +964,7 @@ def _reject_nonfinite(value: object, *, path: str = "$") -> None:
 
 
 __all__ = [
+    "ContinuationEvidencePolicy",
     "PilotCaseRun",
     "PilotSuite",
     "run_pilot_suite",

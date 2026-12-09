@@ -1,0 +1,46 @@
+{
+  "schema_version": "sf4_continuation_evidence_config_v1",
+  "config_id": "sf4_continuation_evidence_v1",
+  "version_status": "pilot_evidence_policy",
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "component_completeness_claimed": false
+  },
+  "physical_overlap": {
+    "normalized_translation_max": 0.1,
+    "body_rotation_rad_max": 0.1,
+    "u_cross_rotation_rad_max": 0.1,
+    "minimum_bidirectional_coverage": 0.8,
+    "sample_every_accepted_point": true,
+    "nearest_physical_state_matching": true,
+    "arclength_phase_pairing_required": false,
+    "rationale": "Trace comparison is set-valued in physical pose space. The three error channels remain separately named even though this pilot policy assigns the same numerical ceiling to each. Every accepted source point is matched to its nearest target point so stride phase cannot create a false branch-loss result. The 80 percent floor is a numerical arc-recovery gate, not a component-completeness theorem."
+  },
+  "refinement": {
+    "step_divisors": [
+      1,
+      2,
+      4
+    ],
+    "require_stable_return_labels": true,
+    "require_stable_termination_labels": true,
+    "require_bidirectional_physical_overlap": true
+  },
+  "render": {
+    "maximum_frames": 72,
+    "fps": 12,
+    "dpi": 100,
+    "figure_size_inches": [
+      6.4,
+      5.6
+    ],
+    "font_family": "DejaVu Sans",
+    "writer": "matplotlib.animation.PillowWriter"
+  },
+  "notes": [
+    "This evidence policy was versioned after an SF4 pilot-only audit exposed stride-phase aliasing; it does not change solver_v1 numerical continuation settings.",
+    "No frozen held-out outcome was evaluated when selecting or reviewing this policy.",
+    "The failed pre-policy diagnostic report is retained by hash in the continuation recovery record and is not promoted as accepted evidence."
+  ]
+}

@@ -27,7 +27,12 @@ from grashof_workspace.spatial_fourbar_solver.pilot import PilotCaseRun, PilotSu
 from grashof_workspace.spatial_fourbar_solver.reduced_recovery import (
     ReducedRecoverySettings,
     ReducedTermination,
+    compare_reduced_trace_overlap,
+    retrace_reduced_from_point,
+    run_reduced_refinement_schedule,
     trace_spherical_center_component,
+    verify_full_reduced_chart_overlap,
+    verify_reduced_reversal_overlap,
 )
 from grashof_workspace.spatial_fourbar_solver.render import (
     motion_frame_geometry,
@@ -52,6 +57,55 @@ def test_reduced_spherical_overlap_crosses_chart_seam_and_returns() -> None:
         assert ray.return_tangent_dot >= 0.99
         assert max(point.fast_residual_norm for point in ray.points) < 1e-8
         assert max(point.independent_residual_norm for point in ray.points) < 1e-8
+
+    direct = trace_component(
+        FastLoopProblem(geometry),
+        IndependentBodyProblem(geometry),
+        np.zeros(7),
+    )
+    cross_chart = verify_full_reduced_chart_overlap(
+        geometry,
+        direct,
+        trace,
+        tolerance=0.1,
+    )
+    assert cross_chart.identity_verified
+    assert cross_chart.direct_covered_fraction >= 0.8
+    assert cross_chart.reduced_seam_covered_fraction >= 0.8
+    assert verify_reduced_reversal_overlap(
+        geometry,
+        trace,
+        tolerance=0.1,
+    ).mutually_recovered
+    reseeded = retrace_reduced_from_point(
+        geometry,
+        trace,
+        ray_index=0,
+        point_index=len(trace.rays[0].points) // 3,
+    )
+    assert compare_reduced_trace_overlap(
+        geometry,
+        trace,
+        reseeded,
+        tolerance=0.1,
+    ).mutually_recovered
+
+
+def test_reduced_refinement_preserves_labels_and_physical_overlap() -> None:
+    geometry = make_planted_reference(OrderedFamily.URRS).geometry
+    refinement = run_reduced_refinement_schedule(
+        geometry,
+        np.zeros(7),
+        ReducedRecoverySettings(),
+        divisors=(1, 2),
+        overlap_tolerance=0.1,
+    )
+
+    assert refinement.divisors == (1, 2)
+    assert refinement.return_labels_stable
+    assert refinement.termination_labels_stable
+    assert refinement.physical_overlaps_stable
+    assert all(item.mutually_recovered for item in refinement.overlaps_to_base)
 
 
 def test_reduced_recovery_settings_reject_invalid_budget() -> None:
@@ -167,6 +221,11 @@ def test_real_solved_pose_gif_and_report_scope(tmp_path: Path) -> None:
     suite = PilotSuite((run,), (), (), settings)
     report = suite.report(ROOT, "a" * 40)
     assert report["input_split"] == "pilot"
+    assert report["continuation_evidence_config_sha256"]
+    evidence_policy = report["continuation_evidence_policy"]
+    assert isinstance(evidence_policy, dict)
+    assert evidence_policy["minimum_bidirectional_coverage"] == 0.8
+    assert evidence_policy["refinement_step_divisors"] == [1, 2, 4]
     heldout = report["heldout_freeze"]
     assert isinstance(heldout, dict)
     assert heldout["outcomes_consulted"] is False

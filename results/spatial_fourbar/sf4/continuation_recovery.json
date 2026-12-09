@@ -1,0 +1,71 @@
+{
+  "schema_version": "sf4_continuation_recovery_v1",
+  "task": "SF4-03",
+  "status": "CLEAN_PRODUCTION_RERUN_PENDING",
+  "failed_diagnostic": {
+    "code_commit": "7f37ddfc313ac1c42d62233cb0bf2bf36345b0e4",
+    "report_sha256": "3095ad474c4edcdf201a2e5ab5e5cfbc2b56c837da30de15f75414ae32e05aee",
+    "heldout_outcomes_consulted": false,
+    "disposition": "REJECTED_FOR_ACCEPTANCE_AND_SUPERSEDED",
+    "failed_gates": [
+      {
+        "family": "UUUR",
+        "gate": "reseed_bidirectional_physical_overlap",
+        "left_covered_fraction": 0.6935483870967742,
+        "right_covered_fraction": 0.6774193548387096,
+        "minimum_required": 0.8
+      },
+      {
+        "family": "URRS",
+        "gate": "reversal_bidirectional_physical_overlap",
+        "left_covered_fraction": 0.016260162601626018,
+        "right_covered_fraction": 0.014285714285714285,
+        "minimum_required": 0.8
+      },
+      {
+        "family": "ALL_SIX",
+        "gate": "h_h2_h4_physical_overlap",
+        "disposition": "NOT_RECORDED; label stability alone was insufficient"
+      }
+    ],
+    "animation_sha256": {
+      "UUUR": "ec737c9879c3495d5d4a06e81ce83061bb6199d51564ccf62f68814d5417bdc0",
+      "UURU": "a2809a6db6bd8f13eb334919512001977925bd50ffb4bc84ca00647f6efc2bec",
+      "URUU": "ef37c9d66713c0a0abb920b591924333b8119cd522d21655f2a6ccd861237bd8",
+      "USRR": "dc975775019607cd047a5133bdcf72c5e14bf3142454eacda9718e835bded15a",
+      "URSR": "b01df06309c2927b08344a2d4a91231b5c0603bf5615ef428b1a425e7e7fae11",
+      "URRS": "46f5f7009117ddeec3e56641919303d054c04e0fdde70a499e5860f7e4908b0d"
+    }
+  },
+  "diagnosis_and_recovery": [
+    {
+      "failure": "UUUR reseed comparison",
+      "diagnosis": "stride-phase alias in downsampled trace comparison, not branch loss",
+      "recovery": "compare every accepted physical state against the full target set",
+      "regression": "shifted-grid physical overlap cannot alias"
+    },
+    {
+      "failure": "URRS direct-coordinate reversal",
+      "diagnosis": "the direct Euler chart terminated at the S seam and did not represent the complete physical arc",
+      "recovery": "trace the reduced spherical-center component, prove bidirectional direct-to-reduced seam identity, and perform reversal/reseed/refinement checks in physical pose space",
+      "pilot_control_result": "seam, reversal, reseed and h/h2/h4 overlap each 1.0/1.0"
+    },
+    {
+      "failure": "refinement checked labels only",
+      "diagnosis": "identical termination labels do not establish that refinements recover the same arc",
+      "recovery": "require bidirectional physical overlap for every h/h2/h4 trace"
+    },
+    {
+      "failure": "singular candidate lacked a localized bracket",
+      "diagnosis": "a termination label alone could not distinguish a numerical threshold from physical rank loss",
+      "recovery": "retain and refine regular-to-threshold endpoint brackets and report both fast and independent-body ranks without promoting a threshold to a physical singularity"
+    }
+  ],
+  "policy": {
+    "path": "configs/sf4/continuation_evidence_v1.json",
+    "selection_scope": "pilot and planted controls only",
+    "heldout_outcomes_consulted": false,
+    "solver_v1_changed": false
+  },
+  "accepted_production": null
+}

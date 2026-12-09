@@ -11,7 +11,8 @@ mechanism; it does not change the global-completeness scope.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
 from enum import Enum
 from typing import cast
 
@@ -27,11 +28,17 @@ from grashof_workspace.spatial_experiments.branch_continuation import (
 from grashof_workspace.spatial_experiments.implicit_manifold import wrapped_delta
 
 from .constraints import FastLoopProblem, IndependentBodyProblem
-from .continuation import physical_state_distance
+from .continuation import (
+    OverlapEvidence,
+    SF4ComponentTrace,
+    compare_physical_coordinate_sets,
+    physical_state_distance,
+)
 from .models import SpatialFourBarGeometry
 from .reduced import ReducedSphericalCenterProblem
 
 Array = NDArray[np.float64]
+ReducedPhysicalPoint = tuple[tuple[float, ...], tuple[float, ...]]
 
 
 class ReducedTermination(str, Enum):
@@ -124,6 +131,36 @@ class ReducedRecoveryTrace:
         return all(ray.returned for ray in self.rays)
 
 
+@dataclass(frozen=True, slots=True)
+class ReducedRefinementEvidence:
+    divisors: tuple[int, ...]
+    traces: tuple[ReducedRecoveryTrace, ...]
+    overlaps_to_base: tuple[OverlapEvidence, ...]
+    return_labels_stable: bool
+    termination_labels_stable: bool
+    physical_overlaps_stable: bool
+
+
+@dataclass(frozen=True, slots=True)
+class CrossChartOverlapEvidence:
+    direct_sample_count: int
+    reduced_sample_count: int
+    reduced_seam_sample_count: int
+    direct_covered_fraction: float
+    reduced_seam_covered_fraction: float
+    seed_physical_distance: float
+    tolerance: float
+    minimum_coverage: float = 0.8
+
+    @property
+    def identity_verified(self) -> bool:
+        return (
+            self.direct_covered_fraction >= self.minimum_coverage
+            and self.reduced_seam_covered_fraction >= self.minimum_coverage
+            and self.seed_physical_distance <= self.tolerance
+        )
+
+
 def trace_spherical_center_component(
     geometry: SpatialFourBarGeometry,
     full_seed: tuple[float, float, float, float, float, float, float] | Array,
@@ -171,6 +208,206 @@ def trace_spherical_center_component(
         ),
         rays=rays,
         settings=policy,
+    )
+
+
+def compare_reduced_trace_overlap(
+    geometry: SpatialFourBarGeometry,
+    left: ReducedRecoveryTrace,
+    right: ReducedRecoveryTrace,
+    *,
+    tolerance: float = 1e-4,
+    minimum_coverage: float = 0.8,
+) -> OverlapEvidence:
+    """Compare two reduced traces using reconstructed physical body states."""
+
+    if not math.isfinite(tolerance) or tolerance <= 0.0:
+        raise ValueError("overlap tolerance must be finite and positive")
+    if not math.isfinite(minimum_coverage) or not 0.0 < minimum_coverage <= 1.0:
+        raise ValueError("minimum overlap coverage must lie in (0, 1]")
+    if left.geometry_sha256 != geometry.geometry_sha256:
+        raise ValueError("left reduced trace geometry identity mismatch")
+    if right.geometry_sha256 != geometry.geometry_sha256:
+        raise ValueError("right reduced trace geometry identity mismatch")
+    fast = FastLoopProblem(geometry)
+    left_all = _all_reduced_physical_points(left)
+    right_all = _all_reduced_physical_points(right)
+    return compare_physical_coordinate_sets(
+        fast,
+        tuple(item[1] for item in left_all),
+        tuple(item[1] for item in right_all),
+        tolerance=tolerance,
+        minimum_coverage=minimum_coverage,
+    )
+
+
+def verify_reduced_reversal_overlap(
+    geometry: SpatialFourBarGeometry,
+    trace: ReducedRecoveryTrace,
+    *,
+    tolerance: float = 1e-4,
+    minimum_coverage: float = 0.8,
+) -> OverlapEvidence:
+    """Verify that the two retained ray orientations recover one physical arc."""
+
+    positive = replace(trace, rays=(trace.rays[0], trace.rays[0]))
+    negative = replace(trace, rays=(trace.rays[1], trace.rays[1]))
+    return compare_reduced_trace_overlap(
+        geometry,
+        positive,
+        negative,
+        tolerance=tolerance,
+        minimum_coverage=minimum_coverage,
+    )
+
+
+def verify_full_reduced_chart_overlap(
+    geometry: SpatialFourBarGeometry,
+    direct: SF4ComponentTrace,
+    reduced_trace: ReducedRecoveryTrace,
+    *,
+    tolerance: float = 0.1,
+    minimum_coverage: float = 0.8,
+) -> CrossChartOverlapEvidence:
+    """Verify physical identity where the seven-coordinate and reduced charts overlap."""
+
+    if not math.isfinite(tolerance) or tolerance <= 0.0:
+        raise ValueError("overlap tolerance must be finite and positive")
+    if not math.isfinite(minimum_coverage) or not 0.0 < minimum_coverage <= 1.0:
+        raise ValueError("minimum overlap coverage must lie in (0, 1]")
+    if direct.geometry_sha256 != geometry.geometry_sha256:
+        raise ValueError("direct trace geometry identity mismatch")
+    if reduced_trace.geometry_sha256 != geometry.geometry_sha256:
+        raise ValueError("reduced trace geometry identity mismatch")
+    reduced = ReducedSphericalCenterProblem(geometry)
+    fast = FastLoopProblem(geometry)
+    indices = np.asarray(reduced.reduced_coordinate_indices, dtype=int)
+    direct_all: tuple[ReducedPhysicalPoint, ...] = tuple(
+        (
+            tuple(float(value) for value in np.asarray(point.coordinates)[indices]),
+            point.coordinates,
+        )
+        for ray in direct.rays
+        for point in ray.points
+    )
+    reduced_all = _all_reduced_physical_points(reduced_trace)
+    reduced_seam = tuple(
+        (point.reduced_coordinates, point.full_coordinates)
+        for ray in reduced_trace.rays
+        for point in ray.points
+        if point.near_s_chart_seam
+    )
+    if not direct_all or not reduced_all or not reduced_seam:
+        raise ValueError("cross-chart verification requires direct and reduced seam samples")
+    return CrossChartOverlapEvidence(
+        direct_sample_count=len(direct_all),
+        reduced_sample_count=len(reduced_all),
+        reduced_seam_sample_count=len(reduced_seam),
+        direct_covered_fraction=compare_physical_coordinate_sets(
+            fast,
+            tuple(item[1] for item in direct_all),
+            tuple(item[1] for item in reduced_all),
+            tolerance=tolerance,
+            minimum_coverage=minimum_coverage,
+        ).left_covered_fraction,
+        reduced_seam_covered_fraction=compare_physical_coordinate_sets(
+            fast,
+            tuple(item[1] for item in reduced_seam),
+            tuple(item[1] for item in direct_all),
+            tolerance=tolerance,
+            minimum_coverage=minimum_coverage,
+        ).left_covered_fraction,
+        seed_physical_distance=physical_state_distance(
+            fast,
+            direct_all[0][1],
+            reduced_trace.seed_full_coordinates,
+        ).maximum,
+        tolerance=tolerance,
+        minimum_coverage=minimum_coverage,
+    )
+
+
+def retrace_reduced_from_point(
+    geometry: SpatialFourBarGeometry,
+    trace: ReducedRecoveryTrace,
+    *,
+    ray_index: int,
+    point_index: int,
+    settings: ReducedRecoverySettings | None = None,
+) -> ReducedRecoveryTrace:
+    """Start the same reduced formulation from an audited lifted trace point."""
+
+    if ray_index not in (0, 1):
+        raise ValueError("ray_index must be 0 or 1")
+    if trace.geometry_sha256 != geometry.geometry_sha256:
+        raise ValueError("reduced trace geometry identity mismatch")
+    point = trace.rays[ray_index].points[point_index]
+    return trace_spherical_center_component(
+        geometry,
+        point.full_coordinates,
+        settings or trace.settings,
+    )
+
+
+def run_reduced_refinement_schedule(
+    geometry: SpatialFourBarGeometry,
+    full_seed: tuple[float, float, float, float, float, float, float] | Array,
+    settings: ReducedRecoverySettings,
+    *,
+    divisors: Sequence[int] = (1, 2, 4),
+    overlap_tolerance: float = 0.1,
+    minimum_overlap_coverage: float = 0.8,
+) -> ReducedRefinementEvidence:
+    """Retrace at h/h2/h4 and compare both labels and physical coverage."""
+
+    parsed = tuple(int(value) for value in divisors)
+    if not parsed or any(value <= 0 for value in parsed):
+        raise ValueError("refinement divisors must be positive")
+    if not math.isfinite(overlap_tolerance) or overlap_tolerance <= 0.0:
+        raise ValueError("overlap tolerance must be finite and positive")
+    if (
+        not math.isfinite(minimum_overlap_coverage)
+        or not 0.0 < minimum_overlap_coverage <= 1.0
+    ):
+        raise ValueError("minimum overlap coverage must lie in (0, 1]")
+    traces = tuple(
+        trace_spherical_center_component(
+            geometry,
+            full_seed,
+            replace(
+                settings,
+                step_size=settings.step_size / divisor,
+                maximum_steps_per_ray=settings.maximum_steps_per_ray * divisor,
+            ),
+        )
+        for divisor in parsed
+    )
+    base = traces[0]
+    overlaps = tuple(
+        compare_reduced_trace_overlap(
+            geometry,
+            base,
+            trace,
+            tolerance=overlap_tolerance,
+            minimum_coverage=minimum_overlap_coverage,
+        )
+        for trace in traces
+    )
+    return ReducedRefinementEvidence(
+        divisors=parsed,
+        traces=traces,
+        overlaps_to_base=overlaps,
+        return_labels_stable=len({trace.returned for trace in traces}) == 1,
+        termination_labels_stable=(
+            len(
+                {
+                    tuple(ray.termination for ray in trace.rays)
+                    for trace in traces
+                }
+            )
+            == 1
+        ),
+        physical_overlaps_stable=all(item.mutually_recovered for item in overlaps),
     )
 
 
@@ -560,6 +797,16 @@ def _angle_delta(left: float, right: float) -> float:
     return math.atan2(math.sin(left - right), math.cos(left - right))
 
 
+def _all_reduced_physical_points(
+    trace: ReducedRecoveryTrace,
+) -> tuple[ReducedPhysicalPoint, ...]:
+    return tuple(
+        (point.reduced_coordinates, point.full_coordinates)
+        for ray in trace.rays
+        for point in ray.points
+    )
+
+
 def _ray(
     direction: int,
     points: list[ReducedRecoveryPoint],
@@ -584,10 +831,17 @@ def _ray(
 
 
 __all__ = [
+    "CrossChartOverlapEvidence",
     "ReducedRecoveryPoint",
     "ReducedRecoveryRay",
     "ReducedRecoverySettings",
     "ReducedRecoveryTrace",
+    "ReducedRefinementEvidence",
     "ReducedTermination",
+    "compare_reduced_trace_overlap",
+    "retrace_reduced_from_point",
+    "run_reduced_refinement_schedule",
     "trace_spherical_center_component",
+    "verify_full_reduced_chart_overlap",
+    "verify_reduced_reversal_overlap",
 ]
