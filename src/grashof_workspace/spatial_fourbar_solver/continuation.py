@@ -29,6 +29,11 @@ from grashof_workspace.spatial_experiments.implicit_manifold import wrapped_delt
 from .constraints import FastLoopProblem, IndependentBodyProblem, coordinate_slices
 from .derivatives import rank_summary
 from .geometry import BodyPose
+from .physical_domain import (
+    PhysicalDomainError,
+    physical_domain_violations,
+    select_admissible_seed_lift,
+)
 
 Array = NDArray[np.float64]
 
@@ -52,6 +57,7 @@ class TerminationReason(str, Enum):
     RAY_BUDGET = "RAY_BUDGET"
     INVALID_SEED = "INVALID_SEED"
     INDEPENDENT_AUDIT_FAILED = "INDEPENDENT_AUDIT_FAILED"
+    PHYSICAL_DOMAIN_FAILED = "PHYSICAL_DOMAIN_FAILED"
 
 
 class EventKind(str, Enum):
@@ -62,6 +68,7 @@ class EventKind(str, Enum):
     SINGULAR_BRACKET = "SINGULAR_BRACKET"
     NEAR_RETURN_REJECTED = "NEAR_RETURN_REJECTED"
     PHYSICAL_RETURN = "PHYSICAL_RETURN"
+    PHYSICAL_DOMAIN_REJECTED = "PHYSICAL_DOMAIN_REJECTED"
 
 
 @dataclass(frozen=True, slots=True)
@@ -329,10 +336,37 @@ def correct_arbitrary_seed(
     initial_tuple = tuple(float(value) for value in initial)
     if initial.shape != (7,) or not np.all(np.isfinite(initial)):
         return SeedCorrection(SeedStatus.INVALID, initial_tuple, None, float("inf"), float("inf"), 0, "seed must contain seven finite coordinates")
+    seed_lift = select_admissible_seed_lift(
+        problem.geometry, initial, tolerance=settings.event_localization_tolerance
+    )
+    if seed_lift is None:
+        return SeedCorrection(
+            SeedStatus.INVALID, initial_tuple, None, float("inf"), float("inf"), 0,
+            "seed has no admissible representative in the declared physical joint limits",
+        )
+    limited_indices = tuple(
+        index
+        for index, coordinate in enumerate(
+            coordinate for joint in problem.geometry.joints for coordinate in joint.coordinates
+        )
+        if coordinate.physical_limit is not None
+    )
     q = _array(wrap_state(initial, problem.periodic_coordinates))
+    for index in limited_indices:
+        q[index] = seed_lift[index]
     initial_norm = float(np.linalg.norm(problem.residual(q)))
     iterations = 0
     for iterations in range(settings.newton_max_iterations + 1):
+        violations = physical_domain_violations(
+            problem.geometry, q, tolerance=settings.event_localization_tolerance
+        )
+        if violations:
+            return SeedCorrection(
+                SeedStatus.CORRECTOR_FAILED, initial_tuple,
+                tuple(float(value) for value in q), initial_norm,
+                float(np.linalg.norm(problem.residual(q))), iterations,
+                "seed projection left the physical domain: " + "; ".join(violations),
+            )
         residual = _array(problem.residual(q))
         residual_norm = float(np.linalg.norm(residual))
         if not math.isfinite(residual_norm):
@@ -362,7 +396,10 @@ def correct_arbitrary_seed(
                 return SeedCorrection(SeedStatus.INDEPENDENT_AUDIT_FAILED, initial_tuple, tuple(float(value) for value in q), initial_norm, residual_norm, iterations, "corrected seed failed the independent body audit")
             return SeedCorrection(SeedStatus.ACCEPTED, initial_tuple, tuple(float(value) for value in q), initial_norm, residual_norm, iterations, None)
         correction: Array = _array(np.linalg.lstsq(jacobian, -residual, rcond=None)[0])
-        q = _array(wrap_state(q + correction, problem.periodic_coordinates))
+        candidate = q + correction
+        q = _array(wrap_state(candidate, problem.periodic_coordinates))
+        for index in limited_indices:
+            q[index] = candidate[index]
     final_norm = float(np.linalg.norm(problem.residual(q)))
     return SeedCorrection(SeedStatus.CORRECTOR_FAILED, initial_tuple, tuple(float(value) for value in q), initial_norm, final_norm, iterations, "minimum-norm seed projection exhausted its Newton budget")
 
@@ -578,18 +615,47 @@ def _trace_ray(
                     _shared_problem(problem), localized, previous=tangent_current
                 )
             )
-            localized_lift = lifted_current + _nearest_delta(localized, lifted_current)
-            point = _branch_point(
-                problem,
-                independent,
-                next_arclength,
-                _array(wrap_state(localized, problem.periodic_coordinates)),
-                localized_lift,
-                localized_tangent,
-                outcome.step.step_size,
-                outcome.step.newton_iterations,
-                settings,
+            localized_lift = lifted_current + wrapped_delta(
+                localized, lifted_current, problem.periodic_coordinates
             )
+            try:
+                point = _branch_point(
+                    problem,
+                    independent,
+                    next_arclength,
+                    _array(wrap_state(localized, problem.periodic_coordinates)),
+                    localized_lift,
+                    localized_tangent,
+                    outcome.step.step_size,
+                    outcome.step.newton_iterations,
+                    settings,
+                )
+            except PhysicalDomainError as error:
+                rejections.append(
+                    StepRejection(
+                        outcome.step.step_size,
+                        "physical_domain_failed",
+                        outcome.step.constraint_residual,
+                        outcome.step.correction_norm,
+                        tuple(float(value) for value in localized),
+                    )
+                )
+                events.append(
+                    _event(
+                        EventKind.PHYSICAL_DOMAIN_REJECTED,
+                        arclength,
+                        localized,
+                        reason=str(error),
+                    )
+                )
+                return SF4RayTrace(
+                    direction,
+                    tuple(points),
+                    tuple(rejections),
+                    tuple(events),
+                    TerminationReason.PHYSICAL_DOMAIN_FAILED,
+                    False,
+                )
             points.append(point)
             coordinate_name = problem.geometry.coordinate_names[coordinate_index]
             events.append(
@@ -623,10 +689,11 @@ def _trace_ray(
                 settings,
             )
         except ValueError as error:
+            domain_failed = isinstance(error, PhysicalDomainError)
             rejections.append(
                 StepRejection(
                     outcome.step.step_size,
-                    "independent_audit_failed",
+                    "physical_domain_failed" if domain_failed else "independent_audit_failed",
                     outcome.step.constraint_residual,
                     outcome.step.correction_norm,
                     tuple(float(value) for value in q_next),
@@ -634,7 +701,10 @@ def _trace_ray(
             )
             events.append(
                 _event(
-                    EventKind.SINGULAR_BRACKET,
+                    (
+                        EventKind.PHYSICAL_DOMAIN_REJECTED
+                        if domain_failed else EventKind.SINGULAR_BRACKET
+                    ),
                     arclength,
                     q_next,
                     reason=str(error),
@@ -645,7 +715,10 @@ def _trace_ray(
                 tuple(points),
                 tuple(rejections),
                 tuple(events),
-                TerminationReason.INDEPENDENT_AUDIT_FAILED,
+                (
+                    TerminationReason.PHYSICAL_DOMAIN_FAILED
+                    if domain_failed else TerminationReason.INDEPENDENT_AUDIT_FAILED
+                ),
                 False,
             )
 
@@ -748,8 +821,16 @@ def _trace_ray(
                 )
             )
             audit = _independent_audit(independent, localized)
+            return_lift = lifted_next + wrapped_delta(
+                localized, q_next, problem.periodic_coordinates
+            )
             accepted_return = (
                 not localization_failed
+                and not physical_domain_violations(
+                    problem.geometry,
+                    return_lift,
+                    tolerance=settings.event_localization_tolerance,
+                )
                 and localized_distance.maximum <= settings.physical_return_tolerance
                 and tangent_dot >= settings.return_minimum_abs_tangent_dot
                 and localized_section <= settings.section_localization_tolerance
@@ -758,9 +839,6 @@ def _trace_ray(
                 and _audit_passes(audit, settings)
             )
             if accepted_return:
-                return_lift = lifted_next + wrapped_delta(
-                    localized, q_next, problem.periodic_coordinates
-                )
                 return_point = _branch_point(
                     problem,
                     independent,
@@ -973,6 +1051,11 @@ def _branch_point(
     newton_iterations: int,
     settings: SF4ContinuationSettings,
 ) -> SF4BranchPoint:
+    violations = physical_domain_violations(
+        problem.geometry, lifted_coordinates, tolerance=settings.event_localization_tolerance
+    )
+    if violations:
+        raise PhysicalDomainError("accepted point outside physical domain: " + "; ".join(violations))
     audit = _independent_audit(independent, coordinates)
     if not _audit_passes(audit, settings):
         raise ValueError(
@@ -1452,11 +1535,6 @@ def _localize_seed_section(
         "section localization exhausted its Newton budget with residual "
         f"{float(np.linalg.norm(final_residual)):.3e}"
     )
-
-
-def _nearest_delta(values: Array, reference: Array) -> Array:
-    delta = np.asarray(values, dtype=float) - np.asarray(reference, dtype=float)
-    return _array(np.arctan2(np.sin(delta), np.cos(delta)))
 
 
 def _event(

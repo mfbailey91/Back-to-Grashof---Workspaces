@@ -28,6 +28,7 @@ from ..constraints import FastLoopProblem, IndependentBodyProblem
 from ..corpus import physical_domain_payload
 from ..derivatives import rank_summary
 from ..models import SpatialFourBarGeometry
+from ..physical_domain import declared_domain_bounds, select_admissible_seed_lift
 from .base import (
     BackendIdentity,
     DomainOutcome,
@@ -184,6 +185,11 @@ class SciPySobolDiscoveryBackend:
             for index, item in enumerate(deduplicated)
         )
         domain = physical_domain_payload(geometry)
+        limited_domain = any(
+            coordinate.physical_limit is not None
+            for joint in geometry.joints
+            for coordinate in joint.coordinates
+        )
         record = GlobalAccountingRecord(
             geometry_sha256=geometry.geometry_sha256,
             intrinsic_sha256=geometry.intrinsic_sha256,
@@ -193,9 +199,9 @@ class SciPySobolDiscoveryBackend:
             outcome=DomainOutcome.FEASIBLE if witnesses else DomainOutcome.UNRESOLVED,
             regions=(
                 DomainRegion(
-                    region_id="full-periodic-domain",
+                    region_id="declared-physical-domain" if limited_domain else "full-periodic-domain",
                     parent_id=None,
-                    bounds=_full_periodic_bounds(),
+                    bounds=declared_domain_bounds(geometry),
                     disposition=RegionDisposition.UNRESOLVED,
                     reason="Sobol/local discovery does not cover or exclude the full domain",
                 ),
@@ -207,6 +213,12 @@ class SciPySobolDiscoveryBackend:
             unresolved_obligations=(
                 "whole-domain branch-and-prune coverage not executed",
                 "component connectivity and separation not certified",
+            ) + (
+                (
+                    "limited-domain candidates are admission-filtered; constrained search "
+                    "and additional nonperiodic lifts are not covered",
+                )
+                if limited_domain else ()
             ),
             no_assembly=False,
         )
@@ -244,9 +256,17 @@ def certified_polygon_exclusion_accounting(
         outcome=DomainOutcome.EMPTY,
         regions=(
             DomainRegion(
-                region_id="full-periodic-domain",
+                region_id=(
+                    "declared-physical-domain"
+                    if any(
+                        coordinate.physical_limit is not None
+                        for joint in geometry.joints
+                        for coordinate in joint.coordinates
+                    )
+                    else "full-periodic-domain"
+                ),
                 parent_id=None,
-                bounds=_full_periodic_bounds(),
+                bounds=declared_domain_bounds(geometry),
                 disposition=RegionDisposition.EXCLUDED,
                 proof_kind=certificate.proof_kind,
                 artifact_sha256=certificate.certificate_sha256,
@@ -316,7 +336,17 @@ def _verified_candidate(
     settings: DiscoverySettings,
 ) -> _Candidate | None:
     lifted = lift_reduced_coordinates(problem, reduced)
+    admitted = select_admissible_seed_lift(geometry, lifted)
+    if admitted is None:
+        return None
+    # Keep the original unrestricted convention, but preserve physical lifts and
+    # never turn an inadmissible nonperiodic coordinate into a valid one by wrap.
     q_values = _wrap_angles(np.asarray(lifted, dtype=float))
+    for index, coordinate in enumerate(
+        coordinate for joint in geometry.joints for coordinate in joint.coordinates
+    ):
+        if coordinate.physical_limit is not None or not coordinate.periodic:
+            q_values[index] = admitted[index]
     fast = FastLoopProblem(geometry)
     independent = IndependentBodyProblem(geometry)
     fast_residual = float(np.linalg.norm(fast.residual(q_values)))
@@ -396,10 +426,6 @@ def _stable_sobol_seed(
 
 def _wrap_angles(values: np.ndarray) -> np.ndarray:
     return np.asarray(np.arctan2(np.sin(values), np.cos(values)), dtype=float)
-
-
-def _full_periodic_bounds() -> tuple[tuple[float, float], ...]:
-    return tuple((-math.pi, math.pi) for _ in range(7))
 
 
 __all__ = [
