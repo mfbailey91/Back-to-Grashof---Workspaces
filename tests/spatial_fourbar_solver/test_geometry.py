@@ -11,6 +11,7 @@ from grashof_workspace.spatial4bar_explorer.geometry import canonical_geometry
 from grashof_workspace.spatial4bar_explorer.models import OrderedFamily
 from grashof_workspace.spatial_fourbar_solver.geometry import (
     PlantedAssembly,
+    _rotation_angle,
     adapt_reference_geometry,
     center_distance_exclusion,
     make_no_assembly_fixture,
@@ -204,6 +205,18 @@ def test_planted_record_rejects_a_false_pose_witness() -> None:
             body_poses=(shifted, *planted.body_poses[1:]),
             coordinates=planted.coordinates,
         )
+
+
+def test_rotation_error_is_stable_for_roundoff_near_identity() -> None:
+    # Products of independently normalized proper rotations can have a trace a
+    # few ulps below three even when their relative skew is exactly zero.
+    # acos(trace) turns that harmless defect into a false O(1e-8) angle.
+    roundoff_identity = (
+        (1.0 - 2.0e-16, 0.0, 0.0),
+        (0.0, 1.0 - 2.0e-16, 0.0),
+        (0.0, 0.0, 1.0 - 2.0e-16),
+    )
+    assert _rotation_angle(roundoff_identity) == 0.0
 
 
 def _matvec(

@@ -502,5 +502,11 @@ def _normalize(vector: Vec3) -> Vec3:
 def _rotation_angle(rotation: Mat3) -> float:
     trace = rotation[0][0] + rotation[1][1] + rotation[2][2]
     cosine = min(1.0, max(-1.0, 0.5 * (trace - 1.0)))
-    return math.acos(cosine)
+    skew_vee = (
+        rotation[2][1] - rotation[1][2],
+        rotation[0][2] - rotation[2][0],
+        rotation[1][0] - rotation[0][1],
+    )
+    sine_magnitude = 0.5 * _norm(skew_vee)
+    return math.atan2(sine_magnitude, cosine)
 
