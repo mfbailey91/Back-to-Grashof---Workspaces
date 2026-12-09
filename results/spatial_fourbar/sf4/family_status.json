@@ -1,0 +1,159 @@
+{
+  "schema_version": "sf4_family_status_v1",
+  "updated_date": "2026-12-08",
+  "program_status": "IN_PROGRESS",
+  "active_task": "SF4-00",
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "universal_family_classification_claimed": false
+  },
+  "heldout_contract": {
+    "frozen": false,
+    "freeze_task": "SF4-01",
+    "attempted_per_family_at_release": 64,
+    "minimum_resolved_per_family": 52,
+    "unresolved_cases_remain_in_denominator": true
+  },
+  "task_status": {
+    "SF4-00": "IN_PROGRESS",
+    "SF4-01": "PLANNED",
+    "SF4-02": "PLANNED",
+    "SF4-03": "PLANNED",
+    "SF4-04": "PLANNED",
+    "SF4-05": "PLANNED",
+    "SF4-06": "PLANNED",
+    "SF4-07": "PLANNED",
+    "SF4-08": "PLANNED",
+    "SF4-09": "PLANNED",
+    "SF4-10": "PLANNED",
+    "SF4-11": "PLANNED",
+    "SF4-12": "PLANNED"
+  },
+  "families": [
+    {
+      "family": "UUUR",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    },
+    {
+      "family": "UURU",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    },
+    {
+      "family": "URUU",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    },
+    {
+      "family": "USRR",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    },
+    {
+      "family": "URSR",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    },
+    {
+      "family": "URRS",
+      "geometry_domain": "NOT_FROZEN",
+      "numerical_maturity": "LOCAL_KERNEL_BASELINE_ONLY",
+      "calibration_passed": false,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "globally_certified_specimens": 0,
+      "global_unresolved_specimens": 0,
+      "axes": [
+        {"axis": "a", "status": "NOT_EVALUATED"},
+        {"axis": "b", "status": "NOT_EVALUATED"}
+      ],
+      "atlas_disposition": "NOT_STARTED",
+      "proved_rules": [],
+      "counterexamples": [],
+      "next_open_problem": "Freeze an intrinsic body-local geometry before solver tuning."
+    }
+  ],
+  "notes": [
+    "Zero counts mean no SF4 campaign has yet been attempted; they are not evidence of absence.",
+    "The existing local kernel controls do not qualify a family or either designated axis."
+  ]
+}
