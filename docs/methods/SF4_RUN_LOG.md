@@ -83,10 +83,11 @@ local rank controls and nontrivial local continuation. It establishes no global
 component count, periodic return, designated-axis behavior, no-assembly result,
 family qualification, behavior map or analytical classification.
 
-SF4-00 remains `IN_PROGRESS` until the ignored runtime state binds this checkpoint
-to its committed code identity. The next ready package is SF4-01. It must freeze
-the actual final held-out geometries and the domain/split manifest before any
-SF4-02 numerical tuning.
+SF4-00 was accepted at checkpoint
+`f7dee0e1a4a9b9c6f00ae72533ebf207a246a4e9`; the ignored runtime state binds
+that commit, the configuration and the protected evidence hashes. SF4-01 is now
+in progress. It must freeze the actual final held-out geometries and the
+domain/split manifest before any SF4-02 numerical tuning.
 
 ### Resume
 

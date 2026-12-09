@@ -2,7 +2,7 @@
   "schema_version": "sf4_family_status_v1",
   "updated_date": "2026-12-08",
   "program_status": "IN_PROGRESS",
-  "active_task": "SF4-00",
+  "active_task": "SF4-01",
   "scope": {
     "provenance": "mechanism_explorer_only",
     "accepted_for_reconstruction": false,
@@ -16,8 +16,8 @@
     "unresolved_cases_remain_in_denominator": true
   },
   "task_status": {
-    "SF4-00": "IN_PROGRESS",
-    "SF4-01": "PLANNED",
+    "SF4-00": "ACCEPTED",
+    "SF4-01": "IN_PROGRESS",
     "SF4-02": "PLANNED",
     "SF4-03": "PLANNED",
     "SF4-04": "PLANNED",
@@ -153,6 +153,7 @@
     }
   ],
   "notes": [
+    "SF4-00 is accepted at checkpoint f7dee0e1a4a9b9c6f00ae72533ebf207a246a4e9 and bound by the ignored resumable runtime state.",
     "Zero counts mean no SF4 campaign has yet been attempted; they are not evidence of absence.",
     "The existing local kernel controls do not qualify a family or either designated axis."
   ]
