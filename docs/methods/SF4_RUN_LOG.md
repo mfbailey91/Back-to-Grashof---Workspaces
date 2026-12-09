@@ -208,3 +208,147 @@ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
 SF4-03 and SF4-04 are now ready in parallel. Equation validation establishes
 local physical consistency, not branch return, component completeness or a
 family theorem.
+
+## 2026-12-08 — SF4-03 verified continuation and grounded gallery
+
+SF4-03 is accepted at implementation commit
+`c8a12453cd82dc2c8b5955cea8f9ece064b98bf5`. The clean production report is
+`results/spatial_fourbar/sf4/continuation_pilot.json`, SHA-256
+`510139112ad789c80bb2c9b4d87a2199e6ca74fa2723891890c5e3ac323b62a8`.
+Its source-tree receipt records clean HEAD equality before any output write.
+
+The first production diagnostic at commit `7f37ddf` was rejected: UUUR reseed
+coverage was `0.6935/0.6774`, URRS direct-chart reversal coverage was
+`0.0163/0.0143`, and h/h2/h4 physical overlap was not recorded. Its report hash,
+animation hashes, failed gates and disposition remain in
+`results/spatial_fourbar/sf4/continuation_recovery.json`; none was promoted to
+acceptance evidence. Recovery removed stride-phase aliasing, introduced a
+reduced S-center overlap path with direct-to-reduced seam identity, required
+all-point bidirectional physical matching and localized singular-value threshold
+brackets.
+
+Clean production results:
+
+- 12/12 pilot specimens resolved, 2/2 for every family.
+- 6/6 deep controls passed reversal, reseeding and h/h2/h4 label plus physical
+  overlap checks. Every bidirectional coverage fraction is `1.0/1.0` at the
+  versioned `0.1` per-channel tolerance and `0.8` minimum coverage policy.
+- URRS direct-to-reduced seam coverage is `1.0/1.0`; seed physical distance is
+  `1.1142e-15`. Both reduced rays return at h, h/2 and h/4.
+- The real planted-USRR h/h2/h4 singular-threshold control localizes all three
+  brackets below `1e-8`, retains fast rank 6 and independent body rank 20 on
+  both sides, and agrees physically within `7.03e-10`. It is explicitly a
+  numerical threshold bracket, not a certified physical singularity.
+- Six GIFs contain 72 raw solved-pose frames at 640x560 with fixed ground,
+  visible closure error and no endpoint snapping. Matplotlib, Pillow, Agg,
+  DejaVu Sans font-file and render-contract provenance are hash-bound.
+- JSON-only case/recovery/deep checkpoints and GIF sidecars are atomic and
+  content-bound. An exact resume completed without recomputation and preserved
+  the report hash.
+
+Exact resume:
+
+```bash
+cd "/Users/mikebailey/.codex/worktrees/spatial-fourbar-family-solvers/Back-to-Grashof---Workspaces"
+env MPLCONFIGDIR=/private/tmp/sf4-production-mpl \
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src MPLBACKEND=Agg \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/write_sf4_continuation_pilot.py --repo-root . \
+  --code-commit c8a12453cd82dc2c8b5955cea8f9ece064b98bf5 \
+  --checkpoint-dir outputs/sf4/sf4-03-continuation-pilot-v1/checkpoints \
+  --out results/spatial_fourbar/sf4/continuation_pilot.json \
+  --animations-dir results/spatial_fourbar/sf4/figures \
+  --cases-per-family 2 --deep-controls
+```
+
+The report contains the exact clean-output variant and its expected comparison
+contract. The held-out corpus was not consulted.
+
+## 2026-12-08 — SF4-04 global accounting blocker after recovery
+
+SF4-04 is `BLOCKED_AFTER_DOCUMENTED_RECOVERY`, not accepted. The pinned backend
+is IBEX 2.9.1.0 at source commit `356cc59`, binary SHA-256
+`9a393ac02cb6b7197e41b62bd84d71eb4f8ec98784d160584fa172dfac7ba110`,
+with bundled SoPlex 4.0.2 under its academic noncommercial license scope.
+
+All six have 2/2 numerical discovery witnesses and 4/4 independently certified
+empty controls. Those facts do not certify a regular whole periodic domain. The
+release bank per family is 16: 6 attempted, 4 certified empty, 2 regular
+attempted-but-unresolved and 10 unattempted. Thus 4/16 are globally certified,
+12/16 remain unresolved, the distinct quota is 4/12, and feasible full-periodic
+certification is 0/8. Component connectivity is certified for none.
+
+| Family | Solution boxes | Unknown | Pending | Search complete |
+|---|---:|---:|---:|---|
+| UUUR | 0 | 4181 | 78 | no |
+| UURU | 0 | 3068 | 76 | no |
+| URUU | 0 | 3141 | 60 | no |
+| USRR | 16 | 93 | 0 | no |
+| URSR | 1 | 904 | 0 | no |
+| URRS | 0 | 6133 | 115 | no |
+
+USRR exhausted three materially distinct attempts: coarse `0.75` subdivision,
+`0.25` refinement, and `0.25` refinement with forced parameter `q0`. All retain
+unknown boxes. Repeating the same subdivision is outside the recovery ladder;
+the next mathematical step is a validated global chart/formulation or a
+critical-point real-component method.
+
+Exact checkpoint resume:
+
+```bash
+cd "/Users/mikebailey/.codex/worktrees/spatial-fourbar-family-solvers/Back-to-Grashof---Workspaces"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/write_sf4_global_pilot.py --repo-root . \
+  --code-commit 84dd1e55dd2d2d559f0754bf02339986a0bca215 \
+  --checkpoint-dir outputs/sf4/sf4-04-global-pilot-v1/checkpoints \
+  --out results/spatial_fourbar/sf4/global_pilot.json
+```
+
+The six exact 120-second family-advance commands are retained under
+`resume.advance_ibex_commands` in `global_pilot.json`. The recovery report is
+`global_recovery.json`, SHA-256
+`31a6ddda67caef2aadc91858a4d98897ceb29d9725338d5fa0507868d07ae1df`.
+
+## 2026-12-08 — SF4-05 and SF4-11 bounded partial packages
+
+SF4-05 is `PARTIAL_WITH_GLOBAL_CERTIFICATION_BLOCKER`. Its 12 specimens produce
+24 designated-axis records from the same physical trace: every A and B record is
+locally driveable numerically, 10 specimens have returned-cycle scope and the two
+URRS specimens conservatively remain local-trace scope. There are zero globally
+accounted and zero certified behavior specimens. Unknown full-cycle/global
+claims remain unknown. Behavior report SHA-256:
+`1f625a6f8e0e59f187d174f00d973acca02f156c49e7fe2941067fcdd22f3593`.
+
+SF4-11 is `PARTIAL_WITH_QUALIFICATION_BLOCKERS`. For all six, the exact
+body-local defining equations are proved within the stated chart scope and the
+claim that normalized attachment lengths determine the equations is disproved
+by a reproducible rotation-only attachment counterexample. Length-only behavior,
+a universal spatial Grashof inequality and a closed-form global component-count
+rule remain unresolved. Analytical report SHA-256:
+`0e9b062505f9d5bfef151ecd059d7944382137f66c10159ed8614e2799f5efb7`.
+
+Reproduce the compact reports:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/write_sf4_behavior_pilot.py --repo-root . \
+  --code-commit 54959625259a6d03ffd7c0ab82b44e7fdb8323c2 \
+  --out /tmp/sf4-behavior-pilot.json
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/write_sf4_analytical_report.py --repo-root . \
+  --code-commit fd1e19996266613d1402e1a50bc53162042267cb \
+  --out /tmp/sf4-analytical-report.json
+```
+
+## 2026-12-08 — bounded program disposition
+
+The program status is `PARTIAL_WITH_BLOCKERS`. SF4-00 through SF4-03 are
+accepted. SF4-04 is blocked after documented recovery. SF4-05 and SF4-11 are
+useful partial packages but cannot be accepted through their global and
+qualification gates. SF4-06/07/08 are blocked-not-qualified; SF4-09/10/12 are
+not ready. The frozen 384-case held-out corpus remains untouched, with 0/64
+attempted and 0/64 resolved per family and all 64 retained in each release
+denominator. No further queue task is ready under the current global method.

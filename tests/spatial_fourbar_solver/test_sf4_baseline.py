@@ -52,8 +52,11 @@ def test_sf4_config_is_strict_and_keeps_reconstruction_out_of_scope() -> None:
     assert config["resources"]["checkpoint_each_case"] is True
 
 
-def test_family_matrix_has_six_families_and_twelve_unevaluated_axes() -> None:
+def test_family_matrix_has_six_families_and_twelve_scoped_axis_records() -> None:
     status = _load_strict(SF4_RESULTS / "family_status.json")
+    assert status["program_status"] == "PARTIAL_WITH_BLOCKERS"
+    assert status["task_status"]["SF4-03"] == "ACCEPTED"
+    assert status["task_status"]["SF4-04"] == "BLOCKED_AFTER_DOCUMENTED_RECOVERY"
     rows = status["families"]
     assert {row["family"] for row in rows} == {
         "UUUR",
@@ -67,16 +70,26 @@ def test_family_matrix_has_six_families_and_twelve_unevaluated_axes() -> None:
     assert sum(len(row["axes"]) for row in rows) == 12
     for row in rows:
         assert [axis["axis"] for axis in row["axes"]] == ["a", "b"]
-        assert all(axis["status"] == "NOT_EVALUATED" for axis in row["axes"])
+        assert all(axis["attempted"] == 2 for axis in row["axes"])
+        assert all(axis["local_driveable_true"] == 2 for axis in row["axes"])
+        assert all(axis["certified_behavior"] == 0 for axis in row["axes"])
+        assert row["continuation_resolved"] == 2
+        assert row["continuation_attempted"] == 2
+        assert row["continuation_deep_control_passed"] is True
         assert row["heldout_attempted"] == 0
         assert row["heldout_resolved"] == 0
+        assert row["heldout_release_denominator"] == 64
+        assert row["globally_certified_specimens"] == 4
+        assert row["global_unresolved_specimens"] == 12
     contract = status["heldout_contract"]
     assert contract["frozen"] is True
     assert contract["manifest_path"] == "configs/sf4/corpus_v1/heldout_manifest.json"
     assert len(contract["manifest_file_sha256"]) == 64
     assert len(contract["corpus_content_sha256"]) == 64
     assert len(contract["domain_content_sha256"]) == 64
-    assert contract["attempted_per_family_at_release"] == 64
+    assert contract["release_denominator_per_family"] == 64
+    assert contract["attempted_per_family"] == 0
+    assert contract["resolved_per_family"] == 0
     assert contract["minimum_resolved_per_family"] == 52
     assert contract["unresolved_cases_remain_in_denominator"] is True
 
