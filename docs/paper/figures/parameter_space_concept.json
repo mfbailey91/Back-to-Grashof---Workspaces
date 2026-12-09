@@ -1,0 +1,32 @@
+{
+  "status": "preliminary_exact_planar_illustration",
+  "link_lengths": [
+    1.2,
+    1.0,
+    0.6
+  ],
+  "workspace_radii": [
+    1.9,
+    1.2
+  ],
+  "sampled_heading_count": 721,
+  "accepted_heading_sample_counts": [
+    449,
+    721
+  ],
+  "elbow_branch": "positive_q2",
+  "drawn_ring": "Wrist locus p-l3*(cos(phi),sin(phi)); not terminal-direction arrows",
+  "fk_residual_assertion": 1e-12,
+  "full_orientation_radial_intervals": [
+    [
+      0,
+      0.4
+    ],
+    [
+      0.8,
+      1.6
+    ]
+  ],
+  "spatial_evidence_consumed": false,
+  "regenerate": "python docs/paper/figures/make_parameter_space_concept_figure.py"
+}

@@ -2,12 +2,28 @@
 
 **Status:** REFERENCE evidence / provenance index (not the entry page)
 **Project:** Characterization of Manipulator Workspaces
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-08
 **Start here instead:** [`../README.md`](../README.md) → thesis → current status → ladder → roadmap
 
 ---
 
 ## 1. Foundational Theory
+
+### Parameter-space paper and implementation materials
+
+- [Formulation](../theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md): exact normalized
+  planar atlas, designated-terminal region, fixed-arm line, inverse-image identity,
+  and conditional 5R/6R scope.
+- [Literature review](PARAMETER_SPACE_LITERATURE_REVIEW.md) and
+  [BibTeX](parameter_space.bib): Barker (1985), Hayes et al. (2019), and He et al.
+  (2024 version).
+- [Paper outline](../paper/PARAMETER_SPACE_PAPER_OUTLINE.md) and
+  [figure storyboard](../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md): preliminary
+  exact still plus proposed static/interactive/animation sequence.
+- [Cursor / Codex packets](../methods/parameter_atlas/README.md): separately scoped
+  repairs, planar control, restricted source-generated UURU data, neighbor-assisted
+  solving, and empirical prediction. Plans and illustrations do not promote the
+  current spatial evidence level.
 
 ### [`../PROJECT_THESIS.md`](../PROJECT_THESIS.md)
 

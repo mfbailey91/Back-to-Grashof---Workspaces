@@ -1039,3 +1039,44 @@ H13I remains blocked; L5 remains `parent_incomplete`; L6 remains `scaffold_only`
 SF4 needs no H13H rerun and cannot replace historical configs, thresholds or
 results. This planning decision contains no new solved-family evidence and does
 not change the scientific status ledger.
+
+## ADR-065 — Parameter-space controls and source-generated spatial atlases
+
+**Status:** AUTHORIZED STAGED WORK (2026-12-08; repair patches and planning
+materials provided; new spatial results not claimed).
+
+**Decision:** Repair physical joint-domain admission and directed-loop input
+validation. Record the exact normalized planar atlas, its designated-terminal
+behavior region, and the fixed-arm parameter-space line. Add literature notes,
+paper outline, and coupled arm/workspace/atlas figure plans. Stage a restricted
+source-generated UURU program with unrestricted joints, a 5R pointing output,
+neighbor-assisted solving first, and empirical prediction only at the achieved
+evidence level. Use the
+[Cursor / Codex packets](../methods/parameter_atlas/README.md) and their small,
+resumable execution units.
+
+**Reason:** The user explicitly requested these repairs and research/documentation
+steps, and asked to conserve Codex allowance by moving suitable tasks to Cursor.
+Tool choice is separate from reasoning strength. Explicit planar mathematics,
+ordinary software plumbing and visualization can use general coding models;
+spatial descriptor sufficiency, component correspondence and evaluation design
+deserve stronger review. Long deterministic computations should checkpoint and
+run without consuming continuous model reasoning.
+
+**Consequence:** Physical limits supplied through the software contract are
+enforced even though the initial research domain has none. The parameter-space
+view and inverse-image identity are retained without claiming they alone are a
+new theorem. Angular geometry is preserved. The aligned-terminal-roll 6R case
+is documented as a conditional extension of 5R pointing, not a generic reduction.
+
+Restricted descriptor and numerical behavior exploration is authorized within
+the standalone scope of ADR-064, including actual source-generated geometries.
+This explicitly scopes earlier descriptor deferrals to workspace use/promotion;
+it does not establish their reconstruction prerequisites. Keep all current
+SF4 family qualification and R3A/R3C/R7 acceptance gates, source provenance, and
+unresolved component identities. Do not alter H12/H13 artifacts, corpus splits,
+historical thresholds, or current L5/L6 status to make a packet appear accepted.
+
+The supplied patches are software corrections. The supplied paper figure is an
+exact planar illustration. The future UURU atlas, speedup, classifier and spatial
+workspace statements remain hypotheses until their own evidence exists.

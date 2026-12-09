@@ -63,6 +63,33 @@ Classical Grashof classification is one mechanism-behavior description used in
 the planar reference. The general program does not assume that every spatial
 workspace admits one universal Grashof inequality.
 
+## Parameter-space formulation
+
+A task query can be mapped into a mechanism descriptor whose declared behavior
+encodes the required task coverage. For an exact, behavior-preserving map
+\(\Phi_M\) and complete-behavior region \(D\), the complete workspace is
+\(W(M)=\Phi_M^{-1}(D)\). With a full descriptor this can be an exact reformulation;
+the research contribution is a useful sufficient representation, a characterized
+behavior region, and validated reuse or reconstruction.
+
+The planar control keeps physical labels \(l_1,l_2,l_3\) and virtual ground
+\(r=\|p\|\). Removing common length scale leaves three independent coordinates.
+A fixed planar arm traces a line in that normalized four-bar atlas, and its
+intersections with the designated-terminal behavior region recover its exact
+dexterous radial intervals. Classical Grashof class alone does not preserve the
+designated link's role.
+
+For spatial work, begin with unrestricted 5R pointing and mechanisms generated
+by the manipulator. Preserve axis/attachment geometry, observation maps, and
+component scope. A family of one-dimensional leaves needs a verified union and
+coverage contract before it characterizes a two-dimensional pointing image.
+An independently free, aligned terminal-roll joint gives a conditional 6R
+extension; it does not eliminate the spatial geometry or reconstruction
+obligations. See the
+[parameter-space derivation](theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md),
+[literature notes](reference/PARAMETER_SPACE_LITERATURE_REVIEW.md), and
+[paper outline](paper/PARAMETER_SPACE_PAPER_OUTLINE.md).
+
 ## Evidence chain
 
 ```text

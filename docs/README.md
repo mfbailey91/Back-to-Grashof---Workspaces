@@ -30,6 +30,11 @@ implementation authority.
 
 | Document | Label | Role |
 |---|---|---|
+| [methods/parameter_atlas/README.md](methods/parameter_atlas/README.md) | CURSOR / CODEX HANDOFF | Two repair patches; exact planar atlas and figures; restricted UURU dataset, neighbor assistance and prediction packets |
+| [theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md](theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md) | THEORY / PAPER NOTE | Normalized four-link space, exact task region, fixed-arm line, inverse-image formulation and 5R pointing scope |
+| [paper/PARAMETER_SPACE_PAPER_OUTLINE.md](paper/PARAMETER_SPACE_PAPER_OUTLINE.md) | PAPER OUTLINE | Contribution hierarchy, planned experiments and evidence boundaries |
+| [paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md](paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md) | FIGURE DEVELOPMENT | Initial exact still and staged coupled arm/workspace/atlas animation |
+| [reference/PARAMETER_SPACE_LITERATURE_REVIEW.md](reference/PARAMETER_SPACE_LITERATURE_REVIEW.md) | LITERATURE NOTES | Barker classification, planar design geometry and spherical real/complex configuration spaces |
 | [methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md](methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md) | AUTHORIZED STANDALONE PLAN | Six-family mechanism solvers, component accounting, behavior maps and analytical investigation; no workspace promotion |
 | [methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md](methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md) | CODEX HANDOFF | Start/resume instructions, autonomous work queue and scoped acceptance |
 | [methods/NATURAL_LEAF_FAMILY_CONTRACT.md](methods/NATURAL_LEAF_FAMILY_CONTRACT.md) | ACTIVE METHOD | Source-derived natural mechanism leaves and stitching gates |
