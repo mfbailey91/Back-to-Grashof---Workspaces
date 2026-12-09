@@ -2,7 +2,7 @@
   "schema_version": "sf4_family_status_v1",
   "updated_date": "2026-12-08",
   "program_status": "IN_PROGRESS",
-  "active_task": "SF4-02",
+  "active_task": "SF4-03+SF4-04",
   "scope": {
     "provenance": "mechanism_explorer_only",
     "accepted_for_reconstruction": false,
@@ -20,12 +20,21 @@
     "minimum_resolved_per_family": 52,
     "unresolved_cases_remain_in_denominator": true
   },
+  "equation_contract": {
+    "status": "ACCEPTED",
+    "audit_path": "results/spatial_fourbar/sf4/equation_audit.json",
+    "audit_sha256": "b1218781c59ca08bc1c1d9fcee48553259fd56710b6bc42712ac25e2df55f7ce",
+    "fast_rank_nullity": [6, 1],
+    "independent_body_rank_nullity": [20, 1],
+    "all_six_checked": true,
+    "source_uuru_workspace_equivalence": false
+  },
   "task_status": {
     "SF4-00": "ACCEPTED",
     "SF4-01": "ACCEPTED",
-    "SF4-02": "IN_PROGRESS",
-    "SF4-03": "PLANNED",
-    "SF4-04": "PLANNED",
+    "SF4-02": "ACCEPTED",
+    "SF4-03": "IN_PROGRESS",
+    "SF4-04": "IN_PROGRESS",
     "SF4-05": "PLANNED",
     "SF4-06": "PLANNED",
     "SF4-07": "PLANNED",
@@ -39,7 +48,7 @@
     {
       "family": "UUUR",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_VALIDATED",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -54,12 +63,12 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and mapped-tangent equations."
+      "next_open_problem": "Establish robust physical-return continuation and global component accounting."
     },
     {
       "family": "UURU",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_VALIDATED_WITH_SOURCE_CONTROL",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -74,12 +83,12 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and mapped-tangent equations."
+      "next_open_problem": "Establish robust physical-return continuation and global component accounting."
     },
     {
       "family": "URUU",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_VALIDATED",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -94,12 +103,12 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and mapped-tangent equations."
+      "next_open_problem": "Establish robust physical-return continuation and global component accounting."
     },
     {
       "family": "USRR",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_AND_REDUCED_S_VALIDATED",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -114,12 +123,12 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and reduced S-center equations."
+      "next_open_problem": "Cross S-chart seams in continuation and establish global component accounting."
     },
     {
       "family": "URSR",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_AND_REDUCED_S_VALIDATED",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -134,12 +143,12 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and reduced S-center equations."
+      "next_open_problem": "Cross S-chart seams in continuation and establish global component accounting."
     },
     {
       "family": "URRS",
       "geometry_domain": "sf4_regular_planted_v1:heldout_v1",
-      "numerical_maturity": "FROZEN_GEOMETRY_LOCAL_KERNEL_ONLY",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_AND_REDUCED_S_VALIDATED",
       "calibration_passed": false,
       "heldout_resolved": 0,
       "heldout_attempted": 0,
@@ -154,12 +163,13 @@
       "atlas_disposition": "NOT_STARTED",
       "proved_rules": [],
       "counterexamples": [],
-      "next_open_problem": "Validate fast, independent-body and reduced S-center equations."
+      "next_open_problem": "Cross S-chart seams in continuation and establish global component accounting."
     }
   ],
   "notes": [
     "SF4-00 is accepted at checkpoint f7dee0e1a4a9b9c6f00ae72533ebf207a246a4e9 and bound by the ignored resumable runtime state.",
     "SF4-01 froze 384 actual held-out geometries before SF4-02 tuning; all 64 per family remain in the release denominator.",
+    "SF4-02 validates separate fast and independent-body equations for all six, plus reduced S-center paths and a standalone source-UURU control; it makes no component-completeness claim.",
     "Zero counts mean no SF4 campaign has yet been attempted; they are not evidence of absence.",
     "The existing local kernel controls do not qualify a family or either designated axis."
   ]

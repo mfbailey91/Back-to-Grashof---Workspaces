@@ -1,0 +1,422 @@
+{
+  "code_commit": "eb9e6c6bb67ca80738c32f4b13c12c52cbfa08ca",
+  "families": [
+    {
+      "family": "UUUR",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 1.0432491856856422e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.06687712076596e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 2.7211053254257173e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.6959192074888288e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.7047739225042105e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.83223782688527e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_uuur",
+      "geometry_sha256": "f11d2a118d56cef372c796648ad6eeae5a4eef65c48cca1f0f54031925e7450a",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12005990338105405,
+        "fast_residual_norm": 2.861649282903509e-16,
+        "independent_residual_norm": 1.1939087437255372e-15,
+        "wrong_fast_residual_norm": 0.003912740961314892,
+        "wrong_independent_residual_norm": 0.0031915180645187982
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 1.6871810270892055e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 2.628861408387013e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.1115592197442044e-16,
+        "independent_residual_norm": 8.382411329330666e-16,
+        "mapped_tangent_angle_rad": 2.1073424255447017e-08,
+        "maximum_independent_joint_angular_error": 5.412337245047638e-16,
+        "maximum_independent_joint_translation_error": 4.694406606659775e-16,
+        "normalized_translation_error": 2.9722704457106146e-16,
+        "raw_translation_error": 4.331670865058037e-16,
+        "rotation_error_rad": 9.205483015737869e-17
+      }
+    },
+    {
+      "family": "UURU",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 9.977783117109633e-10,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.0294426490796738e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 2.698295961859034e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.7003807648047083e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.7045071976043812e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.916533111625909e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_uuru",
+      "geometry_sha256": "513e723ff40f9795a1b7adfb6e5e350dc80d96dbe1dbd97ec862ae303a38270d",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12387107409409358,
+        "fast_residual_norm": 4.063613352124666e-16,
+        "independent_residual_norm": 1.2348186645458195e-15,
+        "wrong_fast_residual_norm": 0.004956574396844022,
+        "wrong_independent_residual_norm": 0.003151920202932403
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 3.5905611801284606e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 2.804556806015268e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.1115592197442044e-16,
+        "independent_residual_norm": 5.997401288009283e-16,
+        "mapped_tangent_angle_rad": 0.0,
+        "maximum_independent_joint_angular_error": 2.914335439641036e-16,
+        "maximum_independent_joint_translation_error": 4.694406606659775e-16,
+        "normalized_translation_error": 2.9722704457106146e-16,
+        "raw_translation_error": 4.331670865058037e-16,
+        "rotation_error_rad": 9.205483015737869e-17
+      }
+    },
+    {
+      "family": "URUU",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 1.0373763149701167e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.046440324075537e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 2.9507549196822084e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.6438233529423563e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.6504069036799397e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.709068530604629e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_uruu",
+      "geometry_sha256": "bab830991ef284486a3c2afabbdf105625cbdbf7a979f33e65325a2f08d49a83",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12009781853393617,
+        "fast_residual_norm": 2.808005976970749e-16,
+        "independent_residual_norm": 1.1102828111213315e-15,
+        "wrong_fast_residual_norm": 0.005017645236184614,
+        "wrong_independent_residual_norm": 0.0033146343189864695
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 3.0943219316958676e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 2.1406614086494364e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.1115592197442044e-16,
+        "independent_residual_norm": 9.60740719875774e-16,
+        "mapped_tangent_angle_rad": 0.0,
+        "maximum_independent_joint_angular_error": 5.495323605393213e-16,
+        "maximum_independent_joint_translation_error": 4.694406606659775e-16,
+        "normalized_translation_error": 2.9722704457106146e-16,
+        "raw_translation_error": 4.331670865058037e-16,
+        "rotation_error_rad": 9.205483015737869e-17
+      }
+    },
+    {
+      "family": "USRR",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 1.264472361376433e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.250737258017226e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 3.2586590624879554e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.3068279458945693e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.2985170449714467e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.0357120999415607e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_usrr",
+      "geometry_sha256": "b1d6c55f13443bd826cfc61e4c627931da50f4ae0467612572553f6ff3266945",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12002894872434436,
+        "fast_residual_norm": 2.5793667615666135e-16,
+        "independent_residual_norm": 9.722347284545055e-16,
+        "wrong_fast_residual_norm": 0.0012257544899235916,
+        "wrong_independent_residual_norm": 0.0008992703220130627
+      },
+      "reduced_s_center": {
+        "chart_singular": false,
+        "lifted_fast_residual_norm": 3.939148632676576e-16,
+        "nullity": 1,
+        "orientation_reconstruction_error_rad": 6.965001551412455e-16,
+        "rank": 3,
+        "residual_norm": 4.818069924305017e-16
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 1.1306943142614575e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 2.418134965045133e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.7615324569033604e-16,
+        "independent_residual_norm": 1.183193939959395e-15,
+        "mapped_tangent_angle_rad": 0.0,
+        "maximum_independent_joint_angular_error": 4.775249788392736e-16,
+        "maximum_independent_joint_translation_error": 1.1592757081373743e-15,
+        "normalized_translation_error": 3.4068899157070337e-16,
+        "raw_translation_error": 4.965068306494546e-16,
+        "rotation_error_rad": 1.594436429147036e-16
+      }
+    },
+    {
+      "family": "URSR",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 1.236067705422396e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.2202054874601207e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 3.4778295440012127e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.3631057400522622e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.3614804971224952e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.253391511247923e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_ursr",
+      "geometry_sha256": "14ab3e3902a90c5e4c3ca254f272d645b84b6d623258cd969f21547f9da5bffd",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12001979829990844,
+        "fast_residual_norm": 2.398894376611786e-16,
+        "independent_residual_norm": 9.349154809197044e-16,
+        "wrong_fast_residual_norm": 0.0026572810146399052,
+        "wrong_independent_residual_norm": 0.001926734111914824
+      },
+      "reduced_s_center": {
+        "chart_singular": false,
+        "lifted_fast_residual_norm": 3.777036803618064e-16,
+        "nullity": 1,
+        "orientation_reconstruction_error_rad": 4.005415979957147e-16,
+        "rank": 3,
+        "residual_norm": 2.748372640909334e-16
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 3.8739403059681997e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 2.7297877882158704e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.7615324569033604e-16,
+        "independent_residual_norm": 1.4788764207423486e-15,
+        "mapped_tangent_angle_rad": 0.0,
+        "maximum_independent_joint_angular_error": 9.694605782913356e-16,
+        "maximum_independent_joint_translation_error": 1.1592757081373743e-15,
+        "normalized_translation_error": 3.4068899157070337e-16,
+        "raw_translation_error": 4.965068306494546e-16,
+        "rotation_error_rad": 1.594436429147036e-16
+      }
+    },
+    {
+      "family": "URRS",
+      "finite_difference_sweeps": {
+        "fast": [
+          {
+            "relative_error_to_five_point": 1.1346971582335864e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.1088649659628568e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 2.9539447924364285e-10,
+            "step": 1e-07
+          }
+        ],
+        "independent": [
+          {
+            "relative_error_to_five_point": 1.3424405073433446e-09,
+            "step": 1e-05
+          },
+          {
+            "relative_error_to_five_point": 1.3405641810442803e-09,
+            "step": 1e-06
+          },
+          {
+            "relative_error_to_five_point": 4.165043490248659e-10,
+            "step": 1e-07
+          }
+        ]
+      },
+      "geometry_id": "reference_urrs",
+      "geometry_sha256": "c58f05c95ac23f52136c09729b39f7e30d3f5e351abe4d85b2c14676352cca13",
+      "nonzero_wrong_order_control": {
+        "coordinate_norm": 0.12012518795183122,
+        "fast_residual_norm": 3.5631124788803076e-16,
+        "independent_residual_norm": 8.757899112685972e-16,
+        "wrong_fast_residual_norm": 0.0013910882063071816,
+        "wrong_independent_residual_norm": 0.0010108599670312357
+      },
+      "reduced_s_center": {
+        "chart_singular": false,
+        "lifted_fast_residual_norm": 9.307345757867282e-16,
+        "nullity": 1,
+        "orientation_reconstruction_error_rad": 5.192929825721303e-16,
+        "rank": 3,
+        "residual_norm": 6.32801716157792e-16
+      },
+      "zero_witness": {
+        "body_nullity": 1,
+        "body_rank": 20,
+        "chain_rule_tangent_residual": 4.812600983093598e-10,
+        "chart_singular_joint_ids": [],
+        "composed_jacobian_relative_error": 4.028732460121781e-10,
+        "fast_nullity": 1,
+        "fast_rank": 6,
+        "fast_residual_norm": 3.7615324569033604e-16,
+        "independent_residual_norm": 1.453193588962654e-15,
+        "mapped_tangent_angle_rad": 0.0,
+        "maximum_independent_joint_angular_error": 9.694605782913356e-16,
+        "maximum_independent_joint_translation_error": 1.1592757081373743e-15,
+        "normalized_translation_error": 3.4068899157070337e-16,
+        "raw_translation_error": 4.965068306494546e-16,
+        "rotation_error_rad": 1.594436429147036e-16
+      }
+    }
+  ],
+  "heldout_freeze": {
+    "case_count": 384,
+    "corpus_content_sha256": "20ce91ef812bd7b50fedc0bf77faeb4c75c7b69c03bac16ced4ecf799f8465ad",
+    "domain_content_sha256": "b0cb8e00eb55a8ddee5d7226bc063841ef86b4ea342ba2ade90bf0a8769430bd",
+    "manifest_file_sha256": "0ec77fc7d7e2e889000fbb114db97af975d44a86050d6518e222f0acf340b654",
+    "outcomes_consulted": false
+  },
+  "negative_controls": {
+    "physical_rank_loss_regression": "fast_rank_4_body_rank_18",
+    "s_chart_seam_regression": "coordinate_gauge_detected_body_rank_20",
+    "wrong_universal_order_required_nonzero_residual": true
+  },
+  "recorded_date": "2026-12-08",
+  "schema_version": "sf4_equation_audit_v1",
+  "scope": {
+    "accepted_for_reconstruction": false,
+    "claim": "equation_path_and_local_regular_rank_validation_only",
+    "provenance": "mechanism_explorer_only",
+    "workspace_equivalence": false
+  },
+  "solver_config_path": "configs/sf4/solver_v1.json",
+  "solver_config_sha256": "ee6cbc1bad905619e01bb47a84590f4585cc932450a7b7717f9ff57edbeec4ab",
+  "source_uuru_control": {
+    "accepted_for_reconstruction": false,
+    "body_rank": 20,
+    "chain_rule_tangent_residual": 2.7615864686708826e-10,
+    "family": "UURU",
+    "fast_rank": 6,
+    "fast_residual_norm": 1.6411913117994802e-16,
+    "geometry_sha256": "69670cd0288efe35d96b51097890248e75ea1b29321e6608fbbad66e93cd9176",
+    "independent_residual_norm": 1.1926296732717401e-15,
+    "mapped_tangent_angle_rad": 0.0,
+    "provenance": "mechanism_explorer_only",
+    "source_geometry_sha256": "e7800ff528ce5111eb5a9fa0410d8ad807b76cf6328fdcbc03ae6f635cce571f",
+    "source_problem_id": "SF4_SOURCE_UURU_AUDIT",
+    "source_residual_norm": 4.552252871008668e-16,
+    "workspace_equivalence": false
+  },
+  "task": "SF4-02"
+}

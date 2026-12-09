@@ -154,3 +154,57 @@ SF4-02 is now ready. The frozen cases are inputs only; using their outcomes for
 selection or fitting is prohibited. If a later fix consults them, the run must
 disclose that consultation and create a new untouched held-out version before a
 new held-out claim.
+
+## 2026-12-08 — SF4-02 independent equations and controls
+
+SF4-02 is accepted at implementation commit `9d1f225` with the reproducible
+audit writer at `eb9e6c6`. The frozen held-out outcomes were not evaluated.
+
+The fast path evaluates the body-local directed loop independently of the
+archival POE code. The second path uses three moving body poses (21 translation
+and quaternion variables) and 20 independently coded center/axis/quaternion
+constraints. At every all-six planted control the ranks/nullities are `6/1`
+and `20/1`. Explicit pose-to-coordinate and coordinate-to-pose maps align the
+physical tangents; each path has its own `1e-5`, `1e-6`, `1e-7` finite-difference
+audit. Nonzero witnesses reject the deliberately wrong U-axis order.
+
+For USRR, URSR and URRS, four U/R angles satisfy an independent three-equation
+S-center formulation and lift back to the full seven-coordinate equations. A
+dedicated seam control records that the XYZ null direction can become pure
+Euler gauge while the independent body model stays physically regular. A
+separate aligned fixture records genuine physical rank loss. Raw translation,
+normalized translation and rotation errors remain separate.
+
+The frozen source-derived UURU control is adapted using its actual joint centers
+and axes. Its full source geometry identity is retained, but the SF4 record is
+`mechanism_explorer_only`, `workspace_equivalence=false` and
+`accepted_for_reconstruction=false`; this does not reverse ADR-064's rejected
+source-equivalence conclusion.
+
+Evidence:
+
+- Focused SF4 suite: 77 passed
+- Equation audit:
+  `results/spatial_fourbar/sf4/equation_audit.json`
+- Audit SHA-256:
+  `b1218781c59ca08bc1c1d9fcee48553259fd56710b6bc42712ac25e2df55f7ce`
+- Solver config SHA-256:
+  `ee6cbc1bad905619e01bb47a84590f4585cc932450a7b7717f9ff57edbeec4ab`
+
+Reproduce:
+
+```bash
+cd "/Users/mikebailey/.codex/worktrees/spatial-fourbar-family-solvers/Back-to-Grashof---Workspaces"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  -m pytest -p no:cacheprovider tests/spatial_fourbar_solver
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/write_sf4_equation_audit.py \
+  --code-commit eb9e6c6bb67ca80738c32f4b13c12c52cbfa08ca \
+  --out /tmp/sf4-equation-audit.json
+```
+
+SF4-03 and SF4-04 are now ready in parallel. Equation validation establishes
+local physical consistency, not branch return, component completeness or a
+family theorem.
