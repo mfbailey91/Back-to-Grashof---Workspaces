@@ -1,0 +1,114 @@
+{
+  "schema_version": "sf4_global_recovery_v1",
+  "task": "SF4-04",
+  "recorded_date": "2026-12-08",
+  "code_commit": "84dd1e55dd2d2d559f0754bf02339986a0bca215",
+  "backend": {
+    "ibex_version": "2.9.1.0",
+    "ibex_source_commit": "356cc59e3f023b55d83353c61a52a5f1857c49dd",
+    "ibex_binary_sha256": "9a393ac02cb6b7197e41b62bd84d71eb4f8ec98784d160584fa172dfac7ba110",
+    "lp_backend": "SoPlex 4.0.2",
+    "lp_license": "ZIB Academic License",
+    "authorized_scope": "noncommercial academic research only"
+  },
+  "all_six_normal_recovery": [
+    {
+      "family": "UUUR",
+      "cov_sha256": "f9dca2caae81e94c24340203f852a0891f766569e2f260a1b7b19f33e3a9dced",
+      "search_status": 3,
+      "validated_solution_boxes": 0,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 4181,
+      "pending_boxes": 78,
+      "solver_time_seconds": 122.01409100000004
+    },
+    {
+      "family": "UURU",
+      "cov_sha256": "5a6e10d01b81b564a17c6bd2e3f76ecef88a911564faaac8c685343df6b8a78d",
+      "search_status": 3,
+      "validated_solution_boxes": 0,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 3068,
+      "pending_boxes": 76,
+      "solver_time_seconds": 122.02375200000004
+    },
+    {
+      "family": "URUU",
+      "cov_sha256": "9a674745d7cb25ccbb496c481b7b916b5bdfcc990d95463aab815a71f8f9867d",
+      "search_status": 3,
+      "validated_solution_boxes": 0,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 3141,
+      "pending_boxes": 60,
+      "solver_time_seconds": 122.01212200000003
+    },
+    {
+      "family": "USRR",
+      "cov_sha256": "bfd1b46312195ebdaaf7c47d309fa9dbfeee3b7f25f794d7914b5d7e4e865981",
+      "search_status": 2,
+      "validated_solution_boxes": 16,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 93,
+      "pending_boxes": 0,
+      "solver_time_seconds": 2.4136220000000006
+    },
+    {
+      "family": "URSR",
+      "cov_sha256": "ac0a9e729b92ec7627ce717b3fdc637e868ebb214bc75cc33d0b0e573d527294",
+      "search_status": 2,
+      "validated_solution_boxes": 1,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 904,
+      "pending_boxes": 0,
+      "solver_time_seconds": 15.796612000000003
+    },
+    {
+      "family": "URRS",
+      "cov_sha256": "5737f0b6d0063ab356522eef43a4d8e0f1cfdd7198a69d902a662f7150e27692",
+      "search_status": 3,
+      "validated_solution_boxes": 0,
+      "manifold_boundary_boxes": 0,
+      "unknown_boxes": 6133,
+      "pending_boxes": 115,
+      "solver_time_seconds": 122.00974800000004
+    }
+  ],
+  "usrr_materially_distinct_recoveries": [
+    {
+      "attempt": 1,
+      "method": "normal resume at eps-min=eps-max=0.75",
+      "result": "16 validated solution boxes, 93 unknown, 0 pending; minimum width reached",
+      "cov_sha256": "bfd1b46312195ebdaaf7c47d309fa9dbfeee3b7f25f794d7914b5d7e4e865981",
+      "retained_path": "outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/stage-001/sf4_reduced_s_center_sf4-usrr-calibration-000-from-6a5659b1ba62.cov"
+    },
+    {
+      "attempt": 2,
+      "method": "width refinement to eps-min=eps-max=0.25",
+      "result": "94 validated solution boxes, 3 manifold boundary boxes, 100 unknown, 0 pending; minimum width reached",
+      "cov_sha256": "d5cdaa4fe79fa7491bbf17e8cc9f39f556a9677d9a07a2deeec63ad1b09adbf3",
+      "retained_path": "outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/recovery-002-eps025/sf4-usrr-eps025.cov",
+      "reproduction_command": "/Users/mikebailey/.codex/sf4-tools/ibex-2.9.1-soplex/bin/ibexsolve --boundary=full-rank --eps-min=0.25 --eps-max=0.25 --timeout=120 --random-seed=20261208 --input=outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/stage-001/sf4_reduced_s_center_sf4-usrr-calibration-000-from-6a5659b1ba62.cov --output=outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/recovery-002-eps025/sf4-usrr-eps025.cov outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/stage-001/sf4_reduced_s_center_sf4-usrr-calibration-000.mbx"
+    },
+    {
+      "attempt": 3,
+      "method": "width refinement with forced parameter chart q0",
+      "result": "52 validated solution boxes, 3 manifold boundary boxes, 142 unknown, 0 pending; minimum width reached",
+      "cov_sha256": "cdedd65776ba9909ab7fc4e89810370cf243e3edca06b6abb6579caf6858771f",
+      "retained_path": "outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/recovery-003-forced-q0/sf4-usrr-forced-q0.cov",
+      "reproduction_command": "/Users/mikebailey/.codex/sf4-tools/ibex-2.9.1-soplex/bin/ibexsolve --boundary=full-rank --eps-min=0.25 --eps-max=0.25 --timeout=120 --random-seed=20261208 --forced-params=q0 --input=outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/stage-001/sf4_reduced_s_center_sf4-usrr-calibration-000-from-6a5659b1ba62.cov --output=outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/recovery-003-forced-q0/sf4-usrr-forced-q0.cov outputs/sf4/sf4-04-global-pilot-v1/checkpoints/ibex-usrr-regular-00/stage-001/sf4_reduced_s_center_sf4-usrr-calibration-000.mbx"
+    }
+  ],
+  "historical_evidence": {
+    "pre_recovery_report_sha256": "1e514f49b0f097d70f44368016292faebd377b2cb40740d5487a92f9bf405e28",
+    "pre_recovery_raw_stage_zero_retained": true,
+    "final_global_pilot_sha256": "f51cbfdd943a51ff9da214384934ef8d3840703af32f6827c2f7d2a4569d75d8"
+  },
+  "disposition": {
+    "specimen_domain_certified_regular": 0,
+    "component_connectivity_certified": false,
+    "no_assembly_inferred_from_failed_search": false,
+    "blocker": "Every regular whole-domain search retains unknown boxes; no validated component connection/separation proof is available.",
+    "next_mathematical_step": "Change the global formulation or validated chart cover (for example, a sin/cos polynomial or critical-point real-component method) before renewing the hard cases; do not repeat the same subdivision.",
+    "accepted_for_reconstruction": false
+  }
+}
