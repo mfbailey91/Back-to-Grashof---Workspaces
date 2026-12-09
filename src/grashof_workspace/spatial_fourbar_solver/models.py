@@ -417,6 +417,19 @@ class SpatialFourBarGeometry:
             raise ValueError("body/joint incidence must form a simple four-cycle")
         if len(_reachable_bodies(body_ids[0], graph_neighbors)) != 4:
             raise ValueError("body/joint incidence graph must be connected")
+        # Fast closure multiplies A_i M_i(q_i) B_i^-1 in this stored order.
+        # An undirected four-cycle is insufficient: each transition must end
+        # in the body frame in which the next transition starts.  Reject
+        # inconsistent traversal instead of silently changing joint signs,
+        # U-axis order, or the designated observation coordinates.
+        for index, joint in enumerate(self.joints):
+            next_joint = self.joints[(index + 1) % 4]
+            if joint.body_b != next_joint.body_a:
+                raise ValueError(
+                    "ordered joints must form a directed four-cycle: "
+                    f"{joint.joint_id}.body_b={joint.body_b!r} does not match "
+                    f"{next_joint.joint_id}.body_a={next_joint.body_a!r}"
+                )
         if len(set(coordinate_names)) != len(coordinate_names):
             raise ValueError("coordinate names must be globally unique")
         if len(coordinate_names) != 7:
