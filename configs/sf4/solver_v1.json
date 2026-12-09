@@ -17,6 +17,8 @@
   "derivatives": {
     "relative_error_max": 1e-5,
     "absolute_error_floor": 1e-10,
+    "rank_absolute_tolerance": 1e-10,
+    "rank_relative_tolerance": 1e-9,
     "finite_difference_steps": [1e-5, 1e-6, 1e-7]
   },
   "continuation": {
@@ -26,13 +28,22 @@
     "maximum_steps_per_ray": 512,
     "newton_max_iterations": 25,
     "maximum_step_reductions": 8,
-    "maximum_tangent_rotation_rad": 0.5
+    "maximum_tangent_rotation_rad": 0.5,
+    "augmented_condition_limit": 1e12,
+    "maximum_correction_to_step_ratio": 2.0,
+    "easy_steps_before_growth": 4,
+    "growth_factor": 1.5,
+    "shrink_factor": 0.5,
+    "singular_value_absolute_threshold": 1e-8,
+    "event_localization_tolerance": 1e-8,
+    "s_chart_transition_abs_cos_pitch_min": 0.1
   },
   "cycle_return": {
     "normalized_physical_state_max": 1e-6,
     "minimum_arclength": 1.5,
     "minimum_abs_tangent_dot": 0.99,
-    "require_section_crossing": true
+    "require_section_crossing": true,
+    "section_localization_tolerance": 1e-8
   },
   "behavior": {
     "range_endpoint_refinement_rad_max": 1e-4,
@@ -52,6 +63,7 @@
   },
   "notes": [
     "Initial SF4-owned configuration; historical H13 continuation defaults are unchanged.",
+    "Continuation controls were finalized from the pre-existing shared adaptive engine before any frozen held-out outcome was evaluated.",
     "Any calibration-driven revision requires a new config version and written justification.",
     "Floating-point tolerances do not create certified evidence."
   ]

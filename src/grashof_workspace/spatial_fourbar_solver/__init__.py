@@ -1,5 +1,27 @@
 """Standalone all-six spatial four-bar solver package."""
 
+from .constraints import (
+    ClosureErrorReport,
+    CoordinateExtraction,
+    FastLoopProblem,
+    IndependentBodyProblem,
+    IndependentErrorReport,
+    JointViolation,
+    closure_error_report,
+    extract_joint_coordinates,
+    fast_closure_residual,
+    fast_loop_transform,
+    pack_body_poses,
+    reconstruct_body_poses,
+)
+from .derivatives import (
+    EquationPathComparison,
+    JacobianSweepEntry,
+    RankSummary,
+    compare_equation_paths,
+    jacobian_step_sweep,
+    rank_summary,
+)
 from .geometry import (
     BodyPose,
     CenterDistanceExclusion,
@@ -22,7 +44,9 @@ from .models import (
     SpatialFourBarGeometry,
     StandaloneJointRole,
 )
+from .reduced import ReducedLift, ReducedSphericalCenterProblem
 from .registry import FAMILY_DEFINITIONS, FamilyDefinition, SolverClass, definition_for
+from .source_uuru import SourceUURUStandaloneControl, adapt_source_uuru_problem
 
 __all__ = [
     "FAMILY_DEFINITIONS",
@@ -30,21 +54,43 @@ __all__ = [
     "BodyPose",
     "BodySpec",
     "CenterDistanceExclusion",
+    "ClosureErrorReport",
+    "CoordinateExtraction",
     "CoordinateSpec",
     "DesignatedAxisName",
     "DesignatedAxisSpec",
+    "EquationPathComparison",
     "FamilyDefinition",
+    "FastLoopProblem",
+    "IndependentBodyProblem",
+    "IndependentErrorReport",
+    "JacobianSweepEntry",
     "JointSpec",
+    "JointViolation",
     "NumericalSearchBox",
     "PlantedAssembly",
+    "RankSummary",
+    "ReducedLift",
+    "ReducedSphericalCenterProblem",
     "RigidTransform",
     "SolverClass",
+    "SourceUURUStandaloneControl",
     "SpatialFourBarGeometry",
     "StandaloneJointRole",
     "adapt_reference_geometry",
+    "adapt_source_uuru_problem",
     "center_distance_exclusion",
+    "closure_error_report",
+    "compare_equation_paths",
     "definition_for",
+    "extract_joint_coordinates",
+    "fast_closure_residual",
+    "fast_loop_transform",
+    "jacobian_step_sweep",
     "make_independent_link_geometry",
     "make_no_assembly_fixture",
     "make_planted_reference",
+    "pack_body_poses",
+    "rank_summary",
+    "reconstruct_body_poses",
 ]
