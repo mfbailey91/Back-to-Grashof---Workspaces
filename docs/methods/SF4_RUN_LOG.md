@@ -109,3 +109,48 @@ Then read these files together before advancing:
 
 Do not begin tuning until the SF4-01 frozen-corpus artifact exists and its hash is
 recorded in runtime state.
+
+## 2026-12-08 — SF4-01 body-local geometry and held-out freeze
+
+SF4-01 is accepted. Commit `2f7eb5e` added strict body-local geometry,
+all-six role-aware adapters, real ground selection, deterministic identities,
+planted witnesses and independent polygon-excluded no-assembly inputs. The
+geometry/corpus slice passed 37 focused tests before materialization, plus
+targeted Ruff and strict Mypy checks.
+
+The first committed freeze attempt stopped before writing a case because an
+exact planted witness produced a false `2.98e-8` rad rotation error from
+`acos(trace)` cancellation. The recovery ladder classified this as a metric
+defect, added a near-identity regression, and committed the stable `atan2`
+rotation audit at `b082562`. The unchanged corpus contract then built and
+verified successfully; no behavior result was consulted.
+
+Frozen denominator:
+
+- Corpus: `sf4_regular_planted_v1`
+- Actual serialized held-out geometries: 384 total, 64 for each family
+- Rejected candidate attempts: 0
+- Manifest file SHA-256:
+  `0ec77fc7d7e2e889000fbb114db97af975d44a86050d6518e222f0acf340b654`
+- Corpus-content SHA-256:
+  `20ce91ef812bd7b50fedc0bf77faeb4c75c7b69c03bac16ced4ecf799f8465ad`
+- Domain-content SHA-256:
+  `b0cb8e00eb55a8ddee5d7226bc063841ef86b4ea342ba2ade90bf0a8769430bd`
+
+Reproduce the immutable freeze check:
+
+```bash
+cd "/Users/mikebailey/.codex/worktrees/spatial-fourbar-family-solvers/Back-to-Grashof---Workspaces"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  scripts/generate_sf4_corpus.py verify
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python" \
+  -m pytest -p no:cacheprovider tests/spatial_fourbar_solver/test_geometry.py \
+  tests/spatial_fourbar_solver/test_sf4_corpus.py
+```
+
+SF4-02 is now ready. The frozen cases are inputs only; using their outcomes for
+selection or fitting is prohibited. If a later fix consults them, the run must
+disclose that consultation and create a new untouched held-out version before a
+new held-out claim.

@@ -71,7 +71,11 @@ def test_family_matrix_has_six_families_and_twelve_unevaluated_axes() -> None:
         assert row["heldout_attempted"] == 0
         assert row["heldout_resolved"] == 0
     contract = status["heldout_contract"]
-    assert contract["frozen"] is False
+    assert contract["frozen"] is True
+    assert contract["manifest_path"] == "configs/sf4/corpus_v1/heldout_manifest.json"
+    assert len(contract["manifest_file_sha256"]) == 64
+    assert len(contract["corpus_content_sha256"]) == 64
+    assert len(contract["domain_content_sha256"]) == 64
     assert contract["attempted_per_family_at_release"] == 64
     assert contract["minimum_resolved_per_family"] == 52
     assert contract["unresolved_cases_remain_in_denominator"] is True
