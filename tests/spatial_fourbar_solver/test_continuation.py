@@ -218,6 +218,35 @@ def test_joint_limit_is_localized_and_not_reported_as_solver_failure() -> None:
     assert all(any(event.kind is EventKind.JOINT_LIMIT for event in ray.events) for ray in trace.rays)
 
 
+def test_ray_can_depart_a_joint_limit_boundary_toward_the_admissible_interior() -> None:
+    geometry = make_planted_reference(OrderedFamily.USRR).geometry
+    joints = list(geometry.joints)
+    coordinates = list(joints[0].coordinates)
+    coordinates[0] = replace(
+        coordinates[0],
+        physical_limit=AngularInterval(0.0, 0.5),
+    )
+    joints[0] = replace(joints[0], coordinates=tuple(coordinates))
+    limited = replace(
+        geometry,
+        joints=(joints[0], joints[1], joints[2], joints[3]),
+    )
+    trace = trace_component(
+        FastLoopProblem(limited),
+        IndependentBodyProblem(limited),
+        np.zeros(7),
+        SF4ContinuationSettings(maximum_steps_per_ray=3),
+    )
+
+    assert sorted(ray.termination for ray in trace.rays) == sorted(
+        (TerminationReason.JOINT_LIMIT, TerminationReason.RAY_BUDGET),
+        key=lambda item: item.value,
+    )
+    interior = next(ray for ray in trace.rays if ray.termination is TerminationReason.RAY_BUDGET)
+    assert len(interior.points) == 4
+    assert interior.points[-1].coordinates[0] > 0.0
+
+
 def test_s_chart_seam_is_not_mislabeled_as_physical_singularity() -> None:
     family = OrderedFamily.USRR
     geometry = make_planted_reference(family).geometry

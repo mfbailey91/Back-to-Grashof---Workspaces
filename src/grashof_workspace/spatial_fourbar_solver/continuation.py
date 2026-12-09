@@ -1095,10 +1095,13 @@ def _first_limit_crossing(
         limit = coordinate.physical_limit
         if limit is None:
             continue
-        for boundary in (limit.lower, limit.upper):
+        for boundary, outside_sign in ((limit.lower, -1.0), (limit.upper, 1.0)):
             left_value = float(left[index] - boundary)
             right_value = float(right[index] - boundary)
-            if left_value == 0.0 or left_value * right_value <= 0.0:
+            crossed = left_value * right_value < 0.0
+            reached = right_value == 0.0 and left_value != 0.0
+            departed_outward = left_value == 0.0 and outside_sign * right_value > 0.0
+            if crossed or reached or departed_outward:
                 denominator = abs(left_value) + abs(right_value)
                 fraction = 0.0 if denominator == 0.0 else abs(left_value) / denominator
                 candidates.append((fraction, index, boundary))
