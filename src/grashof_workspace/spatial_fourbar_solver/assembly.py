@@ -479,9 +479,19 @@ class GlobalControlSummary:
 
 @dataclass(frozen=True, slots=True)
 class GlobalQuotaReport:
+    """Per-family release ledger with attempted and frozen-bank counts separated.
+
+    ``attempted_unresolved`` counts supplied records that lack a specimen-domain
+    certificate. ``unresolved`` retains the release denominator and therefore
+    also includes controls that have not yet been attempted.
+    """
+
     family: str
     attempted: int
+    bank_denominator: int
+    unattempted: int
     specimen_domain_certified: int
+    attempted_unresolved: int
     feasible_full_periodic: int
     empty_full_periodic: int
     unresolved: int
@@ -505,6 +515,14 @@ def evaluate_family_global_quota(
     by_geometry = {record.geometry_sha256: record for record in records}
     if len(by_geometry) != len(records):
         raise ValueError("duplicate global accounting records")
+    expected_geometry = {case.geometry.geometry_sha256 for case in family_cases}
+    unexpected = sorted(set(by_geometry) - expected_geometry)
+    if unexpected:
+        raise ValueError(
+            f"global accounting records are outside the {family.value} control bank: "
+            f"{unexpected}"
+        )
+    attempted = len(by_geometry)
     certified = 0
     feasible = 0
     empty = 0
@@ -548,8 +566,11 @@ def evaluate_family_global_quota(
         reasons.append(f"total distinct global quota {counted_total}/12")
     return GlobalQuotaReport(
         family=family.value,
-        attempted=len(family_cases),
+        attempted=attempted,
+        bank_denominator=len(family_cases),
+        unattempted=len(family_cases) - attempted,
         specimen_domain_certified=certified,
+        attempted_unresolved=attempted - certified,
         feasible_full_periodic=feasible,
         empty_full_periodic=empty,
         unresolved=len(family_cases) - certified,

@@ -224,13 +224,53 @@ def test_global_quota_retains_missing_regular_denominator() -> None:
         if case.control_kind == "polygon_excluded_full_periodic"
     )
     report = evaluate_family_global_quota(OrderedFamily.UUUR, cases, empty_records)
-    assert report.attempted == 16
+    assert report.attempted == 4
+    assert report.bank_denominator == 16
+    assert report.unattempted == 12
     assert report.specimen_domain_certified == 4
+    assert report.attempted_unresolved == 0
     assert report.empty_full_periodic == 4
     assert report.feasible_full_periodic == 0
     assert report.unresolved == 12
     assert report.passes is False
     assert any("0/8" in reason for reason in report.reasons)
+
+
+def test_global_quota_separates_six_case_pilot_attempts_from_frozen_bank() -> None:
+    cases = build_global_control_cases()
+    family_cases = tuple(case for case in cases if case.family is OrderedFamily.UUUR)
+    selected = tuple(
+        case
+        for case in family_cases
+        if case.control_kind == "polygon_excluded_full_periodic"
+        or (
+            case.control_kind == "regular_full_periodic_candidate"
+            and case.case_index < 2
+        )
+    )
+    records = tuple(
+        (
+            SciPySobolDiscoveryBackend()
+            .account(
+                case.geometry,
+                settings=DiscoverySettings(sobol_power=0),
+            )
+            .accounting
+            if case.control_kind == "regular_full_periodic_candidate"
+            else certified_polygon_exclusion_accounting(case.geometry)
+        )
+        for case in selected
+    )
+
+    report = evaluate_family_global_quota(OrderedFamily.UUUR, cases, records)
+
+    assert report.attempted == 6
+    assert report.bank_denominator == 16
+    assert report.unattempted == 10
+    assert report.specimen_domain_certified == 4
+    assert report.attempted_unresolved == 2
+    assert report.unresolved == 12
+    assert report.passes is False
 
 
 def test_certified_feasible_scope_rejects_missing_component_coverage() -> None:
