@@ -1,0 +1,28 @@
+# Parameter Atlas overnight preflight
+
+The overnight branch includes the captured local implementation and independently
+verified fixes for SF4 full-turn periodic metadata and seed-section localization.
+The existing PA-03B summary and recorded audit repair was retained.
+
+All four rejected return candidates passed the existing fast closure threshold
+when replayed from their saved brackets with the corrected localizer. Historical
+labels remain unchanged. These are local closure checks, and both controls still
+await fresh confirmation of signed axis-A winding.
+
+The confirmation runner has a separate six-slot allocation. Its fixture-tested
+paths cover charge-before-launch, single-attempt dispositions, resume, checksum
+and producer validation, and read-only status. The supplied handoff referenced a
+repair package, patch verifier and detailed runner specification that were absent
+from the available files. Package verification remains pending. The six slots
+are staged for inspection with zero charged jobs.
+
+PA-04 software can retrieve compatible development donors, transport a
+witness-relative angular offset, correct it on the target, check source
+pointing and retain the nominated source-witness fallback on the same deadline.
+The planted-origin fixture demonstrated identity transfer to the already
+available seed. No timed comparison or demonstrated speed benefit follows from
+that fixture. The comparison remains gated by both qualified references,
+matched target component evidence and a frozen paired-budget protocol.
+
+Existing planar views and exports, the ordered unrestricted UURU/5R pointing
+domain, and all reconstruction and evaluation gates are retained.

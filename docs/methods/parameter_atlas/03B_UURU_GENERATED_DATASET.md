@@ -13,6 +13,9 @@ complete. Replay confirmed the fast closure rejections behind the
 coarse second-turn return and the finest unresolved return.
 Corpus expansion remains gated.
 
+The [overnight preflight](PA_OVERNIGHT_PREFLIGHT.md) verified corrected return
+localization from saved brackets. Fresh confirmation is staged with zero charges.
+
 ## Minimum context
 
 - PA-03A contract and invariance fixtures.

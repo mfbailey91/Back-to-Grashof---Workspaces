@@ -115,6 +115,12 @@ its step budget. Winding, component correspondence, and parent coverage remain
 open. The grouped corpus, solver reuse comparison, and prediction experiments
 remain scheduled for later gates.
 
+The [overnight preflight](../methods/parameter_atlas/PA_OVERNIGHT_PREFLIGHT.md)
+replayed saved return brackets. Four rejected candidates passed the existing
+closure checks with corrected localization. The evidence concerns local
+return processing. Fresh winding qualification and timing comparisons remain
+pending.
+
 | Experiment | Purpose | Required evidence |
 | --- | --- | --- |
 | Exact planar atlas | Validate descriptors, labels, boundary behavior, and visualization | Analytical classifications and IK residuals |
