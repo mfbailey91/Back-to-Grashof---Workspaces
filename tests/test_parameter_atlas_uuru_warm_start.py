@@ -6,6 +6,7 @@ from pathlib import Path
 from time import monotonic
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from grashof_workspace.parameter_atlas import uuru
@@ -74,8 +75,18 @@ def test_failed_projection_source_and_component_checks_preserve_the_fallback(cas
     assert result.disposition == "correction_rejected" and result.seed == target.witness
     monkeypatch.undo()
     inconsistent = replace(target, query=replace(target.query, target_m=(8.0, 8.0, 8.0)))
-    result = select(inconsistent, [donor])
-    assert result.disposition == "source_verification_failed" and result.seed == target.witness
+    with pytest.raises(ValueError, match="failed standalone or source admission"):
+        select(inconsistent, [donor])
+    with monkeypatch.context() as stub:
+        stub.setattr(
+            warm,
+            "correct_arbitrary_seed",
+            lambda *_: SimpleNamespace(
+                status=SeedStatus.ACCEPTED, coordinates=(0.001, *target.witness[1:])
+            ),
+        )
+        result = select(target, [donor])
+        assert result.disposition == "source_verification_failed" and result.seed == target.witness
     monkeypatch.setattr(warm, "physical_state_distance", lambda *_: SimpleNamespace(maximum=1.0))
     result = select(target, [donor])
     assert result.disposition == "unresolved_component_correspondence"
@@ -87,3 +98,27 @@ def test_expired_budget_never_proposes_a_fallback(cases):
     result = select(target, [warm.Donor(peer, peer.witness, True)], deadline=monotonic() - 1)
     assert result.disposition == "time_budget_exhausted"
     assert result.seed is None and result.correction_attempts == 0
+
+
+@pytest.mark.parametrize("offset", [1e-9, tau])
+def test_capsule_cannot_substitute_a_different_source_anchor(offset):
+    parent = next(item for item in uuru.parent_designs() if item.split == "train")
+    capsule = uuru.generate(parent, 0, uuru.source_config(Path.cwd()))
+    capsule["standalone_witness"] = [offset, 0, 0, 0, 0, 0, 0]
+    with pytest.raises(ValueError, match="nominated zero anchor"):
+        warm.Case.from_capsule("target", capsule)
+
+
+def test_returned_fallback_and_identity_seed_are_independently_admitted(cases):
+    target, peer = cases
+    for donors in ((), (warm.Donor(peer, peer.witness, True),)):
+        seed = select(target, donors).seed
+        assert seed == target.witness
+        settings = SF4ContinuationSettings()
+        admission, _ = warm._audit_witness(
+            warm.FastLoopProblem(target.geometry),
+            warm.IndependentBodyProblem(target.geometry),
+            np.asarray(seed),
+            settings,
+        )
+        assert admission["passed"] and warm._source_passes(target, seed)

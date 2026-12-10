@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 from ..spatial_fourbar_solver.constraints import FastLoopProblem
@@ -17,12 +19,14 @@ from ..spatial_fourbar_solver.pilot_checkpoint import (
     _load_json_object,
     _write_checkpoint,
 )
+from . import uuru_frozen_worker as frozen
 from . import uuru_pilot as pilot
 from . import uuru_reference as reference
 
 ALLOCATION = "pa-overnight-reference-confirmation-v1"
 KIND = "pa-uuru-confirmation"
 CAPS = {"jobs": 6, "per_case": 3, "seconds": 120, "workers": 1, "automatic_retries": 0}
+AUTHORITY_ID = {"allocation": ALLOCATION, "caps": CAPS}
 DESTINATION = reference.ROOT / "pa-overnight-20261209" / "confirmation"
 
 
@@ -55,78 +59,266 @@ def _inputs(repo):
     return manifest, schedule, provenance
 
 
-def freeze(repo: Path, destination: Path) -> dict:
-    """Freeze the exact schedule and current producer without allocating a job."""
-    manifest, schedule, provenance = _inputs(repo)
-    producer = pilot.run_identity(repo, manifest, schedule)
-    identity = {"allocation": ALLOCATION, "caps": CAPS, **provenance, "producer": producer}
-    destination.mkdir(parents=True, exist_ok=True)
-    with (destination / "worker.lock").open("a+") as lock:
+def _authority(_repo):
+    # An exported directory or another Git clone cannot mint this host's slots.
+    return Path.home() / ".codex" / "parameter-atlas-allocations" / ALLOCATION
+
+
+@contextmanager
+def _execution_lock(repo, destination):
+    if destination.resolve() != (repo / DESTINATION).resolve():
+        raise ValueError("Execution requires the canonical confirmation destination")
+    authority = _authority(repo)
+    authority.mkdir(parents=True, exist_ok=True)
+    with (authority / "worker.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        config = destination / "solver-config.json"
-        source = (repo / pilot.CONFIG).read_bytes()
-        if config.exists() and config.read_bytes() != source:
-            raise StalePilotCheckpointError("The frozen solver configuration changed")
-        manifest_path = destination / "manifest.json"
-        if manifest_path.exists():
-            if _checkpoint(manifest_path, identity) != {"schedule": schedule}:
-                raise StalePilotCheckpointError("The frozen schedule changed")
-        else:
-            config.write_bytes(source)
-            _write_checkpoint(
-                manifest_path, kind=KIND, identity=identity, payload={"schedule": schedule}
-            )
-    return identity
+        yield authority / "authorization.json", lock
 
 
-def _load_allocation(repo, destination, *, live):
-    manifest_path = destination / "manifest.json"
-    identity = _load_json_object(manifest_path)["identity"]
-    payload = _checkpoint(manifest_path, identity)
-    manifest, schedule, provenance = _inputs(repo)
-    bindings = {"allocation": ALLOCATION, "caps": CAPS, **provenance}
-    producer = identity["producer"]
-    config = destination / "solver-config.json"
+def _version(destination, run):
+    return destination / "producers" / run
+
+
+def _manifest(destination, run, schedule, provenance):
+    path = _version(destination, run) / "manifest.json"
+    if not path.exists():
+        path = destination / "manifest.json"
+    identity = _load_json_object(path)["identity"]
+    payload = _checkpoint(path, identity)
     if (
-        any(identity.get(key) != value for key, value in bindings.items())
+        _canonical_sha256(identity) != run
+        or any(identity.get(key) != value for key, value in {**AUTHORITY_ID, **provenance}.items())
         or payload != {"schedule": schedule}
-        or producer["manifest"] != manifest["identity"]
-        or producer["case_inputs_sha256"] != provenance["schedule_sha256"]
-        or pilot._file_sha(config) != producer["solver_config_sha256"]
-        or (live and pilot.run_identity(repo, manifest, schedule) != producer)
+        or identity["producer"]["manifest"] != provenance["generation_manifest"]
+        or identity["producer"]["case_inputs_sha256"] != provenance["schedule_sha256"]
     ):
-        raise StalePilotCheckpointError("Frozen allocation, inputs, or solver producer changed")
-    settings = SF4ContinuationSettings.from_solver_config(_load_json_object(config))
-    return identity, schedule, settings
+        raise StalePilotCheckpointError(
+            "Frozen allocation, schedule or historical evidence changed"
+        )
+    config = path.parent / frozen.CONFIG
+    config_bytes = config.read_bytes()
+    if frozen._sha(config_bytes) != identity["producer"]["solver_config_sha256"]:
+        raise StalePilotCheckpointError("Frozen solver configuration changed")
+    if (
+        "frozen_worker" in identity
+        and pilot._file_sha(path.parent / frozen.SOURCE)
+        != (identity["frozen_worker"]["source_sha256"])
+    ):
+        raise StalePilotCheckpointError("Frozen worker source changed")
+    settings = SF4ContinuationSettings.from_solver_config(json.loads(config_bytes))
+    return identity, path.parent, settings
+
+
+def _legacy_state(destination):
+    if not (destination / "manifest.json").exists():
+        return {"destination": str(destination.resolve()), "active": None, "jobs": {}}
+    path = destination / "manifest.json"
+    identity = _load_json_object(path)["identity"]
+    _checkpoint(path, identity)
+    run = _canonical_sha256(identity)
+    budget = destination / "budget.json"
+    charges = _checkpoint(budget, identity)["jobs"] if budget.exists() else {}
+    return {
+        "destination": str(destination.resolve()),
+        "active": run,
+        "jobs": {number: {"run": run, "status": status} for number, status in charges.items()},
+    }
+
+
+def _write_state(path, destination, state):
+    _write_checkpoint(path, kind=KIND, identity=AUTHORITY_ID, payload=state)
+    _write_checkpoint(
+        destination / "authorization.json", kind=KIND, identity=AUTHORITY_ID, payload=state
+    )
+
+
+def _live_state(path, destination):
+    if path.exists():
+        state = _checkpoint(path, AUTHORITY_ID)
+        if state["destination"] != str(destination.resolve()):
+            raise StalePilotCheckpointError("This authorization is bound to another worktree")
+        return state
+    if (destination / "authorization.json").exists():
+        raise StalePilotCheckpointError("Authoritative confirmation ledger is missing")
+    return _legacy_state(destination)
 
 
 def _receipt_path(destination, row):
     return destination / row["case_id"] / str(row["refinement_divisor"]) / "receipt.json"
 
 
-def _report(identity, schedule, attempts, settings):
-    cases = {}
-    for row, attempt in zip(schedule, attempts, strict=True):
-        cases.setdefault(row["case_id"], []).append((row, attempt))
-    config_hash = identity["producer"]["solver_config_sha256"]
+def _worker_mismatch(result, expected):
+    evidence = result.get("evidence", {})
+    observed = result.get("observed_producer")
+    reported = evidence.get("observed_producer")
+    scientific = result["status"] not in {
+        "interrupted",
+        "worker_failed",
+        "memory_budget_unavailable",
+        "memory_monitor_unavailable",
+        "time_budget_exhausted",
+        "memory_budget_exhausted",
+    }
+    return (
+        result["status"] == "producer_mismatch"
+        or (observed is not None and observed != expected)
+        or (reported is not None and reported != expected)
+        or (scientific and (observed != expected or reported != expected))
+    )
+
+
+def _observed_attempt(result, expected):
+    if _worker_mismatch(result, expected):
+        return {
+            "status": "producer_mismatch",
+            "expected_producer": expected,
+            "observed_producer": result.get("observed_producer")
+            or result.get("evidence", {}).get("observed_producer"),
+            "worker_disposition": result["status"],
+            "diagnostic": result.get("evidence", {}).get(
+                "reason", "Missing or mismatched worker observation"
+            ),
+            "wall_seconds": result.get("wall_seconds"),
+        }
+    return {**result, "expected_producer": expected}
+
+
+def _read_attempts(destination, state, schedule, manifests):
+    jobs = state["jobs"]
+    if not jobs.keys() <= {str(index) for index in range(1, len(schedule) + 1)}:
+        raise StalePilotCheckpointError("Unscheduled charge in confirmation ledger")
+    attempts = {}
+    for index, row in enumerate(schedule, start=1):
+        number = str(index)
+        path = _receipt_path(destination, row)
+        job = jobs.get(number)
+        if job is None:
+            if path.exists():
+                raise StalePilotCheckpointError(f"Uncharged confirmation receipt at {path}")
+            continue
+        identity, _, _ = manifests[job["run"]]
+        aid = pilot._attempt_identity(identity, row, index)
+        if not path.exists():
+            if job["status"] != "started":
+                raise StalePilotCheckpointError(f"Charged completion is missing at {path}")
+            continue
+        attempt = _checkpoint(path, aid)
+        if job["status"] not in ("started", attempt["status"]):
+            raise StalePilotCheckpointError(f"Receipt and charge disagree at {path}")
+        if "frozen_worker" in identity:
+            expected = frozen.expected(identity, aid["input"])
+            if attempt.get("expected_producer") != expected or (
+                attempt["status"] != "producer_mismatch" and _worker_mismatch(attempt, expected)
+            ):
+                raise StalePilotCheckpointError(f"Receipt worker observation disagrees at {path}")
+        attempts[number] = attempt
+    return attempts
+
+
+def _manifests(destination, state, schedule, provenance):
+    runs = {job["run"] for job in state["jobs"].values()}
+    if state["active"] is not None:
+        runs.add(state["active"])
+    return {run: _manifest(destination, run, schedule, provenance) for run in runs}
+
+
+def freeze(repo: Path, destination: Path) -> dict:
+    """Append a producer supersession under the same six-slot authorization."""
+    with _execution_lock(repo, destination) as (path, _lock):
+        manifest, schedule, provenance = _inputs(repo)
+        state = _live_state(path, destination)
+        manifests = _manifests(destination, state, schedule, provenance)
+        _read_attempts(destination, state, schedule, manifests)
+        producer = pilot.run_identity(repo, manifest, schedule)
+        config = (repo / pilot.CONFIG).read_bytes()
+        source = frozen.source_bytes(repo)
+        if frozen._sha(config) != producer["solver_config_sha256"]:
+            raise StalePilotCheckpointError("Source solver configuration changed during freeze")
+        if (
+            state["active"]
+            and manifests[state["active"]][0]["producer"]["solver_config_sha256"]
+            != (producer["solver_config_sha256"])
+        ):
+            raise StalePilotCheckpointError(
+                "Confirmation supersession cannot change solver settings"
+            )
+        identity = {
+            **AUTHORITY_ID,
+            **provenance,
+            "producer": producer,
+            "frozen_worker": frozen.identity(source),
+        }
+        if (
+            pilot.run_identity(repo, manifest, schedule) != producer
+            or frozen.source_bytes(repo) != source
+        ):
+            raise StalePilotCheckpointError("Live producer changed during capture")
+        run = _canonical_sha256(identity)
+        producer_dir = _version(destination, run)
+        frozen.preserve(producer_dir / frozen.CONFIG, config)
+        frozen.preserve(producer_dir / frozen.SOURCE, source)
+        manifest_path = producer_dir / "manifest.json"
+        if manifest_path.exists():
+            _checkpoint(manifest_path, identity)
+        else:
+            _write_checkpoint(
+                manifest_path, kind=KIND, identity=identity, payload={"schedule": schedule}
+            )
+        if run != state["active"]:
+            lineage = destination / "supersessions" / f"{run}.json"
+            transition = {
+                "previous": state["active"],
+                "active": run,
+                "retained_charges": len(state["jobs"]),
+            }
+            if lineage.exists():
+                if _checkpoint(lineage, AUTHORITY_ID) != transition:
+                    raise StalePilotCheckpointError("Producer supersession lineage disagrees")
+            else:
+                _write_checkpoint(lineage, kind=KIND, identity=AUTHORITY_ID, payload=transition)
+            state["active"] = run
+        _write_state(path, destination, state)
+        return identity
+
+
+def _report(state, schedule, attempts, manifests):
+    run = state["active"]
+    identity, _, _ = manifests[run]
+    cases = {slot: [] for slot in reference.CONTROLS}
+    for index, row in enumerate(schedule, start=1):
+        job = state["jobs"].get(str(index))
+        if job is None:
+            cases[row["case_id"]].append((row, {"status": "queued"}, None))
+        else:
+            attempt = attempts.get(str(index), {"status": job["status"]})
+            cases[row["case_id"]].append((row, attempt, job["run"]))
     outcomes = {}
     for slot, entries in cases.items():
-        row = entries[0][0]
-        geometry = SpatialFourBarGeometry.from_json_dict(row["geometry"]["standalone"]["geometry"])
+        capsule = entries[0][0]["geometry"]
+        geometry = SpatialFourBarGeometry.from_json_dict(capsule["standalone"]["geometry"])
         problem = FastLoopProblem(geometry)
         traces, details = [], []
-        for row, attempt in entries:
+        used_runs = {key for _, _, key in entries if key is not None}
+        for row, attempt, key in entries:
             divisor = row["refinement_divisor"]
             evidence = attempt.get("evidence", {})
-            detail = {key: value for key, value in attempt.items() if key != "evidence"}
+            detail = {name: value for name, value in attempt.items() if name != "evidence"}
             detail.update(
                 divisor=divisor,
+                producer_run=key,
                 termination=evidence.get("termination"),
                 source_verification=evidence.get("source_verification"),
             )
             try:
+                if key is None or "frozen_worker" not in manifests[key][0]:
+                    raise ValueError("No verified frozen-producer trace")
+                worker_identity, _, worker_settings = manifests[key]
                 trace = reference._validated_trace(
-                    problem, attempt, row, refinement_settings(settings, divisor), config_hash
+                    problem,
+                    attempt,
+                    row,
+                    refinement_settings(worker_settings, divisor),
+                    worker_identity["producer"]["solver_config_sha256"],
                 )
             except ValueError as error:
                 detail["trace_gate"] = str(error)
@@ -134,15 +326,19 @@ def _report(identity, schedule, attempts, settings):
                 traces.append(trace)
                 detail["trace_gate"] = "passed"
             details.append(detail)
-        result = (
-            reference._qualify(problem, row, config_hash, traces)
-            if len(traces) == len(reference.DIVISORS)
-            else {"status": "insufficient_evidence", "signed_winding": None}
-        )
+        if len(used_runs) == 1 and len(traces) == len(reference.DIVISORS):
+            config_hash = manifests[next(iter(used_runs))][0]["producer"]["solver_config_sha256"]
+            result = reference._qualify(problem, entries[0][0], config_hash, traces)
+        else:
+            issue = (
+                "Mixed producer triple" if len(used_runs) > 1 else "Missing verified fresh trace"
+            )
+            result = {"status": "insufficient_evidence", "signed_winding": None, "issues": [issue]}
         outcomes[slot] = {**result, "attempts": details}
-    charged = sum(attempt["status"] != "queued" for attempt in attempts)
+    charged = len(state["jobs"])
     return {
-        "allocation_sha256": _canonical_sha256(identity),
+        "allocation": ALLOCATION,
+        "allocation_sha256": run,
         "charged_jobs": charged,
         "historical_jobs": identity["historical_jobs"],
         "cumulative_jobs": identity["historical_jobs"] + charged,
@@ -153,85 +349,115 @@ def _report(identity, schedule, attempts, settings):
     }
 
 
+def status(repo: Path, destination: Path) -> dict:
+    """Read a live output or a portable archive without taking execution authority."""
+    _, schedule, provenance = _inputs(repo)
+    path = destination / "authorization.json"
+    state = _checkpoint(path, AUTHORITY_ID) if path.exists() else _legacy_state(destination)
+    authority = _authority(repo) / "authorization.json"
+    if authority.exists():
+        live = _checkpoint(authority, AUTHORITY_ID)
+        if live["destination"] == str(destination.resolve()):
+            state = live
+    manifests = _manifests(destination, state, schedule, provenance)
+    attempts = _read_attempts(destination, state, schedule, manifests)
+    return _report(state, schedule, attempts, manifests)
+
+
+def _dispatch(repo, row, directory, lock_fd, *, producer_dir, expected):
+    return pilot._case_job(
+        repo, row, directory, lock_fd, worker_command=frozen.command(producer_dir, expected)
+    )
+
+
 def execute(repo: Path, destination: Path, *, launch: bool, runner=None) -> dict:
-    """Audit existing slots or fill uncharged ones; a charged slot is never relaunched."""
-    with (destination / "worker.lock").open("r") as lock:
-        fcntl.flock(lock, (fcntl.LOCK_EX if launch else fcntl.LOCK_SH) | fcntl.LOCK_NB)
-        identity, schedule, settings = _load_allocation(repo, destination, live=launch)
-        ledger_path = destination / "budget.json"
-        ledger = _checkpoint(ledger_path, identity) if ledger_path.exists() else {"jobs": {}}
-        charges = ledger["jobs"]
-        slots = {
-            str(index): (row, pilot._attempt_identity(identity, row, index))
-            for index, row in enumerate(schedule, start=1)
-        }
-        if not charges.keys() <= slots.keys():
-            raise StalePilotCheckpointError("Unscheduled charge in confirmation ledger")
-        attempts = {}
-        for number, (row, aid) in slots.items():
-            path = _receipt_path(destination, row)
-            if path.exists():
-                record = _checkpoint(path, aid)
-                if number not in charges or charges[number] not in ("started", record["status"]):
-                    raise StalePilotCheckpointError(f"Receipt and charge disagree at {path}")
-                attempts[number] = record
-            elif number in charges and charges[number] != "started":
-                raise StalePilotCheckpointError(f"Charged completion is missing at {path}")
-        if (
-            launch
-            and runner is None
-            and len(charges) < CAPS["jobs"]
-            and not pilot._memory_limit_kib()
-        ):
+    """Spend only uncharged slots, binding each receipt to the producer it used."""
+    if not launch:
+        return status(repo, destination)
+    with _execution_lock(repo, destination) as (path, lock):
+        if not path.exists():
+            raise StalePilotCheckpointError("Freeze the canonical confirmation authorization first")
+        manifest, schedule, provenance = _inputs(repo)
+        state = _live_state(path, destination)
+        manifests = _manifests(destination, state, schedule, provenance)
+        run = state["active"]
+        identity, producer_dir, _ = manifests[run]
+        producer = identity["producer"]
+        if pilot.run_identity(repo, manifest, schedule) != producer or frozen.identity(
+            frozen.source_bytes(repo)
+        ) != identity.get("frozen_worker"):
+            raise StalePilotCheckpointError("Live confirmation producer changed")
+        attempts = _read_attempts(destination, state, schedule, manifests)
+        jobs = state["jobs"]
+        if len(jobs) < CAPS["jobs"] and not pilot._memory_limit_kib():
             raise ValueError("Sampled RSS ceiling is unavailable")
-        if launch:
-            for number, (row, aid) in slots.items():
-                path = _receipt_path(destination, row)
-                if number in charges:
-                    if number not in attempts:
-                        attempts[number] = {
-                            "status": "interrupted",
-                            "reason": "lost charged worker",
-                        }
-                        _write_checkpoint(path, kind=KIND, identity=aid, payload=attempts[number])
-                    if charges[number] != attempts[number]["status"]:
-                        charges[number] = attempts[number]["status"]
-                        _write_checkpoint(ledger_path, kind=KIND, identity=identity, payload=ledger)
-                    continue
-                path.parent.mkdir(parents=True, exist_ok=True)
-                charges[number] = "started"
-                _write_checkpoint(ledger_path, kind=KIND, identity=identity, payload=ledger)
-                try:
-                    result = (runner or pilot._case_job)(repo, row, path.parent, lock.fileno())
-                except KeyboardInterrupt:
-                    result = {"status": "interrupted"}
-                _write_checkpoint(path, kind=KIND, identity=aid, payload=result)
-                attempts[number] = result
-                charges[number] = result["status"]
-                _write_checkpoint(ledger_path, kind=KIND, identity=identity, payload=ledger)
-                if result["status"] == "interrupted":
-                    break
-        report = _report(
-            identity,
-            schedule,
-            [attempts.get(key, {"status": charges.get(key, "queued")}) for key in slots],
-            settings,
-        )
-        if launch:
-            pilot.write_summary(destination, report)
+        for index, row in enumerate(schedule, start=1):
+            number = str(index)
+            receipt = _receipt_path(destination, row)
+            prior = jobs.get(number)
+            if prior is not None:
+                previous, _, _ = manifests[prior["run"]]
+                aid = pilot._attempt_identity(previous, row, index)
+                record = attempts.get(number)
+                if record is None:
+                    record = {"status": "interrupted", "reason": "lost charged worker"}
+                    if "frozen_worker" in previous:
+                        record["expected_producer"] = frozen.expected(previous, aid["input"])
+                    _write_checkpoint(receipt, kind=KIND, identity=aid, payload=record)
+                    attempts[number] = record
+                if prior["status"] != record["status"]:
+                    prior["status"] = record["status"]
+                    _write_state(path, destination, state)
+                continue
+            # Workers also verify the exact bytes they read, even if an edit occurs after this check.
+            _manifest(destination, run, schedule, provenance)
+            aid = pilot._attempt_identity(identity, row, index)
+            expected = frozen.expected(identity, aid["input"])
+            jobs[number] = {"run": run, "status": "started"}
+            _write_state(path, destination, state)
+            receipt.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                result = (runner or _dispatch)(
+                    repo,
+                    row,
+                    receipt.parent,
+                    lock.fileno(),
+                    producer_dir=producer_dir,
+                    expected=expected,
+                )
+            except KeyboardInterrupt:
+                result = {"status": "interrupted"}
+            record = _observed_attempt(result, expected)
+            _write_checkpoint(receipt, kind=KIND, identity=aid, payload=record)
+            attempts[number] = record
+            jobs[number]["status"] = record["status"]
+            _write_state(path, destination, state)
+            print(
+                f"{row['case_id']} divisor {row['refinement_divisor']}: {record['status']}",
+                file=sys.stderr,
+                flush=True,
+            )
+            if record["status"] in (
+                "interrupted",
+                "producer_mismatch",
+                "memory_monitor_unavailable",
+            ):
+                break
+        report = _report(state, schedule, attempts, manifests)
+        pilot.write_summary(destination, report)
         return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("freeze", "status"))
+    parser.add_argument("command", choices=("freeze", "status", "run"))
     args = parser.parse_args()
     repo = Path.cwd().resolve()
     destination = repo / DESTINATION
     result = (
         freeze(repo, destination)
         if args.command == "freeze"
-        else execute(repo, destination, launch=False)
+        else execute(repo, destination, launch=args.command == "run")
     )
     print(json.dumps(result, sort_keys=True))
 

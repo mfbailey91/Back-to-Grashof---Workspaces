@@ -133,7 +133,9 @@ def _memory_limit_kib() -> int | None:
     return None
 
 
-def _case_job(repo: Path, row: dict, attempt_dir: Path, lock_fd: int) -> dict:
+def _case_job(
+    repo: Path, row: dict, attempt_dir: Path, lock_fd: int, *, worker_command=None
+) -> dict:
     start = time.monotonic()
     memory = _memory_limit_kib()
     if not memory and "refinement_divisor" in row:
@@ -158,7 +160,11 @@ def _case_job(repo: Path, row: dict, attempt_dir: Path, lock_fd: int) -> dict:
     with (
         (attempt_dir / "worker.log").open("w") as log,
         subprocess.Popen(
-            (sys.executable, "-B", "-m", MODULE, "_worker", str(manifest), str(raw_result)),
+            (
+                *(worker_command or (sys.executable, "-B", "-m", MODULE, "_worker")),
+                str(manifest),
+                str(raw_result),
+            ),
             cwd=repo,
             env=environment,
             stdout=log,
@@ -188,6 +194,10 @@ def _case_job(repo: Path, row: dict, attempt_dir: Path, lock_fd: int) -> dict:
                         status = "memory_budget_exhausted"
                         job.kill()
                         break
+                elif worker_command and job.poll() is None:
+                    status = "memory_monitor_unavailable"
+                    job.kill()
+                    break
                 try:
                     job.wait(timeout=min(0.25, remaining))
                 except subprocess.TimeoutExpired:
@@ -197,6 +207,11 @@ def _case_job(repo: Path, row: dict, attempt_dir: Path, lock_fd: int) -> dict:
             job.kill()
         except subprocess.TimeoutExpired:
             status = "time_budget_exhausted"
+            job.kill()
+        except OSError:
+            if not worker_command:
+                raise
+            status = "memory_monitor_unavailable"
             job.kill()
         finally:
             job.wait(timeout=5)
@@ -208,8 +223,19 @@ def _case_job(repo: Path, row: dict, attempt_dir: Path, lock_fd: int) -> dict:
         if job.returncode == 0 and raw_result.exists() and elapsed <= CAPS["seconds"]
         else {"status": status, "worker_exit_code": job.returncode}
     )
+    observation_path = attempt_dir / "worker-observation.json"
+    observation = (
+        {
+            "observed_producer": _load_json_object(observation_path)
+            if observation_path.exists()
+            else None
+        }
+        if worker_command
+        else {}
+    )
     return {
         "evidence": result,
+        **observation,
         "status": result["status"],
         "wall_seconds": elapsed,
         "peak_sampled_rss_kib": peak if samples else None,
@@ -432,7 +458,28 @@ def _trace_status(trace, source_verification: dict) -> str:
     return "verified_witness_only"
 
 
-def _worker(input_path: Path, output: Path) -> None:
+def _audit_witness(fast, independent, seed, settings):
+    import numpy as np
+
+    fast_residual = float(np.linalg.norm(fast.residual(seed)))
+    audit = independent.error_report(independent.pose_vector_from_coordinates(seed))
+    passed = (
+        0 <= fast_residual <= settings.corrector_residual_tolerance
+        and 0
+        <= audit.maximum_normalized_translation_error
+        <= settings.independent_translation_tolerance
+        and 0 <= audit.maximum_angular_constraint_error <= settings.independent_angular_tolerance
+        and audit.revolute_orientation_hemisphere_ok
+    )
+    return {
+        "passed": passed,
+        "fast_residual_norm": fast_residual if math.isfinite(fast_residual) else None,
+    }, audit
+
+
+def _worker(
+    input_path: Path, output: Path, *, row=None, config_bytes=None, observed_producer=None
+) -> None:
     """One attempt: witness admission, trace and independent source-output check."""
     signal.alarm(CAPS["seconds"])
     import numpy as np
@@ -455,7 +502,7 @@ def _worker(input_path: Path, output: Path) -> None:
     from ..spatial_fourbar_solver.models import SpatialFourBarGeometry
     from ..spatial_fourbar_solver.source_uuru import FIXED_LAMBDA_MAP, lift_fixed_lambda_coordinates
 
-    row = _load_json_object(input_path)
+    row = _load_json_object(input_path) if row is None else row
     capsule = row["geometry"]
     standalone = capsule["standalone"]
     geometry = SpatialFourBarGeometry.from_json_dict(standalone["geometry"])
@@ -494,34 +541,22 @@ def _worker(input_path: Path, output: Path) -> None:
 
     fast = FastLoopProblem(geometry)
     independent = IndependentBodyProblem(geometry)
-    settings = SF4ContinuationSettings.from_solver_config(_load_json_object(CONFIG))
+    config_bytes = CONFIG.read_bytes() if config_bytes is None else config_bytes
+    settings = SF4ContinuationSettings.from_solver_config(json.loads(config_bytes))
+    observation = {} if observed_producer is None else {"observed_producer": observed_producer}
     divisor = row.get("refinement_divisor", 1)
     if type(divisor) is not int or divisor not in (1, 2, 4):
         raise ValueError("Pilot refinements use only h, h/2, and h/4")
     if divisor != 1:
         settings = refinement_settings(settings, divisor)
     seed = np.asarray(capsule["standalone_witness"])
-    seed_audit = independent.error_report(independent.pose_vector_from_coordinates(seed))
-    fast_residual = float(np.linalg.norm(fast.residual(seed)))
-    seed_admitted = (
-        0 <= fast_residual <= settings.corrector_residual_tolerance
-        and 0
-        <= seed_audit.maximum_normalized_translation_error
-        <= settings.independent_translation_tolerance
-        and 0
-        <= seed_audit.maximum_angular_constraint_error
-        <= settings.independent_angular_tolerance
-        and seed_audit.revolute_orientation_hemisphere_ok
-    )
-    admission = {
-        "passed": seed_admitted,
-        "fast_residual_norm": fast_residual if math.isfinite(fast_residual) else None,
-    }
-    if not seed_admitted:
+    admission, seed_audit = _audit_witness(fast, independent, seed, settings)
+    if not admission["passed"]:
         write_deterministic_report(
             output,
             {
                 "status": "invalid_witness",
+                **observation,
                 "witness_admission": admission,
                 "seed_audit": asdict(seed_audit),
                 "continuation_seed_status": None,
@@ -586,7 +621,7 @@ def _worker(input_path: Path, output: Path) -> None:
         and behavior_status == "unavailable"
         and all(points)
     ):
-        config_hash = _file_sha(CONFIG)
+        config_hash = hashlib.sha256(config_bytes).hexdigest()
         args = {"solver_config_sha256": config_hash, "component_id": row["case_id"] + ":seed"}
         behavior = build_component_behavior(fast, trace, **args)
         verification = verify_component_behavior(
@@ -601,6 +636,7 @@ def _worker(input_path: Path, output: Path) -> None:
         output,
         {
             "status": status,
+            **observation,
             "case": row,
             "trace": trace_payload,
             "witness_admission": admission,

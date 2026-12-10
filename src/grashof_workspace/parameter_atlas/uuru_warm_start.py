@@ -23,9 +23,13 @@ from ..spatial_fourbar_solver.continuation import (
     physical_state_distance,
 )
 from ..spatial_fourbar_solver.models import SpatialFourBarGeometry
-from ..spatial_fourbar_solver.source_uuru import FIXED_LAMBDA_MAP, lift_fixed_lambda_coordinates
+from ..spatial_fourbar_solver.source_uuru import (
+    FIXED_LAMBDA_MAP,
+    adapt_source_uuru_problem,
+    lift_fixed_lambda_coordinates,
+)
 from .uuru import WitnessQuery, distance, features
-from .uuru_pilot import SOURCE_TOLERANCE
+from .uuru_pilot import SOURCE_TOLERANCE, _audit_witness
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,7 +65,7 @@ class Case:
         witness = tuple(capsule["standalone_witness"])
         if len(witness) != 7 or not all(math.isfinite(value) for value in witness):
             raise ValueError("A planted witness requires seven finite coordinates")
-        return cls(
+        case = cls(
             case_id,
             geometry,
             query,
@@ -69,6 +73,8 @@ class Case:
             witness,
             standalone["coordinate_map"],
         )
+        _admit_anchor(case, SF4ContinuationSettings())
+        return case
 
 
 @dataclass(frozen=True, slots=True)
@@ -135,8 +141,7 @@ def _source_passes(target, coordinates):
         or not np.linalg.norm(local - query.tool_direction_local) <= 1e-10
     ):
         return False
-    offset = np.asarray(coordinates) - target.witness
-    x = lift_fixed_lambda_coordinates(query.source_coordinates, offset)
+    x = lift_fixed_lambda_coordinates(query.source_coordinates, coordinates)
     physical = source.independent_chain.evaluate(source.physical_q(x))
     errors = (
         np.linalg.norm(physical.p - source.p_star) / target.geometry.reference_length,
@@ -144,6 +149,25 @@ def _source_passes(target, coordinates):
         np.linalg.norm(physical.d - source.virtual_R(x) @ query.tool_direction_local),
     )
     return all(math.isfinite(error) and error <= SOURCE_TOLERANCE for error in errors)
+
+
+def _admit_anchor(target, settings):
+    if target.coordinate_map != FIXED_LAMBDA_MAP or target.witness != (0.0,) * 7:
+        raise ValueError("Fixed-lambda capsule must retain its nominated zero anchor")
+    fast = FastLoopProblem(target.geometry)
+    independent = IndependentBodyProblem(target.geometry)
+    admission, _ = _audit_witness(fast, independent, np.asarray(target.witness), settings)
+    if not admission["passed"] or not _source_passes(target, target.witness):
+        raise ValueError("Nominated witness failed standalone or source admission")
+    expected = adapt_source_uuru_problem(
+        target.source,
+        np.asarray(target.query.source_coordinates),
+        geometry_id=target.geometry.geometry_id,
+        fixed_lambda_map=True,
+    )
+    if expected.geometry.geometry_sha256 != target.geometry.geometry_sha256:
+        raise ValueError("Standalone geometry does not match the nominated source anchor")
+    return fast, independent
 
 
 def propose(
@@ -164,10 +188,10 @@ def propose(
     selected = None
     attempts = 0
 
-    def outcome(disposition, seed=target.witness):
+    def outcome(disposition):
         remaining = max(0.0, deadline - monotonic())
         return Proposal(
-            seed if remaining else None,
+            target.witness if remaining else None,
             None if selected is None else selected[1],
             None if selected is None else selected[0],
             disposition if remaining else "time_budget_exhausted",
@@ -177,6 +201,7 @@ def propose(
 
     if deadline <= monotonic():
         return outcome("time_budget_exhausted")
+    fast, independent = _admit_anchor(target, settings)
     selected = _nearest(target, donors, maximum_distance)
     if selected is None:
         return outcome("no_compatible_neighbor")
@@ -186,8 +211,6 @@ def propose(
         return outcome("transfer_rejected")
     if deadline <= monotonic():
         return outcome("time_budget_exhausted")
-    fast = FastLoopProblem(target.geometry)
-    independent = IndependentBodyProblem(target.geometry)
     attempts += 1
     corrected = correct_arbitrary_seed(fast, independent, guess, settings)
     if corrected.status is not SeedStatus.ACCEPTED:

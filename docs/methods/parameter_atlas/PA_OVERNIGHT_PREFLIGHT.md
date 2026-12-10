@@ -26,3 +26,25 @@ matched target component evidence and a frozen paired-budget protocol.
 
 Existing planar views and exports, the ordered unrestricted UURU/5R pointing
 domain, and all reconstruction and evaluation gates are retained.
+
+## Corrective confirmation workflow
+
+The December 10 review supplies the corrective contract. The older companion
+package is no longer a prerequisite. From the authorized overnight checkout,
+freeze records the corrected producer as an append-only supersession. The
+host ledger retains each slot's producer and disposition across supersessions.
+Run or resume charges only unspent slots. Workers import verified source bytes
+and consume the copied, hashed solver config. Each numerical receipt carries
+the worker's observed identity. A copied directory can be audited with status.
+
+```bash
+export PYTHONPATH=src
+python -B -m grashof_workspace.parameter_atlas.uuru_confirmation freeze
+python -B -m grashof_workspace.parameter_atlas.uuru_confirmation run
+python -B -m grashof_workspace.parameter_atlas.uuru_confirmation status
+```
+
+Each control requires three verified fresh traces from a single producer.
+Qualification is signed A winding for the nominated returned numerical
+component. Source component correspondence and workspace reconstruction
+remain unresolved. PA-04 stays at code and fixture scope.
