@@ -115,12 +115,12 @@ def test_period_must_match_a_full_physical_revolution(generated):
     row = generated[0]
     geometry = SpatialFourBarGeometry.from_json_dict(row["standalone"]["geometry"])
     joint = geometry.joints[1]
-    incompatible = replace(
-        joint, coordinates=(replace(joint.coordinates[0], period=tau / 2), joint.coordinates[1])
-    )
-    altered = replace(geometry, joints=(geometry.joints[0], incompatible, *geometry.joints[2:]))
-    with pytest.raises(ValueError, match="periodic"):
-        features(altered, row["query"])
+    with pytest.raises(ValueError, match="full-turn"):
+        replace(joint.coordinates[0], period=tau / 2)
+    payload = geometry.to_json_dict()
+    payload["joints"][1]["coordinates"][0]["period"] = tau / 2
+    with pytest.raises(ValueError, match="full-turn"):
+        SpatialFourBarGeometry.from_json_dict(payload)
 
 
 def test_source_witness_is_part_of_retrieval_conditioning(generated):

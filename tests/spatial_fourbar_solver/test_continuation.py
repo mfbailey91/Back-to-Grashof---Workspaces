@@ -26,6 +26,7 @@ from grashof_workspace.spatial_fourbar_solver.continuation import (
     SeedStatus,
     SF4ContinuationSettings,
     TerminationReason,
+    _localize_seed_section,
     compare_trace_overlap,
     correct_arbitrary_seed,
     physical_state_distance,
@@ -42,6 +43,29 @@ from grashof_workspace.spatial_fourbar_solver.geometry import (
 from grashof_workspace.spatial_fourbar_solver.models import AngularInterval, RigidTransform
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_seed_section_localization_also_meets_fast_closure() -> None:
+    class LinearClosure:
+        periodic_coordinates = (False, False)
+
+        def residual(self, q):
+            return q[:1]
+
+        def jacobian(self, _q):
+            return np.array([[1.0, 0.0]])
+
+    settings = SF4ContinuationSettings(newton_max_iterations=1)
+    start = np.array([5e-9, 0.0])
+    assert (
+        settings.corrector_residual_tolerance
+        < np.linalg.norm(start)
+        < settings.section_localization_tolerance
+    )
+    localized = _localize_seed_section(
+        LinearClosure(), start, np.zeros(2), np.array([0.0, 1.0]), settings
+    )
+    assert np.linalg.norm(localized) <= settings.corrector_residual_tolerance
 
 
 def test_settings_load_exactly_from_sf4_owned_config() -> None:

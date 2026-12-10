@@ -117,6 +117,8 @@ class CoordinateSpec:
             raise ValueError("local_axis_index must be 0, 1 or 2")
         if not math.isfinite(self.period) or self.period <= 0.0:
             raise ValueError("coordinate period must be finite and positive")
+        if self.periodic and self.period != math.tau:
+            raise ValueError("an SF4 periodic coordinate requires a full-turn (2*pi) period")
         if not self.periodic and self.physical_limit is None:
             raise ValueError("a non-periodic coordinate requires a physical limit")
 

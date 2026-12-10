@@ -1511,29 +1511,29 @@ def _localize_seed_section(
     settings: SF4ContinuationSettings,
 ) -> Array:
     q = _array(start).copy()
-    for _ in range(settings.newton_max_iterations):
+    for iteration in range(settings.newton_max_iterations + 1):
         section = float(
             np.dot(
                 seed_tangent,
                 wrapped_delta(q, seed, problem.periodic_coordinates),
             )
         )
-        residual = np.concatenate((problem.residual(q), (section,)))
-        if float(np.linalg.norm(residual)) <= settings.section_localization_tolerance:
+        fast = problem.residual(q)
+        residual = np.concatenate((fast, (section,)))
+        residual_norm = float(np.linalg.norm(residual))
+        if (
+            residual_norm <= settings.section_localization_tolerance
+            and float(np.linalg.norm(fast)) <= settings.corrector_residual_tolerance
+        ):
             return _array(wrap_state(q, problem.periodic_coordinates))
+        if iteration == settings.newton_max_iterations:
+            break
         augmented = np.vstack((problem.jacobian(q), seed_tangent))
         correction: Array = _array(np.linalg.lstsq(augmented, -residual, rcond=None)[0])
         q = _array(wrap_state(q + correction, problem.periodic_coordinates))
-    final_section = float(
-        np.dot(
-            seed_tangent,
-            wrapped_delta(q, seed, problem.periodic_coordinates),
-        )
-    )
-    final_residual = np.concatenate((problem.residual(q), (final_section,)))
     raise ValueError(
         "section localization exhausted its Newton budget with residual "
-        f"{float(np.linalg.norm(final_residual)):.3e}"
+        f"{residual_norm:.3e}"
     )
 
 

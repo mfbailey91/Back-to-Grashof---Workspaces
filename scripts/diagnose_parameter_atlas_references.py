@@ -89,6 +89,11 @@ def _events(evidence):
                 "physical_return_tolerance": settings.physical_return_tolerance,
                 "tangent_dot": float(dict(event.details)["tangent_dot"]),
                 "signed_a_turns": float(signed_turns),
+                "replay_fast_residual": float(np.linalg.norm(fast.residual(replay))),
+                "replay_section_residual": abs(section(replay)),
+                "replay_independent_audit_passed": _audit_passes(
+                    _independent_audit(independent, replay), settings
+                ),
                 "replay_difference": float(
                     np.linalg.norm(wrapped_delta(replay, candidate, periodic))
                 ),
