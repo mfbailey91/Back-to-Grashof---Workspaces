@@ -4,6 +4,11 @@
 review at export. **Depends on:** PA-02A. **Deliverables:** static paper figures,
 interactive view, and deterministic animation with editable source.
 
+**Status:** All three stages complete. See the [static figure set and captions](../../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels),
+[Stage 1 receipt](../../paper/figures/PA_02B_STAGE_1_RECEIPT.md), and
+[Stage 2 retained views](02B_STAGE2_RETAINED_VIEWS.md), and the
+[Stage 3 animation and validation receipt](../../paper/animation/README.md).
+
 ## Minimum context
 
 - [Figure storyboard](../../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md).
@@ -11,10 +16,8 @@ interactive view, and deterministic animation with editable source.
 - PA-02A implementation and its exported trajectory.
 - `src/grashof_workspace/fourbar_poses.py`, `planar3r.py`, and existing plotting code.
 
-An initial static figure and renderer are supplied under `docs/paper/figures/`.
-Reuse the derivation and exact examples; production polish and coupled animation
-are this packet's work. Do not mistake the preliminary still for a finished
-interactive implementation.
+The static paper set and PA-02A-backed renderer are in `docs/paper/figures/`.
+Use their geometry, exact state records, and named examples for the later stages.
 
 ## The visual story
 

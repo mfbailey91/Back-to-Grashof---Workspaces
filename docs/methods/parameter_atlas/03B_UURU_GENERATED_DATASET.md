@@ -4,6 +4,15 @@
 logic. Cursor is sufficient for the initial code. Codex is useful for later
 repeated numerical diagnosis if needed. **Depends on:** PA-03A.
 
+**Status:** The eight-slot PA-03B-1 [development pilot and local review](PA_REVIEW_AND_PILOT_RECEIPT.md)
+are complete. The bounded PA-03B-2
+[reference qualification run](PA_03B_REFERENCE_QUALIFICATION_RECEIPT.md)
+retained both controls as insufficient evidence for signed axis-A winding.
+[Resume and saved-return replay](PA_03B_REFERENCE_REPLAY_RECEIPT.md) are
+complete. Replay confirmed the fast closure rejections behind the
+coarse second-turn return and the finest unresolved return.
+Corpus expansion remains gated.
+
 ## Minimum context
 
 - PA-03A contract and invariance fixtures.

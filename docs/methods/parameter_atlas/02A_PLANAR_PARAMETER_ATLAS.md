@@ -86,6 +86,27 @@ must still report boundary bands honestly.
 Export a deterministic JSON/CSV trajectory and a small fixed control set. The
 visualization packet will consume this data. No dense 4D grid is required.
 
+## Export
+
+```bash
+PYTHONPATH=src python -m grashof_workspace.parameter_atlas export-planar \
+  --lengths 1.2 1.0 0.6 --length-unit m --output outputs/parameter_atlas/planar-control
+```
+
+`trajectory.json` contains the schema version, unit label, labeled physical links,
+reachable radial span, closed full-coverage intervals in `r` and `t`, and a fixed
+set of control mechanisms. `trajectory.csv` contains the sampled path for plotting.
+Radius uses the supplied length unit while `t` and the chart coordinates are
+dimensionless. Samples include analytic boundary radii as well as uniform radial
+samples.
+
+For this arm the closed full-coverage set is `[0, 0.4] ∪ [0.8, 1.6]` in the
+supplied length unit. The origin has degenerate virtual ground and strict wrist
+margins. At `0.4`, `0.8`, and `1.6`, full coverage includes a singular heading.
+The `full-boundary` point label includes the numerical equality band. The interval
+endpoints come from the analytic radial oracle independently of that point
+classification tolerance.
+
 ## Acceptance checks
 
 1. Round-trip both coordinate transforms, preserve sum one, and verify scale

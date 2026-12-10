@@ -5,6 +5,41 @@ session. **Depends on:** PA-01A/B and planar conventions. **Deliverable:** a
 versioned UURU geometry/output contract and invariance fixtures, before a large
 dataset is generated.
 
+## Implemented contract
+
+`parameter_atlas/uuru.py` implements separately versioned geometry, witness
+query, features, and metric. The frozen source payload and SF4 standalone JSON
+are the reconstructible authorities. The query nominates one source witness
+under a stated continuation protocol. Source FK and the virtual leaf orientation
+agree on the tool pointing map into S².
+
+The domain is the ideal U-shoulder/R-elbow/U-wrist 5R with \(L_1=1\) m,
+\(L_2/L_1\) in {0.68, 0.74, 0.80, 0.86, 0.92, 0.98}, and tool offset ratio in
+{0.14, 0.18, 0.20, 0.24}. Each target is the FK image of one of four frozen
+configurations. Freeze its source witness's `lambda` in the configured chart
+with greatest `abs(sin(beta))`, subject to a 0.05 chart margin. Parent groups
+use the two intrinsic ratios and are assigned before generation or fitting.
+
+The 67 entries contain four directed within-body transforms (12 translations
+and 36 rotation-matrix entries), 3 tool-local pointing entries, and 8 sine/cosine
+pairs for the leaf angle and seven source witness angles. Within-body transforms
+remove body frame and common world placement. The projected neighboring
+attachment direction fixes the arbitrary elbow-frame roll, with the adjacent
+U frame as a fallback. The directed elbow axis remains part of the geometry.
+Divide translation by SF4's positive mean attachment separation.
+
+The pilot's versioned fixed-lambda source map assigns standalone axis A to
+the beta increment and axis B to alpha. Its physical increments reverse sign
+and traversal order to match the source chain. The v2 admission requires
+unrestricted full-turn revolute periods.
+
+The metric uses equal-weight RMS blocks for translation, SO(3) rotation,
+pointing geodesic, and periodic distance, with angles divided by pi. Family,
+observation axes, ground, joint roles, chart and output protocol are hard
+partitions. Coordinate zero is anchored at the source witness and can change
+with another witness. Component correspondence requires separate evidence.
+See the [independent review and pilot receipt](PA_REVIEW_AND_PILOT_RECEIPT.md).
+
 ## Minimum context
 
 - [Parameter-space formulation](../../theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md), spatial sections.

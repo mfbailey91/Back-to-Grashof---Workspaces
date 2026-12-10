@@ -12,10 +12,12 @@ restricted spatial mechanism exploration; ADR-065. The project
 
 Apply and validate the two repair patches first. They are already implemented
 in this handoff; the repair packets also explain how to reproduce them on a
-different branch. Then run PA-02A, followed by PA-02B. The paper notes, literature
-annotations, and initial figure/storyboard are part of this handoff. The new
-atlas module, interactive figure, animation, spatial dataset, neighbor benchmark,
-and learned classifier are staged work, not completed results.
+different branch. PA-02A and the [PA-02B static paper set](../../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels)
+are implemented, along with the [PA-02B interactive demonstration](02B_STAGE2_RETAINED_VIEWS.md).
+The [planar animation](../../paper/animation/README.md) and the
+[UURU descriptor contract](03A_UURU_DESCRIPTOR_CONTRACT.md#implemented-contract)
+are also implemented. See the [local review and first spatial pilot](PA_REVIEW_AND_PILOT_RECEIPT.md)
+for the evidence and the next reference-qualification gate.
 
 The [repair validation receipt](REPAIR_VALIDATION.md) records the implemented
 changes, 215 passing SF4 tests, the one unavailable-executable skip, and the

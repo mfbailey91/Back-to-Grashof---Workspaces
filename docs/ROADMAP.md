@@ -325,7 +325,9 @@ historical evidence remain as recorded above.
 ## PA — Parameter-space control, communication, and restricted spatial exploration
 
 **Status:** AUTHORIZED STAGED WORK (2026-12-08); corrective patches and paper notes
-provided, future atlas/animation/campaign implementations staged separately.
+provided. The planar atlas, static paper figures, and offline interactive
+demonstration and animation are implemented. The spatial descriptor and eight-slot
+development pilot are recorded in the [PA review and pilot receipt](methods/parameter_atlas/PA_REVIEW_AND_PILOT_RECEIPT.md).
 
 **Question:** Can exact planar behavior regions make the workspace construction
 intelligible, and can geometry from the generated spatial subset support useful
@@ -340,7 +342,7 @@ mechanism program may proceed while parent reconstruction remains incomplete.
 |---|---|---|
 | PA-01A/B | Joint-domain admission and directed-loop validation repairs | Reproductions fail safely; valid unrestricted controls pass |
 | PA-02A | Exact normalized planar parameter atlas | Independent planar oracle, role preservation, origin/equality cases |
-| PA-02B | Coupled arm/workspace/atlas paper figures and animation | Exact classification and solved poses; visual inspection of exports |
+| PA-02B | Coupled arm/workspace/atlas paper figures, [interactive view](methods/parameter_atlas/02B_STAGE2_RETAINED_VIEWS.md), and animation | Exact classification and solved poses; browser checks and visual inspection of exports |
 | PA-03A | Restricted source-generated UURU descriptor/output contract | Geometry round trip, invariances, observable/component scope |
 | PA-03B | Reproducible unrestricted UURU dataset and bounded pilot | Independent witness checks, grouped splits, honest unresolved records, resume |
 | PA-04 | Neighbor-assisted continuation benchmark | Target correction and independent validation; fair direct-solve comparison |

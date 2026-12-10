@@ -36,12 +36,12 @@
   "tasks": [
     {"id": "PA-01A", "packet": "01A_PHYSICAL_DOMAIN_FIX.md", "depends_on": [], "state": "PATCH_IMPLEMENTED_TESTED", "reasoning": "ordinary_implementation_focused_review"},
     {"id": "PA-01B", "packet": "01B_DIRECTED_LOOP_FIX.md", "depends_on": [], "state": "PATCH_IMPLEMENTED_TESTED", "reasoning": "ordinary"},
-    {"id": "PA-02A", "packet": "02A_PLANAR_PARAMETER_ATLAS.md", "depends_on": ["PA-01A", "PA-01B"], "state": "STAGED", "reasoning": "ordinary_with_supplied_math_contract"},
-    {"id": "PA-02B-1", "packet": "02B_COUPLED_PLANAR_FIGURES.md", "substage": "static_figures", "depends_on": ["PA-02A"], "state": "STAGED_PRELIMINARY_STILL_PROVIDED", "reasoning": "ordinary"},
-    {"id": "PA-02B-2", "packet": "02B_COUPLED_PLANAR_FIGURES.md", "substage": "interaction", "depends_on": ["PA-02B-1"], "state": "STAGED", "reasoning": "ordinary"},
-    {"id": "PA-02B-3", "packet": "02B_COUPLED_PLANAR_FIGURES.md", "substage": "animation", "depends_on": ["PA-02B-2"], "state": "STAGED", "reasoning": "ordinary"},
-    {"id": "PA-03A", "packet": "03A_UURU_DESCRIPTOR_CONTRACT.md", "depends_on": ["PA-01A", "PA-01B", "PA-02A"], "state": "STAGED", "reasoning": "strong_bounded_design_and_review"},
-    {"id": "PA-03B", "packet": "03B_UURU_GENERATED_DATASET.md", "depends_on": ["PA-03A"], "state": "STAGED", "reasoning": "ordinary_implementation_strong_evidence_review"},
+    {"id": "PA-02A", "packet": "02A_PLANAR_PARAMETER_ATLAS.md", "depends_on": ["PA-01A", "PA-01B"], "state": "IMPLEMENTED_TESTED", "reasoning": "ordinary_with_supplied_math_contract"},
+    {"id": "PA-02B-1", "packet": "02B_COUPLED_PLANAR_FIGURES.md", "substage": "static_figures", "depends_on": ["PA-02A"], "state": "IMPLEMENTED_TESTED", "reasoning": "ordinary"},
+    {"id": "PA-02B-2", "packet": "02B_STAGE2_RETAINED_VIEWS.md", "substage": "interaction", "depends_on": ["PA-02B-1"], "state": "IMPLEMENTED_TESTED", "reasoning": "ordinary"},
+    {"id": "PA-02B-3", "packet": "02B_COUPLED_PLANAR_FIGURES.md", "substage": "animation", "depends_on": ["PA-02B-2"], "state": "IMPLEMENTED_TESTED", "reasoning": "ordinary"},
+    {"id": "PA-03A", "packet": "03A_UURU_DESCRIPTOR_CONTRACT.md", "depends_on": ["PA-01A", "PA-01B", "PA-02A"], "state": "IMPLEMENTED_TESTED", "reasoning": "strong_bounded_design_and_review"},
+    {"id": "PA-03B", "packet": "03B_UURU_GENERATED_DATASET.md", "depends_on": ["PA-03A"], "state": "REFERENCE_QUALIFICATION_INSUFFICIENT_EVIDENCE", "receipt": "PA_REVIEW_AND_PILOT_RECEIPT.md", "reference_receipt": "PA_03B_REFERENCE_QUALIFICATION_RECEIPT.md", "reasoning": "ordinary_implementation_strong_evidence_review"},
     {"id": "PA-04-1", "packet": "04_NEIGHBOR_ASSISTED_CONTINUATION.md", "substage": "warm_starts", "depends_on": ["PA-03B"], "state": "STAGED", "reasoning": "strong_algorithm_review_ordinary_plumbing"},
     {"id": "PA-04-2", "packet": "04_NEIGHBOR_ASSISTED_CONTINUATION.md", "substage": "parameter_continuation", "depends_on": ["PA-04-1"], "additional_condition": "Pass 1 identifies a concrete bottleneck and a valid intermediate-geometry path", "state": "OPTIONAL_STAGED", "reasoning": "strong_resumable_diagnosis"},
     {"id": "PA-05", "packet": "05_PREDICTIVE_BEHAVIOR_EVALUATION.md", "depends_on": ["PA-03B", "PA-04-1"], "state": "STAGED", "reasoning": "ordinary_fitting_strong_validation_and_claim_review"}

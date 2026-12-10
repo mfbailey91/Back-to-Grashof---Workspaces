@@ -108,6 +108,13 @@ say so directly and retain the global-completeness limitations.
 
 ### 6. Experiments
 
+The eight-case [development pilot](../methods/parameter_atlas/PA_REVIEW_AND_PILOT_RECEIPT.md)
+produced numerical returned traces from source-nominated witnesses. It checked
+mapped pointing samples against source FK and retained one direction that reached
+its step budget. Winding, component correspondence, and parent coverage remain
+open. The grouped corpus, solver reuse comparison, and prediction experiments
+remain scheduled for later gates.
+
 | Experiment | Purpose | Required evidence |
 | --- | --- | --- |
 | Exact planar atlas | Validate descriptors, labels, boundary behavior, and visualization | Analytical classifications and IK residuals |
@@ -134,9 +141,9 @@ extensions of the initial ideal kinematic scope.
 
 | Figure | Communicative purpose | Status |
 | --- | --- | --- |
-| 1. Arm, workspace, parameter space | Make the inverse-image interpretation visible in the exact planar case | Preliminary SVG/PDF/PNG and editable generator available through the storyboard |
-| 2. Parameter-space classes and task roles | Distinguish general Grashof regions from designated-terminal coverage | Exact construction specified |
-| 3. Changing arm geometry | Show that changing link ratios changes the line through the atlas and the workspace intervals | Animation storyboard specified |
+| 1. Same arm, two task points | Compare synchronized arm, workspace, and atlas views with a 2D slice | [Static exports](PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels) |
+| 2. Fixed arm through the atlas | Map the full-heading parts of the normalized line to the physical disk and annulus | [Static exports](PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels) |
+| 3. Role dependence | Distinguish strict Grashof from designated-terminal coverage at the same sorted lengths | [Static exports](PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels) |
 | 4. Generated spatial subset | Display where actual source-derived queries sit in the descriptor space | Future data; no illustrative points presented as measured evidence |
 | 5. Retrieval and error/cost behavior | Show speedup, failures, boundary sensitivity, and abstention | Future measured results |
 

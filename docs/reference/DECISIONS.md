@@ -1080,3 +1080,20 @@ historical thresholds, or current L5/L6 status to make a packet appear accepted.
 The supplied patches are software corrections. The supplied paper figure is an
 exact planar illustration. The future UURU atlas, speedup, classifier and spatial
 workspace statements remain hypotheses until their own evidence exists.
+
+## ADR-066 — Retain two linked planar ratio views
+
+**Decision:** Pair the square bipyramid with a 2D slice through the fixed-arm
+line in PA-02B Stage 2. The slice replaces the four-normalized-radii display.
+Map canonical PA-02A coordinates through \(A=(v+w)/2,\ B=(v-w)/2,\ C=u\) for the
+bipyramid.
+
+**Reason:** The slice makes the mechanism’s region legible. The bipyramid shows
+where that same mechanism and fixed-arm line sit in the full three-dimensional
+domain. The
+[visual selection note](../paper/PARAMETER_SPACE_VISUAL_SELECTION.md) records
+the display and its units.
+
+**Consequence:** Heading motion has its own feasible branch within the shared
+state. Changes to radius or physical design update the atlas state. The
+browser adapter is checked against the reference PA-02A and four-bar routines.

@@ -1640,6 +1640,19 @@ def retrace_from_point(
     )
 
 
+def refinement_settings(
+    settings: SF4ContinuationSettings, divisor: int
+) -> SF4ContinuationSettings:
+    if divisor <= 0:
+        raise ValueError("refinement divisors must be positive")
+    return replace(
+        settings,
+        initial_step=settings.initial_step / divisor,
+        maximum_step=settings.maximum_step / divisor,
+        maximum_steps_per_ray=settings.maximum_steps_per_ray * divisor,
+    )
+
+
 def run_refinement_schedule(
     problem: FastLoopProblem,
     independent: IndependentBodyProblem,
@@ -1652,17 +1665,7 @@ def run_refinement_schedule(
     if not parsed or any(value <= 0 for value in parsed):
         raise ValueError("refinement divisors must be positive")
     traces = tuple(
-        trace_component(
-            problem,
-            independent,
-            seed,
-            replace(
-                settings,
-                initial_step=settings.initial_step / divisor,
-                maximum_step=settings.maximum_step / divisor,
-                maximum_steps_per_ray=settings.maximum_steps_per_ray * divisor,
-            ),
-        )
+        trace_component(problem, independent, seed, refinement_settings(settings, divisor))
         for divisor in parsed
     )
     return RefinementEvidence(

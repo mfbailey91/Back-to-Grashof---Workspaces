@@ -8,6 +8,7 @@ workspace equivalence, or reconstruction eligibility (ADR-053/ADR-064).
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -38,6 +39,22 @@ Vec3 = tuple[float, float, float]
 
 SOURCE_UURU_KIND_SEQUENCE = ("U", "U", "R", "U")
 SOURCE_UURU_ROLE_SEQUENCE = ("U_v", "U_phys", "R_phys", "U_phys")
+FIXED_LAMBDA_MAP = "fixed_lambda_extrinsic_zyz_v2"
+
+
+def lift_fixed_lambda_coordinates(
+    source_witness: Sequence[float], standalone: Sequence[float]
+) -> Array:
+    """Lift incremental directed SF4 coordinates to the frozen source chart."""
+    witness = np.asarray(source_witness, dtype=float)
+    q = np.asarray(standalone, dtype=float)
+    if (
+        witness.shape != (7,)
+        or q.shape != (7,)
+        or not (np.all(np.isfinite(witness)) and np.all(np.isfinite(q)))
+    ):
+        raise ValueError("Coordinate lift requires two finite seven-coordinate vectors")
+    return witness + np.array((q[1], q[0], -q[6], -q[5], -q[4], -q[3], -q[2]))
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +74,7 @@ class SourceUURUStandaloneControl:
     accepted_for_reconstruction: bool = False
     workspace_equivalence: bool = False
     source_component_identity: str = "UNRESOLVED_SOURCE_COMPONENT"
+    coordinate_map: str | None = None
 
     def __post_init__(self) -> None:
         if self.assembly.geometry.family is not OrderedFamily.UURU:
@@ -75,8 +93,12 @@ class SourceUURUStandaloneControl:
         return self.assembly.geometry
 
     def to_json_dict(self) -> dict[str, object]:
-        return {
-            "record_kind": "sf4_source_uuru_standalone_control_v1",
+        payload: dict[str, object] = {
+            "record_kind": (
+                "sf4_source_uuru_standalone_control_v2"
+                if self.coordinate_map == FIXED_LAMBDA_MAP
+                else "sf4_source_uuru_standalone_control_v1"
+            ),
             "geometry": self.geometry.to_json_dict(),
             "geometry_sha256": self.geometry.geometry_sha256,
             "source_geometry_sha256": self.source_geometry_sha256,
@@ -99,6 +121,9 @@ class SourceUURUStandaloneControl:
                 "R3A/H13 source-policy or component correspondence."
             ),
         }
+        if self.coordinate_map is not None:
+            payload["coordinate_map"] = self.coordinate_map
+        return payload
 
 
 def adapt_source_uuru_problem(
@@ -107,6 +132,7 @@ def adapt_source_uuru_problem(
     *,
     geometry_id: str | None = None,
     residual_tolerance: float = 1e-8,
+    fixed_lambda_map: bool = False,
 ) -> SourceUURUStandaloneControl:
     """Convert one real frozen UURU leaf seed into exact body-local joint data.
 
@@ -135,8 +161,7 @@ def adapt_source_uuru_problem(
     residual_norm = float(np.linalg.norm(problem.residual(values)))
     if residual_norm > residual_tolerance:
         raise ValueError(
-            "source UURU seed does not satisfy its frozen closure equations: "
-            f"{residual_norm:.3e}"
+            f"source UURU seed does not satisfy its frozen closure equations: {residual_norm:.3e}"
         )
 
     q_source = problem.physical_q(values)
@@ -145,14 +170,21 @@ def adapt_source_uuru_problem(
     if len(axes) != 5:
         raise ValueError("source UURU independent chain must contain five revolute axes")
 
-    alpha = float(values[0])
     virtual_home_first, virtual_home_second = problem.chart.virtual_u_axes(problem.p_star)
-    virtual_first = _unit(virtual_home_first.w)
-    virtual_second = _rotate_about_axis(
-        _unit(virtual_home_second.w),
-        virtual_first,
-        alpha,
-    )
+    chart_z = _unit(virtual_home_first.w)
+    chart_y = _unit(virtual_home_second.w)
+    if fixed_lambda_map:
+        if problem.chart.sequence != "ZYZ":
+            raise ValueError("Fixed-lambda SF4 map requires the extrinsic ZYZ source chart")
+        # scipy lowercase zyz gives Z(lambda) Y(beta) Z(alpha). At fixed
+        # lambda, relative motion uses beta first and alpha second.
+        virtual_first = _rotate_about_axis(chart_y, chart_z, problem.lambda_fixed)
+        virtual_second = _rotate_about_axis(chart_z, virtual_first, float(values[1]))
+        axis_source_map = (("a", "virtual_beta"), ("b", "virtual_alpha"))
+    else:
+        virtual_first = chart_z
+        virtual_second = _rotate_about_axis(chart_y, chart_z, float(values[0]))
+        axis_source_map = (("a", "virtual_alpha"), ("b", "virtual_beta"))
 
     shoulder_center = _pair_center(axes[0].r, axes[1].r, pair="shoulder U")
     elbow_center = _as_vec3(axes[2].r)
@@ -198,7 +230,8 @@ def adapt_source_uuru_problem(
         raise ValueError(f"derived source UURU reference geometry is invalid: {validation_errors}")
 
     source_record = geometry_record_from_uuru_problem(problem)
-    identifier = geometry_id or f"source_uuru_{source_record.geometry_sha256[:16]}"
+    revision = "_fixed_lambda" if fixed_lambda_map else ""
+    identifier = geometry_id or f"source_uuru{revision}_{source_record.geometry_sha256[:16]}"
     assembly = adapt_reference_geometry(reference, geometry_id=identifier)
     source_chart = problem.chart.decompose(problem.virtual_R(values))
     coordinates = tuple(float(value) for value in values)
@@ -223,12 +256,15 @@ def adapt_source_uuru_problem(
             "physical_elbow_R_reversed",
             "physical_shoulder_U_reversed",
         ),
-        designated_axis_source_map=(("a", "virtual_alpha"), ("b", "virtual_beta")),
+        designated_axis_source_map=axis_source_map,
         source_chart_singular=bool(source_chart.singular),
+        coordinate_map=FIXED_LAMBDA_MAP if fixed_lambda_map else None,
     )
 
 
-def _pair_center(first: tuple[float, float, float], second: tuple[float, float, float], *, pair: str) -> Vec3:
+def _pair_center(
+    first: tuple[float, float, float], second: tuple[float, float, float], *, pair: str
+) -> Vec3:
     left = np.asarray(first, dtype=float).reshape(3)
     right = np.asarray(second, dtype=float).reshape(3)
     separation = float(np.linalg.norm(left - right))

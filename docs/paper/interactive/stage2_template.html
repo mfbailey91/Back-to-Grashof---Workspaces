@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planar workspace atlas</title>
+<style>
+:root {
+  color-scheme: light; color: #182b35; background: #f5f4ef;
+  font: 15px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  --ink: #182b35; --muted: #4e626a; --line: #d5dedb; --green: #097668;
+}
+* { box-sizing: border-box; }
+body { max-width: 1290px; margin: auto; padding: 25px clamp(12px, 3vw, 40px) 30px; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.04; letter-spacing: -.046em; }
+h2 { font-size: 1.05rem; letter-spacing: -.019em; }
+header p, .hint, .note { color: var(--muted); font-size: .84rem; }
+header p { margin-top: 6px; }
+button { cursor: pointer; border: 1px solid #b9c8c7; color: var(--ink); background: #fff;
+  border-radius: 6px; font: 600 .82rem/1.2 system-ui, sans-serif; padding: 7px 10px; }
+button[aria-pressed="true"] { background: #e2f1ec; border-color: #61a99a; color: #07564c; }
+button:disabled { cursor: default; opacity: .5; }
+button:hover:not(:disabled) { border-color: #527e78; }
+:focus-visible { outline: 2px solid #08786a; outline-offset: 3px; }
+.controls, .card { background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+.controls { padding: 10px 13px 11px; margin-bottom: 12px; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.presets span { margin-right: 7px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+.control-grid { display: grid; grid-template-columns: repeat(4, minmax(95px, 1fr)) minmax(185px, 1.45fr) auto;
+  gap: 12px; margin-top: 11px; align-items: start; }
+.control { display: block; min-width: 0; }
+.label { display: flex; justify-content: space-between; gap: 3px; font-weight: 650; font-size: .79rem; }
+output { font-weight: 500; color: var(--muted); white-space: nowrap; }
+input[type=range] { margin: 5px 0 0; width: 100%; accent-color: var(--green); min-height: 22px; }
+select { font: inherit; font-size: .78rem; color: var(--ink); border: 1px solid #b9c8c7;
+  border-radius: 4px; background: white; padding: 3px; max-width: 100%; }
+#play { min-width: 103px; background: #0b645b; color: white; border-color: #0b645b; }
+#status { margin-top: 6px; color: var(--muted); font-size: .77rem; min-height: 1.15em; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { overflow: hidden; padding: 12px 14px 9px; min-width: 0; }
+.card svg { display: block; width: 100%; height: clamp(187px, 22vh, 235px); }
+.card .hint { font-size: .76rem; margin-top: 3px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; font-size: .75rem; color: var(--muted); min-height: 20px; }
+.key i { display: inline-block; width: 16px; vertical-align: middle; margin-right: 5px; }
+.solid { border-top: 3px solid #097668; }
+.dotted { border-top: 2px dotted #586a79; }
+.dashed { border-top: 2px dashed #586a79; }
+.swatch { height: 10px; border: 1px solid #899a9a; border-radius: 2px; }
+.reachable { background: #e9eff0; }
+.full { background: #bde6d9; }
+.grashof { background: #f2d7aa; }
+.non { background: #ddd2ed; }
+.tag { display: inline-block; border: 1px solid #cbd6d6; border-radius: 30px;
+  background: #f1f5f4; padding: 4px 9px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.tag.complete { background: #e3f2eb; border-color: #8bbfae; color: #07564c; }
+.tag.partial { background: #f5edf9; border-color: #bfacd4; color: #533b7a; }
+.metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
+.diagram text { font-family: system-ui, sans-serif; fill: #334e5a; font-size: 12px; }
+.diagram .label-glow { paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
+#animation-description { display: none; }
+.animation .controls { display: none; }
+.animation #animation-description { display: flex; justify-content: space-between; gap: 12px;
+  margin: 0 0 12px; padding: 8px 12px; color: var(--ink); background: #e3eeea;
+  border: 1px solid var(--line); border-radius: 6px; font-size: .9rem; }
+.animation .card svg { height: 218px; }
+.animation { --line: #d5dedb; }
+@media print {
+  @page { margin: 0; }
+  html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .control-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .heading-control { grid-column: span 3; }
+}
+@media (max-width: 570px) {
+  header { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .heading-control { grid-column: span 2; }
+  #play { grid-column: span 2; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .card svg { height: auto; min-height: 165px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Planar workspace atlas</h1>
+  <p>Change the arm or the target, then sweep the headings this mechanism can reach.</p></div>
+  <span id="coverage" class="tag" aria-live="polite"></span>
+</header>
+<main>
+  <div id="animation-description"><strong id="animation-phase"></strong><span id="animation-values"></span></div>
+  <section class="controls" aria-label="Mechanism controls">
+    <div class="presets" id="presets"><span>Examples</span>
+      <button type="button" data-preset="partial">Restricted headings</button>
+      <button type="button" data-preset="complete">Full heading</button>
+      <button type="button" data-preset="role-a">Role comparison A</button>
+      <button type="button" data-preset="role-b">Role comparison B</button>
+    </div>
+    <div class="control-grid">
+      <label class="control" for="link1"><span class="label">Link 1 <output id="link1-value"></output></span>
+        <input id="link1" aria-label="Link 1" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="link2"><span class="label">Link 2 <output id="link2-value"></output></span>
+        <input id="link2" aria-label="Link 2" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="link3"><span class="label">Link 3 <output id="link3-value"></output></span>
+        <input id="link3" aria-label="Link 3" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="radius"><span class="label">Target radius <output id="radius-value"></output></span>
+        <input id="radius" aria-label="Target radius" type="range" min="0" step=".01"></label>
+      <div class="control heading-control">
+        <label class="label" for="heading">Feasible heading <output id="heading-value"></output></label>
+        <input id="heading" aria-label="Feasible heading" type="range" min="0" max="1000" step="1">
+        <select id="component" aria-label="Feasible heading arc" hidden></select>
+      </div>
+      <button id="play" type="button">Play headings</button>
+    </div>
+    <p id="status" role="status">Explore a fixed arm by changing target radius or terminal heading.</p>
+  </section>
+  <div class="panels">
+    <section class="card" aria-labelledby="arm-title">
+      <h2 id="arm-title">Arm at the fixed tool point</h2>
+      <svg id="arm" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Planar arm and attainable wrist locus"></svg>
+      <div class="key"><span><i class="solid"></i>Attainable wrist locus</span>
+        <span><i class="dotted"></i>Excluded</span><span><i class="dashed"></i>Virtual ground</span></div>
+    </section>
+    <section class="card" aria-labelledby="work-title">
+      <h2 id="work-title">Position workspace</h2>
+      <svg id="workspace" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Position workspace and full-heading subset"></svg>
+      <div class="key"><span><i class="swatch reachable"></i>Reachable</span><span><i class="swatch full"></i>Full heading</span>
+        <span id="radial-intervals"></span></div>
+    </section>
+    <section class="card" aria-labelledby="slice-title">
+      <h2 id="slice-title">2D slice through the arm path</h2>
+      <svg id="slice" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Section through the arm path and its classified regions"></svg>
+      <p id="slice-region" class="metrics"></p>
+      <p class="hint">The same arm path and current point shown in the 3D atlas. Interior edges mark change points.</p>
+    </section>
+    <section class="card" aria-labelledby="atlas-title">
+      <h2 id="atlas-title">Assemblable ratios: a square bipyramid</h2>
+      <svg id="bipyramid" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Square bipyramid in normalized mechanism space"></svg>
+      <div class="key"><span><i class="swatch full"></i>Full-heading Grashof</span>
+        <span><i class="swatch grashof"></i>Other Grashof</span><span><i class="swatch non"></i>Non-Grashof</span></div>
+      <div id="metrics" class="metrics"></div>
+      <p class="hint">The shell marks the assembly limit. Green segments on the arm’s path have full heading coverage.</p>
+    </section>
+  </div>
+</main>
+<script>
+/* INLINE_STAGE2_ADAPTER */
+/* INLINE_STAGE2_APP */
+</script>
+</body>
+</html>

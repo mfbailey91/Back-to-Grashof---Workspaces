@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planar workspace atlas</title>
+<style>
+:root {
+  color-scheme: light; color: #182b35; background: #f5f4ef;
+  font: 15px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  --ink: #182b35; --muted: #4e626a; --line: #d5dedb; --green: #097668;
+}
+* { box-sizing: border-box; }
+body { max-width: 1290px; margin: auto; padding: 25px clamp(12px, 3vw, 40px) 30px; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.04; letter-spacing: -.046em; }
+h2 { font-size: 1.05rem; letter-spacing: -.019em; }
+header p, .hint, .note { color: var(--muted); font-size: .84rem; }
+header p { margin-top: 6px; }
+button { cursor: pointer; border: 1px solid #b9c8c7; color: var(--ink); background: #fff;
+  border-radius: 6px; font: 600 .82rem/1.2 system-ui, sans-serif; padding: 7px 10px; }
+button[aria-pressed="true"] { background: #e2f1ec; border-color: #61a99a; color: #07564c; }
+button:disabled { cursor: default; opacity: .5; }
+button:hover:not(:disabled) { border-color: #527e78; }
+:focus-visible { outline: 2px solid #08786a; outline-offset: 3px; }
+.controls, .card { background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+.controls { padding: 10px 13px 11px; margin-bottom: 12px; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.presets span { margin-right: 7px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+.control-grid { display: grid; grid-template-columns: repeat(4, minmax(95px, 1fr)) minmax(185px, 1.45fr) auto;
+  gap: 12px; margin-top: 11px; align-items: start; }
+.control { display: block; min-width: 0; }
+.label { display: flex; justify-content: space-between; gap: 3px; font-weight: 650; font-size: .79rem; }
+output { font-weight: 500; color: var(--muted); white-space: nowrap; }
+input[type=range] { margin: 5px 0 0; width: 100%; accent-color: var(--green); min-height: 22px; }
+select { font: inherit; font-size: .78rem; color: var(--ink); border: 1px solid #b9c8c7;
+  border-radius: 4px; background: white; padding: 3px; max-width: 100%; }
+#play { min-width: 103px; background: #0b645b; color: white; border-color: #0b645b; }
+#status { margin-top: 6px; color: var(--muted); font-size: .77rem; min-height: 1.15em; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { overflow: hidden; padding: 12px 14px 9px; min-width: 0; }
+.card svg { display: block; width: 100%; height: clamp(187px, 22vh, 235px); }
+.card .hint { font-size: .76rem; margin-top: 3px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; font-size: .75rem; color: var(--muted); min-height: 20px; }
+.key i { display: inline-block; width: 16px; vertical-align: middle; margin-right: 5px; }
+.solid { border-top: 3px solid #097668; }
+.dotted { border-top: 2px dotted #586a79; }
+.dashed { border-top: 2px dashed #586a79; }
+.swatch { height: 10px; border: 1px solid #899a9a; border-radius: 2px; }
+.reachable { background: #e9eff0; }
+.full { background: #bde6d9; }
+.grashof { background: #f2d7aa; }
+.non { background: #ddd2ed; }
+.tag { display: inline-block; border: 1px solid #cbd6d6; border-radius: 30px;
+  background: #f1f5f4; padding: 4px 9px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.tag.complete { background: #e3f2eb; border-color: #8bbfae; color: #07564c; }
+.tag.partial { background: #f5edf9; border-color: #bfacd4; color: #533b7a; }
+.metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
+.diagram text { font-family: system-ui, sans-serif; fill: #334e5a; font-size: 12px; }
+.diagram .label-glow { paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
+#animation-description { display: none; }
+.animation .controls { display: none; }
+.animation #animation-description { display: flex; justify-content: space-between; gap: 12px;
+  margin: 0 0 12px; padding: 8px 12px; color: var(--ink); background: #e3eeea;
+  border: 1px solid var(--line); border-radius: 6px; font-size: .9rem; }
+.animation .card svg { height: 218px; }
+.animation { --line: #d5dedb; }
+@media print {
+  @page { margin: 0; }
+  html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .control-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .heading-control { grid-column: span 3; }
+}
+@media (max-width: 570px) {
+  header { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .heading-control { grid-column: span 2; }
+  #play { grid-column: span 2; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .card svg { height: auto; min-height: 165px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Planar workspace atlas</h1>
+  <p>Change the arm or the target, then sweep the headings this mechanism can reach.</p></div>
+  <span id="coverage" class="tag" aria-live="polite"></span>
+</header>
+<main>
+  <div id="animation-description"><strong id="animation-phase"></strong><span id="animation-values"></span></div>
+  <section class="controls" aria-label="Mechanism controls">
+    <div class="presets" id="presets"><span>Examples</span>
+      <button type="button" data-preset="partial">Restricted headings</button>
+      <button type="button" data-preset="complete">Full heading</button>
+      <button type="button" data-preset="role-a">Role comparison A</button>
+      <button type="button" data-preset="role-b">Role comparison B</button>
+    </div>
+    <div class="control-grid">
+      <label class="control" for="link1"><span class="label">Link 1 <output id="link1-value"></output></span>
+        <input id="link1" aria-label="Link 1" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="link2"><span class="label">Link 2 <output id="link2-value"></output></span>
+        <input id="link2" aria-label="Link 2" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="link3"><span class="label">Link 3 <output id="link3-value"></output></span>
+        <input id="link3" aria-label="Link 3" type="range" min=".1" max="4" step=".01"></label>
+      <label class="control" for="radius"><span class="label">Target radius <output id="radius-value"></output></span>
+        <input id="radius" aria-label="Target radius" type="range" min="0" step=".01"></label>
+      <div class="control heading-control">
+        <label class="label" for="heading">Feasible heading <output id="heading-value"></output></label>
+        <input id="heading" aria-label="Feasible heading" type="range" min="0" max="1000" step="1">
+        <select id="component" aria-label="Feasible heading arc" hidden></select>
+      </div>
+      <button id="play" type="button">Play headings</button>
+    </div>
+    <p id="status" role="status">Explore a fixed arm by changing target radius or terminal heading.</p>
+  </section>
+  <div class="panels">
+    <section class="card" aria-labelledby="arm-title">
+      <h2 id="arm-title">Arm at the fixed tool point</h2>
+      <svg id="arm" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Planar arm and attainable wrist locus"></svg>
+      <div class="key"><span><i class="solid"></i>Attainable wrist locus</span>
+        <span><i class="dotted"></i>Excluded</span><span><i class="dashed"></i>Virtual ground</span></div>
+    </section>
+    <section class="card" aria-labelledby="work-title">
+      <h2 id="work-title">Position workspace</h2>
+      <svg id="workspace" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Position workspace and full-heading subset"></svg>
+      <div class="key"><span><i class="swatch reachable"></i>Reachable</span><span><i class="swatch full"></i>Full heading</span>
+        <span id="radial-intervals"></span></div>
+    </section>
+    <section class="card" aria-labelledby="slice-title">
+      <h2 id="slice-title">2D slice through the arm path</h2>
+      <svg id="slice" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Section through the arm path and its classified regions"></svg>
+      <p id="slice-region" class="metrics"></p>
+      <p class="hint">The same arm path and current point shown in the 3D atlas. Interior edges mark change points.</p>
+    </section>
+    <section class="card" aria-labelledby="atlas-title">
+      <h2 id="atlas-title">Assemblable ratios: a square bipyramid</h2>
+      <svg id="bipyramid" class="diagram" viewBox="0 0 460 232" role="img" aria-label="Square bipyramid in normalized mechanism space"></svg>
+      <div class="key"><span><i class="swatch full"></i>Full-heading Grashof</span>
+        <span><i class="swatch grashof"></i>Other Grashof</span><span><i class="swatch non"></i>Non-Grashof</span></div>
+      <div id="metrics" class="metrics"></div>
+      <p class="hint">The shell marks the assembly limit. Green segments on the arm’s path have full heading coverage.</p>
+    </section>
+  </div>
+</main>
+<script>
+/* Offline numerical adapter for the PA-02A planar atlas and planar 2R wrist solve. */
+const Atlas = (() => {
+  "use strict";
+  const TOL = 1e-12;
+  const PI = Math.PI;
+  const TAU = 2 * PI;
+  const sum = (values) => values.reduce((a, b) => a + b, 0);
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const signed = (phi) => phi > PI ? phi - TAU : phi < -PI ? phi + TAU : phi;
+
+  function toContrasts([a, b, c, d]) {
+    return [a + b - (c + d), a + c - (b + d), a + d - (b + c)];
+  }
+
+  function fromContrasts([u, v, w]) {
+    return [(1 + u + v + w) / 4, (1 + u - v - w) / 4,
+      (1 - u + v - w) / 4, (1 - u - v + w) / 4];
+  }
+
+  const display = ([u, v, w]) => [(v + w) / 2, (v - w) / 2, u];
+  const wristAnnulus = ([l1, l2]) => [Math.abs(l1 - l2), l1 + l2];
+
+  function classify(lengths, r) {
+    if (lengths.length !== 3 || lengths.some((l) => !Number.isFinite(l) || l <= 0)
+        || !Number.isFinite(r) || r < 0) {
+      throw new RangeError("Expected three positive lengths and a nonnegative radius");
+    }
+    const perimeter = sum(lengths) + r;
+    if (!Number.isFinite(perimeter)) throw new RangeError("Perimeter must be finite");
+    const x = [...lengths, r].map((l) => l / perimeter);
+    const uvw = toContrasts(x);
+    const assemblyMargin = 1 - 2 * Math.max(...x);
+    const assemblyBoundary = Math.abs(assemblyMargin) <= TOL;
+    const degenerateGround = r === 0;
+    const assembly = assemblyMargin < -TOL ? "non-assemblable"
+      : assemblyBoundary ? "assembly-boundary" : degenerateGround ? "degenerate-ground" : "interior";
+    const planes = ["u", "v", "w"].filter((_, i) => Math.abs(uvw[i]) <= TOL);
+    const grashof = degenerateGround || assembly === "non-assemblable" ? "not-applicable"
+      : planes.length ? "change-point"
+        : uvw.filter((value) => value < 0).length % 2 ? "grashof" : "non-grashof";
+    const l3 = lengths[2];
+    const [inner, outer] = wristAnnulus(lengths);
+    const lengthTol = TOL * perimeter;
+    const innerMargin = Math.abs(r - l3) - inner;
+    const outerMargin = outer - (r + l3);
+    const margin = Math.min(innerMargin, outerMargin);
+    const coverage = assembly === "non-assemblable" || margin < -lengthTol ? "incomplete"
+      : margin > lengthTol ? "full-strict" : "full-boundary";
+    return {
+      perimeter, x, uvw, abc: display(uvw), assembly, grashof, coverage, assemblyBoundary,
+      degenerateGround, planes, innerBoundary: Math.abs(innerMargin) <= lengthTol,
+      outerBoundary: Math.abs(outerMargin) <= lengthTol,
+      continuousNonsingularTraversal: coverage === "full-strict",
+    };
+  }
+
+  function radialIntervals(lengths) {
+    const [inner, outer] = wristAnnulus(lengths);
+    const arm = sum(lengths);
+    const l3 = lengths[2];
+    // Match PA-02A's two-ULP allowance for endpoint roundoff, independent of TOL.
+    const allowance = 2 ** (Math.floor(Math.log2(arm)) - 51);
+    const maxR = outer - l3;
+    const end = Math.min(l3 - inner, maxR);
+    const start = l3 + inner;
+    const full = [];
+    if (end >= -allowance) full.push([0, Math.max(0, end)]);
+    if (start <= maxR + allowance) {
+      if (full.length && start <= full[0][1] + allowance) {
+        full[0][1] = Math.max(full[0][1], maxR);
+      } else if (maxR < start) {
+        const r = maxR + (start - maxR) / 2;
+        full.push([r, r]);
+      } else {
+        full.push([start, maxR]);
+      }
+    }
+    const longest = Math.max(...lengths);
+    return { reachable: [Math.max(0, longest - (arm - longest)), arm], full };
+  }
+
+  const wrist = (l3, r, phi) => [
+    r - l3 + 2 * l3 * Math.sin(phi / 2) ** 2, -l3 * Math.sin(phi),
+  ];
+
+  function headingDomain(lengths, r, point) {
+    if (point.assembly === "non-assemblable") return { arcs: [], tracks: [], fold: false };
+    const [inner, outer] = wristAnnulus(lengths);
+    const l3 = lengths[2];
+    const fold = r === l3 && lengths[0] === lengths[1];
+    if (point.coverage !== "incomplete") {
+      // At a coincident wrist the two one-sided elbows differ by pi. Reflect
+      // playback at that singular heading to keep the displayed branch continuous.
+      return { arcs: [[-PI, PI]], tracks: [[0, TAU]], cycle: !fold, fold };
+    }
+    if (r === 0) return { arcs: [], tracks: [], fold };
+    const min = Math.abs(r - l3);
+    const max = r + l3;
+    const distanceTol = TOL * point.perimeter;
+    if (inner > max + distanceTol || outer < min - distanceTol) {
+      return { arcs: [], tracks: [], fold };
+    }
+    // On the positive half-circle d² = (r-l3)² + 4*r*l3*sin²(phi/2).
+    // This is the existing four-bar input-angle bound after reversing its vector.
+    const angle = (d) => 2 * Math.asin(Math.sqrt(clamp(
+      (d - min) * (d + min) / (4 * r * l3), 0, 1,
+    )));
+    const low = inner <= min ? 0 : angle(inner);
+    const high = outer >= max ? PI : angle(outer);
+    if (high < low) return { arcs: [], tracks: [], fold };
+    if (low === 0) {
+      const tracks = fold ? [[-high, 0], [0, high]] : [[-high, high]];
+      return { arcs: [[-high, high]], tracks, fold };
+    }
+    const arcs = [[-high, -low], [low, high]];
+    const tracks = high === PI ? [[low, TAU - low]] : arcs;
+    return { arcs, tracks, fold };
+  }
+
+  function pose(lengths, r, heading, foldSide = 1) {
+    const [l1, l2, l3] = lengths;
+    const [inner, outer] = wristAnnulus(lengths);
+    const phi = signed(heading);
+    const target = [r, 0];
+    const tip = wrist(l3, r, phi);
+    const d = Math.hypot(...tip);
+    const tol = TOL * (sum(lengths) + r);
+    if (d < inner - tol || d > outer + tol) return null;
+    let elbow;
+    if (d === 0) {
+      if (l1 !== l2) return null;
+      elbow = [foldSide * l1, 0];
+    } else {
+      const cosElbow = ((l1 - l2) * (l1 + l2) + d * d) / (2 * l1 * d);
+      const q1 = Math.atan2(tip[1], tip[0]) + Math.acos(clamp(cosElbow, -1, 1));
+      elbow = [l1 * Math.cos(q1), l1 * Math.sin(q1)];
+    }
+    const joints = [[0, 0], elbow, tip, target];
+    // Check the three link vectors and independent forward reconstruction.
+    let fk = [0, 0];
+    for (let i = 0; i < lengths.length; i++) {
+      const [a, b] = [joints[i], joints[i + 1]];
+      const vector = [b[0] - a[0], b[1] - a[1]];
+      if (Math.abs(Math.hypot(...vector) - lengths[i]) > tol) return null;
+      const angle = Math.atan2(vector[1], vector[0]);
+      fk = [fk[0] + lengths[i] * Math.cos(angle), fk[1] + lengths[i] * Math.sin(angle)];
+    }
+    const residual = Math.hypot(fk[0] - r, fk[1]);
+    if (residual > tol) return null;
+    return { joints, residual };
+  }
+
+  function trackAt(domain, requested) {
+    let best = { component: 0, heading: 0, distance: Infinity };
+    domain.tracks.forEach(([low, high], component) => {
+      for (const phi of [requested, requested - TAU, requested + TAU]) {
+        const heading = clamp(phi, low, high);
+        const distance = Math.abs(heading - phi);
+        if (distance < best.distance) best = { component, heading, distance };
+      }
+    });
+    return best;
+  }
+
+  function view(lengths, r, requested) {
+    const point = classify(lengths, r);
+    const domain = headingDomain(lengths, r, point);
+    const selected = trackAt(domain, requested);
+    return { lengths, r, point, domain, radial: radialIntervals(lengths),
+      component: selected.component, heading: selected.heading };
+  }
+
+  function currentPose(state) {
+    const { domain, component, heading } = state;
+    const track = domain.tracks[component];
+    if (!track) return null;
+    if (heading < track[0] || heading > track[1]) return null;
+    const foldSide = domain.fold && heading === track[1] ? -1 : 1;
+    return pose(state.lengths, state.r, heading, foldSide);
+  }
+
+  function advance(state, direction, step) {
+    const track = state.domain.tracks[state.component];
+    if (!track || track[1] === track[0]) return { heading: state.heading, direction };
+    const [low, high] = track;
+    const proposed = state.heading + direction * step;
+    if (state.domain.cycle) {
+      return { heading: low + (((proposed - low) % TAU) + TAU) % TAU, direction };
+    }
+    if (proposed >= high) return { heading: high, direction: -1 };
+    if (proposed <= low) return { heading: low, direction: 1 };
+    return { heading: proposed, direction };
+  }
+
+  return { TOL, PI, TAU, signed, toContrasts, fromContrasts, display, classify,
+    radialIntervals, headingDomain, pose, view, currentPose, advance };
+})();
+
+if (typeof module !== "undefined") module.exports = Atlas;
+/* Shared controls and SVG renderers for the Stage 2 standalone demonstration. */
+(() => {
+  "use strict";
+  const { PI, TAU } = Atlas;
+  const $ = (id) => document.getElementById(id);
+  const exporting = new URLSearchParams(location.search).has("animation");
+  const ink = "#203943";
+  const muted = "#526b77";
+  const green = "#097668";
+  const amber = "#a4641c";
+  const purple = "#7156a3";
+  const links = ["#25485f", "#2879a3", "#a03267"];
+  const presets = {
+    partial: [[1.2, 1, .6], 1.9, .58],
+    complete: [[1.2, 1, .6], 1.2, .58],
+    "role-a": [[1, 3, 2], 2.5, 1.43],
+    "role-b": [[2, 3, 1], 2.5, 1.43],
+  };
+  const sliderIDs = ["link1", "link2", "link3"];
+  const coverageNames = {
+    incomplete: "Restricted headings", "full-boundary": "Full heading · singular boundary",
+    "full-strict": "Full heading · nonsingular",
+  };
+  const assemblyNames = {
+    interior: "Assemblable interior", "assembly-boundary": "Collinear assembly",
+    "degenerate-ground": "Coincident ground", "non-assemblable": "Outside position workspace",
+  };
+  const grashofNames = {
+    grashof: "Strict Grashof", "non-grashof": "Non-Grashof", "change-point": "Change point",
+  };
+  const fmt = (x, places = 2) => Number(x.toFixed(places)).toString();
+  const deg = (phi) => Atlas.signed(phi) * 180 / PI;
+  const pointColor = (point) => point.coverage !== "incomplete" ? green
+    : point.grashof === "grashof" ? amber : point.grashof === "non-grashof" ? purple : ink;
+
+  function svg(tag, attrs, contents = "") {
+    const fields = Object.entries(attrs).map(([k, v]) => " " + k + '="' + v + '"').join("");
+    return "<" + tag + fields + ">" + contents + "</" + tag + ">";
+  }
+  const circle = ([cx, cy], r, attrs) => svg("circle", { cx, cy, r, ...attrs });
+  const line = ([x1, y1], [x2, y2], attrs) => svg("line", { x1, y1, x2, y2, ...attrs });
+  const text = ([x, y], value, attrs = {}) => svg("text", { x, y, ...attrs }, value);
+  const path = (points, attrs) => svg("polyline", { points: points.map((p) => p.join(",")).join(" "), ...attrs });
+  const stroke = (color, width, extra = {}) => ({ stroke: color, "stroke-width": width,
+    "stroke-linecap": "round", fill: "none", ...extra });
+  const marker = (xy, color) => circle(xy, 5.5, { fill: color, stroke: "white", "stroke-width": 1.7 });
+  const geometryKey = ({ lengths, r }) => [...lengths, r].join(",");
+
+  function setDiagram(id, state, contents) {
+    const el = $(id);
+    el.dataset.mechanism = geometryKey(state);
+    el.innerHTML = contents;
+    return el;
+  }
+
+  function physicalProject(state, x) {
+    const scale = 99 / (exporting ? 2.8 : Math.max(state.r, state.radial.reachable[1]));
+    return { project: ([px, py]) => [x + scale * px, 115 - scale * py], scale };
+  }
+  function axes(project) {
+    const [x, y] = project([0, 0]);
+    return line([72, y], [389, y], stroke("#dce4e7", 1))
+      + line([x, 12], [x, 207], stroke("#dce4e7", 1));
+  }
+  function terminalArrow(a, b) {
+    const vector = b.map((value, i) => value - a[i]);
+    const tip = a.map((value, i) => value + .86 * vector[i]);
+    const norm = Math.hypot(...vector);
+    if (norm < 1) return "";
+    const [x, y] = vector.map((value) => value / norm);
+    const rear = [tip[0] - 7 * x, tip[1] - 7 * y];
+    return svg("polygon", { points: [tip, [rear[0] - 3 * y, rear[1] + 3 * x],
+      [rear[0] + 3 * y, rear[1] - 3 * x]].map((p) => p.join(",")).join(" "), fill: "white" });
+  }
+
+  function armPanel(state) {
+    const { lengths, r, point, domain } = state;
+    const l3 = lengths[2];
+    const horizontal = [Math.min(-lengths[0], r - l3), Math.max(lengths[0], r + l3)];
+    const scale = exporting ? 64 : Math.min(78 / Math.max(lengths[0], l3), 260 / (horizontal[1] - horizontal[0]));
+    const origin = exporting ? 167 : 227 - scale * (horizontal[0] + horizontal[1]) / 2;
+    const project = ([x, y]) => [origin + scale * x, 111 - scale * y];
+    const target = project([r, 0]);
+    const base = project([0, 0]);
+    let contents = axes(project)
+      + circle(target, scale * l3, stroke(muted, 1.1, { "stroke-dasharray": "2 4" }))
+      + line(base, target, stroke(muted, 1.3, { "stroke-dasharray": "5 4" }));
+    for (const [low, high] of domain.arcs) {
+      const locus = Array.from({ length: 121 }, (_, i) => {
+        const heading = low + (high - low) * i / 120;
+        return project([r - l3 * Math.cos(heading), -l3 * Math.sin(heading)]);
+      });
+      contents += high === low ? circle(locus[0], 2.6, { fill: green })
+        : path(locus, stroke(green, 2.7));
+    }
+    const solved = Atlas.currentPose(state);
+    if (solved) {
+      const joints = solved.joints.map(project);
+      const offsets = [[-15, -11], [-10, 21], [14, 15]];
+      const labels = [];
+      links.forEach((color, i) => {
+        const [a, b] = joints.slice(i, i + 2);
+        contents += line(a, b, stroke(color, 4)) + circle(a, 3.5, { fill: color });
+        const xy = a.map((v, j) => (v + b[j]) / 2 + offsets[i][j]);
+        labels.push(text(xy, "Link " + (i + 1), { class: "label-glow", "text-anchor": "middle" }));
+      });
+      contents += terminalArrow(joints[2], joints[3]) + labels.join("");
+    }
+    const toolY = r === 0 ? 79 : 69;
+    const barLength = scale > 56 ? .5 : 1;
+    contents += marker(target, pointColor(point))
+      + line(target, [target[0] + 23, toolY + 5], stroke("#9aadb3", 1))
+      + text([target[0] + 27, toolY], r === 0 ? "Base and tool" : "Fixed tool", { class: "label-glow" })
+      + text([72, 213], "Virtual ground r = " + fmt(r) + " m")
+      + line([369 - barLength * scale, 209], [369, 209], stroke(ink, 1.8))
+      + text([375, 213], barLength + " m");
+    if (!solved) contents += text([72, 220], "No solved pose at this target");
+    const el = setDiagram("arm", state, contents);
+    el.dataset.joints = solved ? JSON.stringify(solved.joints) : "";
+    el.dataset.heading = solved ? String(Atlas.signed(state.heading)) : "";
+  }
+
+  function annulus([cx, cy], low, high, scale, fill, edge) {
+    if (low === high) return circle([cx, cy], high * scale, stroke(edge, 1.5));
+    if (low <= 0) return circle([cx, cy], high * scale, { fill, stroke: edge });
+    const ring = (r) => "M" + (cx + r) + " " + cy + " a" + r + " " + r
+      + " 0 1 0 " + (-2 * r) + " 0 a" + r + " " + r + " 0 1 0 " + (2 * r) + " 0z ";
+    return svg("path", { d: ring(high * scale) + ring(low * scale), fill, "fill-rule": "evenodd", stroke: edge });
+  }
+  function workspacePanel(state) {
+    const { project, scale } = physicalProject(state, 230);
+    const base = project([0, 0]);
+    const target = project([state.r, 0]);
+    let contents = axes(project)
+      + annulus(base, ...state.radial.reachable, scale, "#e9eff0", "#74929a");
+    for (const pair of state.radial.full) contents += annulus(base, ...pair, scale, "#bde6d9", green);
+    contents += line(base, target, stroke(muted, 1.2, { "stroke-dasharray": "5 4" }))
+      + marker(target, pointColor(state.point))
+      + text([target[0] + 10, target[1] - 10], "r = " + fmt(state.r) + " m", { class: "label-glow" })
+      + text([390, 121], "x (m)") + text([234, 16], "y (m)");
+    setDiagram("workspace", state, contents).dataset.target = state.r;
+    $("radial-intervals").textContent = state.radial.full.length
+      ? state.radial.full.map(([lo, hi]) => "[" + fmt(lo, 3) + ", " + fmt(hi, 3) + "]").join(" ∪ ") + " m"
+      : "No full-heading radii";
+  }
+
+  const projectAtlas = ([a, b, c]) => [225 + 126 * a - 105 * b, 114 + 54 * a + 38 * b - 86 * c];
+  function atlasFaces() {
+    const faces = [];
+    for (const u of [-1, 1]) for (const v of [-1, 1]) for (const w of [-1, 1]) {
+      const canonical = [[u, 0, 0], [0, v, 0], [0, 0, w]];
+      const vertices = canonical.map(Atlas.display);
+      const [a, b, c, r] = Atlas.fromContrasts([u / 4, v / 4, w / 4]);
+      const point = Atlas.classify([a, b, c], r);
+      const color = point.coverage === "full-strict" ? "#bde6d9"
+        : point.grashof === "grashof" ? "#f2d7aa" : "#ddd2ed";
+      faces.push({ canonical, vertices, color, depth: vertices.reduce((sum, v) => sum + v[0] + v[1], 0) });
+    }
+    return faces.sort((a, b) => a.depth - b.depth);
+  }
+  const faces = atlasFaces();
+
+  function armPath(state, project, at) {
+    const [min, max] = state.radial.reachable;
+    let contents = line(project(at(0)), project(at(Math.max(state.r, max))),
+      stroke(muted, 1.5, { "stroke-dasharray": "4 3" }))
+      + line(project(at(min)), project(at(max)), stroke(ink, 2.15));
+    for (const interval of state.radial.full) {
+      contents += line(...interval.map((r) => project(at(r))), stroke(green, 4));
+      for (const r of interval) contents += circle(project(at(r)), 2.3, { fill: "white", stroke: green });
+    }
+    return contents;
+  }
+
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+  const minus = (a, b) => a.map((v, i) => v - b[i]);
+  const cross = ([a, b, c], [x, y, z]) => [b * z - c * y, c * x - a * z, a * y - b * x];
+  const unit = (v) => v.map((x) => x / Math.hypot(...v));
+
+  function slicePanel(state) {
+    // Same section as the paper figure: the plane of the fixed-arm line and
+    // chart origin. An equal-link arm passes through the origin, so use a
+    // fixed auxiliary direction to select one of its infinitely many planes.
+    const at = (r) => Atlas.classify(state.lengths, r).uvw;
+    const origin = at(0);
+    const direction = minus(Atlas.toContrasts([0, 0, 0, 1]), origin);
+    let normal = cross(origin, direction);
+    if (Math.hypot(...normal) < Atlas.TOL) normal = cross([1, 0, 0], direction);
+    const transverse = unit(cross(normal, direction));
+    normal = unit(normal);
+    const longitudinal = unit(direction);
+    const coordinates = (point) => {
+      const delta = minus(point, origin);
+      return [dot(delta, longitudinal), dot(delta, transverse)];
+    };
+
+    const sectors = faces.flatMap(({ canonical, color }) => {
+      const vertices = [[0, 0, 0], ...canonical];
+      const distances = vertices.map((v) => dot(v, normal));
+      const cut = vertices.filter((_, i) => Math.abs(distances[i]) <= Atlas.TOL);
+      for (let i = 0; i < vertices.length; i++) {
+        for (let j = i + 1; j < vertices.length; j++) {
+          const [a, b] = [distances[i], distances[j]];
+          if ((a < -Atlas.TOL && b > Atlas.TOL) || (b < -Atlas.TOL && a > Atlas.TOL)) {
+            cut.push(vertices[i].map((v, k) => v + a / (a - b) * (vertices[j][k] - v)));
+          }
+        }
+      }
+      if (cut.length < 3) return [];
+      const polygon = cut.map(coordinates);
+      const center = [0, 1].map((i) => polygon.reduce((sum, p) => sum + p[i], 0) / polygon.length);
+      const angle = ([x, y]) => Math.atan2(y - center[1], x - center[0]);
+      polygon.sort((a, b) => angle(a) - angle(b));
+      return [{ polygon, color }];
+    });
+    const reach = state.radial.reachable[1];
+    const points = [coordinates(origin), coordinates(at(reach * 1.17)),
+      ...sectors.flatMap(({ polygon }) => polygon)];
+    const x = points.map((p) => p[0]);
+    const y = points.map((p) => p[1]);
+    const [left, right] = [Math.min(...x), Math.max(...x)];
+    const [bottom, top] = [Math.min(...y), Math.max(...y)];
+    const scale = Math.min(312 / (right - left), 173 / (top - bottom));
+    const fromChart = ([s, h]) => [230 + scale * (s - (left + right) / 2),
+      96 - scale * (h - (top + bottom) / 2)];
+    const project = (point) => fromChart(coordinates(point));
+    let contents = sectors.map(({ polygon, color }) => svg("polygon", {
+      points: polygon.map((p) => fromChart(p).join(",")).join(" "), fill: color,
+      stroke: "#81949b", "stroke-width": 1,
+    })).join("");
+    contents += armPath(state, project, at);
+    const [mx, my] = project(state.point.uvw);
+    contents += marker([mx, my], pointColor(state.point))
+      + text([mx + 9, my - 9], "Current", { class: "label-glow" });
+    const span = Math.hypot(...direction);
+    const yAxis = 202;
+    const ticks = [0, .25, .5].map((t) => fromChart([span * t, 0])[0]);
+    contents += line([ticks[0], yAxis], [ticks[2], yAxis], stroke(muted, 1));
+    ticks.forEach((px, i) => {
+      contents += line([px, yAxis - 3], [px, yAxis + 3], stroke(muted, 1))
+        + text([px, yAxis + 16], [0, "0.25", "0.5"][i], { "text-anchor": "middle" });
+    });
+    contents += text([ticks[2] + 13, yAxis + 4], "t");
+    const el = setDiagram("slice", state, contents);
+    el.dataset.point = JSON.stringify(coordinates(state.point.uvw));
+    el.dataset.path = JSON.stringify([origin, at(reach), normal]);
+    el.dataset.t = String(state.point.x[3]);
+    $("slice-region").textContent = [
+      grashofNames[state.point.grashof] || assemblyNames[state.point.assembly],
+      state.point.assembly !== "non-assemblable" && coverageNames[state.point.coverage],
+      "Path parameter t = " + fmt(state.point.x[3], 3),
+    ].filter(Boolean).join(" · ");
+  }
+
+  function atlasPanel(state) {
+    const at = (r) => Atlas.classify(state.lengths, r).abc;
+    const [, max] = state.radial.reachable;
+    let contents = faces.map(({ vertices, color }) => svg("polygon", {
+      points: vertices.map((v) => projectAtlas(v).join(",")).join(" "), fill: color,
+      "fill-opacity": .53, stroke: "#81949b", "stroke-width": 1,
+    })).join("");
+    for (const [axis, name, length] of [[0, "A", .6], [1, "B", .66], [2, "C", 1.1]]) {
+      const tip = [0, 0, 0];
+      tip[axis] = length;
+      const end = projectAtlas(tip);
+      contents += line(projectAtlas(tip.map((x) => -x)), end, stroke(muted, 1, { "stroke-dasharray": "2 3" }))
+        + text([end[0] + 4, end[1] - 3], name, { class: "label-glow" });
+    }
+    const p0 = at(0);
+    const p1 = at(max);
+    contents += armPath(state, projectAtlas, at);
+    const current = projectAtlas(state.point.abc);
+    contents += marker(current, pointColor(state.point))
+      + text([current[0] + 11, current[1] - 10], "Current", { class: "label-glow" });
+    const el = setDiagram("bipyramid", state, contents);
+    el.dataset.point = JSON.stringify(state.point.abc);
+    el.dataset.path = JSON.stringify([p0, p1]);
+    el.dataset.coverage = state.point.coverage;
+    const abc = state.point.abc.map((value, i) => "ABC"[i] + " " + fmt(value, 4)).join(" · ");
+    const region = grashofNames[state.point.grashof];
+    const equality = state.point.planes.length && state.point.grashof === "change-point"
+      ? " (" + state.point.planes.join(", ") + " = 0)" : "";
+    const ground = state.point.degenerateGround && state.point.assembly !== "degenerate-ground"
+      ? "Coincident ground" : "";
+    $("metrics").textContent = [assemblyNames[state.point.assembly], ground, region && region + equality, abc]
+      .filter(Boolean).join("  /  ");
+  }
+
+  let state = Atlas.view(...presets.partial);
+  let playing = false;
+  let frame = 0;
+  let last = 0;
+  let direction = 1;
+
+  function headingUI() {
+    const [lo, hi] = state.domain.tracks[state.component] || [0, 0];
+    const control = $("heading");
+    control.disabled = hi <= lo;
+    control.value = hi > lo ? Math.round(1000 * (state.heading - lo) / (hi - lo)) : 0;
+    const shown = state.domain.tracks.length ? fmt(deg(state.heading), 1) + "°" : "Unavailable";
+    $("heading-value").value = shown;
+    control.setAttribute("aria-valuetext", shown);
+    $("play").disabled = control.disabled;
+    $("play").textContent = playing ? "Pause headings" : "Play headings";
+    $("play").setAttribute("aria-pressed", String(playing));
+  }
+  function updateGeometry() {
+    const max = state.radial.reachable[1];
+    $("radius").max = Math.ceil(1.16 * max * 100) / 100;
+    $("radius").value = state.r;
+    $("radius-value").value = fmt(state.r) + " m";
+    sliderIDs.forEach((id, i) => {
+      $(id).value = state.lengths[i];
+      $(id + "-value").value = fmt(state.lengths[i]) + " m";
+    });
+    const tag = $("coverage");
+    tag.className = "tag " + (state.point.coverage === "incomplete" ? "partial" : "complete");
+    tag.textContent = state.point.assembly === "non-assemblable" ? "Target unreachable"
+      : coverageNames[state.point.coverage];
+    const selection = $("component");
+    selection.replaceChildren(...state.domain.tracks.map(([lo, hi], i) => {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = "Arc " + (i + 1) + " · " + fmt(deg(lo), 1) + "° to " + fmt(deg(hi), 1) + "°";
+      return option;
+    }));
+    selection.hidden = state.domain.tracks.length < 2;
+    selection.value = state.component;
+    document.querySelectorAll("[data-preset]").forEach((button) => {
+      const [lengths, r] = presets[button.dataset.preset];
+      button.setAttribute("aria-pressed", String(geometryKey(state) === [...lengths, r].join(",")));
+    });
+    headingUI();
+    armPanel(state);
+    workspacePanel(state);
+    slicePanel(state);
+    atlasPanel(state);
+  }
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(frame);
+    last = 0;
+  }
+  function select(lengths, r, requested, message) {
+    stop();
+    direction = 1;
+    state = Atlas.view(lengths, r, requested);
+    $("status").textContent = message;
+    updateGeometry();
+  }
+  document.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => {
+    const [lengths, r, heading] = presets[button.dataset.preset];
+    select(lengths, r, heading, "Example selected. The arm is paused.");
+  }));
+  $("radius").addEventListener("input", ({ currentTarget }) => {
+    select(state.lengths, Number(currentTarget.value), Atlas.signed(state.heading),
+      "New target on the same fixed-arm line. Playback paused.");
+  });
+  sliderIDs.forEach((id) => $(id).addEventListener("input", () => {
+    const lengths = sliderIDs.map((slider) => Number($(slider).value));
+    const limit = Math.ceil(1.16 * lengths.reduce((a, b) => a + b, 0) * 100) / 100;
+    select(lengths, Math.min(state.r, limit), Atlas.signed(state.heading),
+      "Arm design changed. The normalized line has been recomputed.");
+  }));
+  $("heading").addEventListener("input", ({ currentTarget }) => {
+    stop();
+    const [lo, hi] = state.domain.tracks[state.component];
+    const progress = Number(currentTarget.value) / 1000;
+    state.heading = progress === 1 ? hi : lo + (hi - lo) * progress;
+    headingUI();
+    armPanel(state);
+  });
+  $("component").addEventListener("change", ({ currentTarget }) => {
+    stop();
+    state.component = Number(currentTarget.value);
+    const [lo, hi] = state.domain.tracks[state.component];
+    state.heading = (lo + hi) / 2;
+    $("status").textContent = "Selected a different feasible heading arc. Playback paused.";
+    headingUI();
+    armPanel(state);
+  });
+  function play(now) {
+    if (!playing) return;
+    const result = Atlas.advance(state, direction, last ? Math.min((now - last) / 1000, .05) * 1.2 : 0);
+    state.heading = result.heading;
+    direction = result.direction;
+    last = now;
+    headingUI();
+    armPanel(state);
+    frame = requestAnimationFrame(play);
+  }
+  $("play").addEventListener("click", () => {
+    if (playing) {
+      stop();
+      $("status").textContent = "Paused at the current feasible heading.";
+    } else {
+      playing = true;
+      $("status").textContent = "Tool point and geometry fixed. Sweeping feasible headings on this arc.";
+      frame = requestAnimationFrame(play);
+    }
+    headingUI();
+  });
+  if (exporting) {
+    document.body.classList.add("animation");
+    window.paintPlanarFrame = ({ index, lengths, radius, heading, label }) => {
+      select(lengths, radius, Atlas.signed(heading), label);
+      const solved = Atlas.currentPose(state);
+      const angularError = Math.atan2(Math.sin(state.heading - heading), Math.cos(state.heading - heading));
+      if (!solved || Math.abs(angularError) > Atlas.TOL) {
+        throw new Error("Frame " + index + " has no pose at the prescribed heading");
+      }
+      const identities = ["arm", "workspace", "slice", "bipyramid"].map((id) => $(id).dataset.mechanism);
+      if (identities.some((id) => id !== geometryKey(state))) throw new Error("Frame panels disagree");
+      $("animation-phase").textContent = label;
+      $("animation-values").textContent = "Link 1 = " + fmt(lengths[0], 3)
+        + "  ·  Link 2 = " + fmt(lengths[1], 3) + "  ·  Link 3 = " + fmt(lengths[2], 3)
+        + "  ·  Virtual ground r = " + fmt(radius, 3) + " m";
+      return { ...state.point, joints: solved.joints, residual: solved.residual };
+    };
+  }
+  updateGeometry();
+})();
+</script>
+</body>
+</html>

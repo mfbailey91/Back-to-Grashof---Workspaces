@@ -1,6 +1,6 @@
 # Coupled planar arm, workspace, and parameter-space figures
 
-**Status:** Figure implementation contract and storyboard; 2026-12-08.
+**Status:** Static paper figures, linked interactive demonstration, and animation are complete.
 **Purpose:** Make the exact parameter-space formulation understandable before
 introducing spatial reconstructions.
 **Mathematics:** [Formulation](../theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md).
@@ -105,71 +105,69 @@ arm's self-motion; the entire four-bar must not drift around the image.
 
 ## 5. Static paper panels
 
-### Figure 1: the exact example
+| Figure | Exports |
+| --- | --- |
+| 1. Same arm, two task points | [SVG](figures/parameter_space_concept.svg) · [PDF](figures/parameter_space_concept.pdf) · [PNG](figures/parameter_space_concept.png) |
+| 2. Fixed arm through the atlas | [SVG](figures/parameter_space_fixed_arm.svg) · [PDF](figures/parameter_space_fixed_arm.pdf) · [PNG](figures/parameter_space_fixed_arm.png) |
+| 3. Role dependence | [SVG](figures/parameter_space_role_dependence.svg) · [PDF](figures/parameter_space_role_dependence.pdf) · [PNG](figures/parameter_space_role_dependence.png) |
 
-Use two rows for the same arm: reachable incomplete \(r=1.9\), then complete
-\(r=1.2\). Each row contains the three synchronized views. Keep physical and
-parameter-space scales identical across rows. Show a solved configuration and
-the attainable terminal-heading set, rather than presenting the arm's single
-drawn pose as the whole motion.
+**Figure 1.** The same planar arm reaches targets at \(r=1.9\) m (A) and
+\(r=1.2\) m (B). The solved arm, tool marker in the physical workspace, and
+mechanism dot identify the same state in each row. The dashed segment closes
+the virtual loop. The green wrist locus shows the wrist positions that the
+first two links can reach. The arrow on Link 3 points from wrist toward tool.
+A lies in a non-Grashof sector and covers only a subset of headings. B lies in
+a strict Grashof sector with full heading coverage. The 2D slice contains the
+fixed-arm line and the origin of the contrast chart, so the dot has the same
+region membership in the slice and in the 3D view.
 
-Suggested caption:
+**Figure 2.** The path of a fixed arm is a line in the dimensionless pair-sum
+contrasts \(u,v,w\). The octahedron bounds the strict assemblable interior.
+Tinted faces identify the adjacent interior sectors, and the slice in Figure 1
+shows the change-point planes as sector edges. The face itself lies on the
+degenerate assembly envelope, which includes zero-ground limits. The strip
+connects the normalized path parameter \(t=r/(l_1+l_2+l_3+r)\) to physical
+radius \(r\). Its green closed components \([0,0.4]\) and \([0.8,1.6]\) m
+sweep out the inner disk and outer annulus. The gap between them is reachable
+with incomplete heading coverage. Change points at \(0.4,0.8,1.6\) m include
+singular headings. At \(r=0\) the virtual ground coincides and wrist margins
+are strict. At \(r=2.8\) m the assembly is collinear. The dashed extension
+beyond maximum reach is non-assemblable.
 
-> A planar 3R arm induces a virtual four-bar when the tool point is fixed. Changing
-> the task-point radius traces a straight line in normalized four-bar parameter
-> space. Intersections with the designated-terminal behavior region recover the
-> arm's full-orientation workspace. The upper point is reachable with restricted
-> terminal headings; the lower point admits every heading. Equality cases and
-> singular-free traversability are separate from the reachability classification.
-
-### Figure 2: preserving roles
-
-Compare \((l_1,l_2,l_3,r)=(1,3,2,2.5)\) and \((2,3,1,2.5)\). Their sorted lengths
-and Grashof class agree, while terminal dexterity differs. Label the designated
-terminal link and its heading image. This is the bridge to spatial descriptor
-design.
-
-### Figure 3: changing the arm
-
-Overlay radial trajectories for the two geometry presets in the same parameter
-chart and place their exact radial workspace profiles below. Show the animation's
-geometry-change stage as two or three static keyframes. Do not imply that scalar
-length ratios will be a sufficient general spatial descriptor.
+**Figure 3.** The ordered tuples \((1,3,2,2.5)\) and \((2,3,1,2.5)\) m
+have the same sorted lengths and both are strict Grashof. With Link 3
+designated as the terminal link, C covers two heading arcs and D covers the
+whole circle. In C the wrist ranges from 0.5 to 4.5 m from the base and the
+first two links reach only 2 to 4 m. In D the wrist range of 1.5 to 3.5 m lies
+entirely within the proximal annulus of 1 to 5 m. The angular strips mark the
+same feasible heading in both arm panels. Sorting the lengths erases the link
+assignment that determines these wrist bounds.
 
 ## 6. Deliverables and reproducibility
 
-A preliminary exact static example is already available as
-[SVG](figures/parameter_space_concept.svg),
-[PDF](figures/parameter_space_concept.pdf), and
-[PNG](figures/parameter_space_concept.png), with
-[editable source](figures/make_parameter_space_concept_figure.py) and
-[metadata](figures/parameter_space_concept.json). Regenerate it from the repository
-root with `python docs/paper/figures/make_parameter_space_concept_figure.py`.
-It uses the first geometry preset and the two task points above. The colored
-octahedron faces indicate the adjacent interior sectors; the faces themselves
-are degenerate assembly boundaries. Analytic wrist-annulus tests determine
-classification; heading samples illustrate the motion and are not the proof.
-The circle around the fixed tool is the wrist locus
-\(p-l_3(\cos\phi,\sin\phi)\), not a set of terminal-direction arrows. Its radial
-vector from the tool points opposite the terminal heading. A full attainable
-wrist circle is equivalent to all headings being attainable; a partial wrist
-circle records restricted headings. Figure labels make this convention explicit.
-Animation and further figure layouts remain the next implementation packet.
+The [editable renderer](figures/make_parameter_space_concept_figure.py) writes
+all nine images and the [example data and metadata](figures/parameter_space_concept.json).
+The JSON includes ordered lengths, fixed targets, illustrated poses, exact
+atlas labels and trajectory, heading intervals, tolerances, and source hashes.
+The figures are 7.2 inches wide and the PNGs are rendered at 450 dpi.
 
-Deliver editable plotting/animation source, small versioned preset JSON, and one
-command that regenerates the figures. Export static **SVG**, **PDF**, and **PNG**;
-export animation **MP4** plus a **GIF** preview where the environment supports
-those encoders. Keep mathematical data independent of camera and layout choices.
+Regenerate from the repository root with the project dependencies installed:
 
-Every export should record geometry, sampled states, branch selection, predicate
-version, tolerances, dimensions, frame rate, and source revision. Store figure
-data separately from final image files so captions and layouts can be workshopped
-without rerunning spatial solvers.
+```bash
+PYTHONPATH=src MPLBACKEND=Agg python -B docs/paper/figures/make_parameter_space_concept_figure.py
+```
 
-Do not regenerate historical reconstruction results to make these figures. The
-planar demonstration is an exact explanatory control with its own output paths.
+Pass `--output-dir DIRECTORY` to build a separate proof set. See the
+[Stage 1 receipt](figures/PA_02B_STAGE_1_RECEIPT.md) for the checks performed.
 
 ## 7. Implementation and review assignment
+
+Open the [offline interactive view](interactive/planar_parameter_space.html) for
+the [two retained ratio views](PARAMETER_SPACE_VISUAL_SELECTION.md) and
+linked controls. The [Stage 2 receipt](interactive/PA_02B_STAGE_2_RECEIPT.md)
+records the browser checks and screenshots.
+See the [animation and named stills](animation/README.md) for the deterministic
+36-second sequence and its frame checks.
 
 An ordinary coding model in Cursor or Codex can implement the renderer and exports
 after the equations and label semantics are frozen. Human review should focus on

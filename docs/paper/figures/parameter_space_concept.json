@@ -1,32 +1,3813 @@
 {
-  "status": "preliminary_exact_planar_illustration",
-  "link_lengths": [
-    1.2,
-    1.0,
-    0.6
-  ],
-  "workspace_radii": [
-    1.9,
-    1.2
-  ],
-  "sampled_heading_count": 721,
-  "accepted_heading_sample_counts": [
-    449,
-    721
-  ],
-  "elbow_branch": "positive_q2",
-  "drawn_ring": "Wrist locus p-l3*(cos(phi),sin(phi)); not terminal-direction arrows",
-  "fk_residual_assertion": 1e-12,
-  "full_orientation_radial_intervals": [
-    [
-      0,
-      0.4
+  "schema_version": "pa_02b_static_figures_v1",
+  "atlas_schema": "planar_parameter_atlas_v1",
+  "classification_source": "grashof_workspace.parameter_atlas.planar.classify_planar",
+  "trajectory_source": "grashof_workspace.parameter_atlas.planar.fixed_arm_trajectory",
+  "heading_bounds_source": "grashof_workspace.fourbar_poses.admissible_input_angle_interval",
+  "pose_source": "grashof_workspace.fourbar_poses.solve_planar_2r",
+  "source_sha256": {
+    "planar.py": "5f88363d94b309d4f560e1ceaed5b773df07f0a0c740e5f9d49eb417d69a5da2",
+    "planar3r.py": "89a9cd01c820d13c718eef18062cc0f9e0620e10f8e017ccb913fb745991bd0b",
+    "fourbar_poses.py": "b8bda7625fdca4d88848c3ae9719c933e92529ee11c4c0f74a5c8b7089a02e81",
+    "fourbar.py": "cebb6d1a4a31998c0c51c19d7605c0ccca9e9079161145e845160d00da6639ec",
+    "make_parameter_space_concept_figure.py": "dffab1181db8d5b879ef940a16106e18711aa76a13b4c495dcb322a2573fe43d"
+  },
+  "runtime": {
+    "python": "3.14.0",
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.1"
+  },
+  "page_size_inches": {
+    "parameter_space_concept": [
+      7.2,
+      5.1
     ],
-    [
-      0.8,
-      1.6
+    "parameter_space_fixed_arm": [
+      7.2,
+      4.65
+    ],
+    "parameter_space_role_dependence": [
+      7.2,
+      3.7
     ]
+  },
+  "png_dpi": 450,
+  "length_unit": "m",
+  "coordinate_order": [
+    "l1",
+    "l2",
+    "l3",
+    "r"
   ],
-  "spatial_evidence_consumed": false,
-  "regenerate": "python docs/paper/figures/make_parameter_space_concept_figure.py"
+  "physical_target": "p=(r,0); r is virtual ground",
+  "normalized_coordinates": "x=(l1,l2,l3,r)/(l1+l2+l3+r); plotted in PA-02A contrasts (u,v,w)",
+  "section": "Plane containing the fixed-arm line and the origin of the contrast chart",
+  "wrist_and_heading": "wrist=p-l3*(cos(phi),sin(phi)); terminal direction is wrist-to-tool",
+  "branch": "elbow_up",
+  "tolerance": "Per-state PA-02A tol for dimensionless margins and angle checks; tol*perimeter for pose distances",
+  "arc_samples": 241,
+  "states": [
+    {
+      "id": "A",
+      "point": {
+        "l1": 1.2,
+        "l2": 1.0,
+        "l3": 0.6,
+        "r": 1.9,
+        "perimeter": 4.7,
+        "normalized": [
+          0.2553191489361702,
+          0.2127659574468085,
+          0.1276595744680851,
+          0.40425531914893614
+        ],
+        "contrasts": [
+          -0.06382978723404253,
+          -0.23404255319148937,
+          0.3191489361702127
+        ],
+        "assembly_class": "interior",
+        "grashof_class": "non-grashof",
+        "terminal_coverage": "incomplete",
+        "continuous_nonsingular_traversal": false,
+        "assembly_boundary": false,
+        "degenerate_ground": false,
+        "contrast_boundary_planes": [],
+        "inner_wrist_boundary": false,
+        "outer_wrist_boundary": false,
+        "tol": 1e-12,
+        "schema_version": "planar_parameter_atlas_v1"
+      },
+      "target": [
+        1.9,
+        0.0
+      ],
+      "heading": 0.58,
+      "heading_intervals": [
+        [
+          -1.962300218111206,
+          1.962300218111206
+        ]
+      ],
+      "joints": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0370678349988784,
+          0.6037303252369709
+        ],
+        [
+          1.3981224100508878,
+          -0.32881436207512416
+        ],
+        [
+          1.9,
+          -5.551115123125783e-17
+        ]
+      ],
+      "max_length_error": 2.220446049250313e-16,
+      "fk_target_error": 5.551115123125783e-17,
+      "fk_heading_error": 0.0
+    },
+    {
+      "id": "B",
+      "point": {
+        "l1": 1.2,
+        "l2": 1.0,
+        "l3": 0.6,
+        "r": 1.2,
+        "perimeter": 4.0,
+        "normalized": [
+          0.3,
+          0.25,
+          0.15,
+          0.3
+        ],
+        "contrasts": [
+          0.10000000000000009,
+          -0.10000000000000009,
+          0.19999999999999996
+        ],
+        "assembly_class": "interior",
+        "grashof_class": "grashof",
+        "terminal_coverage": "full-strict",
+        "continuous_nonsingular_traversal": true,
+        "assembly_boundary": false,
+        "degenerate_ground": false,
+        "contrast_boundary_planes": [],
+        "inner_wrist_boundary": false,
+        "outer_wrist_boundary": false,
+        "tol": 1e-12,
+        "schema_version": "planar_parameter_atlas_v1"
+      },
+      "target": [
+        1.2,
+        0.0
+      ],
+      "heading": 0.58,
+      "heading_intervals": [
+        [
+          -3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "joints": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.030908984599641,
+          0.6141878096085404
+        ],
+        [
+          0.6981224100508879,
+          -0.32881436207512393
+        ],
+        [
+          1.2000000000000002,
+          1.6653345369377348e-16
+        ]
+      ],
+      "max_length_error": 2.220446049250313e-16,
+      "fk_target_error": 2.7755575615628914e-16,
+      "fk_heading_error": 0.0
+    },
+    {
+      "id": "C",
+      "point": {
+        "l1": 1.0,
+        "l2": 3.0,
+        "l3": 2.0,
+        "r": 2.5,
+        "perimeter": 8.5,
+        "normalized": [
+          0.11764705882352941,
+          0.35294117647058826,
+          0.23529411764705882,
+          0.29411764705882354
+        ],
+        "contrasts": [
+          -0.05882352941176472,
+          -0.2941176470588236,
+          -0.17647058823529416
+        ],
+        "assembly_class": "interior",
+        "grashof_class": "grashof",
+        "terminal_coverage": "incomplete",
+        "continuous_nonsingular_traversal": false,
+        "assembly_boundary": false,
+        "degenerate_ground": false,
+        "contrast_boundary_planes": [],
+        "inner_wrist_boundary": false,
+        "outer_wrist_boundary": false,
+        "tol": 1e-12,
+        "schema_version": "planar_parameter_atlas_v1"
+      },
+      "target": [
+        2.5,
+        0.0
+      ],
+      "heading": 1.43,
+      "heading_intervals": [
+        [
+          -2.183400474843519,
+          -0.8956647938578648
+        ],
+        [
+          0.8956647938578648,
+          2.183400474843519
+        ]
+      ],
+      "joints": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7651889595652968,
+          0.6438057596506719
+        ],
+        [
+          2.2193367883065265,
+          -1.9802091206743555
+        ],
+        [
+          2.5,
+          0.0
+        ]
+      ],
+      "max_length_error": 0.0,
+      "fk_target_error": 0.0,
+      "fk_heading_error": 0.0
+    },
+    {
+      "id": "D",
+      "point": {
+        "l1": 2.0,
+        "l2": 3.0,
+        "l3": 1.0,
+        "r": 2.5,
+        "perimeter": 8.5,
+        "normalized": [
+          0.23529411764705882,
+          0.35294117647058826,
+          0.11764705882352941,
+          0.29411764705882354
+        ],
+        "contrasts": [
+          0.17647058823529416,
+          -0.2941176470588236,
+          0.05882352941176472
+        ],
+        "assembly_class": "interior",
+        "grashof_class": "grashof",
+        "terminal_coverage": "full-strict",
+        "continuous_nonsingular_traversal": true,
+        "assembly_boundary": false,
+        "degenerate_ground": false,
+        "contrast_boundary_planes": [],
+        "inner_wrist_boundary": false,
+        "outer_wrist_boundary": false,
+        "tol": 1e-12,
+        "schema_version": "planar_parameter_atlas_v1"
+      },
+      "target": [
+        2.5,
+        0.0
+      ],
+      "heading": 1.43,
+      "heading_intervals": [
+        [
+          -3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "joints": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0438946610584763,
+          1.705955432188546
+        ],
+        [
+          2.3596683941532635,
+          -0.9901045603371779
+        ],
+        [
+          2.5,
+          0.0
+        ]
+      ],
+      "max_length_error": 4.440892098500626e-16,
+      "fk_target_error": 0.0,
+      "fk_heading_error": 2.220446049250313e-16
+    }
+  ],
+  "fixed_arm_trajectory": {
+    "reachable_r": [
+      0.0,
+      2.8
+    ],
+    "full_coverage": [
+      {
+        "r": [
+          0.0,
+          0.4
+        ],
+        "t": [
+          0.0,
+          0.12500000000000003
+        ],
+        "zero_width": false
+      },
+      {
+        "r": [
+          0.7999999999999999,
+          1.6
+        ],
+        "t": [
+          0.22222222222222224,
+          0.36363636363636365
+        ],
+        "zero_width": false
+      }
+    ],
+    "samples": [
+      {
+        "t": 0.0,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.0,
+          "perimeter": 2.8,
+          "normalized": [
+            0.4285714285714286,
+            0.35714285714285715,
+            0.2142857142857143,
+            0.0
+          ],
+          "contrasts": [
+            0.5714285714285715,
+            0.28571428571428575,
+            -0.1428571428571428
+          ],
+          "assembly_class": "degenerate-ground",
+          "grashof_class": "not-applicable",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": true,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.009900990099009901,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.027999999999999997,
+          "perimeter": 2.828,
+          "normalized": [
+            0.4243281471004243,
+            0.3536067892503536,
+            0.21216407355021216,
+            0.009900990099009901
+          ],
+          "contrasts": [
+            0.5558698727015559,
+            0.272984441301273,
+            -0.13154172560113153
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.0196078431372549,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.055999999999999994,
+          "perimeter": 2.856,
+          "normalized": [
+            0.42016806722689076,
+            0.350140056022409,
+            0.21008403361344538,
+            0.0196078431372549
+          ],
+          "contrasts": [
+            0.5406162464985995,
+            0.26050420168067223,
+            -0.1204481792717087
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.029126213592233007,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.08399999999999999,
+          "perimeter": 2.884,
+          "normalized": [
+            0.4160887656033287,
+            0.34674063800277394,
+            0.20804438280166435,
+            0.029126213592233007
+          ],
+          "contrasts": [
+            0.5256588072122053,
+            0.24826629680998608,
+            -0.10957004160887657
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.03846153846153846,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.11199999999999999,
+          "perimeter": 2.912,
+          "normalized": [
+            0.41208791208791207,
+            0.3434065934065934,
+            0.20604395604395603,
+            0.03846153846153846
+          ],
+          "contrasts": [
+            0.510989010989011,
+            0.2362637362637363,
+            -0.098901098901099
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.047619047619047616,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.13999999999999999,
+          "perimeter": 2.94,
+          "normalized": [
+            0.40816326530612246,
+            0.3401360544217687,
+            0.20408163265306123,
+            0.047619047619047616
+          ],
+          "contrasts": [
+            0.49659863945578225,
+            0.22448979591836737,
+            -0.0884353741496598
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.056603773584905655,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.16799999999999998,
+          "perimeter": 2.968,
+          "normalized": [
+            0.40431266846361186,
+            0.33692722371967654,
+            0.20215633423180593,
+            0.056603773584905655
+          ],
+          "contrasts": [
+            0.48247978436657674,
+            0.21293800539083563,
+            -0.07816711590296493
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.06542056074766356,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.196,
+          "perimeter": 2.996,
+          "normalized": [
+            0.40053404539385845,
+            0.33377837116154874,
+            0.20026702269692923,
+            0.06542056074766356
+          ],
+          "contrasts": [
+            0.4686248331108144,
+            0.2016021361815754,
+            -0.06809078771695593
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.07407407407407407,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.22399999999999998,
+          "perimeter": 3.024,
+          "normalized": [
+            0.3968253968253968,
+            0.3306878306878307,
+            0.1984126984126984,
+            0.07407407407407407
+          ],
+          "contrasts": [
+            0.455026455026455,
+            0.19047619047619047,
+            -0.0582010582010582
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.08256880733944955,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.252,
+          "perimeter": 3.052,
+          "normalized": [
+            0.3931847968545216,
+            0.327653997378768,
+            0.1965923984272608,
+            0.08256880733944955
+          ],
+          "contrasts": [
+            0.44167758846657934,
+            0.17955439056356487,
+            -0.04849279161205766
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.09090909090909091,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.27999999999999997,
+          "perimeter": 3.08,
+          "normalized": [
+            0.3896103896103896,
+            0.3246753246753247,
+            0.1948051948051948,
+            0.0909090909090909
+          ],
+          "contrasts": [
+            0.4285714285714285,
+            0.16883116883116883,
+            -0.038961038961038974
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.09909909909909911,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.308,
+          "perimeter": 3.108,
+          "normalized": [
+            0.38610038610038605,
+            0.32175032175032175,
+            0.19305019305019303,
+            0.0990990990990991
+          ],
+          "contrasts": [
+            0.41570141570141567,
+            0.15830115830115826,
+            -0.02960102960102967
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.10714285714285714,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.33599999999999997,
+          "perimeter": 3.136,
+          "normalized": [
+            0.3826530612244898,
+            0.31887755102040816,
+            0.1913265306122449,
+            0.10714285714285712
+          ],
+          "contrasts": [
+            0.40306122448979587,
+            0.14795918367346939,
+            -0.020408163265306145
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.11504424778761063,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.364,
+          "perimeter": 3.1639999999999997,
+          "normalized": [
+            0.3792667509481669,
+            0.31605562579013907,
+            0.18963337547408346,
+            0.11504424778761063
+          ],
+          "contrasts": [
+            0.3906447534766119,
+            0.1378002528445007,
+            -0.011378002528445008
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.12280701754385967,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.392,
+          "perimeter": 3.192,
+          "normalized": [
+            0.37593984962406013,
+            0.3132832080200501,
+            0.18796992481203006,
+            0.12280701754385964
+          ],
+          "contrasts": [
+            0.3784461152882206,
+            0.1278195488721804,
+            -0.002506265664160401
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.12500000000000003,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.4,
+          "perimeter": 3.2,
+          "normalized": [
+            0.37499999999999994,
+            0.3125,
+            0.18749999999999997,
+            0.125
+          ],
+          "contrasts": [
+            0.375,
+            0.12499999999999989,
+            -5.551115123125783e-17
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "change-point",
+          "terminal_coverage": "full-boundary",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [
+            "w"
+          ],
+          "inner_wrist_boundary": true,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.12500000000000003,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.40000000000000013,
+          "perimeter": 3.2,
+          "normalized": [
+            0.37499999999999994,
+            0.3125,
+            0.18749999999999997,
+            0.12500000000000003
+          ],
+          "contrasts": [
+            0.375,
+            0.12499999999999989,
+            0.0
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "change-point",
+          "terminal_coverage": "full-boundary",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [
+            "w"
+          ],
+          "inner_wrist_boundary": true,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.13043478260869565,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.42,
+          "perimeter": 3.2199999999999998,
+          "normalized": [
+            0.3726708074534162,
+            0.31055900621118016,
+            0.1863354037267081,
+            0.13043478260869565
+          ],
+          "contrasts": [
+            0.36645962732919257,
+            0.11801242236024845,
+            0.006211180124223614
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.13793103448275862,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.44799999999999995,
+          "perimeter": 3.2479999999999998,
+          "normalized": [
+            0.3694581280788177,
+            0.3078817733990148,
+            0.18472906403940886,
+            0.13793103448275862
+          ],
+          "contrasts": [
+            0.35467980295566504,
+            0.10837438423645324,
+            0.014778325123152636
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.1452991452991453,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.476,
+          "perimeter": 3.276,
+          "normalized": [
+            0.36630036630036633,
+            0.3052503052503053,
+            0.18315018315018317,
+            0.1452991452991453
+          ],
+          "contrasts": [
+            0.3431013431013431,
+            0.09890109890109888,
+            0.023199023199023228
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.15254237288135594,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.504,
+          "perimeter": 3.304,
+          "normalized": [
+            0.36319612590799033,
+            0.3026634382566586,
+            0.18159806295399517,
+            0.15254237288135594
+          ],
+          "contrasts": [
+            0.33171912832929784,
+            0.08958837772397099,
+            0.031476997578692545
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.15966386554621848,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.5319999999999999,
+          "perimeter": 3.332,
+          "normalized": [
+            0.36014405762304924,
+            0.3001200480192077,
+            0.18007202881152462,
+            0.15966386554621848
+          ],
+          "contrasts": [
+            0.3205282112845138,
+            0.08043217286914767,
+            0.039615846338535377
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.16666666666666666,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.5599999999999999,
+          "perimeter": 3.36,
+          "normalized": [
+            0.35714285714285715,
+            0.2976190476190476,
+            0.17857142857142858,
+            0.16666666666666666
+          ],
+          "contrasts": [
+            0.30952380952380953,
+            0.0714285714285714,
+            0.04761904761904767
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.17355371900826447,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.588,
+          "perimeter": 3.388,
+          "normalized": [
+            0.3541912632821724,
+            0.29515938606847697,
+            0.1770956316410862,
+            0.17355371900826447
+          ],
+          "contrasts": [
+            0.2987012987012987,
+            0.06257378984651707,
+            0.05548996458087374
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.18032786885245902,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.616,
+          "perimeter": 3.416,
+          "normalized": [
+            0.351288056206089,
+            0.2927400468384075,
+            0.1756440281030445,
+            0.18032786885245902
+          ],
+          "contrasts": [
+            0.288056206088993,
+            0.05386416861826704,
+            0.06323185011709609
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.1869918699186992,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.644,
+          "perimeter": 3.444,
+          "normalized": [
+            0.3484320557491289,
+            0.29036004645760743,
+            0.17421602787456444,
+            0.1869918699186992
+          ],
+          "contrasts": [
+            0.27758420441347265,
+            0.045296167247386665,
+            0.0708478513356563
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.1935483870967742,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.6719999999999999,
+          "perimeter": 3.472,
+          "normalized": [
+            0.3456221198156682,
+            0.28801843317972353,
+            0.1728110599078341,
+            0.1935483870967742
+          ],
+          "contrasts": [
+            0.26728110599078336,
+            0.036866359447004615,
+            0.07834101382488479
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.19999999999999998,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.7,
+          "perimeter": 3.5,
+          "normalized": [
+            0.34285714285714286,
+            0.2857142857142857,
+            0.17142857142857143,
+            0.19999999999999998
+          ],
+          "contrasts": [
+            0.2571428571428571,
+            0.02857142857142858,
+            0.08571428571428569
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.20634920634920637,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.728,
+          "perimeter": 3.528,
+          "normalized": [
+            0.3401360544217687,
+            0.2834467120181406,
+            0.17006802721088435,
+            0.20634920634920634
+          ],
+          "contrasts": [
+            0.24716553287981857,
+            0.020408163265306145,
+            0.09297052154195007
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2125984251968504,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.756,
+          "perimeter": 3.556,
+          "normalized": [
+            0.3374578177727784,
+            0.281214848143982,
+            0.1687289088863892,
+            0.2125984251968504
+          ],
+          "contrasts": [
+            0.2373453318335208,
+            0.012373453318335115,
+            0.10011248593925753
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.21875000000000003,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.784,
+          "perimeter": 3.584,
+          "normalized": [
+            0.33482142857142855,
+            0.27901785714285715,
+            0.16741071428571427,
+            0.21875
+          ],
+          "contrasts": [
+            0.2276785714285714,
+            0.004464285714285643,
+            0.1071428571428572
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.22222222222222218,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.7999999999999998,
+          "perimeter": 3.5999999999999996,
+          "normalized": [
+            0.33333333333333337,
+            0.2777777777777778,
+            0.16666666666666669,
+            0.22222222222222218
+          ],
+          "contrasts": [
+            0.22222222222222232,
+            0.0,
+            0.1111111111111111
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "change-point",
+          "terminal_coverage": "full-boundary",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [
+            "v"
+          ],
+          "inner_wrist_boundary": true,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.22222222222222224,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.7999999999999999,
+          "perimeter": 3.5999999999999996,
+          "normalized": [
+            0.33333333333333337,
+            0.2777777777777778,
+            0.16666666666666669,
+            0.22222222222222224
+          ],
+          "contrasts": [
+            0.2222222222222222,
+            0.0,
+            0.1111111111111111
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "change-point",
+          "terminal_coverage": "full-boundary",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [
+            "v"
+          ],
+          "inner_wrist_boundary": true,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2248062015503876,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.8119999999999999,
+          "perimeter": 3.612,
+          "normalized": [
+            0.3322259136212624,
+            0.2768549280177187,
+            0.1661129568106312,
+            0.22480620155038758
+          ],
+          "contrasts": [
+            0.21816168327796237,
+            -0.0033222591362126463,
+            0.11406423034330004
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.23076923076923078,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.84,
+          "perimeter": 3.6399999999999997,
+          "normalized": [
+            0.32967032967032966,
+            0.27472527472527475,
+            0.16483516483516483,
+            0.23076923076923078
+          ],
+          "contrasts": [
+            0.20879120879120883,
+            -0.01098901098901095,
+            0.1208791208791209
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2366412213740458,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.868,
+          "perimeter": 3.668,
+          "normalized": [
+            0.32715376226826604,
+            0.27262813522355506,
+            0.16357688113413302,
+            0.23664122137404578
+          ],
+          "contrasts": [
+            0.1995637949836423,
+            -0.01853871319520184,
+            0.1275899672846238
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2424242424242424,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.8959999999999999,
+          "perimeter": 3.6959999999999997,
+          "normalized": [
+            0.3246753246753247,
+            0.27056277056277056,
+            0.16233766233766234,
+            0.2424242424242424
+          ],
+          "contrasts": [
+            0.19047619047619047,
+            -0.025974025974025983,
+            0.1341991341991342
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.24812030075187969,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.9239999999999999,
+          "perimeter": 3.7239999999999998,
+          "normalized": [
+            0.322234156820623,
+            0.26852846401718583,
+            0.1611170784103115,
+            0.24812030075187969
+          ],
+          "contrasts": [
+            0.18152524167561768,
+            -0.03329752953813103,
+            0.1407089151450054
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2537313432835821,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.952,
+          "perimeter": 3.752,
+          "normalized": [
+            0.31982942430703626,
+            0.26652452025586354,
+            0.15991471215351813,
+            0.2537313432835821
+          ],
+          "contrasts": [
+            0.1727078891257996,
+            -0.04051172707889128,
+            0.14712153518123672
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.25925925925925924,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 0.9799999999999999,
+          "perimeter": 3.78,
+          "normalized": [
+            0.31746031746031744,
+            0.2645502645502646,
+            0.15873015873015872,
+            0.25925925925925924
+          ],
+          "contrasts": [
+            0.16402116402116412,
+            -0.04761904761904767,
+            0.15343915343915343
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2647058823529412,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.008,
+          "perimeter": 3.808,
+          "normalized": [
+            0.31512605042016806,
+            0.26260504201680673,
+            0.15756302521008403,
+            0.2647058823529412
+          ],
+          "contrasts": [
+            0.15546218487394953,
+            -0.054621848739495826,
+            0.15966386554621842
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.27007299270072993,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.036,
+          "perimeter": 3.836,
+          "normalized": [
+            0.31282586027111575,
+            0.26068821689259647,
+            0.15641293013555788,
+            0.27007299270072993
+          ],
+          "contrasts": [
+            0.14702815432742433,
+            -0.0615224191866528,
+            0.16579770594369136
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.27536231884057966,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.0639999999999998,
+          "perimeter": 3.864,
+          "normalized": [
+            0.3105590062111801,
+            0.2587991718426501,
+            0.15527950310559005,
+            0.27536231884057966
+          ],
+          "contrasts": [
+            0.13871635610766042,
+            -0.06832298136645953,
+            0.17184265010351962
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2805755395683453,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.0919999999999999,
+          "perimeter": 3.892,
+          "normalized": [
+            0.30832476875642345,
+            0.2569373072970195,
+            0.15416238437821173,
+            0.2805755395683453
+          ],
+          "contrasts": [
+            0.130524152106886,
+            -0.07502569373072965,
+            0.17780061664953756
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.2857142857142857,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.1199999999999999,
+          "perimeter": 3.92,
+          "normalized": [
+            0.30612244897959184,
+            0.25510204081632654,
+            0.15306122448979592,
+            0.2857142857142857
+          ],
+          "contrasts": [
+            0.12244897959183682,
+            -0.08163265306122452,
+            0.18367346938775508
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.29078014184397166,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.148,
+          "perimeter": 3.948,
+          "normalized": [
+            0.303951367781155,
+            0.25329280648429586,
+            0.1519756838905775,
+            0.2907801418439716
+          ],
+          "contrasts": [
+            0.11448834853090173,
+            -0.08814589665653494,
+            0.18946301925025333
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.29577464788732394,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.176,
+          "perimeter": 3.976,
+          "normalized": [
+            0.30181086519114686,
+            0.2515090543259557,
+            0.15090543259557343,
+            0.29577464788732394
+          ],
+          "contrasts": [
+            0.10663983903420521,
+            -0.09456740442655942,
+            0.1951710261569417
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.30069930069930073,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.204,
+          "perimeter": 4.004,
+          "normalized": [
+            0.2997002997002997,
+            0.2497502497502498,
+            0.14985014985014986,
+            0.30069930069930073
+          ],
+          "contrasts": [
+            0.09890109890109888,
+            -0.10089910089910104,
+            0.20079920079920077
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3055555555555555,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.232,
+          "perimeter": 4.032,
+          "normalized": [
+            0.2976190476190476,
+            0.24801587301587302,
+            0.1488095238095238,
+            0.3055555555555555
+          ],
+          "contrasts": [
+            0.09126984126984139,
+            -0.1071428571428572,
+            0.20634920634920628
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3103448275862069,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.26,
+          "perimeter": 4.06,
+          "normalized": [
+            0.2955665024630542,
+            0.24630541871921185,
+            0.1477832512315271,
+            0.3103448275862069
+          ],
+          "contrasts": [
+            0.08374384236453203,
+            -0.11330049261083752,
+            0.21182266009852213
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3150684931506849,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.288,
+          "perimeter": 4.088,
+          "normalized": [
+            0.29354207436399216,
+            0.2446183953033268,
+            0.14677103718199608,
+            0.3150684931506849
+          ],
+          "contrasts": [
+            0.07632093933463802,
+            -0.11937377690802348,
+            0.21722113502935425
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.31972789115646255,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.3159999999999998,
+          "perimeter": 4.116,
+          "normalized": [
+            0.2915451895043732,
+            0.24295432458697766,
+            0.1457725947521866,
+            0.31972789115646255
+          ],
+          "contrasts": [
+            0.06899902818270176,
+            -0.12536443148688048,
+            0.2225461613216715
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3243243243243243,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.3439999999999999,
+          "perimeter": 4.144,
+          "normalized": [
+            0.28957528957528955,
+            0.2413127413127413,
+            0.14478764478764478,
+            0.3243243243243243
+          ],
+          "contrasts": [
+            0.061776061776061764,
+            -0.1312741312741313,
+            0.22779922779922768
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.32885906040268453,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.3719999999999999,
+          "perimeter": 4.172,
+          "normalized": [
+            0.28763183125599234,
+            0.23969319271332695,
+            0.14381591562799617,
+            0.32885906040268453
+          ],
+          "contrasts": [
+            0.054650047938638535,
+            -0.13710450623202292,
+            0.23298178331735375
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.33333333333333337,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.4,
+          "perimeter": 4.2,
+          "normalized": [
+            0.2857142857142857,
+            0.23809523809523808,
+            0.14285714285714285,
+            0.3333333333333333
+          ],
+          "contrasts": [
+            0.04761904761904756,
+            -0.14285714285714285,
+            0.23809523809523814
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.33774834437086093,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.428,
+          "perimeter": 4.228,
+          "normalized": [
+            0.28382213812677387,
+            0.23651844843897826,
+            0.14191106906338694,
+            0.33774834437086093
+          ],
+          "contrasts": [
+            0.04068117313150421,
+            -0.14853358561967833,
+            0.2431409649952696
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3421052631578947,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.456,
+          "perimeter": 4.256,
+          "normalized": [
+            0.28195488721804507,
+            0.2349624060150376,
+            0.14097744360902253,
+            0.3421052631578947
+          ],
+          "contrasts": [
+            0.03383458646616544,
+            -0.15413533834586468,
+            0.24812030075187963
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3464052287581699,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.484,
+          "perimeter": 4.284,
+          "normalized": [
+            0.2801120448179272,
+            0.2334267040149393,
+            0.1400560224089636,
+            0.3464052287581699
+          ],
+          "contrasts": [
+            0.02707749766573292,
+            -0.15966386554621842,
+            0.2530345471521942
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3506493506493507,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.512,
+          "perimeter": 4.312,
+          "normalized": [
+            0.27829313543599254,
+            0.23191094619666047,
+            0.13914656771799627,
+            0.35064935064935066
+          ],
+          "contrasts": [
+            0.020408163265306034,
+            -0.16512059369202226,
+            0.25788497217068646
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3548387096774194,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.54,
+          "perimeter": 4.34,
+          "normalized": [
+            0.2764976958525346,
+            0.2304147465437788,
+            0.1382488479262673,
+            0.3548387096774194
+          ],
+          "contrasts": [
+            0.013824884792626724,
+            -0.1705069124423963,
+            0.26267281105990786
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.358974358974359,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.568,
+          "perimeter": 4.368,
+          "normalized": [
+            0.2747252747252747,
+            0.22893772893772893,
+            0.13736263736263735,
+            0.358974358974359
+          ],
+          "contrasts": [
+            0.0073260073260073,
+            -0.17582417582417587,
+            0.2673992673992674
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3630573248407643,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.5959999999999999,
+          "perimeter": 4.396,
+          "normalized": [
+            0.272975432211101,
+            0.22747952684258418,
+            0.1364877161055505,
+            0.3630573248407643
+          ],
+          "contrasts": [
+            0.0009099181073703999,
+            -0.18107370336669698,
+            0.2720655141037307
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "grashof",
+          "terminal_coverage": "full-strict",
+          "continuous_nonsingular_traversal": true,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.36363636363636365,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.6,
+          "perimeter": 4.4,
+          "normalized": [
+            0.2727272727272727,
+            0.22727272727272727,
+            0.13636363636363635,
+            0.36363636363636365
+          ],
+          "contrasts": [
+            0.0,
+            -0.18181818181818188,
+            0.2727272727272727
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "change-point",
+          "terminal_coverage": "full-boundary",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [
+            "u"
+          ],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": true,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3670886075949367,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.6239999999999999,
+          "perimeter": 4.4239999999999995,
+          "normalized": [
+            0.27124773960217,
+            0.22603978300180835,
+            0.135623869801085,
+            0.3670886075949367
+          ],
+          "contrasts": [
+            -0.005424954792043413,
+            -0.18625678119348998,
+            0.2766726943942134
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3710691823899371,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.652,
+          "perimeter": 4.452,
+          "normalized": [
+            0.2695417789757412,
+            0.22461814914645103,
+            0.1347708894878706,
+            0.3710691823899371
+          ],
+          "contrasts": [
+            -0.011680143755615435,
+            -0.19137466307277629,
+            0.28122192273135665
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.375,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.68,
+          "perimeter": 4.4799999999999995,
+          "normalized": [
+            0.26785714285714285,
+            0.22321428571428573,
+            0.13392857142857142,
+            0.375
+          ],
+          "contrasts": [
+            -0.017857142857142794,
+            -0.1964285714285714,
+            0.28571428571428564
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.37888198757763975,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.708,
+          "perimeter": 4.508,
+          "normalized": [
+            0.26619343389529726,
+            0.22182786157941436,
+            0.13309671694764863,
+            0.37888198757763975
+          ],
+          "contrasts": [
+            -0.02395740905057675,
+            -0.20141969831410828,
+            0.29015084294587407
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3827160493827161,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.736,
+          "perimeter": 4.536,
+          "normalized": [
+            0.2645502645502646,
+            0.22045855379188714,
+            0.1322751322751323,
+            0.3827160493827161
+          ],
+          "contrasts": [
+            -0.029982363315696703,
+            -0.2063492063492064,
+            0.2945326278659612
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3865030674846625,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.7639999999999998,
+          "perimeter": 4.564,
+          "normalized": [
+            0.26292725679228746,
+            0.21910604732690622,
+            0.13146362839614373,
+            0.3865030674846625
+          ],
+          "contrasts": [
+            -0.03593339176161259,
+            -0.21121822962313758,
+            0.29886064855389993
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.3902439024390244,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.7919999999999998,
+          "perimeter": 4.592,
+          "normalized": [
+            0.2613240418118467,
+            0.2177700348432056,
+            0.13066202090592335,
+            0.3902439024390244
+          ],
+          "contrasts": [
+            -0.04181184668989546,
+            -0.21602787456445993,
+            0.3031358885017421
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.393939393939394,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.8199999999999998,
+          "perimeter": 4.62,
+          "normalized": [
+            0.2597402597402597,
+            0.21645021645021645,
+            0.12987012987012986,
+            0.3939393939393939
+          ],
+          "contrasts": [
+            -0.04761904761904756,
+            -0.2207792207792208,
+            0.30735930735930733
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.39759036144578314,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.8479999999999999,
+          "perimeter": 4.648,
+          "normalized": [
+            0.25817555938037867,
+            0.21514629948364888,
+            0.12908777969018934,
+            0.39759036144578314
+          ],
+          "contrasts": [
+            -0.05335628227194489,
+            -0.22547332185886404,
+            0.3115318416523236
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4011976047904191,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.876,
+          "perimeter": 4.676,
+          "normalized": [
+            0.2566295979469632,
+            0.21385799828913601,
+            0.1283147989734816,
+            0.4011976047904191
+          ],
+          "contrasts": [
+            -0.05902480752780148,
+            -0.2301112061591103,
+            0.31565440547476475
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.40476190476190477,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.904,
+          "perimeter": 4.704,
+          "normalized": [
+            0.25510204081632654,
+            0.21258503401360546,
+            0.12755102040816327,
+            0.40476190476190477
+          ],
+          "contrasts": [
+            -0.06462585034013602,
+            -0.23469387755102034,
+            0.3197278911564626
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.40828402366863903,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.9319999999999997,
+          "perimeter": 4.731999999999999,
+          "normalized": [
+            0.253592561284869,
+            0.2113271344040575,
+            0.1267962806424345,
+            0.40828402366863903
+          ],
+          "contrasts": [
+            -0.07016060862214701,
+            -0.23922231614539302,
+            0.32375316990701597
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4117647058823529,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.9599999999999997,
+          "perimeter": 4.76,
+          "normalized": [
+            0.25210084033613445,
+            0.21008403361344538,
+            0.12605042016806722,
+            0.4117647058823529
+          ],
+          "contrasts": [
+            -0.07563025210084029,
+            -0.24369747899159666,
+            0.32773109243697474
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.41520467836257313,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 1.9879999999999998,
+          "perimeter": 4.787999999999999,
+          "normalized": [
+            0.25062656641604014,
+            0.20885547201336677,
+            0.12531328320802007,
+            0.41520467836257313
+          ],
+          "contrasts": [
+            -0.08103592314118624,
+            -0.24812030075187963,
+            0.3316624895572264
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4186046511627907,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.016,
+          "perimeter": 4.816,
+          "normalized": [
+            0.24916943521594684,
+            0.20764119601328904,
+            0.12458471760797342,
+            0.4186046511627907
+          ],
+          "contrasts": [
+            -0.0863787375415283,
+            -0.2524916943521595,
+            0.3355481727574751
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4219653179190752,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.044,
+          "perimeter": 4.844,
+          "normalized": [
+            0.24772914946325347,
+            0.20644095788604458,
+            0.12386457473162674,
+            0.4219653179190751
+          ],
+          "contrasts": [
+            -0.09165978530140373,
+            -0.2568125516102394,
+            0.3393889347646573
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4252873563218391,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.072,
+          "perimeter": 4.872,
+          "normalized": [
+            0.24630541871921183,
+            0.20525451559934318,
+            0.12315270935960591,
+            0.4252873563218391
+          ],
+          "contrasts": [
+            -0.09688013136288998,
+            -0.26108374384236455,
+            0.3431855500821019
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.42857142857142855,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.0999999999999996,
+          "perimeter": 4.8999999999999995,
+          "normalized": [
+            0.2448979591836735,
+            0.20408163265306126,
+            0.12244897959183675,
+            0.42857142857142855
+          ],
+          "contrasts": [
+            -0.1020408163265305,
+            -0.2653061224489796,
+            0.346938775510204
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4318181818181818,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.1279999999999997,
+          "perimeter": 4.928,
+          "normalized": [
+            0.2435064935064935,
+            0.20292207792207792,
+            0.12175324675324675,
+            0.43181818181818177
+          ],
+          "contrasts": [
+            -0.1071428571428571,
+            -0.26948051948051943,
+            0.35064935064935066
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4350282485875706,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.1559999999999997,
+          "perimeter": 4.9559999999999995,
+          "normalized": [
+            0.24213075060532688,
+            0.2017756255044391,
+            0.12106537530266344,
+            0.4350282485875706
+          ],
+          "contrasts": [
+            -0.11218724778046812,
+            -0.27360774818401934,
+            0.3543179983857949
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4382022471910112,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.1839999999999997,
+          "perimeter": 4.984,
+          "normalized": [
+            0.2407704654895666,
+            0.20064205457463885,
+            0.1203852327447833,
+            0.4382022471910112
+          ],
+          "contrasts": [
+            -0.11717495987158905,
+            -0.2776886035313001,
+            0.35794542536115564
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.441340782122905,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.2119999999999997,
+          "perimeter": 5.012,
+          "normalized": [
+            0.23942537909018358,
+            0.19952114924181966,
+            0.11971268954509179,
+            0.441340782122905
+          ],
+          "contrasts": [
+            -0.12210694333599359,
+            -0.2817238627294493,
+            0.36153232242617717
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4444444444444445,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.2399999999999998,
+          "perimeter": 5.04,
+          "normalized": [
+            0.23809523809523808,
+            0.1984126984126984,
+            0.11904761904761904,
+            0.4444444444444444
+          ],
+          "contrasts": [
+            -0.12698412698412698,
+            -0.2857142857142857,
+            0.3650793650793651
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4475138121546961,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.268,
+          "perimeter": 5.068,
+          "normalized": [
+            0.23677979479084452,
+            0.1973164956590371,
+            0.11838989739542226,
+            0.4475138121546961
+          ],
+          "contrasts": [
+            -0.13180741910023674,
+            -0.2896606156274664,
+            0.3685872138910813
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4505494505494505,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.296,
+          "perimeter": 5.096,
+          "normalized": [
+            0.23547880690737832,
+            0.19623233908948196,
+            0.11773940345368916,
+            0.4505494505494505
+          ],
+          "contrasts": [
+            -0.13657770800627939,
+            -0.293563579277865,
+            0.3720565149136577
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.453551912568306,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.324,
+          "perimeter": 5.124,
+          "normalized": [
+            0.234192037470726,
+            0.19516003122560502,
+            0.117096018735363,
+            0.453551912568306
+          ],
+          "contrasts": [
+            -0.14129586260733795,
+            -0.29742388758782207,
+            0.375487900078064
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4565217391304348,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.352,
+          "perimeter": 5.152,
+          "normalized": [
+            0.2329192546583851,
+            0.19409937888198758,
+            0.11645962732919254,
+            0.45652173913043476
+          ],
+          "contrasts": [
+            -0.1459627329192546,
+            -0.3012422360248448,
+            0.3788819875776397
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4594594594594595,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.38,
+          "perimeter": 5.18,
+          "normalized": [
+            0.23166023166023167,
+            0.19305019305019305,
+            0.11583011583011583,
+            0.4594594594594595
+          ],
+          "contrasts": [
+            -0.1505791505791506,
+            -0.305019305019305,
+            0.3822393822393823
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.46236559139784944,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.408,
+          "perimeter": 5.208,
+          "normalized": [
+            0.23041474654377878,
+            0.19201228878648233,
+            0.11520737327188939,
+            0.46236559139784944
+          ],
+          "contrasts": [
+            -0.15514592933947774,
+            -0.3087557603686636,
+            0.3855606758832565
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.46524064171123,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.436,
+          "perimeter": 5.236,
+          "normalized": [
+            0.22918258212375858,
+            0.19098548510313218,
+            0.11459129106187929,
+            0.46524064171123
+          ],
+          "contrasts": [
+            -0.15966386554621853,
+            -0.3124522536287242,
+            0.3888464476699771
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4680851063829788,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.464,
+          "perimeter": 5.264,
+          "normalized": [
+            0.22796352583586624,
+            0.18996960486322187,
+            0.11398176291793312,
+            0.4680851063829787
+          ],
+          "contrasts": [
+            -0.16413373860182368,
+            -0.31610942249240115,
+            0.39209726443768994
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.47089947089947093,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.492,
+          "perimeter": 5.292,
+          "normalized": [
+            0.22675736961451248,
+            0.1889644746787604,
+            0.11337868480725624,
+            0.47089947089947093
+          ],
+          "contrasts": [
+            -0.16855631141345429,
+            -0.3197278911564626,
+            0.3953136810279667
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.47368421052631576,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.52,
+          "perimeter": 5.32,
+          "normalized": [
+            0.22556390977443608,
+            0.18796992481203006,
+            0.11278195488721804,
+            0.47368421052631576
+          ],
+          "contrasts": [
+            -0.17293233082706766,
+            -0.3233082706766917,
+            0.3984962406015038
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.47643979057591623,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.548,
+          "perimeter": 5.348,
+          "normalized": [
+            0.2243829468960359,
+            0.1869857890800299,
+            0.11219147344801796,
+            0.47643979057591623
+          ],
+          "contrasts": [
+            -0.17726252804786835,
+            -0.3268511593118923,
+            0.40164547494390423
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.47916666666666674,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.576,
+          "perimeter": 5.376,
+          "normalized": [
+            0.2232142857142857,
+            0.18601190476190474,
+            0.11160714285714285,
+            0.47916666666666663
+          ],
+          "contrasts": [
+            -0.18154761904761907,
+            -0.33035714285714285,
+            0.40476190476190477
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4818652849740933,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.604,
+          "perimeter": 5.404,
+          "normalized": [
+            0.22205773501110287,
+            0.1850481125092524,
+            0.11102886750555144,
+            0.4818652849740933
+          ],
+          "contrasts": [
+            -0.18578830495928944,
+            -0.3338267949666913,
+            0.40784603997039237
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4845360824742268,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.6319999999999997,
+          "perimeter": 5.4319999999999995,
+          "normalized": [
+            0.22091310751104568,
+            0.18409425625920472,
+            0.11045655375552284,
+            0.4845360824742268
+          ],
+          "contrasts": [
+            -0.18998527245949925,
+            -0.33726067746686306,
+            0.41089837997054496
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4871794871794872,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.6599999999999997,
+          "perimeter": 5.46,
+          "normalized": [
+            0.21978021978021978,
+            0.18315018315018314,
+            0.10989010989010989,
+            0.4871794871794871
+          ],
+          "contrasts": [
+            -0.194139194139194,
+            -0.3406593406593406,
+            0.4139194139194139
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4897959183673469,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.6879999999999997,
+          "perimeter": 5.4879999999999995,
+          "normalized": [
+            0.21865889212827988,
+            0.18221574344023325,
+            0.10932944606413994,
+            0.4897959183673469
+          ],
+          "contrasts": [
+            -0.1982507288629738,
+            -0.3440233236151604,
+            0.41690962099125356
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.49238578680203043,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.7159999999999997,
+          "perimeter": 5.516,
+          "normalized": [
+            0.2175489485134155,
+            0.18129079042784627,
+            0.10877447425670775,
+            0.49238578680203043
+          ],
+          "contrasts": [
+            -0.20232052211747642,
+            -0.34735315445975345,
+            0.4198694706308919
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4949494949494949,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.7439999999999998,
+          "perimeter": 5.544,
+          "normalized": [
+            0.21645021645021645,
+            0.18037518037518038,
+            0.10822510822510822,
+            0.4949494949494949
+          ],
+          "contrasts": [
+            -0.20634920634920628,
+            -0.35064935064935066,
+            0.42279942279942273
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.4974874371859297,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.772,
+          "perimeter": 5.572,
+          "normalized": [
+            0.21536252692031585,
+            0.17946877243359655,
+            0.10768126346015792,
+            0.4974874371859296
+          ],
+          "contrasts": [
+            -0.21033740129217515,
+            -0.3539124192390523,
+            0.425699928212491
+          ],
+          "assembly_class": "interior",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": false,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      },
+      {
+        "t": 0.5,
+        "point": {
+          "l1": 1.2,
+          "l2": 1.0,
+          "l3": 0.6,
+          "r": 2.8,
+          "perimeter": 5.6,
+          "normalized": [
+            0.2142857142857143,
+            0.17857142857142858,
+            0.10714285714285715,
+            0.5
+          ],
+          "contrasts": [
+            -0.2142857142857143,
+            -0.35714285714285715,
+            0.4285714285714286
+          ],
+          "assembly_class": "assembly-boundary",
+          "grashof_class": "non-grashof",
+          "terminal_coverage": "incomplete",
+          "continuous_nonsingular_traversal": false,
+          "assembly_boundary": true,
+          "degenerate_ground": false,
+          "contrast_boundary_planes": [],
+          "inner_wrist_boundary": false,
+          "outer_wrist_boundary": false,
+          "tol": 1e-12,
+          "schema_version": "planar_parameter_atlas_v1"
+        }
+      }
+    ]
+  },
+  "nonassemblable_extension": {
+    "l1": 1.2,
+    "l2": 1.0,
+    "l3": 0.6,
+    "r": 3.2,
+    "perimeter": 6.0,
+    "normalized": [
+      0.19999999999999998,
+      0.16666666666666666,
+      0.09999999999999999,
+      0.5333333333333333
+    ],
+    "contrasts": [
+      -0.26666666666666666,
+      -0.39999999999999997,
+      0.4666666666666666
+    ],
+    "assembly_class": "non-assemblable",
+    "grashof_class": "not-applicable",
+    "terminal_coverage": "incomplete",
+    "continuous_nonsingular_traversal": false,
+    "assembly_boundary": false,
+    "degenerate_ground": false,
+    "contrast_boundary_planes": [],
+    "inner_wrist_boundary": false,
+    "outer_wrist_boundary": false,
+    "tol": 1e-12,
+    "schema_version": "planar_parameter_atlas_v1"
+  },
+  "heading_orientation_check": {
+    "state_id": "A",
+    "phi_0_feasible": true,
+    "phi_pi_feasible": false
+  },
+  "heading_arc_checks": [
+    {
+      "state_id": "A",
+      "grid_headings": 721,
+      "feasible_grid_headings": 449,
+      "max_length_error": 7.771561172376096e-16,
+      "max_fk_target_error": 9.485749680535094e-16,
+      "max_fk_heading_error": 4.440892098500626e-16
+    },
+    {
+      "state_id": "B",
+      "grid_headings": 721,
+      "feasible_grid_headings": 721,
+      "max_length_error": 6.661338147750939e-16,
+      "max_fk_target_error": 6.97902344841692e-16,
+      "max_fk_heading_error": 2.220446049250313e-16
+    },
+    {
+      "state_id": "C",
+      "grid_headings": 721,
+      "feasible_grid_headings": 296,
+      "max_length_error": 8.881784197001252e-16,
+      "max_fk_target_error": 1.1102230246251565e-15,
+      "max_fk_heading_error": 2.220446049250313e-16
+    },
+    {
+      "state_id": "D",
+      "grid_headings": 721,
+      "feasible_grid_headings": 721,
+      "max_length_error": 8.881784197001252e-16,
+      "max_fk_target_error": 9.992007221626409e-16,
+      "max_fk_heading_error": 4.440892098500626e-16
+    }
+  ]
 }
