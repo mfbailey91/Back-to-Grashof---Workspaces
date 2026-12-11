@@ -5,7 +5,11 @@
   "reviewed_base_commit": "88506a1454f8cb0745f8c566c5f8aeb24d18fc9f",
   "authority": "Current user request; ADR-065; docs/ROADMAP.md",
   "guide": "docs/methods/parameter_atlas/README.md",
-  "program_status": "REPAIRS_IMPLEMENTED_RESEARCH_PACKETS_STAGED",
+  "program_status": "PLANAR_COMPLETE_PA04_PASS_1_COMPLETE_LATER_RESEARCH_GATED",
+  "current_checkpoint": "PA_CURRENT_CHECKPOINT.md",
+  "checkpoint_date": "2026-12-11",
+  "recorded_research_charges": {"historical": 12, "confirmation": 6, "pa04": 4, "total": 22},
+  "current_checkpoint_new_research_charges": 0,
   "default_research_domain": {
     "joint_limits": "none",
     "spatial_family": "ordered_source_generated_UURU",

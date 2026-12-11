@@ -1,6 +1,6 @@
 # Parameter atlas: Cursor / Codex execution packets
 
-**Status:** Staged implementation plan, with two corrective patches supplied.
+**Status:** PA-02 complete, PA-03B controls qualified, PA-04 Pass 1 complete.
 **Date:** 2026-12-08.
 **Reviewed base:** `88506a1454f8cb0745f8c566c5f8aeb24d18fc9f`
 on `research/spatial-fourbar-family-solvers`.
@@ -8,22 +8,20 @@ on `research/spatial-fourbar-family-solvers`.
 restricted spatial mechanism exploration; ADR-065. The project
 [roadmap](../../ROADMAP.md) remains the forward-plan authority.
 
-## What to run next
+## Current checkpoint
 
-Apply and validate the two repair patches first. They are already implemented
-in this handoff; the repair packets also explain how to reproduce them on a
-different branch. PA-02A and the [PA-02B static paper set](../../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels)
-are implemented, along with the [PA-02B interactive demonstration](02B_STAGE2_RETAINED_VIEWS.md).
-The [planar animation](../../paper/animation/README.md) and the
-[UURU descriptor contract](03A_UURU_DESCRIPTOR_CONTRACT.md#implemented-contract)
-are also implemented. See the [local review and first spatial pilot](PA_REVIEW_AND_PILOT_RECEIPT.md)
-for the original pilot evidence. The [fresh confirmations](PA_03B_CONFIRMED_CONTROLS.md)
-qualified two nominated numerical control traces. They leave the broader
-corpus and source completeness open.
+Start with the [current PA context](PA_CURRENT_CHECKPOINT.md) for the research
+question, completed reciprocal result, validated review repairs, and the next
+gated work. The [checklist and review](../PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+retain the evidence and task boundaries from the independent checkpoint.
+The [progression](../../research/PROGRESSION_TO_PARAMETER_SPACE.md) and
+[planar/spatial bridge](../../theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md) connect
+the exact planar control to the restricted spatial family.
 
-The [repair validation receipt](REPAIR_VALIDATION.md) records the implemented
-changes, 215 passing SF4 tests, the one unavailable-executable skip, and the
-limits of this handoff's verification.
+The [repair validation receipt](REPAIR_VALIDATION.md) records the historical
+SF4 maintenance baseline. The retained [planar views](02B_STAGE2_RETAINED_VIEWS.md),
+[static paper figures](../../paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md#5-static-paper-panels),
+and [animation](../../paper/animation/README.md) remain available.
 
 | Packet | Deliverable | Dependencies | Suggested execution |
 |---|---|---|---|

@@ -7,11 +7,14 @@ This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP
 
 ## Parameter Atlas spatial controls
 
-As of December 10, 2026, two nominated numerical UURU control traces have
-qualified signed axis-A winding, −1 and 0 respectively. The result remains
-mechanism-explorer evidence. Source component correspondence, corpus coverage,
-and reconstruction acceptance remain open.
-[Confirmation receipt](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md).
+As of December 11, 2026, two nominated numerical UURU controls have
+three-resolution signed axis-A winding of −1 and 0. PA-04 Pass 1 has four
+measured attempts across these two training controls. One assisted candidate
+had a numerical anchor encounter and one required direct fallback. Neither
+assisted attempt was faster. The 22-charge ledger is intact. Source component
+correspondence, broader corpus coverage, and reconstruction acceptance remain
+open. [Current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+and [confirmation receipt](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md).
 
 ## Machine-readable rung labels
 

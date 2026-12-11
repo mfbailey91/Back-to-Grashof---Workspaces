@@ -17,6 +17,9 @@ implementation authority.
 
 ## Research context checkpoint — 2026-12-11
 
+Start at the [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+for the live integrated implementation and the corresponding receipts.
+
 Read [Progression to parameter space](research/PROGRESSION_TO_PARAMETER_SPACE.md)
 for a connected account of the initial idea, unsuccessful reductions, literature,
 mathematics, and the PA04 experiment. The

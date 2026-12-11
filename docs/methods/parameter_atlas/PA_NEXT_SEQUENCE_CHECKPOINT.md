@@ -1,5 +1,8 @@
 # Parameter atlas bounded-sequence checkpoint
 
+> Historical preflight. See the [current PA checkpoint](PA_CURRENT_CHECKPOINT.md)
+> for later execution and review dispositions.
+
 This is the earlier preflight record. See the [PA review and first pilot receipt](PA_REVIEW_AND_PILOT_RECEIPT.md)
 for the later focused budget, corrected input identities, and completed eight-slot pilot.
 

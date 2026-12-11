@@ -1,0 +1,75 @@
+{
+  "controls": {
+    "uru-0.68-0.14-0": {
+      "candidate_to_direct": {
+        "closest_pair": [
+          300,
+          429
+        ],
+        "closest_pair_components": {
+          "normalized_translation": 0.5662460918924934,
+          "rotation_rad": 0.5974400548237038,
+          "u_cross_rotation_rad": 0.5975227417105382
+        },
+        "from_samples": 554,
+        "maximum": 2.150410010714795,
+        "median": 1.3579063616701958,
+        "minimum": 0.5975227417105383,
+        "to_samples": 576
+      },
+      "direct_to_candidate": {
+        "closest_pair": [
+          429,
+          300
+        ],
+        "closest_pair_components": {
+          "normalized_translation": 0.5662460918924934,
+          "rotation_rad": 0.5974400548237039,
+          "u_cross_rotation_rad": 0.5975227417105383
+        },
+        "from_samples": 576,
+        "maximum": 2.2104746905336228,
+        "median": 1.3629106033277636,
+        "minimum": 0.5975227417105383,
+        "to_samples": 554
+      }
+    },
+    "uru-0.98-0.24-0": {
+      "candidate_to_direct": {
+        "closest_pair": [
+          988,
+          9
+        ],
+        "closest_pair_components": {
+          "normalized_translation": 0.0002027151268631921,
+          "rotation_rad": 0.0008836273824925338,
+          "u_cross_rotation_rad": 0.0008534257352483474
+        },
+        "from_samples": 1056,
+        "maximum": 0.010808820163051269,
+        "median": 0.003715116958632258,
+        "minimum": 0.0008836273824925327,
+        "to_samples": 1056
+      },
+      "direct_to_candidate": {
+        "closest_pair": [
+          9,
+          988
+        ],
+        "closest_pair_components": {
+          "normalized_translation": 0.0002027151268631921,
+          "rotation_rad": 0.0008836273824925325,
+          "u_cross_rotation_rad": 0.0008534257352483452
+        },
+        "from_samples": 1056,
+        "maximum": 0.011569906968843732,
+        "median": 0.0037144094611172834,
+        "minimum": 0.0008836273824925327,
+        "to_samples": 1056
+      }
+    }
+  },
+  "interpretation": "Discrete sample distances in the same target geometry",
+  "new_charges": 0,
+  "run_sha256": "2e5fd8d0f910a2913850c9b1fd0da29226701062c3215dda3659a19cbb19b413"
+}

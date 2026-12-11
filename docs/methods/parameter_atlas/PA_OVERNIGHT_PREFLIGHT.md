@@ -1,5 +1,8 @@
 # Parameter Atlas overnight preflight
 
+> Historical preflight. See the [current PA checkpoint](PA_CURRENT_CHECKPOINT.md)
+> for later execution and review dispositions.
+
 The overnight branch includes the captured local implementation and independently
 verified fixes for SF4 full-turn periodic metadata and seed-section localization.
 The existing PA-03B summary and recorded audit repair was retained.

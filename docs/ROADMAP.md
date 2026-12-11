@@ -2,14 +2,14 @@
 
 ## Parameter-space checkpoint — 2026-12-11
 
-The [current review and implementation packets](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
-define a zero-new-solve closeout for the separately reviewed PA work: portable
-capsule admission, incomplete-attempt scoring, complete diagnostic packaging, and
-the paired planar/spatial analytical control. A later direct parameter transect
-is proposal-only until separately allocated. The
-[progression note](research/PROGRESSION_TO_PARAMETER_SPACE.md) preserves how this
-parallel mechanism-level investigation relates to the reconstruction program.
-This addition does not release H13I, promote L5, or replace any gate below.
+The [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+records the portable capsule and timed-score repairs, completed reciprocal
+comparison, and offline evidence. The [review and staged plan](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+and the [research progression](research/PROGRESSION_TO_PARAMETER_SPACE.md)
+preserve the relationship to the reconstruction program. The
+[planar/spatial bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md) describes
+the restricted analytical control. The proposed direct transect awaits its
+own allocation. Existing H13I, L5, and other scientific gates apply.
 
 **Status:** ACTIVE (future dependency gates only)
 **Authority:** This file is the sole forward plan. Historical sprint numbering lives under `archive/`. Current evidence lives in [CURRENT_STATUS.md](CURRENT_STATUS.md).

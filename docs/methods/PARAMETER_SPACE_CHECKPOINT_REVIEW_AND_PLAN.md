@@ -1,5 +1,9 @@
 # Parameter-space checkpoint: implementation review and next plan
 
+This records the review at the supplied archive revision. The
+[current PA checkpoint](parameter_atlas/PA_CURRENT_CHECKPOINT.md) records
+subsequent integration, validation and the status of the two findings.
+
 **Checkpoint date:** December 11, 2026.
 **Project:** Characterization of Manipulator Workspaces.
 **Current action:** preserve context, close two software defects, and establish the planar/spatial analytical bridge. **No new research execution is allocated by this document.**

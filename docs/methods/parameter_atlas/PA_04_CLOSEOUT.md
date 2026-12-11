@@ -22,7 +22,7 @@ relationship to the nominated component remains unresolved.
   connectivity, ground, roles, coordinate declarations, and designated axes
   must match the regenerated declarations. The serialized source joint map
   and output map must also match. Reference length and body-local translations
-  are compared at up to \(10^{-9}\) times the regenerated reference length.
+  are compared at up to \(10^{-9}\) times the archived reference length.
   Relative attachment rotations use a geodesic angle of up to \(10^{-9}\) rad.
   Each bound is capped by its corresponding SF4 independent physical
   tolerance. The zero anchor, source residual, fast closure, and independent
@@ -36,8 +36,8 @@ relationship to the nominated component remains unresolved.
 
 The independent Linux review reproduced a hash-only rejection from 30 and 28
 changed floating values of at most \(2.36\times10^{-16}\). The archived fixture
-replays the first case's recorded Linux fields and reproduces its exact
-regenerated hash on this host before exercising the live loader. It also
+replays both cases' recorded Linux fields and reproduces their exact
+regenerated hashes on this host before exercising the live loader. It also
 checks rejection of changed maps, changed stored hashes, and a material
 elbow-frame change that preserves the zero assembly. The shipped reciprocal
 audit succeeds on this Mac. The independent Linux stderr and the successful
