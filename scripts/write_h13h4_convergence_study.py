@@ -137,6 +137,7 @@ def _donor_config_for(outdir: Path) -> Path:
 
 def _reuse_truth(config_path: Path, outdir: Path, donor: Path) -> None:
     from grashof_workspace.spatial_experiments.l5_reconstruction.stages import finalize_stage
+
     from grashof_workspace.spatial_experiments.l5_reconstruction.models import (
         file_sha256,
         stage_envelope,

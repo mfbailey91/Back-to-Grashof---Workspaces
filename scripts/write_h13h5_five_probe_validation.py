@@ -153,8 +153,10 @@ def render_markdown(receipt: dict[str, Any]) -> str:
             "",
             "## 2. Validation decision",
             "",
-            "`frozen_policy` is `null`. `p2_p3_evaluated` is `false`. "
-            "`held_out_validation_claimed` is `false`.",
+            (
+                "`frozen_policy` is `null`. `p2_p3_evaluated` is `false`. "
+                "`held_out_validation_claimed` is `false`."
+            ),
             "",
             (
                 f"Blocker `{blocker['status']}` after `{blocker['after_profile']}`. "
