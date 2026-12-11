@@ -282,6 +282,7 @@ def _read_attempts(identity, rows, state, destination):
 def _report(identity, protocol, state, attempts):
     scoring = protocol["scoring_only"]
     rows = []
+    completed_count = 0
     for number, row in enumerate(protocol["schedule"], start=1):
         key = str(number)
         record = attempts.get(key, {"status": state["jobs"].get(key, "queued")})
@@ -298,10 +299,15 @@ def _report(identity, protocol, state, attempts):
             and final.get("behavior_status") == "numerical_record_verified"
             and final.get("witness_admission", {}).get("passed") is True
             and final.get("source_verification", {}).get("passed") is True
-            and result.get("status") in ("direct_anchor", "numerical_anchor_encounter")
         )
+        completed_count += int(completed)
         winding = result.get("aligned_a_winding")
-        winding = winding if completed and type(winding) is int else None
+        if (
+            not completed
+            or result.get("status") not in ("direct_anchor", "numerical_anchor_encounter")
+            or type(winding) is not int
+        ):
+            winding = None
         truth = scoring[row["case_id"]]["signed_a_winding"]
         rows.append(
             {
@@ -335,6 +341,11 @@ def _report(identity, protocol, state, attempts):
         "historical_jobs": identity["historical_jobs"],
         "new_charges": len(state["jobs"]),
         "cumulative_jobs": identity["historical_jobs"] + len(state["jobs"]),
+        "attempt_counts": {
+            "attempted": len(state["jobs"]),
+            "completed": completed_count,
+            "scored": sum(row["aligned_a_winding"] is not None for row in rows),
+        },
         "slots": rows,
         "provenance": "mechanism_explorer_only",
         "accepted_for_reconstruction": False,

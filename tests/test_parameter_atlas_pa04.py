@@ -246,6 +246,7 @@ def test_resume_spends_only_remaining_slots_and_scores_complete_receipts(allocat
     report = run.execute(repo, destination, launch=True, runner=worker)
     assert slots == list(pa.SCHEDULE)
     assert report["new_charges"] == 4 and report["cumulative_jobs"] == 22
+    assert report["attempt_counts"] == {"attempted": 4, "completed": 3, "scored": 3}
     assert all(slot["agrees_with_reference"] for slot in report["slots"][1:])
     assert run.execute(repo, destination, launch=False) == report
     with pytest.raises(ValueError, match="canonical"):
@@ -380,18 +381,29 @@ def test_worker_deadline_cannot_be_inherited_from_environment(tmp_path, monkeypa
     assert len(seen) == 1 and now + 119.99 <= seen[0] < now + 121
 
 
-@pytest.mark.parametrize("completed_worker", [False, True])
-def test_timed_out_winding_is_retained_as_diagnostic_only(allocation, completed_worker):
+@pytest.mark.parametrize(
+    ("status", "final_evidence"),
+    [
+        ("time_budget_exhausted", False),
+        ("time_budget_exhausted", True),
+        ("interrupted", False),
+        ("producer_mismatch", False),
+        ("memory_budget_exhausted", False),
+        ("invalid_target", False),
+        ("returned_numerical", False),
+    ],
+)
+def test_incomplete_winding_is_retained_as_diagnostic_only(allocation, status, final_evidence):
     repo, destination = allocation
     identity, protocol, state = run._load_run(repo, destination, live=False)
     case = protocol["schedule"][0]["case_id"]
     winding = protocol["scoring_only"][case]["signed_a_winding"]
     partial = {"status": "direct_anchor", "aligned_a_winding": winding}
     record = {
-        "status": "time_budget_exhausted",
-        "worker_progress": {"outcome": {"result": partial}},
+        "status": status,
+        "worker_progress": {"phase": "complete", "outcome": {"result": partial}},
     }
-    if completed_worker:
+    if final_evidence:
         # Even completed worker evidence cannot override the enclosing receipt.
         record["evidence"] = {
             "status": "returned_numerical",
@@ -403,8 +415,34 @@ def test_timed_out_winding_is_retained_as_diagnostic_only(allocation, completed_
                 "source_verification": {"passed": True},
             },
         }
-    slot = run._report(identity, protocol, state, {"1": record})["slots"][0]
-    assert slot["status"] == "time_budget_exhausted"
+    state["jobs"]["1"] = status
+    report = run._report(identity, protocol, state, {"1": record})
+    assert report["attempt_counts"] == {"attempted": 1, "completed": 0, "scored": 0}
+    slot = report["slots"][0]
+    assert slot["status"] == status
     assert slot["aligned_a_winding"] is None
     assert slot["agrees_with_reference"] is None
     assert slot["partial_result"] == partial
+
+
+def test_completed_return_can_remain_unscored(allocation):
+    repo, destination = allocation
+    identity, protocol, state = run._load_run(repo, destination, live=False)
+    status = "returned_numerical"
+    state["jobs"]["1"] = status
+    receipt = {
+        "status": status,
+        "evidence": {
+            "status": status,
+            "outcome": {"result": {"status": "component_ambiguous", "raw_a_winding": -1}},
+            "final_evidence": {
+                "status": status,
+                "behavior_status": "numerical_record_verified",
+                "witness_admission": {"passed": True},
+                "source_verification": {"passed": True},
+            },
+        },
+    }
+    report = run._report(identity, protocol, state, {"1": receipt})
+    assert report["attempt_counts"] == {"attempted": 1, "completed": 1, "scored": 0}
+    assert report["slots"][0]["partial_result"] == receipt["evidence"]["outcome"]["result"]
