@@ -322,13 +322,24 @@ Angular geometry has not been normalized away: it was fixed by this architecture
 
 ## 7. Figure, reproducibility and provenance
 
-Created a three-panel continuity figure: matching planar/full-heading and structured-spatial/full-pointing regions at \(r=0.68\), then the current moving-target slice with separate full-sphere and full-section boundaries and the two recorded controls.
+Panels A and B show matching planar heading and structured spatial pointing
+regions at \(r=0.68\). Panel C shows the moving-target slice with separate
+full-sphere and full-section boundaries. Circles 1–2 retain the two original
+controls. Diamonds T1–T6 mark the six completed direct-transect geometries
+at their exact parameter coordinates.
 
 Run the [standalone rendering script](../../scripts/render_parameter_space_bridge.py) from the repository:
 
     python scripts/render_parameter_space_bridge.py
 
-The default inputs are the [analytical values](../research/evidence/parameter_space_checkpoint/analytical_inputs.json) and the [compact saved h/4 pointing record](../research/evidence/parameter_space_checkpoint/pa04-h4-saved-pointing.json). The optional `--evidence`, `--saved-controls` and `--outdir` arguments override their paths. Regeneration uses NumPy and Matplotlib and writes PNG, PDF, SVG and [numerical provenance](../assets/parameter_space_bridge/planar_spatial_bridge.json) under `docs/assets/parameter_space_bridge/`.
+The defaults are the [analytical values](../research/evidence/parameter_space_checkpoint/analytical_inputs.json),
+[original h/4 pointing record](../research/evidence/parameter_space_checkpoint/pa04-h4-saved-pointing.json),
+and [transect h/4 pointing record](../research/evidence/parameter_space_checkpoint/transect-h4-saved-pointing.json).
+Use --evidence, --saved-controls, --saved-transect and --outdir to override
+the paths. NumPy and Matplotlib generate the PNG, PDF and SVG exports and
+the [figure data and provenance](../assets/parameter_space_bridge/planar_spatial_bridge.json).
+The figure data bind each point to its group, source receipt hash and
+recorded winding.
 
 Regenerate the compact pointing input from the preserved confirmation receipts
 with the existing audited positive-control renderer. This command opens saved
@@ -350,7 +361,35 @@ Axis A is the unwrapped beta increment on the virtual U joint anchored
 at the fixed tool point. The observed windings −1 and 0 describe the nominated
 numerical rays. An unwrapped overshoot beyond \(2\pi\) adds no pointing directions.
 The two source component identities remain unresolved and
-`accepted_for_reconstruction` remains false.
+reconstruction acceptance remains false.
+
+### Saved transect and 3D pointing
+
+![Two zooms of the analytical parameter slice paired with the six saved 3D pointing rays.](../assets/parameter_space_bridge/transect_slice_and_3d_pointing.png)
+
+The [companion PDF](../assets/parameter_space_bridge/transect_slice_and_3d_pointing.pdf)
+and [SVG](../assets/parameter_space_bridge/transect_slice_and_3d_pointing.svg)
+magnify the same slice at the two fixed forearm ratios. Point IDs match
+panel C and the 3D views. The solid line is the full-sphere equality and
+the dashed line is the full fixed-λ circle equality. T2 (0.68, 0.1665)
+and T5 (0.98, 0.2010) are in the amber band. Their saved span proxies
+reach one full circle with winding −1, while the parent oracle classifies
+the sphere as partial. T3 and T6 lie above the section boundary. Their
+h/4 spans are about 5.692 and 5.728 rad, respectively, with zero winding.
+
+Each 3D panel uses every saved pointing direction from the positive h/4
+ray, with a shared unit scale and camera. The pale wireframe and dashed
+great circle are guides. Winding is the recorded three-resolution result,
+and the displayed span proxy is capped at 2π. The original 3D mechanism
+and pointing views remain available in the [PA-04 closeout](../methods/parameter_atlas/PA_04_CLOSEOUT.md#figures-and-evidence-scope).
+All six plotted traces retain unresolved source-component identity.
+
+Regenerate the compact input from the checksummed saved run. The extractor
+reads the existing receipts and summary.
+
+    python -B scripts/export_parameter_space_transect.py \
+      outputs/parameter_atlas/pa-direct-transect-20261211 \
+      docs/research/evidence/parameter_space_checkpoint/transect-h4-saved-pointing.json
 
 The [retained planar views](../methods/parameter_atlas/02B_STAGE2_RETAINED_VIEWS.md)
 show the four normalized radii, the 2D slice and the square bipyramid. Their

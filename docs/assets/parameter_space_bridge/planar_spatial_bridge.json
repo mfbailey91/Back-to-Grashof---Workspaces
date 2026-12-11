@@ -196,6 +196,318 @@
       "section_outer_margin": 0.006234345715752099
     }
   },
+  "transect_overlay": {
+    "file": "transect-h4-saved-pointing.json",
+    "sha256": "6ee7e361c98861a97d2e3ec11054f63a0718daa2cff90c7b21d18e662fce83e9",
+    "run_sha256": "1148b23f4d4f31067192ebc5a841491fc217d10fc2c0f06cfcbb31c3ff63ca5b",
+    "run_summary_sha256": "0972a62e3f281b9234a86d15eb2ce8905b8b00508749ab438719e56354036dc2",
+    "producer_commit": "6ab99831d8a9a5ad3ce2cf3d6e617a5b7f46b309",
+    "sampling": "Every saved world direction on each positive returned h/4 ray",
+    "cases": [
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.0467528381314306,
+            0.017490512896608523
+          ],
+          "sphere": "COMPLETE",
+          "sphere_margins_m": [
+            1.033398677686931,
+            0.006601322313069202
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T1",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1600",
+        "r": 0.68,
+        "receipt": "3/receipt.json",
+        "receipt_sha256": "5d9ced4d36f22a97f7b845109bf6c3245615e7867983201c36b85b7ae5547ac7",
+        "sample_count": 580,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.297826026601396,
+        "signed_a_winding": -1,
+        "t": 0.16,
+        "target_m": [
+          1.3631469199585196,
+          0.6473073752759851,
+          0.11488774584553363
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 1.0075273948473296e-14,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.017491971641200976
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.0464485049569374,
+            0.005602051015836329
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.0326026147468483,
+            -0.005602614746848422
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T2",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1665",
+        "r": 0.68,
+        "receipt": "6/receipt.json",
+        "receipt_sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285",
+        "sample_count": 585,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.286364841149795,
+        "signed_a_winding": -1,
+        "t": 0.1665,
+        "target_m": [
+          1.3673864677076053,
+          0.6519833126831223,
+          0.11333473449729314
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 1.2323475573339238e-14,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.005602221864991153
+      },
+      {
+        "analytical": {
+          "arc_rad": 5.691752309655158,
+          "beta_endpoints": [
+            -1.3543162430941675,
+            4.337436066560991
+          ],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              4.33743606656099
+            ],
+            [
+              4.9288690640854185,
+              6.283185307179586
+            ]
+          ],
+          "circle": "PARTIAL",
+          "circle_margins_m": [
+            1.046146915390871,
+            -0.0063005387064754
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.0318129231603694,
+            -0.0178129231603692
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0015446612104863533,
+          "h4_discrepancy_rad": 0.00012532852862534583,
+          "status": "agrees"
+        },
+        "label": "T3",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1730",
+        "r": 0.68,
+        "receipt": "9/receipt.json",
+        "receipt_sha256": "6b4f754c15fd007e1f2f4677c8e1e762053d7e13d897c3707f2bd6b37c107710",
+        "sample_count": 1107,
+        "saved_h4_span_proxy_rad": 5.691626981126532,
+        "saved_h4_unwrapped_span_rad": 5.691626981126532,
+        "signed_a_winding": 0,
+        "t": 0.173,
+        "target_m": [
+          1.3716260154566904,
+          0.6566592500902592,
+          0.11178172314905288
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 2.6836866062751596e-12,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 2.397167077505813e-06
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.5819433491064074,
+            0.01940624077563835
+          ],
+          "sphere": "COMPLETE",
+          "sphere_margins_m": [
+            1.565730089431508,
+            0.006269910568492021
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T4",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.1940",
+        "r": 0.98,
+        "receipt": "12/receipt.json",
+        "receipt_sha256": "e606d3b5062b39a33ca4e688cece7492ae01ab4505a412815377df11617ad9c2",
+        "sample_count": 575,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.298874228448362,
+        "signed_a_winding": -1,
+        "t": 0.194,
+        "target_m": [
+          1.6052955363171677,
+          0.7647690147411639,
+          -0.07479161985068938
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 4.9960036108132044e-15,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.019406547466751745
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.581822557120146,
+            0.006382873048224047
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.5650848339729422,
+            -0.00708483397294235
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T5",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.2010",
+        "r": 0.98,
+        "receipt": "15/receipt.json",
+        "receipt_sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f",
+        "sample_count": 579,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.283967153303625,
+        "signed_a_winding": -1,
+        "t": 0.201,
+        "target_m": [
+          1.609861203123875,
+          0.7698046396411578,
+          -0.07646409361033313
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 5.67774993687209e-15,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.006385145873922582
+      },
+      {
+        "analytical": {
+          "arc_rad": 5.728531403459769,
+          "beta_endpoints": [
+            -1.2463891979873911,
+            4.482142205472378
+          ],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              4.482142205472378
+            ],
+            [
+              5.036796109192196,
+              6.283185307179586
+            ]
+          ],
+          "circle": "PARTIAL",
+          "circle_margins_m": [
+            1.581702775954694,
+            -0.00665295701988966
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.5644443860461674,
+            -0.020444386046167384
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0014073389611999332,
+          "h4_discrepancy_rad": 0.00046730000647610126,
+          "status": "agrees"
+        },
+        "label": "T6",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.2080",
+        "r": 0.98,
+        "receipt": "18/receipt.json",
+        "receipt_sha256": "de450ef4615dccb7e7fce57c4e1c020145dea2f618bfee13285c2075b7b718b2",
+        "sample_count": 1132,
+        "saved_h4_span_proxy_rad": 5.728064103453292,
+        "saved_h4_unwrapped_span_rad": 5.728064103453292,
+        "signed_a_winding": 0,
+        "t": 0.208,
+        "target_m": [
+          1.6144268699305824,
+          0.7748402645411514,
+          -0.07813656736997665
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 3.4824920724929598e-12,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 4.984870694002552e-08
+      }
+    ]
+  },
   "observed_pointing": {
     "file": "pa04-h4-saved-pointing.json",
     "sha256": "377d5e22591346ce08634bb6a23ffde4791731472168c51127bcd2b977c9b2f4",

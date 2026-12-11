@@ -192,7 +192,11 @@ The numerical trace provenance and source-component uncertainty are unchanged.
 The [analytical bridge](../theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
 pairs the planar heading and structured spatial pointing predicates. Its
 moving-target panel distinguishes the full sphere from the full fixed-lambda
-circle and marks the two retained controls. The
-[saved trace overlay](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
-shows only actual saved pointing samples and labels A winding separately from
-analytical arc length. This pair accompanies the selected planar figures.
+circle and marks the two retained controls and six measured transect designs.
+The [transect and 3D pointing companion](../assets/parameter_space_bridge/transect_slice_and_3d_pointing.pdf)
+shows exact coordinates T1–T6 in two zooms. T2 and T5 occupy the amber
+full-circle, partial-sphere band. T3 and T6 lie in the partial-circle region.
+The matching 3D panels show saved positive h/4 pointing samples and label
+observed A winding separately from the span proxy. The [original saved trace
+overlay](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
+and synchronized 3D mechanism views remain part of the figure set.

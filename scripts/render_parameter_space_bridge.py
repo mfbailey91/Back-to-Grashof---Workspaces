@@ -4,7 +4,7 @@ Input contains only the needed fields from a read-only audit of frozen controls.
 The two left panels show a common scalar full-output condition, not equivalent
 configuration spaces. The right panel distinguishes full S2 from one full S1
 section in the structured spatial positive-control family. The companion
-figure overlays actual saved pointing samples.
+figures use saved pointing samples, including the six direct transect results.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 FULL = "#c7dfcd"
 CIRCLE_ONLY = "#edbf60"
@@ -28,6 +29,9 @@ PARTIAL = "#ece5dc"
 EMPTY = "#c6c8cc"
 BLUE = "#275d88"
 ORANGE = "#a85b2e"
+TRANSECT = "#333056"
+SPHERE_BOUNDARY = "#263e2d"
+CIRCLE_BOUNDARY = "#74501b"
 REPOSITORY = Path(__file__).resolve().parents[1]
 EVIDENCE = REPOSITORY / "docs/research/evidence/parameter_space_checkpoint"
 
@@ -301,11 +305,213 @@ def render_saved_controls(saved, controls, data, normal, azimuth, directory):
     return audited
 
 
+def slice_regions(ax, boundaries, r_limits, t_limits):
+    """Draw the original analytical parameter slice at either scale."""
+    r = np.linspace(*r_limits, 1500)
+    sphere, circle = boundaries(r)
+    ax.fill_between(r, t_limits[0], sphere, color=FULL)
+    ax.fill_between(r, sphere, circle, color=CIRCLE_ONLY)
+    ax.fill_between(r, circle, t_limits[1], color=PARTIAL)
+    ax.plot(r, sphere, color=SPHERE_BOUNDARY, lw=1.5)
+    ax.plot(r, circle, color=CIRCLE_BOUNDARY, lw=1.2, ls=(0, (4, 2)))
+    ax.set(xlim=r_limits, ylim=t_limits)
+
+
+def plot_transect_markers(ax, cases):
+    """Keep each marker at its exact saved parameter coordinate."""
+    ax.plot(
+        [case["r"] for case in cases],
+        [case["t"] for case in cases],
+        color=TRANSECT,
+        alpha=0.36,
+        lw=0.8,
+        zorder=3,
+    )
+    for case in cases:
+        ax.plot(
+            case["r"],
+            case["t"],
+            marker="D",
+            ms=5.5,
+            color=TRANSECT,
+            mec="white",
+            mew=0.75,
+            zorder=5,
+        )
+
+
+def checked_transect(data, q0, u1, u2, d0, normal, azimuth, boundaries):
+    """Check the saved directions and each point's placement without tracing."""
+    if data["schema"] != "pa_direct_transect_saved_pointing_v1":
+        raise ValueError("Unsupported transect pointing schema")
+    assert np.allclose(data["source_q0_rad"], q0, atol=1e-12, rtol=0)
+    assert data["source_component_identity"] == "UNRESOLVED_SOURCE_COMPONENT"
+    assert data["accepted_for_reconstruction"] is False
+    cases = data["cases"]
+    assert len(cases) == 6
+    ordered = sorted(cases, key=lambda case: (case["r"], case["t"]))
+    assert [case["label"] for case in ordered] == [f"T{i}" for i in range(1, 7)]
+    records = []
+    for case in ordered:
+        r, t = case["r"], case["t"]
+        p = u1 + r * u2 + t * d0
+        assert np.linalg.norm(p - case["target_m"]) < 1e-12
+        assert abs(case["lambda_rad"] - azimuth) < 1e-12
+        sphere, circle = map(float, boundaries(np.asarray(r)))
+        i = int(case["label"][1:]) - 1
+        assert (t < sphere, t < circle) == (i % 3 == 0, i % 3 != 2)
+        assert (t < sphere) == (case["analytical"]["sphere"] == "COMPLETE")
+        assert (t < circle) == (case["analytical"]["circle"] == "FULL")
+        assert (
+            abs(
+                circle_fraction(p, t, abs(1 - r), 1 + r, normal) * np.pi * 2
+                - case["analytical"]["arc_rad"]
+            )
+            < 1e-10
+        )
+        points = np.asarray(case["pointing_world"])
+        assert points.shape == (case["sample_count"], 3)
+        plane_error = float(np.abs(points @ normal).max())
+        unit_error = float(np.abs(np.linalg.norm(points, axis=1) - 1).max())
+        assert plane_error < 1e-8 and unit_error < 1e-12
+        wrist = np.linalg.norm(p - t * points, axis=1)
+        margin = float(np.minimum(wrist - abs(1 - r), 1 + r - wrist).min())
+        assert margin >= -1e-10
+        metadata = {key: value for key, value in case.items() if key != "pointing_world"}
+        records.append(
+            {
+                **metadata,
+                "sphere_boundary_t": sphere,
+                "section_boundary_t": circle,
+                "maximum_pointing_plane_error": plane_error,
+                "maximum_unit_norm_error": unit_error,
+                "minimum_saved_wrist_margin_m": margin,
+            }
+        )
+    return ordered, records
+
+
+def render_transect(cases, boundaries, azimuth, outdir):
+    """Pair expanded parameter coordinates with the same views of six saved 3D rays."""
+    fig = plt.figure(figsize=(11.4, 6.25), facecolor="white")
+    grid = fig.add_gridspec(
+        2,
+        4,
+        width_ratios=(1.4, 1, 1, 1),
+        wspace=0.24,
+        hspace=0.33,
+        left=0.075,
+        right=0.985,
+        top=0.82,
+        bottom=0.18,
+    )
+    fig.suptitle(
+        "Six transect results across the pointing boundaries",
+        x=0.075,
+        y=0.97,
+        ha="left",
+        fontsize=18,
+        weight="bold",
+    )
+    fig.text(
+        0.075, 0.901, "Analytical slice at fixed source joint angles", fontsize=10, weight="bold"
+    )
+    fig.text(0.414, 0.901, "Saved positive h/4 rays on the unit sphere", fontsize=10, weight="bold")
+
+    angle = np.linspace(0, 2 * np.pi, 160)
+    sin, cos = np.sin(angle), np.cos(angle)
+    circle = np.array((np.cos(azimuth) * sin, np.sin(azimuth) * sin, cos))
+    for row, color in enumerate((BLUE, ORANGE)):
+        group = cases[3 * row : 3 * (row + 1)]
+        r = group[0]["r"]
+        assert all(case["r"] == r for case in group)
+        ts = [case["t"] for case in group]
+        ax = fig.add_subplot(grid[row, 0])
+        slice_regions(ax, boundaries, (r - 0.022, r + 0.029), (min(ts) - 0.0048, max(ts) + 0.0048))
+        plot_transect_markers(ax, group)
+        for case in group:
+            ax.annotate(
+                f"{case['label']}   {case['t']:.4f}",
+                (case["r"], case["t"]),
+                xytext=(8, 0),
+                textcoords="offset points",
+                va="center",
+                ha="left",
+                fontsize=9,
+                color=TRANSECT,
+            )
+        ax.set(xticks=[r - 0.02, r, r + 0.02], ylabel=r"Offset ratio $t=c/L_1$")
+        ax.yaxis.set_major_locator(plt.MaxNLocator(5))
+        ax.yaxis.set_major_formatter("{x:.3f}")
+        if row == 1:
+            ax.set_xlabel(r"Forearm ratio $r=L_2/L_1$")
+        ax.grid(alpha=0.2, linewidth=0.5)
+        ax.spines[["right", "top"]].set_visible(False)
+        ax.set_title(f"r = {r:.2f}", loc="left", fontsize=10.5, color=color, pad=6)
+        for column, case in enumerate(group, 1):
+            sphere = fig.add_subplot(grid[row, column], projection="3d", computed_zorder=False)
+            sphere.set_axis_off()
+            sphere.set_box_aspect((1, 1, 1), zoom=1.27)
+            sphere.set_proj_type("ortho")
+            sphere.view_init(elev=24, azim=-62)
+            sphere.set(xlim=(-1.05, 1.05), ylim=(-1.05, 1.05), zlim=(-1.05, 1.05))
+            guides = np.zeros((3, 3, len(angle)))
+            for guide, (a, b) in zip(guides, ((0, 1), (1, 2), (0, 2)), strict=True):
+                guide[a], guide[b] = sin, cos
+                sphere.plot(*guide, color="#d4dce0", lw=0.68, zorder=1)
+            sphere.plot(*circle, color="#999ea0", lw=0.85, ls="--", zorder=2)
+            points = np.asarray(case["pointing_world"])
+            sphere.scatter(
+                *points.T, color=color, s=2.0, alpha=0.76, linewidths=0, depthshade=False, zorder=3
+            )
+            sphere.set_title(case["label"], fontsize=11, color=color, pad=0, y=0.96)
+            a = case["signed_a_winding"]
+            winding = ("—" if a is None else f"{a:d}").replace("-", "−")
+            sphere.text2D(
+                0.5,
+                0.005,
+                f"Winding {winding}  ·  {case['saved_h4_span_proxy_rad']:.3f} rad",
+                transform=sphere.transAxes,
+                ha="center",
+                va="bottom",
+                color=color,
+                fontsize=9,
+            )
+    fig.legend(
+        handles=[
+            Patch(facecolor=FULL, label="Full sphere"),
+            Patch(facecolor=CIRCLE_ONLY, label="Full circle, partial sphere"),
+            Patch(facecolor=PARTIAL, label="Partial circle"),
+            Line2D([], [], color=SPHERE_BOUNDARY, lw=1.5, label="Sphere boundary"),
+            Line2D([], [], color=CIRCLE_BOUNDARY, lw=1.2, ls="--", label="Section boundary"),
+            Line2D([], [], color="#999ea0", lw=0.85, ls="--", label="Fixed-λ guide in 3D"),
+        ],
+        loc="lower center",
+        bbox_to_anchor=(0.51, 0.065),
+        ncol=6,
+        frameon=False,
+        fontsize=8.6,
+    )
+    fig.text(
+        0.075,
+        0.039,
+        "Fills classify the known family. Diamonds mark queried geometries. "
+        "The 3D dots and winding describe the nominated traces. Span is capped at 2π.",
+        fontsize=8.7,
+        color="#304050",
+    )
+    save_exports(fig, outdir, "transect_slice_and_3d_pointing")
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE / "analytical_inputs.json")
     parser.add_argument(
         "--saved-controls", type=Path, default=EVIDENCE / "pa04-h4-saved-pointing.json"
+    )
+    parser.add_argument(
+        "--saved-transect", type=Path, default=EVIDENCE / "transect-h4-saved-pointing.json"
     )
     parser.add_argument(
         "--outdir", type=Path, default=REPOSITORY / "docs/assets/parameter_space_bridge"
@@ -314,6 +520,8 @@ def main() -> None:
     raw = args.evidence.read_bytes()
     data = json.loads(raw)
     saved_raw = args.saved_controls.read_bytes()
+    transect_raw = args.saved_transect.read_bytes()
+    transect_data = json.loads(transect_raw)
     if data["schema"] != "parameter_space_analytical_inputs_v1":
         raise ValueError("Unsupported analytical input schema")
     q0 = np.asarray(data["fixed_source_witness_q"], dtype=float)
@@ -375,13 +583,23 @@ def main() -> None:
         axes[1], 0.68, r"B  Structured 5R: full pointing on $S^2$", "All directions\nreachable"
     )
     ax = axes[2]
-    rline = np.linspace(0.5, 1.2, 1500)
-    sphere_line, circle_line = boundaries(rline)
-    ax.fill_between(rline, 0.05, sphere_line, color=FULL)
-    ax.fill_between(rline, sphere_line, circle_line, color=CIRCLE_ONLY)
-    ax.fill_between(rline, circle_line, 0.35, color=PARTIAL)
-    ax.plot(rline, sphere_line, color="#263e2d", lw=1.5)
-    ax.plot(rline, circle_line, color="#74501b", lw=1.2, ls=(0, (4, 2)))
+    slice_regions(ax, boundaries, (0.5, 1.2), (0.05, 0.35))
+    transect_cases, transect_records = checked_transect(
+        transect_data, q0, u1, u2, d0, n, lam, boundaries
+    )
+    for start in (0, 3):
+        cluster = transect_cases[start : start + 3]
+        plot_transect_markers(ax, cluster)
+        top = cluster[-1]
+        ax.annotate(
+            f"{cluster[0]['label']}–{top['label']}",
+            (top["r"], top["t"]),
+            xytext=(7, 8),
+            textcoords="offset points",
+            va="center",
+            fontsize=8.5,
+            color=TRANSECT,
+        )
     records = []
     for index, (case, color) in enumerate(zip(data["controls"], (BLUE, ORANGE), strict=True), 1):
         r = float(case["r"])
@@ -442,8 +660,9 @@ def main() -> None:
     ax.text(0.66, 0.92, "Partial circle", transform=ax.transAxes, color="#665c50", fontsize=10)
     ax.legend(
         handles=[
-            Line2D([0], [0], color="#263e2d", lw=1.5, label="Full-S² boundary"),
-            Line2D([0], [0], color="#74501b", lw=1.2, ls="--", label="Full-section boundary"),
+            Line2D([0], [0], color=SPHERE_BOUNDARY, lw=1.5, label="Full-S² boundary"),
+            Line2D([0], [0], color=CIRCLE_BOUNDARY, lw=1.2, ls="--", label="Full-section boundary"),
+            Line2D([], [], color=TRANSECT, marker="D", ls="", ms=4, label="Saved transect"),
         ],
         loc="lower right",
         fontsize=8.5,
@@ -467,7 +686,7 @@ def main() -> None:
         "C: the ideal U–R–U 5R positive-control family, q₀ = (0.4, −0.6, 1.25, 0.45, −0.35). "
         "The target p = FK(M, q₀) varies with geometry.\n"
         "All fills and boundaries are analytical across admissible assemblies. "
-        "Dots identify the two recorded controls. Numerical source-component correspondence remains unresolved.",
+        "Circles identify the original controls. Diamonds mark the six direct transect designs. Source-component correspondence remains unresolved.",
         fontsize=10.2,
         va="center",
         linespacing=1.55,
@@ -475,6 +694,7 @@ def main() -> None:
     save_exports(fig, args.outdir, "planar_spatial_bridge")
     plt.close(fig)
     observed = render_saved_controls(json.loads(saved_raw), records, data, n, lam, args.outdir)
+    render_transect(transect_cases, boundaries, lam, args.outdir)
     provenance = {
         "schema": "analytical_planar_spatial_continuity_v1",
         "evidence_file": args.evidence.name,
@@ -511,6 +731,15 @@ def main() -> None:
         },
         "controls": records,
         "threshold_checks": boundary_checks(boundaries, u1, u2, d0, n),
+        "transect_overlay": {
+            "file": args.saved_transect.name,
+            "sha256": hashlib.sha256(transect_raw).hexdigest(),
+            "run_sha256": transect_data["run_sha256"],
+            "run_summary_sha256": transect_data["run_summary_sha256"],
+            "producer_commit": transect_data["producer_commit"],
+            "sampling": transect_data["sampling"],
+            "cases": transect_records,
+        },
         "observed_pointing": {
             "file": args.saved_controls.name,
             "sha256": hashlib.sha256(saved_raw).hexdigest(),
