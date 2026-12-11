@@ -151,11 +151,11 @@ def _source_passes(target, coordinates):
     return all(math.isfinite(error) and error <= SOURCE_TOLERANCE for error in errors)
 
 
-def _admit_anchor(target, settings):
+def _admit_anchor(target, settings, *, fast=None, independent=None):
     if target.coordinate_map != FIXED_LAMBDA_MAP or target.witness != (0.0,) * 7:
         raise ValueError("Fixed-lambda capsule must retain its nominated zero anchor")
-    fast = FastLoopProblem(target.geometry)
-    independent = IndependentBodyProblem(target.geometry)
+    fast = fast or FastLoopProblem(target.geometry)
+    independent = independent or IndependentBodyProblem(target.geometry)
     admission, _ = _audit_witness(fast, independent, np.asarray(target.witness), settings)
     if not admission["passed"] or not _source_passes(target, target.witness):
         raise ValueError("Nominated witness failed standalone or source admission")

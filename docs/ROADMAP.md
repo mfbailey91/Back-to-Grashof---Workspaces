@@ -328,10 +328,10 @@ historical evidence remain as recorded above.
 provided. The planar atlas, static paper figures, and offline interactive
 demonstration and animation are implemented. The spatial descriptor and eight-slot
 development pilot are recorded in the [PA review and pilot receipt](methods/parameter_atlas/PA_REVIEW_AND_PILOT_RECEIPT.md).
-The [overnight preflight](methods/parameter_atlas/PA_OVERNIGHT_PREFLIGHT.md)
-verified local return repairs and staged fresh confirmation. Both control labels
-remain unresolved. PA-04 warm-start fixtures are available, with numerical
-comparison gated on fresh qualification and component checks.
+The [fresh confirmations](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md)
+qualified signed winding on two nominated numerical UURU traces. Broader
+corpus coverage and source completeness remain open. PA-04 uses these as
+training controls for its bounded reciprocal comparison.
 
 **Question:** Can exact planar behavior regions make the workspace construction
 intelligible, and can geometry from the generated spatial subset support useful

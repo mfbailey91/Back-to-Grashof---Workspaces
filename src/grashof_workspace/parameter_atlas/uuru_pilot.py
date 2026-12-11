@@ -151,6 +151,7 @@ def _case_job(
     raw_result = attempt_dir / "worker-result.json"
     write_deterministic_report(manifest, row)
     environment = {
+        "PA_JOB_DEADLINE": str(start + CAPS["seconds"]),
         **os.environ,
         "OPENBLAS_NUM_THREADS": "1",
         "OMP_NUM_THREADS": "1",
@@ -165,7 +166,7 @@ def _case_job(
                 str(manifest),
                 str(raw_result),
             ),
-            cwd=repo,
+            cwd=attempt_dir if row.get("protocol") == "pa04-reciprocal-development-v1" else repo,
             env=environment,
             stdout=log,
             stderr=subprocess.STDOUT,
@@ -489,18 +490,13 @@ def _worker(
         UURU_GEOMETRY_SCHEMA_ID,
         reconstruct_uuru_problem,
     )
-    from ..spatial_fourbar_solver.behavior import (
-        build_component_behavior,
-        verify_component_behavior,
-    )
     from ..spatial_fourbar_solver.constraints import FastLoopProblem, IndependentBodyProblem
     from ..spatial_fourbar_solver.continuation import (
         SF4ContinuationSettings,
         refinement_settings,
-        trace_component,
     )
     from ..spatial_fourbar_solver.models import SpatialFourBarGeometry
-    from ..spatial_fourbar_solver.source_uuru import FIXED_LAMBDA_MAP, lift_fixed_lambda_coordinates
+    from ..spatial_fourbar_solver.source_uuru import FIXED_LAMBDA_MAP
 
     row = _load_json_object(input_path) if row is None else row
     capsule = row["geometry"]
@@ -550,21 +546,52 @@ def _worker(
     if divisor != 1:
         settings = refinement_settings(settings, divisor)
     seed = np.asarray(capsule["standalone_witness"])
+    result = _trace_evidence(
+        row,
+        seed,
+        fast,
+        independent,
+        source,
+        settings,
+        hashlib.sha256(config_bytes).hexdigest(),
+    )
+    write_deterministic_report(output, {**result, **observation})
+
+
+def _trace_evidence(
+    row, seed, fast, independent, source, settings, config_hash, *, correction=None, timings=None
+):
+    """Audit and trace the exact admitted seed and recheck every sampled output."""
+    import numpy as np
+
+    from ..spatial_fourbar_solver.behavior import (
+        build_component_behavior,
+        verify_component_behavior,
+    )
+    from ..spatial_fourbar_solver.continuation import _trace_corrected_component, trace_component
+    from ..spatial_fourbar_solver.source_uuru import lift_fixed_lambda_coordinates
+
+    geometry = fast.geometry
+    query = row["geometry"]["query"]
+    local = np.asarray(query["tool_direction_local"])
     admission, seed_audit = _audit_witness(fast, independent, seed, settings)
     if not admission["passed"]:
-        write_deterministic_report(
-            output,
-            {
-                "status": "invalid_witness",
-                **observation,
-                "witness_admission": admission,
-                "seed_audit": asdict(seed_audit),
-                "continuation_seed_status": None,
-                "source_verification": _source_verification([], geometry.reference_length),
-            },
-        )
-        return
-    trace = trace_component(fast, independent, seed, settings)
+        return {
+            "status": "invalid_witness",
+            "witness_admission": admission,
+            "seed_audit": asdict(seed_audit),
+            "continuation_seed_status": None,
+            "source_verification": _source_verification([], geometry.reference_length),
+        }
+    start = time.monotonic()
+    trace = (
+        trace_component(fast, independent, seed, settings)
+        if correction is None
+        else _trace_corrected_component(fast, independent, correction, settings)
+    )
+    if timings is not None:
+        timings["continuation"] = time.monotonic() - start
+    start = time.monotonic()
     sample_rays = []
     for ray in trace.rays:
         samples = []
@@ -596,6 +623,8 @@ def _worker(
         sample_rays.append(samples)
     points = [len(ray.points) for ray in trace.rays]
     source_verification = _source_verification(sample_rays, geometry.reference_length)
+    if timings is not None:
+        timings["source_sample_verification"] = time.monotonic() - start
     status = _trace_status(trace, source_verification)
     behavior = None
     behavior_status = "unavailable"
@@ -621,7 +650,6 @@ def _worker(
         and behavior_status == "unavailable"
         and all(points)
     ):
-        config_hash = hashlib.sha256(config_bytes).hexdigest()
         args = {"solver_config_sha256": config_hash, "component_id": row["case_id"] + ":seed"}
         behavior = build_component_behavior(fast, trace, **args)
         verification = verify_component_behavior(
@@ -632,27 +660,23 @@ def _worker(
         if not verification.valid:
             raise ValueError(f"Behavior record verification failed: {verification}")
         behavior_status = "numerical_record_verified"
-    write_deterministic_report(
-        output,
-        {
-            "status": status,
-            **observation,
-            "case": row,
-            "trace": trace_payload,
-            "witness_admission": admission,
-            "seed_audit": asdict(seed_audit),
-            "continuation_seed_status": trace.seed.status.value,
-            "termination": [ray.termination.value for ray in trace.rays],
-            "motion_points": sum(max(0, count - 1) for count in points),
-            "source_verification": source_verification,
-            "output_samples": sample_rays,
-            "behavior": None if behavior is None else behavior.to_json_dict(),
-            "behavior_status": behavior_status,
-            "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
-            "provenance": "mechanism_explorer_only",
-            "accepted_for_reconstruction": False,
-        },
-    )
+    return {
+        "status": status,
+        "case": row,
+        "trace": trace_payload,
+        "witness_admission": admission,
+        "seed_audit": asdict(seed_audit),
+        "continuation_seed_status": trace.seed.status.value,
+        "termination": [ray.termination.value for ray in trace.rays],
+        "motion_points": sum(max(0, count - 1) for count in points),
+        "source_verification": source_verification,
+        "output_samples": sample_rays,
+        "behavior": None if behavior is None else behavior.to_json_dict(),
+        "behavior_status": behavior_status,
+        "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+        "provenance": "mechanism_explorer_only",
+        "accepted_for_reconstruction": False,
+    }
 
 
 def write_summary(run_dir: Path, report: dict) -> Path:

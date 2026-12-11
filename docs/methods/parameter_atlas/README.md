@@ -17,7 +17,9 @@ are implemented, along with the [PA-02B interactive demonstration](02B_STAGE2_RE
 The [planar animation](../../paper/animation/README.md) and the
 [UURU descriptor contract](03A_UURU_DESCRIPTOR_CONTRACT.md#implemented-contract)
 are also implemented. See the [local review and first spatial pilot](PA_REVIEW_AND_PILOT_RECEIPT.md)
-for the evidence and the next reference-qualification gate.
+for the original pilot evidence. The [fresh confirmations](PA_03B_CONFIRMED_CONTROLS.md)
+qualified two nominated numerical control traces. They leave the broader
+corpus and source completeness open.
 
 The [repair validation receipt](REPAIR_VALIDATION.md) records the implemented
 changes, 215 passing SF4 tests, the one unavailable-executable skip, and the

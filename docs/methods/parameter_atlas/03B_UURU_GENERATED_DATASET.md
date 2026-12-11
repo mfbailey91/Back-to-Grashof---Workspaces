@@ -14,7 +14,9 @@ coarse second-turn return and the finest unresolved return.
 Corpus expansion remains gated.
 
 The [overnight preflight](PA_OVERNIGHT_PREFLIGHT.md) verified corrected return
-localization from saved brackets. Fresh confirmation is staged with zero charges.
+localization from saved brackets. The [six fresh confirmations](PA_03B_CONFIRMED_CONTROLS.md)
+qualified two nominated numerical traces. Broader corpus coverage and source
+completeness remain open.
 
 ## Minimum context
 

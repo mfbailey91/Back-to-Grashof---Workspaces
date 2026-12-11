@@ -82,7 +82,10 @@ class FrozenCode(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         exec(compile(modules[key], "frozen:" + key, "exec"), module.__dict__)
 
 sys.meta_path.insert(0, FrozenCode())
-from grashof_workspace.parameter_atlas.uuru_pilot import _worker
+if row.get("protocol") == "pa04-reciprocal-development-v1":
+    from grashof_workspace.parameter_atlas.uuru_pa04 import worker as _worker
+else:
+    from grashof_workspace.parameter_atlas.uuru_pilot import _worker
 
 write(output.parent / "worker-observation.json", observed)
 _worker(input_path, output, row=row, config_bytes=config, observed_producer=observed)

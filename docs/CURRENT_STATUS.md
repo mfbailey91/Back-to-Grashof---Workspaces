@@ -5,6 +5,14 @@
 
 This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP.md).
 
+## Parameter Atlas spatial controls
+
+As of December 10, 2026, two nominated numerical UURU control traces have
+qualified signed axis-A winding, −1 and 0 respectively. The result remains
+mechanism-explorer evidence. Source component correspondence, corpus coverage,
+and reconstruction acceptance remain open.
+[Confirmation receipt](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md).
+
 ## Machine-readable rung labels
 
 ```text
