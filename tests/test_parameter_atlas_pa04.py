@@ -308,3 +308,66 @@ def test_copied_canonical_checkout_and_lost_worker_cannot_replenish_slots(alloca
     assert report["new_charges"] == 4 and len(calls) == 1
     with pytest.raises(StalePilotCheckpointError, match="does not own"):
         run.execute(other, other_destination, launch=True)
+
+
+def test_wrapped_sign_flip_at_pi_is_not_a_zero_anchor_crossing(monkeypatch):
+    first, second = _ray().points
+    first.coordinates = (math.pi - 0.02, *([0.0] * 6))
+    second.coordinates = (-math.pi + 0.02, *([0.0] * 6))
+    first.lifted_coordinates = first.coordinates
+    second.lifted_coordinates = (math.pi + 0.02, *([0.0] * 6))
+    monkeypatch.setattr(pa, "_localize_seed_section", lambda *_: pytest.fail("periodic cut"))
+    trace = SimpleNamespace(points=(first, second), events=())
+    result = pa.anchor_encounter(
+        Line(), None, SimpleNamespace(witness=(0.0,) * 7), trace, SF4ContinuationSettings()
+    )
+    assert result == {"status": "component_ambiguous", "candidate_segments": []}
+
+
+def test_unresolved_event_prevents_anchor_correspondence(monkeypatch):
+    trace = _ray()
+    trace.events = (SimpleNamespace(kind=pa.EventKind.SINGULAR_BRACKET),)
+    monkeypatch.setattr(
+        pa, "branch_tangent", lambda *_: pytest.fail("unresolved connecting portion")
+    )
+    result = pa.anchor_encounter(
+        Line(), None, SimpleNamespace(witness=(0.0,) * 7), trace, SF4ContinuationSettings()
+    )
+    assert result["status"] == "component_ambiguous"
+
+
+def test_worker_deadline_cannot_be_inherited_from_environment(tmp_path, monkeypatch):
+    monkeypatch.setenv("PA_JOB_DEADLINE", "9999999999")
+    monkeypatch.setattr(pa.pilot, "_memory_limit_kib", lambda: 1024**2)
+    now = time.monotonic()
+    seen = []
+
+    class EmptyWorker:
+        returncode = 1
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def poll(self):
+            return self.returncode
+
+        def wait(self, **_kwargs):
+            return self.returncode
+
+    def popen(_command, *, env, **_kwargs):
+        seen.append(float(env["PA_JOB_DEADLINE"]))
+        return EmptyWorker()
+
+    monkeypatch.setattr(pa.pilot.subprocess, "Popen", popen)
+    with (tmp_path / "lock").open("w") as lock:
+        pa.pilot._case_job(
+            tmp_path,
+            {"protocol": pa.ALLOCATION, "refinement_divisor": 2},
+            tmp_path,
+            lock.fileno(),
+            worker_command=(sys.executable, "-B"),
+        )
+    assert len(seen) == 1 and now + 119.99 <= seen[0] < now + 121
