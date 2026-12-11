@@ -200,3 +200,13 @@ The matching 3D panels show saved positive h/4 pointing samples and label
 observed A winding separately from the span proxy. The [original saved trace
 overlay](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
 and synchronized 3D mechanism views remain part of the figure set.
+
+### Interactive direction-space section
+
+The [Pointing Laboratory](interactive/pointing_lab/index.html) keeps the
+3D arm, direction sphere and parameter-space bipyramid. It adds the
+face-on circle and exact interval strip. With the same arm and target at
+ρ=0.3, the selected circle is partial at λ=0° and full at λ=90°.
+The parent sphere is partial in both views. The
+[figure and playback notes](interactive/pointing_lab/README.md)
+distinguish analytical requests from the two archived measured traces.
