@@ -265,3 +265,46 @@ def test_mismatched_worker_stops_after_its_charged_slot(allocation):
     receipt.write_text(json.dumps(data))
     with pytest.raises(StalePilotCheckpointError, match="payload hash"):
         run.execute(repo, destination, launch=False)
+
+
+def test_prepare_over_deadline_never_dispatches(tmp_path, monkeypatch):
+    clock = iter((100.0, 220.0, 220.0))
+    monkeypatch.setattr(pa.pilot, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    monkeypatch.setattr(pa.pilot, "_memory_limit_kib", lambda: 1024**2)
+    monkeypatch.setattr(
+        pa.pilot.subprocess, "Popen", lambda *_a, **_k: pytest.fail("expired launch")
+    )
+    result = pa.pilot._case_job(
+        tmp_path,
+        {"protocol": pa.ALLOCATION, "refinement_divisor": 2},
+        tmp_path,
+        -1,
+        worker_command=(sys.executable, "-B"),
+    )
+    assert result["status"] == "time_budget_exhausted"
+    assert result["rss_samples"] == 0
+
+
+def test_copied_canonical_checkout_and_lost_worker_cannot_replenish_slots(allocation):
+    repo, destination = allocation
+    other = repo / "other-checkout"
+    other_destination = other / run.DESTINATION
+    shutil.copytree(destination, other_destination)
+    calls = []
+
+    def lost(_repo, row, *_args, **_params):
+        calls.append(row["method"])
+        with pytest.raises(BlockingIOError):
+            run.execute(other, other_destination, launch=True)
+        raise RuntimeError("lost fixture worker")
+
+    with pytest.raises(RuntimeError, match="lost fixture worker"):
+        run.execute(repo, destination, launch=True, runner=lost)
+    assert run.execute(repo, destination, launch=False)["slots"][0]["status"] == "started"
+    report = run.execute(
+        repo, destination, launch=True, runner=lambda *_, **_kwargs: {"status": "worker_failed"}
+    )
+    assert report["slots"][0]["status"] == "interrupted"
+    assert report["new_charges"] == 4 and len(calls) == 1
+    with pytest.raises(StalePilotCheckpointError, match="does not own"):
+        run.execute(other, other_destination, launch=True)

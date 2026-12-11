@@ -137,6 +137,7 @@ def _case_job(
     repo: Path, row: dict, attempt_dir: Path, lock_fd: int, *, worker_command=None
 ) -> dict:
     start = time.monotonic()
+    deadline = start + CAPS["seconds"]
     memory = _memory_limit_kib()
     if not memory and "refinement_divisor" in row:
         return {
@@ -151,13 +152,21 @@ def _case_job(
     raw_result = attempt_dir / "worker-result.json"
     write_deterministic_report(manifest, row)
     environment = {
-        "PA_JOB_DEADLINE": str(start + CAPS["seconds"]),
         **os.environ,
+        "PA_JOB_DEADLINE": str(deadline),
         "OPENBLAS_NUM_THREADS": "1",
         "OMP_NUM_THREADS": "1",
         "VECLIB_MAXIMUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
     }
+    if time.monotonic() >= deadline:
+        return {
+            "status": "time_budget_exhausted",
+            "wall_seconds": time.monotonic() - start,
+            "peak_sampled_rss_kib": None,
+            "sampled_rss_cap_kib": memory,
+            "rss_samples": 0,
+        }
     with (
         (attempt_dir / "worker.log").open("w") as log,
         subprocess.Popen(
@@ -175,7 +184,7 @@ def _case_job(
     ):
         try:
             while job.poll() is None:
-                remaining = CAPS["seconds"] - (time.monotonic() - start)
+                remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     status = "time_budget_exhausted"
                     job.kill()
@@ -199,8 +208,13 @@ def _case_job(
                     status = "memory_monitor_unavailable"
                     job.kill()
                     break
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 and job.poll() is None:
+                    status = "time_budget_exhausted"
+                    job.kill()
+                    break
                 try:
-                    job.wait(timeout=min(0.25, remaining))
+                    job.wait(timeout=max(0.0, min(0.25, remaining)))
                 except subprocess.TimeoutExpired:
                     pass
         except KeyboardInterrupt:
