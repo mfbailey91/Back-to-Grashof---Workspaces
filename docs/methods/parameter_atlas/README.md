@@ -33,7 +33,7 @@ limits of this handoff's verification.
 | [PA-02B](02B_COUPLED_PLANAR_FIGURES.md) | Coupled arm, workspace, atlas; three separate export/interaction sessions | PA-02A | Cursor with ordinary model; visual iteration |
 | [PA-03A](03A_UURU_DESCRIPTOR_CONTRACT.md) | Restricted UURU descriptor and output contract | PA-01A/B; planar conventions | Strong reasoning model, bounded design/review session |
 | [PA-03B](03B_UURU_GENERATED_DATASET.md) | Source-generated dataset with resumable solves | PA-03A | Ordinary implementation; strong review of component/evidence handling |
-| [PA-04](04_NEIGHBOR_ASSISTED_CONTINUATION.md) | Retrieval-assisted solver benchmark | PA-03B pilot | Strong algorithm review; Cursor or Codex for resumable recovery work |
+| [PA-04](04_NEIGHBOR_ASSISTED_CONTINUATION.md) | Retrieval-assisted solver benchmark. [Pass 1 complete](PA_04_CLOSEOUT.md). | PA-03B pilot | Strong algorithm review; Cursor or Codex for resumable recovery work |
 | [PA-05](05_PREDICTIVE_BEHAVIOR_EVALUATION.md) | Calibrated, abstaining empirical behavior predictor | PA-03B; PA-04 evidence ledger | Ordinary fitting; strong validation and claim review |
 
 PA-02B and PA-03A may proceed in parallel once their prerequisites are met.

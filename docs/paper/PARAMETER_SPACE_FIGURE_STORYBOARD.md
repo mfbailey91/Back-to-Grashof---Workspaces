@@ -178,3 +178,13 @@ A strong reasoning review is warranted for changes to the exact task predicate,
 new singular/equality claims, branch-connectivity assertions, and any proposed
 spatial replacement for these analytical controls. Long unattended computation
 is unnecessary for the planar visual sequence.
+
+## Spatial positive-control companion
+
+The [PA-04 closeout](../methods/parameter_atlas/PA_04_CLOSEOUT.md) adds three
+companion visuals: a parameter slice with known-family feasible circles,
+synchronized returned-trace views, and a saved-prefix diagnostic. The
+parameter slice holds the source witness fixed and varies the FK target with
+geometry. The sphere and unwrapped A plots use the same saved trace samples
+as the motion. The analytical coverage labels concern the known family.
+The numerical trace provenance and source-component uncertainty are unchanged.

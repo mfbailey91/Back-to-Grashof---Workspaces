@@ -1,5 +1,10 @@
 # PA-04 — Benchmark neighbors as solver assistance
 
+**Pass 1 complete.** The [closeout](PA_04_CLOSEOUT.md) records the reciprocal
+comparison, offline diagnostics, and review fixes. Neither assisted control
+ran faster. Pass 2 remains optional and staged. The proposed
+[direct transect](PA_04_DIRECT_TRANSECT_PROPOSAL.md) awaits its own authorization.
+
 **Execution:** Strong model for algorithm/controls and difficult continuation
 diagnosis; ordinary model for retrieval and benchmark plumbing. This is the best
 candidate for a longer resumable Codex task after the contracts are fixed.

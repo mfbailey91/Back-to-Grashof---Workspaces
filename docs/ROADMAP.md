@@ -333,8 +333,10 @@ qualified signed winding on two nominated numerical UURU traces. Broader
 corpus coverage and source completeness remain open. In the [PA-04 reciprocal
 comparison](methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md), one candidate
 encountered its target anchor and one required direct fallback. Neither
-assisted job was faster. The next experiment is a target-state proximity
-diagnostic on the saved paths before expanding the benchmark.
+assisted job was faster. The [Pass 1 closeout](methods/parameter_atlas/PA_04_CLOSEOUT.md)
+records the completed saved-path diagnostics and review repairs. A
+[bounded direct transect](methods/parameter_atlas/PA_04_DIRECT_TRANSECT_PROPOSAL.md)
+is proposed and awaits separate authorization.
 
 **Question:** Can exact planar behavior regions make the workspace construction
 intelligible, and can geometry from the generated spatial subset support useful

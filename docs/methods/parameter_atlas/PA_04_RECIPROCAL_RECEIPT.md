@@ -34,11 +34,9 @@ worker observations are kept at `outputs/parameter_atlas/pa04-20261210/run/`.
 The existing [confirmation receipt](PA_03B_CONFIRMED_CONTROLS.md) remains the
 three-resolution reference.
 
-The next experiment should test one target-state proximity diagnostic against
-these two fixed outcomes before a larger study. Use their retained traces to
-check whether a target-aware proposal policy can distinguish the far returned
-cycle from the anchor-encountering cycle without choosing by winding label.
-No additional execution is allocated here.
+The [Pass 1 closeout](PA_04_CLOSEOUT.md) completes the saved-trace proximity
+diagnostics and records the two review repairs. The proposed
+[direct transect](PA_04_DIRECT_TRANSECT_PROPOSAL.md) remains unexecuted.
 
 The result remains `mechanism_explorer_only`, with
 `UNRESOLVED_SOURCE_COMPONENT` and `accepted_for_reconstruction=false`.

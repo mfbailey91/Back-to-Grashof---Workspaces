@@ -1,5 +1,7 @@
 """PA-04 selection and target correction fixtures without benchmark jobs."""
 
+import json
+from copy import deepcopy
 from dataclasses import replace
 from math import pi, tau
 from pathlib import Path
@@ -8,6 +10,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from scipy.spatial.transform import Rotation
 
 from grashof_workspace.parameter_atlas import uuru
 from grashof_workspace.parameter_atlas import uuru_warm_start as warm
@@ -122,3 +125,76 @@ def test_returned_fallback_and_identity_seed_are_independently_admitted(cases):
             settings,
         )
         assert admission["passed"] and warm._source_passes(target, seed)
+
+
+@pytest.fixture
+def archived_capsule():
+    path = Path(__file__).with_name("fixtures") / "pa04_archived_capsule.json"
+    return json.loads(path.read_bytes())
+
+
+def test_capsule_admits_recorded_linux_adapter_roundoff(archived_capsule, monkeypatch):
+    capsule = archived_capsule["producer_capsule"]
+    regenerated = deepcopy(capsule["standalone"]["geometry"])
+    for difference in archived_capsule["linux_geometry_differences"]:
+        parts = difference["path"].strip("/").split("/")
+        container = regenerated
+        for part in parts[:-1]:
+            container = container[int(part) if isinstance(container, list) else part]
+        index = int(parts[-1])
+        assert container[index] == difference["recorded"]
+        container[index] = difference["recomputed"]
+    geometry = warm.SpatialFourBarGeometry.from_json_dict(regenerated)
+    recorded_hash = capsule["standalone"]["geometry_sha256"]
+    assert geometry.geometry_sha256 == archived_capsule["linux_geometry_sha256"] != recorded_hash
+
+    adapt = warm.adapt_source_uuru_problem
+
+    def linux_adapter(*args, **kwargs):
+        control = adapt(*args, **kwargs)
+        return replace(control, assembly=replace(control.assembly, geometry=geometry))
+
+    monkeypatch.setattr(warm, "adapt_source_uuru_problem", linux_adapter)
+    case = warm.Case.from_capsule(archived_capsule["case_id"], capsule)
+    assert case.geometry.geometry_sha256 == recorded_hash
+
+
+def test_capsule_rejects_material_frame_change_even_with_valid_hash(archived_capsule):
+    capsule = archived_capsule["producer_capsule"]
+    stored = capsule["standalone"]
+    geometry = warm.SpatialFourBarGeometry.from_json_dict(stored["geometry"])
+    # A common gauge rotation about the elbow axis preserves this zero assembly.
+    # Its recorded frame still has to correspond to the prescribed source frame.
+    elbow = geometry.joints[2]
+    gauge = Rotation.from_rotvec([0, 0, 1e-4]).as_matrix()
+
+    def rotated(attachment):
+        return replace(
+            attachment,
+            rotation=tuple(tuple(row) for row in np.asarray(attachment.rotation) @ gauge),
+        )
+
+    changed = replace(
+        elbow, attachment_a=rotated(elbow.attachment_a), attachment_b=rotated(elbow.attachment_b)
+    )
+    geometry = replace(geometry, joints=(*geometry.joints[:2], changed, geometry.joints[3]))
+    stored["geometry"] = geometry.to_json_dict()
+    stored["geometry_sha256"] = geometry.geometry_sha256
+    with pytest.raises(ValueError, match="Standalone geometry does not match"):
+        warm.Case.from_capsule(archived_capsule["case_id"], capsule)
+
+
+@pytest.mark.parametrize("field", ["ordered_joint_source_map", "designated_axis_source_map"])
+def test_capsule_rejects_changed_source_convention(archived_capsule, field):
+    capsule = archived_capsule["producer_capsule"]
+    capsule["standalone"][field].reverse()
+    with pytest.raises(ValueError, match="Standalone conventions do not match"):
+        warm.Case.from_capsule(archived_capsule["case_id"], capsule)
+
+
+def test_capsule_keeps_exact_archived_geometry_hash(archived_capsule):
+    capsule = archived_capsule["producer_capsule"]
+    rotation = capsule["standalone"]["geometry"]["joints"][0]["attachment_b"]["rotation"]
+    rotation[0][0] += 1e-16
+    with pytest.raises(ValueError, match="geometry or witness identity changed"):
+        warm.Case.from_capsule(archived_capsule["case_id"], capsule)

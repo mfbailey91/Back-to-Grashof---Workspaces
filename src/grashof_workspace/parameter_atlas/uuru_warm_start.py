@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from time import monotonic
 
 import numpy as np
@@ -19,6 +19,7 @@ from ..spatial_fourbar_solver.constraints import FastLoopProblem, IndependentBod
 from ..spatial_fourbar_solver.continuation import (
     SeedStatus,
     SF4ContinuationSettings,
+    _rotation_distance,
     correct_arbitrary_seed,
     physical_state_distance,
 )
@@ -30,6 +31,19 @@ from ..spatial_fourbar_solver.source_uuru import (
 )
 from .uuru import WitnessQuery, distance, features
 from .uuru_pilot import SOURCE_TOLERANCE, _audit_witness
+
+_STANDALONE_CONVENTIONS = (
+    "record_kind",
+    "coordinate_map",
+    "source_joint_role_sequence",
+    "ordered_joint_source_map",
+    "designated_axis_source_map",
+    "source_chart_singular",
+    "source_component_identity",
+    "provenance",
+    "accepted_for_reconstruction",
+    "workspace_equivalence",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,7 +87,7 @@ class Case:
             witness,
             standalone["coordinate_map"],
         )
-        _admit_anchor(case, SF4ContinuationSettings())
+        _admit_anchor(case, SF4ContinuationSettings(), serialized=standalone)
         return case
 
 
@@ -151,7 +165,36 @@ def _source_passes(target, coordinates):
     return all(math.isfinite(error) and error <= SOURCE_TOLERANCE for error in errors)
 
 
-def _admit_anchor(target, settings, *, fast=None, independent=None):
+def _corresponds_to_source(stored, regenerated, settings):
+    """Compare exact declarations and numerically reconstructed attachment frames."""
+    if (
+        replace(stored, joints=regenerated.joints, reference_length=regenerated.reference_length)
+        != regenerated
+    ):
+        return False
+    scale = regenerated.reference_length
+    # Use the SF4 independent physical bounds, capped at the model's 1e-9
+    # rotation-validation scale even if a caller chooses looser solver settings.
+    linear_tolerance = min(1e-9, settings.independent_translation_tolerance) * scale
+    angular_tolerance = min(1e-9, settings.independent_angular_tolerance)
+    if abs(stored.reference_length - scale) > linear_tolerance:
+        return False
+    for left, right in zip(stored.joints, regenerated.joints, strict=True):
+        if replace(left, attachment_a=right.attachment_a, attachment_b=right.attachment_b) != right:
+            return False
+        for a, b in (
+            (left.attachment_a, right.attachment_a),
+            (left.attachment_b, right.attachment_b),
+        ):
+            if (
+                math.dist(a.translation, b.translation) > linear_tolerance
+                or _rotation_distance(a.rotation, b.rotation) > angular_tolerance
+            ):
+                return False
+    return True
+
+
+def _admit_anchor(target, settings, *, fast=None, independent=None, serialized=None):
     if target.coordinate_map != FIXED_LAMBDA_MAP or target.witness != (0.0,) * 7:
         raise ValueError("Fixed-lambda capsule must retain its nominated zero anchor")
     fast = fast or FastLoopProblem(target.geometry)
@@ -165,8 +208,12 @@ def _admit_anchor(target, settings, *, fast=None, independent=None):
         geometry_id=target.geometry.geometry_id,
         fixed_lambda_map=True,
     )
-    if expected.geometry.geometry_sha256 != target.geometry.geometry_sha256:
+    if not _corresponds_to_source(target.geometry, expected.geometry, settings):
         raise ValueError("Standalone geometry does not match the nominated source anchor")
+    if serialized is not None:
+        conventions = expected.to_json_dict()
+        if any(serialized.get(key) != conventions[key] for key in _STANDALONE_CONVENTIONS):
+            raise ValueError("Standalone conventions do not match the nominated source anchor")
     return fast, independent
 
 

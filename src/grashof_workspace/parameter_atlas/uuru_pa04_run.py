@@ -286,8 +286,22 @@ def _report(identity, protocol, state, attempts):
         key = str(number)
         record = attempts.get(key, {"status": state["jobs"].get(key, "queued")})
         evidence = record.get("evidence", {})
-        outcome = evidence.get("outcome") or record.get("worker_progress", {}).get("outcome", {})
-        winding = outcome.get("result", {}).get("aligned_a_winding")
+        progress = record.get("worker_progress", {}).get("outcome", {})
+        outcome = evidence.get("outcome") or progress
+        final = evidence.get("final_evidence") or {}
+        result = (evidence.get("outcome") or {}).get("result", {})
+        completed = (
+            record["status"]
+            == evidence.get("status")
+            == final.get("status")
+            == "returned_numerical"
+            and final.get("behavior_status") == "numerical_record_verified"
+            and final.get("witness_admission", {}).get("passed") is True
+            and final.get("source_verification", {}).get("passed") is True
+            and result.get("status") in ("direct_anchor", "numerical_anchor_encounter")
+        )
+        winding = result.get("aligned_a_winding")
+        winding = winding if completed and type(winding) is int else None
         truth = scoring[row["case_id"]]["signed_a_winding"]
         rows.append(
             {
@@ -312,6 +326,9 @@ def _report(identity, protocol, state, attempts):
                 "receipt": f"{number}/receipt.json" if key in attempts else None,
             }
         )
+        partial_result = result or progress.get("result")
+        if winding is None and partial_result:
+            rows[-1]["partial_result"] = partial_result
     return {
         "allocation": experiment.ALLOCATION,
         "run_sha256": _canonical_sha256(identity),

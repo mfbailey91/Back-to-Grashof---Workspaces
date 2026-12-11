@@ -230,7 +230,14 @@ def test_resume_spends_only_remaining_slots_and_scores_complete_receipts(allocat
             "observed_producer": expected,
             "evidence": {
                 "observed_producer": expected,
-                "outcome": {"result": {"aligned_a_winding": winding}},
+                "status": "returned_numerical",
+                "outcome": {"result": {"status": "direct_anchor", "aligned_a_winding": winding}},
+                "final_evidence": {
+                    "status": "returned_numerical",
+                    "behavior_status": "numerical_record_verified",
+                    "witness_admission": {"passed": True},
+                    "source_verification": {"passed": True},
+                },
             },
         }
 
@@ -371,3 +378,33 @@ def test_worker_deadline_cannot_be_inherited_from_environment(tmp_path, monkeypa
             worker_command=(sys.executable, "-B"),
         )
     assert len(seen) == 1 and now + 119.99 <= seen[0] < now + 121
+
+
+@pytest.mark.parametrize("completed_worker", [False, True])
+def test_timed_out_winding_is_retained_as_diagnostic_only(allocation, completed_worker):
+    repo, destination = allocation
+    identity, protocol, state = run._load_run(repo, destination, live=False)
+    case = protocol["schedule"][0]["case_id"]
+    winding = protocol["scoring_only"][case]["signed_a_winding"]
+    partial = {"status": "direct_anchor", "aligned_a_winding": winding}
+    record = {
+        "status": "time_budget_exhausted",
+        "worker_progress": {"outcome": {"result": partial}},
+    }
+    if completed_worker:
+        # Even completed worker evidence cannot override the enclosing receipt.
+        record["evidence"] = {
+            "status": "returned_numerical",
+            "outcome": {"result": partial},
+            "final_evidence": {
+                "status": "returned_numerical",
+                "behavior_status": "numerical_record_verified",
+                "witness_admission": {"passed": True},
+                "source_verification": {"passed": True},
+            },
+        }
+    slot = run._report(identity, protocol, state, {"1": record})["slots"][0]
+    assert slot["status"] == "time_budget_exhausted"
+    assert slot["aligned_a_winding"] is None
+    assert slot["agrees_with_reference"] is None
+    assert slot["partial_result"] == partial

@@ -126,10 +126,13 @@ are sampled images of the nominated traces.
 The [reciprocal PA-04 comparison](../methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md)
 found one nontrivial local anchor encounter and one returned candidate that
 required direct fallback. The timing measurements support no speed benefit
-on these two pairs. The parameter-space framing still asks how the source task
-maps into mechanism space and how behavior pulls back to workspace. Spatial
-reconstruction requires source component correspondence and completeness
-evidence that these trace results leave unresolved.
+on these two pairs. The [Pass 1 closeout](../methods/parameter_atlas/PA_04_CLOSEOUT.md)
+links each saved trace to known-family analytical controls. The parameter
+slice uses a fixed source joint witness and a geometry-dependent FK target.
+Parent sphere coverage and fixed-lambda feasible arcs come from the oracle.
+The plotted numerical samples describe nominated returned traces. Spatial
+reconstruction still requires source component correspondence and completeness
+evidence.
 
 | Experiment | Purpose | Required evidence |
 | --- | --- | --- |
