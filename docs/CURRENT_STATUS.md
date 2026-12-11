@@ -5,6 +5,15 @@
 
 This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP.md).
 
+**Context checkpoint, 2026-12-11:** The
+[research progression note](research/PROGRESSION_TO_PARAMETER_SPACE.md)
+records the later PA confirmations, reciprocal development experiment, and
+analytical parameter-space interpretation from a separately reviewed archive.
+Those PA sources are not integrated into the `main` base of this documentation
+checkpoint. The [scoped review](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+identifies its exact producer/export revisions. The rung labels and reconstruction
+gates below remain unchanged.
+
 ## Machine-readable rung labels
 
 ```text

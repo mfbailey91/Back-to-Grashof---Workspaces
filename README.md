@@ -36,6 +36,10 @@ L7 remain blocked/deferred.
 
 Live ledger: [`docs/CURRENT_STATUS.md`](docs/CURRENT_STATUS.md).
 
+Research context: [How we arrived at the parameter-space checkpoint](docs/research/PROGRESSION_TO_PARAMETER_SPACE.md)
+traces the ideas, rejected constructions, methods, and December 2026 experiments.
+It distinguishes reviewed PA archive evidence from code integrated on `main`.
+
 ## 3. What “Grashof” means here
 
 Classical Grashof classification is one mechanism-behavior description used in

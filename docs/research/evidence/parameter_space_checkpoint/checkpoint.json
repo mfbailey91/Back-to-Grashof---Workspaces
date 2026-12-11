@@ -1,0 +1,111 @@
+{
+  "schema": "parameter_space_context_checkpoint_v1",
+  "checkpoint_date": "2026-12-11",
+  "github_base_commit": "b164dca9ab7687949eb4853943f681361a956f59",
+  "github_base_pr": 23,
+  "reviewed_archive": "PA04_REVIEW_1a5a816_20261210.zip",
+  "reviewed_archive_sha256": "a7b071fae270b307179ac93d3d0d9a16be4e5b1c82e7c829fbcda387b27838b0",
+  "executed_revision": "1a5a81637db8a2cacc840f5524111052ab847280",
+  "exported_followup_commits": [
+    "602aebf7d99a0ea38c1222adeb092df4a9f91799",
+    "550e3ae1ef5cd915819126cc32c3efe803689965"
+  ],
+  "scope": "Latest supplied PA archive plus current public main; no claim to inspect unpublished later local work.",
+  "git_provenance": "PA archive has no Git database and is not copied over main. Recover actual PA branch for code integration.",
+  "scientific_status": {
+    "provenance": "mechanism_explorer_only",
+    "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+    "accepted_for_reconstruction": false,
+    "analytical_overlay": "independent known-family across-assembly oracle, not a generic UURU classifier"
+  },
+  "prior_review": {
+    "date": "2026-12-11",
+    "manifested_payloads": 342,
+    "protected_historical_hashes": 51,
+    "focused_tests_passed": 70,
+    "ruff": "passed",
+    "shipped_replay": "failed: regenerated floating-point hash mismatch",
+    "independent_sample_entries": {
+      "final": 3264,
+      "provisional": 1610
+    },
+    "new_research_jobs": 0
+  },
+  "this_checkpoint": {
+    "fresh_reproductions": [
+      "capsule-portability-recheck.json",
+      "timeout-reporting-recheck.json",
+      "oracle-boundary-label-probe.json"
+    ],
+    "prior_test_suite_repeated": false,
+    "new_research_jobs": 0,
+    "original_research_charges": 22,
+    "analytical_grid_is_not_research_solver_jobs": true,
+    "validation": {
+      "markdown_links": "all resolve",
+      "render_script_ruff": "passed",
+      "renderer_reproduced_identical_json": true,
+      "analytical_grid": {
+        "r_samples": 351,
+        "t_samples": 301,
+        "both_boundary_predicates_match_direct_inequalities": true,
+        "minimum_sampled_inner_margin": 0.6986629980314198,
+        "full_circle_partial_sphere_grid_points": 2328
+      },
+      "production_solver_changed": false
+    }
+  },
+  "measured_pa04_outcomes": [
+    {
+      "slot": 1,
+      "case": "uru-0.68-0.14-0",
+      "method": "direct",
+      "status": "returned_numerical",
+      "wall_seconds": 4.425878208014183,
+      "aligned_a_winding": -1
+    },
+    {
+      "slot": 2,
+      "case": "uru-0.68-0.14-0",
+      "method": "assisted",
+      "status": "returned_numerical",
+      "wall_seconds": 8.140488457982428,
+      "aligned_a_winding": -1
+    },
+    {
+      "slot": 3,
+      "case": "uru-0.98-0.24-0",
+      "method": "assisted",
+      "status": "returned_numerical",
+      "wall_seconds": 7.550686250004219,
+      "aligned_a_winding": 0
+    },
+    {
+      "slot": 4,
+      "case": "uru-0.98-0.24-0",
+      "method": "direct",
+      "status": "returned_numerical",
+      "wall_seconds": 7.428899916994851,
+      "aligned_a_winding": 0
+    }
+  ],
+  "source_geometry": {
+    "family": "unrestricted shoulder-U elbow-R wrist-U 5R positive control",
+    "fixed_joint_witness": [
+      0.4,
+      -0.6,
+      1.25,
+      0.45,
+      -0.35
+    ],
+    "query_policy": "p=FK(M,q0), so target changes with geometry",
+    "pointing_task": "S2",
+    "nominated_component": "UNRESOLVED_SOURCE_COMPONENT"
+  },
+  "review_disposition": "completed_development_experiment_no_demonstrated_acceleration_two_P2_repairs_before_reuse",
+  "checksums": {
+    "capsule-portability-recheck.json": "2a6740890fc55b55fd10a43a6d39dd78dd89954b68ed8e060a43c391ea138777",
+    "timeout-reporting-recheck.json": "26d534578efc253f0aee8c9a1f9fc5421999418f6e88537c84df4bbc18c03d9a",
+    "oracle-boundary-label-probe.json": "87ac1ddefedff4d3b83c18e9c49aa8b3226a6affb9567d1e4ae0d2d99e3ce4b8"
+  }
+}

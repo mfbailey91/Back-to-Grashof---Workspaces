@@ -1,0 +1,124 @@
+{
+  "schema": "analytical_planar_spatial_continuity_v1",
+  "evidence_file": "analytical_inputs.json",
+  "evidence_sha256": "06e29505a927825a198c2a5032bcd64248ef25ee8daed18b768200a72b80ec2e",
+  "source_audit": {
+    "audit_filename": "known-family-pointing.json",
+    "audit_sha256": "bc14813ead1e1de30c3b004e81980901ebf7799f22ddb62f0a657e06d4254aa7",
+    "archive_filename": "PA04_REVIEW_1a5a816_20261210.zip",
+    "archive_sha256": "a7b071fae270b307179ac93d3d0d9a16be4e5b1c82e7c829fbcda387b27838b0",
+    "executed_commit": "1a5a81637db8a2cacc840f5524111052ab847280",
+    "scope": "Derived fields from the read-only known-family audit of the supplied PA04 export. This is not a fresh solve, remote Git provenance claim, or independent component-completeness certificate."
+  },
+  "elementary_fk_agreement_with_recorded_vectors": {
+    "u1": 0.0,
+    "u2": 1.1102230246251565e-16,
+    "d0": 2.7755575615628914e-16
+  },
+  "research_jobs_started": 0,
+  "correction_or_continuation_calls": 0,
+  "pointwise_scope": "Union of admissible assemblies; source-component correspondence remains unresolved.",
+  "shared_inequalities": "abs(x-t)>=abs(1-r) and x+t<=1+r",
+  "shared_panel_domain": {
+    "r": 0.68,
+    "x": [
+      0.0,
+      2.1
+    ],
+    "t": [
+      0.0,
+      0.85
+    ],
+    "t_zero": "Zero terminal length is a displayed limiting boundary for the planar model."
+  },
+  "spatial_panel_domain": {
+    "r": [
+      0.5,
+      1.2
+    ],
+    "t": [
+      0.05,
+      0.35
+    ]
+  },
+  "source_q0": [
+    0.3999999999999999,
+    -0.6000000000000001,
+    1.25,
+    0.4500000000000002,
+    -0.3500000000000001
+  ],
+  "lambda_rad": 0.8343065114048661,
+  "u1": [
+    0.7601844418546906,
+    0.32140082700641753,
+    0.5646424733950355
+  ],
+  "u2": [
+    0.733241734801186,
+    0.31000963316974695,
+    -0.6051864057360394
+  ],
+  "d0": [
+    0.652238115243891,
+    0.7193749857133724,
+    -0.23892482280621694
+  ],
+  "plane_normal": [
+    -0.7408308794420423,
+    0.6716916019015945,
+    0.0
+  ],
+  "moving_target": "p/L1=u1+r*u2+t*d0",
+  "whole_sphere_boundary": "t=r*(1-cos(q3))/(1+r+(u1+r*u2).d0)",
+  "fixed_circle_boundary": "t=r*(1-cos(q3))/((u1+r*u2).d0+sqrt((1+r)^2-((u1+r*u2).n)^2))",
+  "inner_shell_projection_lower_bound": 0.5150495986805652,
+  "grid_validation": {
+    "r_samples": 351,
+    "t_samples": 301,
+    "both_boundary_predicates_match_direct_inequalities": true,
+    "minimum_sampled_inner_margin": 0.6986629980314198,
+    "full_circle_partial_sphere_grid_points": 2328
+  },
+  "controls": [
+    {
+      "case_id": "uru-0.68-0.14-0",
+      "r": 0.68,
+      "t": 0.14,
+      "rho": 1.4958888376241994,
+      "full_s2_outer_boundary_t": 0.16351638696597215,
+      "full_fixed_lambda_circle_outer_boundary_t": 0.1695602301947777,
+      "s2_area_fraction": 1.0,
+      "planar_s1_length_fraction": 1.0,
+      "fixed_lambda_s1_length_fraction": 1.0,
+      "recomputed_circle_arc_rad": 6.283185307179586,
+      "saved_analytical_arc_agreement_abs_rad": 0.0,
+      "recomputed_target_agreement_norm": 4.236704743275018e-16,
+      "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "accepted_for_reconstruction": false
+    },
+    {
+      "case_id": "uru-0.98-0.24-0",
+      "r": 0.98,
+      "t": 0.24,
+      "rho": 1.821576441003292,
+      "full_s2_outer_boundary_t": 0.1972867411043836,
+      "full_fixed_lambda_circle_outer_boundary_t": 0.20442831324987193,
+      "s2_area_fraction": 0.8114628587872306,
+      "planar_s1_length_fraction": 0.7140561226169876,
+      "fixed_lambda_s1_length_fraction": 0.734032146594908,
+      "recomputed_circle_arc_rad": 4.612059998482618,
+      "saved_analytical_arc_agreement_abs_rad": 8.881784197001252e-16,
+      "recomputed_target_agreement_norm": 2.118352371637509e-16,
+      "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "accepted_for_reconstruction": false
+    }
+  ],
+  "fraction_formulas": {
+    "definitions": "lo=(x^2+t^2-(1+r)^2)/(2*x*t), hi=(x^2+t^2-(1-r)^2)/(2*x*t); clip to [-1,1]",
+    "s2_area": "max(0,clipped_hi-clipped_lo)/2",
+    "planar_s1_length": "max(0,acos(clipped_lo)-acos(clipped_hi))/pi",
+    "degenerate_x_times_t": "All or no outputs according to constant wrist radius; handled separately."
+  },
+  "figure_claim": "Special-family analytical control and planar continuity, not a generic spatial Grashof classifier."
+}

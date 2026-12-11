@@ -15,6 +15,19 @@ Documents under `archive/` preserve the project’s research lineage. They may c
 superseded plans, rejected hypotheses, or earlier terminology and are not current
 implementation authority.
 
+## Research context checkpoint — 2026-12-11
+
+Read [Progression to parameter space](research/PROGRESSION_TO_PARAMETER_SPACE.md)
+for a connected account of the initial idea, unsuccessful reductions, literature,
+mathematics, and the PA04 experiment. The
+[planar/spatial analytical bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
+explains the clean parameter region and its limits. The
+[implementation review and next packets](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+records the two remaining PA04 defects and the bounded next sequence.
+
+This checkpoint preserves historical documents and distinguishes the reviewed PA
+archive from integrated Git history. It does not change the L3–L7 scientific gates.
+
 ## Read first (CANONICAL / ACTIVE)
 
 | Document | Label | Role |
