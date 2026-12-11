@@ -100,6 +100,35 @@ The physical-proximity analysis is an offline diagnosis using retained candidate
 
 ## 5. Implementation sequence and execution contract
 
+### Draft-PR CI follow-up
+
+[Draft PR 24](https://github.com/mfbailey91/Back-to-Grashof---Workspaces/pull/24)
+is open from the documentation branch. At its first commit `a152742`,
+[GitHub CI](https://github.com/mfbailey91/Back-to-Grashof---Workspaces/actions/runs/48864280072)
+stopped at Ruff on five findings in files unchanged from the main base.
+The [baseline evidence](../research/evidence/parameter_space_checkpoint/ci-baseline.json)
+records identical file blob identities at base and head. Mypy and the automated
+tests were skipped after that failure; the new renderer's local Ruff check and
+all local Markdown links passed.
+
+| File | Existing lint finding |
+| --- | --- |
+| `scripts/write_h13h4_convergence_study.py` | I001 import formatting |
+| `scripts/write_h13h5_five_probe_validation.py` | ISC004 implicit string concatenation in a collection |
+| `scripts/write_h13h6_documented_stop.py` | ISC004 implicit string concatenation in a collection |
+| `spatial_experiments/l5_reconstruction/source_control.py` | SIM102 nested condition |
+| `spatial_experiments/l5_reconstruction/source_diagnostics.py` | SIM102 nested condition |
+
+Before merging this checkpoint, use a small separate maintenance commit to
+resolve those five findings. An ordinary coding model can preserve concatenated
+string contents and short-circuit condition behavior, run Ruff and the required
+CI gates, and return a diff limited to those sites. Do not rewrite recorded
+receipts, change thresholds, or treat this lint repair as a research rerun.
+This checkpoint leaves those files unchanged so the inherited blocker is
+explicit and the history remains intact.
+
+### PA implementation tasks
+
 Run one numbered task per reviewable commit or session. Tasks 1–4 consume **zero new research correction/continuation jobs**. Task 5 produces a proposal only. Unit fixtures, loading saved records and analytical evaluations do not authorize a new research campaign. Do not execute an existing `run` or `freeze` command merely because a CLI exposes it.
 
 Before each task, identify the real branch and commit, inspect its diff and read local instructions. If the current checkout differs from the reviewed export, reconcile the finding against that checkout and record the difference. Preserve unrelated work and all archived receipts. Stop on missing source history, contradictory evidence or a required scientific assumption that remains unresolved.

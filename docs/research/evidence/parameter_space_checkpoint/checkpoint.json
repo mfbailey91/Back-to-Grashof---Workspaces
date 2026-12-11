@@ -52,7 +52,13 @@
         "minimum_sampled_inner_margin": 0.6986629980314198,
         "full_circle_partial_sphere_grid_points": 2328
       },
-      "production_solver_changed": false
+      "production_solver_changed": false,
+      "github_ci": {
+        "observed_commit": "a152742cf6c67aeba720104ccbfd1b57ab6fe796",
+        "status": "failed_at_inherited_ruff_findings",
+        "details": "ci-baseline.json",
+        "tests_executed_by_ci": false
+      }
     }
   },
   "measured_pa04_outcomes": [
@@ -107,5 +113,6 @@
     "capsule-portability-recheck.json": "2a6740890fc55b55fd10a43a6d39dd78dd89954b68ed8e060a43c391ea138777",
     "timeout-reporting-recheck.json": "26d534578efc253f0aee8c9a1f9fc5421999418f6e88537c84df4bbc18c03d9a",
     "oracle-boundary-label-probe.json": "87ac1ddefedff4d3b83c18e9c49aa8b3226a6affb9567d1e4ae0d2d99e3ce4b8"
-  }
+  },
+  "github_draft_pr": 24
 }
