@@ -1,73 +1,116 @@
 # Proposed direct positive-control transect
 
-**Status:** Planned, unexecuted. All historical allocations remain exhausted.
-The purpose is to compare changes in nominated returned traces with the
-known parent and fixed-lambda circle boundaries across a narrow geometry
-slice. The two reciprocal controls remain training evidence.
+**Status:** Proposal only, unexecuted. The ledger remains at 22 charges
+(12 historical, 6 confirmations, 4 reciprocal). The proposed run would
+require a separate allocation.
 
-## Design and frozen inputs
+**Question.** On each of two geometry lines, does the nominated source-witness
+trace's pointing span match the analytical fixed-\(\lambda\) section on both
+sides of the full-sphere boundary, then contract to the partial arc beyond
+the section boundary? The between-boundaries cases distinguish the two
+predictions. Direct traces would test numerical return, winding stability,
+and pointing span for the nominated witness. The analytical oracle
+supplies feasibility across admissible assemblies.
 
-Use the unrestricted U-shoulder/R-elbow/U-wrist 5R positive-control parent
-and its ordered source-generated \(U_v,U_\mathrm{phys},R_\mathrm{phys},
-U_\mathrm{phys}\) child. Fix \(L_1=1\) m and
-\(q_0=(0.4,-0.6,1.25,0.45,-0.35)\) rad. At each geometry set
-\(p=FK(M,q_0)\), ZYZ_WORLD with identity basis and reference, local
-pointing \(e_z\), and the witness-derived azimuth \(\lambda\) held fixed
-along each leaf. Require the existing regular-chart, source-witness,
-standalone fast and independent-body admission checks. Axis A is
-witness-relative beta. Keep the existing unrestricted periodic domains.
+## Family, query and sample selection
 
-| \(r=L_2/L_1\) | Existing h/h/2/h/4 control | New \(t=\mathrm{offset}/L_1\) | Known parent oracle at new points |
-| ---: | ---: | --- | --- |
-| 0.68 | 0.14 | 0.150, 0.180 | COMPLETE, PARTIAL |
-| 0.98 | 0.24 | 0.185, 0.215 | COMPLETE, PARTIAL |
+Use the unrestricted U-shoulder/R-elbow/U-wrist 5R positive control and its
+ordered source-generated \(U_v,U_\mathrm{phys},R_\mathrm{phys},
+U_\mathrm{phys}\) child. Set \(L_1=1\) m, \(r=L_2/L_1\),
+\(t=\mathrm{offset}/L_1\), and \(q_0=(0.4,-0.6,1.25,0.45,-0.35)\) rad.
+Each geometry gets its own target \(p=FK(M,q_0)\). Hold that target
+fixed throughout all three refinements. Use ZYZ_WORLD with identity
+basis and reference, tool-local \(e_z\), and the witness-derived
+\(\lambda=0.8343065114048661\) rad, held fixed along each leaf.
+Axis A is the witness-relative beta increment. Keep the existing
+unrestricted periodic joint domains.
 
-The new points straddle the displayed parent equality boundary on each
-line. Their analytical labels follow from FK and the existing
-`point_completeness_oracle` evaluated at the proposed coordinates during
-closeout. This is an analytical input-selection check. Record fixed-lambda
-analytic arc lengths separately and before any numerical runs. A change
-in parent sphere coverage and a change in this circle's coverage can occur
-at different geometries.
+The [analytical bridge](../../theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
+gives two active outer-shell thresholds on each line. The inner-shell
+constraint is strict throughout these samples. Use the tabulated
+\(t\) values as fixed inputs. Boundary coordinates are rounded for display.
 
-Group all query witnesses, symmetry variants, and resolutions of one
-physical parent in the same \((r,t)\) group. The transect is a design
-exercise using known-family analytical selection. Keep it outside the
-frozen held-out evaluation. Reuse the qualified references for the two
-existing groups from the [confirmation receipt](PA_03B_CONFIRMED_CONTROLS.md).
-A future retrieval study must preserve the direct source-witness baseline
-and freeze grouped inputs, thresholds, baselines, and eligible reference
-labels before opening any held-out outcomes.
+| \(r\) | Full-sphere boundary | Full-section boundary | Below both \(t\) | Between boundaries \(t\) | Above both \(t\) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.68 | 0.163516387 | 0.169560230 | 0.1600 | 0.1665 | 0.1730 |
+| 0.98 | 0.197286741 | 0.204428313 | 0.1940 | 0.2010 | 0.2080 |
 
-## Implementation and validation if separately authorized
+| \(r\) | \(t\) | Known-family sphere | Fixed-\(\lambda\) circle | Feasible circle arc (rad) |
+| ---: | ---: | --- | --- | ---: |
+| 0.68 | 0.1600 | Complete | Full | \(2\pi\) |
+| 0.68 | 0.1665 | Partial | Full | \(2\pi\) |
+| 0.68 | 0.1730 | Partial | Partial | 5.691752 |
+| 0.98 | 0.1940 | Complete | Full | \(2\pi\) |
+| 0.98 | 0.2010 | Partial | Full | \(2\pi\) |
+| 0.98 | 0.2080 | Partial | Partial | 5.728531 |
 
-Reuse positive-control FK/oracles and the source adapter used by
-`parameter_atlas/uuru.py`. Create a separate manifest for the four new
-geometry groups. Reuse source and trace checks in `uuru_pilot.py` and
-three-resolution qualification in `uuru_confirmation.py` and
-`uuru_reference.py`. Freeze group identities, coordinates, source and
-solver bytes, resolution schedule, and the full resource ledger before
-a worker starts. Test data round trip, chart and anchor admission, both
-wrist-shell bounds, interrupted-slot accounting, and read-only resume
-with fixtures first.
+Input selection was checked with existing positive-control FK and the
+parent completeness oracle at \(10^{-10}\) m, and the bridge's analytical
+circle extrema and arc calculation. All selected sphere and circle
+outer margins are separated from zero by over 0.0056 m. Each line has
+samples on both sides of each threshold. The equality cases have
+[analytic checks](../../assets/parameter_space_bridge/planar_spatial_bridge.json)
+and are outside the proposed solve schedule.
 
-Proposed ceiling is four new geometries at h, h/2 and h/4, for **12 new
-charged direct jobs**, one worker, at most 120 seconds and 4 GiB sampled
-RSS per job, and zero automatic retries. Retain both rays, every disposition,
-and the cumulative ledger. Use the current frozen SF4 settings and
-resolution rules. This proposal authorizes zero additional charges.
-Run only direct source-witness traces. Leave neighbor, alternate-seed,
-homotopy, predictor, and full-corpus allocations to their existing gates.
+Treat each \((r,t)\) as one parent group, including all resolutions,
+witnesses and symmetry variants. These six groups lie outside the frozen
+96-input grid and are development-only. Use the existing \(t=0.14\) at
+\(r=0.68\) and \(t=0.24\) at \(r=0.98\) as read-only reference controls
+from the [confirmation receipt](PA_03B_CONFIRMED_CONTROLS.md).
+Any later policy evaluation uses distinct parent groups and the existing
+held-out freeze. Freeze the policy, thresholds, eligible labels and
+direct source-witness baseline before opening final outcomes.
 
-For each group require a physically returned train of evidence under the
-existing h/h/2/h/4 qualification, independent-body closure, and independent
-source FK and pointing verification. Record signed winding and the interval
-of unwrapped A where qualified, and compare the finite output samples to
-the analytical arc with correct periodic alignment. Track discretization
-and refinement sensitivity separately from parent analytical boundary
-classification. Failed admission, time or memory exhaustion, lack of stable
-return, or inconsistent winding stay visible as unresolved with no numerical
-label. Do not replace those rows with the parent oracle. Finish once each
-frozen slot has a disposition and the report lists qualified and unresolved
-groups. The work would retain `UNRESOLVED_SOURCE_COMPONENT` and
-`accepted_for_reconstruction=false`.
+## Execution and qualification if separately authorized
+
+Reuse the positive-control FK, shell oracles, and fixed-lambda adapter
+used by `parameter_atlas/uuru.py`. The current generator admits the
+frozen corpus grid. Prepare a separate six-group manifest through the
+same source-capsule construction without extending that grid. Before any
+worker starts, freeze parent and query identities, analytical arc
+intervals, admitted witnesses, producer and configuration hashes,
+one direct attempt per group and resolution, and the resource ledger.
+Use exact capsule round-trip, independent admission, both wrist-shell
+bounds, checkpoint resume, and charge-once fixture checks as prerequisites.
+
+The proposed ceiling is **18 new charged direct jobs** across six
+parents at h, h/2 and h/4. Use one worker, at most 120 seconds and
+4 GiB sampled RSS per job, and zero automatic retries. The worker
+wall-time ceiling is 36 minutes. Each charged slot gets an immutable
+receipt, including interrupted, timed-out and memory-limited attempts.
+Resume only remaining authorized slots. Retain both rays and the
+existing solver settings and refinement rules.
+
+## Observables and stop conditions
+
+1. Qualify each group's positive-ray return through the existing
+   three-resolution checks. Record signed A winding, unwrapped A
+   extrema, termination of each ray, and source/FK and independent
+   body checks. Keep the existing \(10^{-6}\) normalized physical
+   return tolerance and \(10^{-8}\) source-verification limits.
+2. Use the saved positive-ray extrema of \(\beta_0+A\) to form a
+   numerical span proxy on the circle. Wrap at \(2\pi\), splitting arcs
+   at the seam and capping the total span at \(2\pi\). Use the common
+   world chart and witness phase. Compare the proxy with the exact
+   feasible set by reporting its missing and excess arc lengths.
+   Record the largest gap between ordered saved directions within the
+   measured span and verify saved pointing against the wrist shell.
+3. For this comparison, predeclare 0.02 rad for the change between the
+   h/2 and h/4 span proxies and for the h/4 discrepancy from the exact
+   feasible set, measured by symmetric-difference arc length. This is
+   a reporting tolerance for the transect. The solver and qualification
+   thresholds stay in force. The proposed prediction is supported if
+   all six qualified, stable spans agree with their analytical section
+   within that tolerance. A stable, qualified mismatch counts against
+   the prediction. A failed or unstable return, inconsistent winding,
+   or an unstable span comparison stays unresolved for the affected
+   observable. Keep qualified numerical winding separate from sampled
+   coverage, and retain the analytical labels separately.
+4. Finish once each frozen slot has a disposition and report each
+   group's qualified, mismatched or unresolved comparison. Leave
+   component identity at `UNRESOLVED_SOURCE_COMPONENT` and
+   `accepted_for_reconstruction=false`.
+
+The decision before execution is whether to authorize this six-parent,
+18-job ceiling. The current proposal leaves PA-04 Pass 2, PA-05, the full
+corpus, and reconstruction under their existing gates.
