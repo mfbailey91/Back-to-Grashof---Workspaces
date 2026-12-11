@@ -1,0 +1,60 @@
+{
+  "schema": "checkpoint_inherited_ci_failures_v1",
+  "observed_commit": "a152742cf6c67aeba720104ccbfd1b57ab6fe796",
+  "base_commit": "b164dca9ab7687949eb4853943f681361a956f59",
+  "pr_number": 24,
+  "actions_run_url": "https://github.com/mfbailey91/Back-to-Grashof---Workspaces/actions/runs/48864280072",
+  "status": "failed_at_ruff",
+  "subsequent_mypy_links_tests_smokes": "skipped_by_ci_after_ruff_failure",
+  "local_new_renderer_ruff": "passed",
+  "local_all_markdown_links": "passed",
+  "failures": [
+    {
+      "path": "scripts/write_h13h4_convergence_study.py",
+      "rule": "I001",
+      "line_at_reviewed_commit": 139,
+      "message": "Import block is un-sorted or un-formatted",
+      "base_blob_sha": "1e7b4417408e65e3162ca0c060511ec581cbdafd",
+      "checkpoint_blob_sha": "1e7b4417408e65e3162ca0c060511ec581cbdafd",
+      "unchanged_from_main": true
+    },
+    {
+      "path": "scripts/write_h13h5_five_probe_validation.py",
+      "rule": "ISC004",
+      "line_at_reviewed_commit": 156,
+      "message": "Unparenthesized implicit string concatenation in collection",
+      "base_blob_sha": "f6176b5cedf9bd77e4c94c284226836a7430ab0e",
+      "checkpoint_blob_sha": "f6176b5cedf9bd77e4c94c284226836a7430ab0e",
+      "unchanged_from_main": true
+    },
+    {
+      "path": "scripts/write_h13h6_documented_stop.py",
+      "rule": "ISC004",
+      "line_at_reviewed_commit": 317,
+      "message": "Unparenthesized implicit string concatenation in collection",
+      "base_blob_sha": "8299ce4b938eda7694132b0d14ba281c534aa4df",
+      "checkpoint_blob_sha": "8299ce4b938eda7694132b0d14ba281c534aa4df",
+      "unchanged_from_main": true
+    },
+    {
+      "path": "src/grashof_workspace/spatial_experiments/l5_reconstruction/source_control.py",
+      "rule": "SIM102",
+      "line_at_reviewed_commit": 515,
+      "message": "Use a single `if` statement instead of nested `if` statements",
+      "base_blob_sha": "9647cf0c5a3308a953203e0deafdd5a2e27c98c8",
+      "checkpoint_blob_sha": "9647cf0c5a3308a953203e0deafdd5a2e27c98c8",
+      "unchanged_from_main": true
+    },
+    {
+      "path": "src/grashof_workspace/spatial_experiments/l5_reconstruction/source_diagnostics.py",
+      "rule": "SIM102",
+      "line_at_reviewed_commit": 1241,
+      "message": "Use a single `if` statement instead of nested `if` statements",
+      "base_blob_sha": "8b9862cee4c86e90ddd3569463deaf0c62c7bd27",
+      "checkpoint_blob_sha": "8b9862cee4c86e90ddd3569463deaf0c62c7bd27",
+      "unchanged_from_main": true
+    }
+  ],
+  "action": "separate minimal maintenance task; no scientific threshold or result changes",
+  "new_research_jobs": 0
+}

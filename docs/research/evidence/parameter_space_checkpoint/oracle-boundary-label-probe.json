@@ -1,0 +1,24 @@
+{
+  "scope": "Zero-solve oracle-label edge-case probe, outside the plotted parameter slice.",
+  "lengths": {
+    "a": 1,
+    "b": 0.68,
+    "c": 1
+  },
+  "rho": 1.32,
+  "result": {
+    "p_star": [
+      1.32,
+      0.0,
+      0.0
+    ],
+    "rho": 1.32,
+    "inner_margin_m": 1.1102230246251565e-16,
+    "outer_margin_m": -0.6400000000000001,
+    "label": "BOUNDARY",
+    "complete": false,
+    "formula": "abs(rho-tool_offset) >= r_min and rho+tool_offset <= r_max"
+  },
+  "boundary_of_full_pointing_set": false,
+  "reason": "Outer margin is -0.64 and remains negative in a neighborhood; equality of inactive inner constraint is not full-set boundary."
+}

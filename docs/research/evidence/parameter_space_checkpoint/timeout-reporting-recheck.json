@@ -1,0 +1,10 @@
+{
+  "research_jobs_started": 0,
+  "source_modified": false,
+  "fixture": "timeout with progress-only numerical result",
+  "observed": {
+    "status": "time_budget_exhausted",
+    "aligned_a_winding": -1,
+    "agrees_with_reference": true
+  }
+}

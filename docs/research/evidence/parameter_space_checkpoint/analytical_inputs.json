@@ -1,0 +1,62 @@
+{
+  "schema": "parameter_space_analytical_inputs_v1",
+  "source": {
+    "audit_filename": "known-family-pointing.json",
+    "audit_sha256": "bc14813ead1e1de30c3b004e81980901ebf7799f22ddb62f0a657e06d4254aa7",
+    "archive_filename": "PA04_REVIEW_1a5a816_20261210.zip",
+    "archive_sha256": "a7b071fae270b307179ac93d3d0d9a16be4e5b1c82e7c829fbcda387b27838b0",
+    "executed_commit": "1a5a81637db8a2cacc840f5524111052ab847280",
+    "scope": "Derived fields from the read-only known-family audit of the supplied PA04 export. This is not a fresh solve, remote Git provenance claim, or independent component-completeness certificate."
+  },
+  "fixed_source_witness_q": [
+    0.3999999999999999,
+    -0.6000000000000001,
+    1.25,
+    0.4500000000000002,
+    -0.3500000000000001
+  ],
+  "lambda_rad": 0.8343065114048661,
+  "recorded_vectors": {
+    "u1": [
+      0.7601844418546906,
+      0.32140082700641753,
+      0.5646424733950355
+    ],
+    "u2": [
+      0.7332417348011859,
+      0.31000963316974695,
+      -0.6051864057360394
+    ],
+    "d0": [
+      0.6522381152438907,
+      0.7193749857133724,
+      -0.2389248228062171
+    ]
+  },
+  "controls": [
+    {
+      "case_id": "uru-0.68-0.14-0",
+      "r": 0.68,
+      "t": 0.14,
+      "target_over_L1": [
+        1.350102157653642,
+        0.6329198755617179,
+        0.11966624230165812
+      ],
+      "saved_analytical_circle_arc_rad": 6.283185307179586
+    },
+    {
+      "case_id": "uru-0.98-0.24-0",
+      "r": 0.98,
+      "t": 0.24,
+      "target_over_L1": [
+        1.6352984896183866,
+        0.797860264083979,
+        -0.08578216169977537
+      ],
+      "saved_analytical_circle_arc_rad": 4.612059998482617
+    }
+  ],
+  "joint_limits": "not_modeled",
+  "pointwise_scope": "Union of admissible assemblies. Nominated source-component correspondence remains unresolved; accepted_for_reconstruction=false."
+}
