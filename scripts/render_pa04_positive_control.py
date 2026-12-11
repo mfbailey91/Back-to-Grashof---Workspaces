@@ -261,6 +261,9 @@ def render(data, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--controls-output", type=Path, help="Write a compact saved-trace input for the bridge."
+    )
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     repo = Path.cwd().resolve()
@@ -282,6 +285,28 @@ if __name__ == "__main__":
         rtol=0,
     )
     assert abs(controls[1]["saved_axis_a_span_rad"] - 4.611927389726873) < 1e-12
+    if args.controls_output is not None:
+        saved_fields = (
+            "case_id",
+            "receipt_sha256",
+            "lambda_rad",
+            "target_m",
+            "chart",
+            "analytic_endpoints",
+            "feasible_beta_interval_rad",
+            "saved_sample_count",
+            "saved_axis_a_span_rad",
+            "saved_axis_a_winding",
+            "pointing_world",
+        )
+        compact = {
+            "schema": "pa04_h4_saved_pointing_v1",
+            "sampling": "All saved samples from the positive returned h/4 ray",
+            "controls": [{key: control[key] for key in saved_fields} for control in controls],
+        }
+        args.controls_output.write_text(
+            json.dumps(compact, separators=(",", ":"), sort_keys=True, allow_nan=False) + "\n"
+        )
     data = {
         "source_joint_witness_rad": uuru.WITNESSES[0],
         "L1_m": 1.0,

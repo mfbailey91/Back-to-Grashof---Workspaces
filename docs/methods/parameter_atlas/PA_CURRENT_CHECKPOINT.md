@@ -16,6 +16,8 @@ source-generated mechanisms?
 The [independent review and staged plan](../PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
 records the defects at the measured export revision. The [research progression](../../research/PROGRESSION_TO_PARAMETER_SPACE.md)
 places this analysis alongside the reconstruction program. The
+[saved trace overlay](../../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
+pairs the two controls with the dual-boundary analytical slice. The
 [roadmap](../../ROADMAP.md) carries the forward dependencies.
 
 ## Saved-path evidence

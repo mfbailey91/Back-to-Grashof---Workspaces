@@ -85,7 +85,7 @@
       "case_id": "uru-0.68-0.14-0",
       "r": 0.68,
       "t": 0.14,
-      "rho": 1.4958888376241994,
+      "rho": 1.4958888376241992,
       "full_s2_outer_boundary_t": 0.16351638696597215,
       "full_fixed_lambda_circle_outer_boundary_t": 0.1695602301947777,
       "s2_area_fraction": 1.0,
@@ -106,14 +106,139 @@
       "full_fixed_lambda_circle_outer_boundary_t": 0.20442831324987193,
       "s2_area_fraction": 0.8114628587872306,
       "planar_s1_length_fraction": 0.7140561226169876,
-      "fixed_lambda_s1_length_fraction": 0.734032146594908,
-      "recomputed_circle_arc_rad": 4.612059998482618,
-      "saved_analytical_arc_agreement_abs_rad": 8.881784197001252e-16,
+      "fixed_lambda_s1_length_fraction": 0.7340321465949081,
+      "recomputed_circle_arc_rad": 4.612059998482619,
+      "saved_analytical_arc_agreement_abs_rad": 1.7763568394002505e-15,
       "recomputed_target_agreement_norm": 2.118352371637509e-16,
       "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
       "accepted_for_reconstruction": false
     }
   ],
+  "threshold_checks": {
+    "offset_step": 1e-06,
+    "equality_atol": 1e-12,
+    "fixed_ratio_equalities": [
+      {
+        "edge": "origin_inner_edge",
+        "x": 0.0,
+        "t": 0.31999999999999995,
+        "margin_below_at_above": [
+          -9.999999999732445e-07,
+          0.0,
+          9.999999999732445e-07
+        ]
+      },
+      {
+        "edge": "right_inner_edge",
+        "x": 0.65,
+        "t": 0.33000000000000007,
+        "margin_below_at_above": [
+          9.999999999732445e-07,
+          0.0,
+          -9.999999999732445e-07
+        ]
+      },
+      {
+        "edge": "outer_edge",
+        "x": 1.1,
+        "t": 0.5800000000000001,
+        "margin_below_at_above": [
+          1.0000000000287557e-06,
+          0.0,
+          -1.0000000000287557e-06
+        ]
+      }
+    ],
+    "moving_target_equalities": [
+      {
+        "r": 0.68,
+        "sphere": {
+          "t": 0.16351638696597215,
+          "outer_margin_below_at_above": [
+            1.8775695551642713e-06,
+            2.220446049250313e-16,
+            -1.8775697063766472e-06
+          ]
+        },
+        "section": {
+          "t": 0.1695602301947777,
+          "outer_margin_below_at_above": [
+            1.8311063243459103e-06,
+            2.220446049250313e-16,
+            -1.8311066554144162e-06
+          ]
+        }
+      },
+      {
+        "r": 0.98,
+        "sphere": {
+          "t": 0.1972867411043836,
+          "outer_margin_below_at_above": [
+            1.907799868305915e-06,
+            0.0,
+            -1.907799967115764e-06
+          ]
+        },
+        "section": {
+          "t": 0.20442831324987193,
+          "outer_margin_below_at_above": [
+            1.8622446407157156e-06,
+            2.220446049250313e-16,
+            -1.8622448927363422e-06
+          ]
+        }
+      }
+    ],
+    "full_circle_partial_sphere": {
+      "r": 0.882,
+      "t": 0.191,
+      "sphere_outer_margin": -0.006590410786898815,
+      "section_outer_margin": 0.006234345715752099
+    }
+  },
+  "observed_pointing": {
+    "file": "pa04-h4-saved-pointing.json",
+    "sha256": "377d5e22591346ce08634bb6a23ffde4791731472168c51127bcd2b977c9b2f4",
+    "controls": [
+      {
+        "case_id": "uru-0.68-0.14-0",
+        "receipt_sha256": "03d4b27fd94286de3de374fa9a999b0790ce340416556f5c563e22e0ad20c853",
+        "analytic_section_arc_rad": 6.283185307179586,
+        "analytic_endpoints": [],
+        "saved_pointing_samples": 568,
+        "saved_axis_a_span_rad": 6.283661068638428,
+        "saved_axis_a_winding": -1,
+        "plane_error_max": 5.88418203051333e-15,
+        "pointing_unit_error_max": 2.220446049250313e-16,
+        "wrist_margin_min": 0.05397957884665194
+      },
+      {
+        "case_id": "uru-0.98-0.24-0",
+        "receipt_sha256": "043af6b2b187da1af39c4740258f62b653ca0b48c0838d43bf469245e2199d34",
+        "analytic_section_arc_rad": 4.612059998482617,
+        "analytic_endpoints": [
+          {
+            "beta_rad": -0.6845034123116598,
+            "margin_m": 0.0,
+            "relative_a_rad": -2.496558193896944,
+            "status": "BOUNDARY"
+          },
+          {
+            "beta_rad": 3.927556586170957,
+            "margin_m": -2.220446049250313e-16,
+            "relative_a_rad": 2.115501804585673,
+            "status": "BOUNDARY"
+          }
+        ],
+        "saved_pointing_samples": 1049,
+        "saved_axis_a_span_rad": 4.611927389726873,
+        "saved_axis_a_winding": 0,
+        "plane_error_max": 4.838435208043279e-12,
+        "pointing_unit_error_max": 2.220446049250313e-16,
+        "wrist_margin_min": 8.935138722243607e-07
+      }
+    ]
+  },
   "fraction_formulas": {
     "definitions": "lo=(x^2+t^2-(1+r)^2)/(2*x*t), hi=(x^2+t^2-(1-r)^2)/(2*x*t); clip to [-1,1]",
     "s2_area": "max(0,clipped_hi-clipped_lo)/2",

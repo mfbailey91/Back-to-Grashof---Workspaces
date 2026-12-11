@@ -328,13 +328,41 @@ Run the [standalone rendering script](../../scripts/render_parameter_space_bridg
 
     python scripts/render_parameter_space_bridge.py
 
-Its default input is [the compact analytical-input record](../research/evidence/parameter_space_checkpoint/analytical_inputs.json). Optional --evidence and --outdir arguments override input and output locations. The script imports NumPy and Matplotlib, not the PA or continuation packages. It writes PNG, PDF, SVG and [numerical provenance](../assets/parameter_space_bridge/planar_spatial_bridge.json) under docs/assets/parameter_space_bridge/.
+The default inputs are the [analytical values](../research/evidence/parameter_space_checkpoint/analytical_inputs.json) and the [compact saved h/4 pointing record](../research/evidence/parameter_space_checkpoint/pa04-h4-saved-pointing.json). The optional `--evidence`, `--saved-controls` and `--outdir` arguments override their paths. Regeneration uses NumPy and Matplotlib and writes PNG, PDF, SVG and [numerical provenance](../assets/parameter_space_bridge/planar_spatial_bridge.json) under `docs/assets/parameter_space_bridge/`.
+
+Regenerate the compact pointing input from the preserved confirmation receipts
+with the existing audited positive-control renderer. This command opens saved
+evidence and evaluates FK and the family oracle.
+
+    PYTHONPATH=src python -B scripts/render_pa04_positive_control.py /tmp/pa04-check \
+      --controls-output /tmp/pa04-h4-saved-pointing.json
+
+![Analytical fixed-lambda arcs with saved positive h/4 pointing samples from the two controls.](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.png)
+
+The [overlay PDF](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
+and [SVG](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.svg)
+use the same case numbers, ratios and colors as panel C. At each selected
+geometry its own target stays fixed while tracing the circle. Green shows
+pointwise feasible directions for the special family across admissible
+assemblies. The colored dots are the 568 and 1,049 saved pointing samples.
+Open rings mark the analytical equality endpoints in the second control.
+Axis A is the unwrapped beta increment on the virtual U joint anchored
+at the fixed tool point. The observed windings −1 and 0 describe the nominated
+numerical rays. An unwrapped overshoot beyond \(2\pi\) adds no pointing directions.
+The two source component identities remain unresolved and
+`accepted_for_reconstruction` remains false.
+
+The [retained planar views](../methods/parameter_atlas/02B_STAGE2_RETAINED_VIEWS.md)
+show the four normalized radii, the 2D slice and the square bipyramid. Their
+dashed virtual ground is the physical target radius \(\rho\) from base to tool.
+The analytical bridge uses \(x=\rho/L_1\), distinct from the perimeter-normalized
+ground coordinate in those views.
 
 The compact input retains only the source joint angles, recorded reference vectors, lambda, control ratios, target positions, saved analytical arc lengths and source identities needed for this figure. It records the hash of the preceding audit and the reviewed PA04 archive scope; it does not claim a remote Git branch was verified.
 
 The script recomputes \(u_1,u_2,d_0\) using elementary rotations from \(q_0\), checks their agreement with the recorded vectors, and independently reconstructs the control target positions. It calculates each fixed-circle fraction from the shell inequality and compares its arc length with the saved analytical result. It does not simply copy the recorded arc fraction into the figure provenance.
 
-Both analytic boundaries agree with direct inequality evaluations at every point in the 351-by-301 spatial grid. Those 105,651 arithmetic evaluations are neither additional continuation traces nor independent mechanisms. The rendering was visually inspected. It supplements the retained four-radii and square-bipyramid figures rather than reopening the earlier visualization search.
+Both analytic boundaries agree with direct inequality evaluations at every point in the 351-by-301 spatial grid. The export also checks the two sides and equality at \(r=0.68\) and \(r=0.98\), the active inner and outer equalities in panels A and B, and the intermediate point \((r,t)=(0.882,0.191)\). Its outer margins are approximately −0.00659041 for the sphere and +0.00623435 for the section. Those 105,651 arithmetic evaluations are neither additional continuation traces nor independent mechanisms. The rendering was visually inspected. It supplements the retained four-radii and square-bipyramid figures rather than reopening the earlier visualization search.
 
 For evidence discipline, the dots identify already recorded controls; the fills are analytical predictions; the loop winding remains an experimental trace quantity; and component/reconstruction status remains unresolved. Keeping those four layers explicit is what makes this figure useful as a control for a later, less analytically tractable family.
 

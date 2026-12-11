@@ -26,7 +26,7 @@ mathematics, and the PA04 experiment. The
 [planar/spatial analytical bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
 explains the clean parameter region and its limits. The
 [implementation review and next packets](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
-records the two remaining PA04 defects and the bounded next sequence.
+records the two defects at the reviewed revision and the bounded sequence.
 
 This checkpoint preserves historical documents and distinguishes the reviewed PA
 archive from integrated Git history. It does not change the L3–L7 scientific gates.

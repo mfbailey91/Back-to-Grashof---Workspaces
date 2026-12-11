@@ -188,3 +188,11 @@ parameter slice holds the source witness fixed and varies the FK target with
 geometry. The sphere and unwrapped A plots use the same saved trace samples
 as the motion. The analytical coverage labels concern the known family.
 The numerical trace provenance and source-component uncertainty are unchanged.
+
+The [analytical bridge](../theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
+pairs the planar heading and structured spatial pointing predicates. Its
+moving-target panel distinguishes the full sphere from the full fixed-lambda
+circle and marks the two retained controls. The
+[saved trace overlay](../assets/parameter_space_bridge/fixed_lambda_trace_overlay.pdf)
+shows only actual saved pointing samples and labels A winding separately from
+analytical arc length. This pair accompanies the selected planar figures.
