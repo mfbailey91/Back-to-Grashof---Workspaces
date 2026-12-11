@@ -205,6 +205,11 @@ def generate(parent: ParentDesign, slot: int, config: CampaignConfig) -> dict[st
     """Forward-generate a target and freeze a regular chart at its source witness."""
     if parent not in parent_designs() or not 0 <= slot < len(WITNESSES):
         raise ValueError("Parent or source witness is outside the frozen design")
+    return _generate_capsule(parent, slot, config)
+
+
+def _generate_capsule(parent: ParentDesign, slot: int, config: CampaignConfig) -> dict[str, object]:
+    """Build a source capsule for a caller that has already validated its design."""
     second, tool = parent.l2_ratio, parent.tool_ratio
     design = replace(
         config.geometry,
