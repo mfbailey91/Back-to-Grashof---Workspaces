@@ -165,19 +165,23 @@ def _source_passes(target, coordinates):
     return all(math.isfinite(error) and error <= SOURCE_TOLERANCE for error in errors)
 
 
-def _corresponds_to_source(stored, regenerated, settings):
+def _corresponds_to_source(
+    stored: SpatialFourBarGeometry,
+    regenerated: SpatialFourBarGeometry,
+    settings: SF4ContinuationSettings,
+) -> bool:
     """Compare exact declarations and numerically reconstructed attachment frames."""
     if (
         replace(stored, joints=regenerated.joints, reference_length=regenerated.reference_length)
         != regenerated
     ):
         return False
-    scale = regenerated.reference_length
+    scale = stored.reference_length
     # Use the SF4 independent physical bounds, capped at the model's 1e-9
     # rotation-validation scale even if a caller chooses looser solver settings.
     linear_tolerance = min(1e-9, settings.independent_translation_tolerance) * scale
     angular_tolerance = min(1e-9, settings.independent_angular_tolerance)
-    if abs(stored.reference_length - scale) > linear_tolerance:
+    if abs(regenerated.reference_length - scale) > linear_tolerance:
         return False
     for left, right in zip(stored.joints, regenerated.joints, strict=True):
         if replace(left, attachment_a=right.attachment_a, attachment_b=right.attachment_b) != right:
@@ -188,7 +192,8 @@ def _corresponds_to_source(stored, regenerated, settings):
         ):
             if (
                 math.dist(a.translation, b.translation) > linear_tolerance
-                or _rotation_distance(a.rotation, b.rotation) > angular_tolerance
+                or _rotation_distance(np.asarray(a.rotation), np.asarray(b.rotation))
+                > angular_tolerance
             ):
                 return False
     return True

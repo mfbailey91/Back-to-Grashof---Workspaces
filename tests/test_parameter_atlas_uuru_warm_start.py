@@ -129,11 +129,19 @@ def test_returned_fallback_and_identity_seed_are_independently_admitted(cases):
 
 @pytest.fixture
 def archived_capsule():
-    path = Path(__file__).with_name("fixtures") / "pa04_archived_capsule.json"
+    return load_archived_capsule("pa04_archived_capsule.json")
+
+
+def load_archived_capsule(name):
+    path = Path(__file__).with_name("fixtures") / name
     return json.loads(path.read_bytes())
 
 
-def test_capsule_admits_recorded_linux_adapter_roundoff(archived_capsule, monkeypatch):
+@pytest.mark.parametrize(
+    "fixture_name", ["pa04_archived_capsule.json", "pa04_archived_capsule_second.json"]
+)
+def test_capsule_admits_recorded_linux_adapter_roundoff(fixture_name, monkeypatch):
+    archived_capsule = load_archived_capsule(fixture_name)
     capsule = archived_capsule["producer_capsule"]
     regenerated = deepcopy(capsule["standalone"]["geometry"])
     for difference in archived_capsule["linux_geometry_differences"]:
@@ -184,7 +192,14 @@ def test_capsule_rejects_material_frame_change_even_with_valid_hash(archived_cap
         warm.Case.from_capsule(archived_capsule["case_id"], capsule)
 
 
-@pytest.mark.parametrize("field", ["ordered_joint_source_map", "designated_axis_source_map"])
+@pytest.mark.parametrize(
+    "field",
+    [
+        "source_joint_role_sequence",
+        "ordered_joint_source_map",
+        "designated_axis_source_map",
+    ],
+)
 def test_capsule_rejects_changed_source_convention(archived_capsule, field):
     capsule = archived_capsule["producer_capsule"]
     capsule["standalone"][field].reverse()
@@ -197,4 +212,48 @@ def test_capsule_keeps_exact_archived_geometry_hash(archived_capsule):
     rotation = capsule["standalone"]["geometry"]["joints"][0]["attachment_b"]["rotation"]
     rotation[0][0] += 1e-16
     with pytest.raises(ValueError, match="geometry or witness identity changed"):
+        warm.Case.from_capsule(archived_capsule["case_id"], capsule)
+
+
+def test_capsule_rejects_different_coordinate_map(archived_capsule):
+    capsule = archived_capsule["producer_capsule"]
+    capsule["standalone"]["coordinate_map"] = "changed"
+    with pytest.raises(ValueError, match="nominated zero anchor"):
+        warm.Case.from_capsule(archived_capsule["case_id"], capsule)
+
+
+@pytest.mark.parametrize("change", ["reference_length", "designated_axis", "ground"])
+def test_capsule_rejects_rehashed_scale_or_role(archived_capsule, change):
+    capsule = archived_capsule["producer_capsule"]
+    stored = capsule["standalone"]
+    geometry = warm.SpatialFourBarGeometry.from_json_dict(stored["geometry"])
+    if change == "reference_length":
+        scale = 1.001
+
+        def scaled(attachment):
+            return replace(attachment, translation=tuple(scale * x for x in attachment.translation))
+
+        geometry = replace(
+            geometry,
+            reference_length=scale * geometry.reference_length,
+            joints=tuple(
+                replace(
+                    joint,
+                    attachment_a=scaled(joint.attachment_a),
+                    attachment_b=scaled(joint.attachment_b),
+                )
+                for joint in geometry.joints
+            ),
+        )
+    elif change == "ground":
+        ground = next(
+            body.body_id for body in geometry.bodies if body.body_id != geometry.ground_body_id
+        )
+        geometry = replace(geometry, ground_body_id=ground)
+    else:
+        axis_a, axis_b = geometry.designated_axes
+        geometry = replace(geometry, designated_axes=(replace(axis_a, sign=-axis_a.sign), axis_b))
+    stored["geometry"] = geometry.to_json_dict()
+    stored["geometry_sha256"] = geometry.geometry_sha256
+    with pytest.raises(ValueError, match="Standalone geometry does not match"):
         warm.Case.from_capsule(archived_capsule["case_id"], capsule)

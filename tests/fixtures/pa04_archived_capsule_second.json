@@ -1,0 +1,1079 @@
+{
+  "case_id": "uru-0.98-0.24-0",
+  "linux_geometry_differences": [
+    {
+      "absolute_difference": 8.673617379884035e-19,
+      "path": "/joints/0/attachment_b/rotation/0/0",
+      "recomputed": -5.342948306008566e-16,
+      "recorded": -5.334274688628682e-16
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "path": "/joints/0/attachment_b/rotation/0/2",
+      "recomputed": -1.3877787807814457e-16,
+      "recorded": -1.1102230246251565e-16
+    },
+    {
+      "absolute_difference": 2.6020852139652106e-18,
+      "path": "/joints/0/attachment_b/rotation/1/1",
+      "recomputed": -2.5673907444456745e-16,
+      "recorded": -2.5934115965853266e-16
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "path": "/joints/0/attachment_b/rotation/1/2",
+      "recomputed": -1.734723475976807e-17,
+      "recorded": -3.122502256758253e-17
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "path": "/joints/0/attachment_b/rotation/2/0",
+      "recomputed": -1.0408340855860843e-17,
+      "recorded": -2.42861286636753e-17
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "path": "/joints/0/attachment_b/rotation/2/1",
+      "recomputed": 6.245004513516506e-17,
+      "recorded": 9.020562075079397e-17
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_a/rotation/0/0",
+      "recomputed": -5.065392549852277e-16,
+      "recorded": -3.95516952522712e-16
+    },
+    {
+      "absolute_difference": 2.220446049250313e-16,
+      "path": "/joints/1/attachment_a/rotation/0/1",
+      "recomputed": -0.34289780745545084,
+      "recorded": -0.34289780745545106
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_a/rotation/0/2",
+      "recomputed": -0.9393727128473792,
+      "recorded": -0.9393727128473791
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_a/rotation/1/0",
+      "recomputed": 0.9625550144442917,
+      "recorded": 0.9625550144442916
+    },
+    {
+      "absolute_difference": 2.220446049250313e-16,
+      "path": "/joints/1/attachment_a/rotation/1/2",
+      "recomputed": 0.09295493718937252,
+      "recorded": 0.09295493718937274
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "path": "/joints/1/attachment_a/rotation/2/0",
+      "recomputed": -0.2710864145768837,
+      "recorded": -0.27108641457688376
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_a/rotation/2/1",
+      "recomputed": -0.9041979151833827,
+      "recorded": -0.9041979151833826
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_a/rotation/2/2",
+      "recomputed": 0.33005800400819785,
+      "recorded": 0.33005800400819796
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_b/rotation/0/0",
+      "recomputed": 0.43496553411123023,
+      "recorded": 0.43496553411123035
+    },
+    {
+      "absolute_difference": 1.0625181290357943e-16,
+      "path": "/joints/1/attachment_b/rotation/0/1",
+      "recomputed": 4.3194614551822497e-16,
+      "recorded": 3.2569433261464553e-16
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_b/rotation/1/0",
+      "recomputed": 0.9004471023526771,
+      "recorded": 0.900447102352677
+    },
+    {
+      "absolute_difference": 1.7953603349690628e-16,
+      "path": "/joints/1/attachment_b/rotation/1/1",
+      "recomputed": -1.5727113346630618e-16,
+      "recorded": 2.2264900030600102e-17
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/1/attachment_b/rotation/1/2",
+      "recomputed": 0.43496553411123046,
+      "recorded": 0.43496553411123057
+    },
+    {
+      "absolute_difference": 1.0061396160665481e-16,
+      "path": "/joints/1/attachment_b/rotation/2/0",
+      "recomputed": -1.6306400674181987e-16,
+      "recorded": -6.245004513516506e-17
+    },
+    {
+      "absolute_difference": 2.220446049250313e-16,
+      "path": "/joints/1/attachment_b/rotation/2/1",
+      "recomputed": -1.0000000000000004,
+      "recorded": -1.0000000000000002
+    },
+    {
+      "absolute_difference": 2.0469737016526324e-16,
+      "path": "/joints/1/attachment_b/rotation/2/2",
+      "recomputed": -6.765421556309548e-17,
+      "recorded": 1.3704315460216776e-16
+    },
+    {
+      "absolute_difference": 3.0163500689925315e-18,
+      "path": "/joints/2/attachment_a/rotation/1/0",
+      "recomputed": 4.6863421869996304e-17,
+      "recorded": 4.9879771938988835e-17
+    },
+    {
+      "absolute_difference": 8.308153105256403e-17,
+      "path": "/joints/2/attachment_a/rotation/1/1",
+      "recomputed": -1.0513752343982743e-16,
+      "recorded": -2.2055992387263397e-17
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/2/attachment_a/rotation/2/0",
+      "recomputed": 0.6051864057360395,
+      "recorded": 0.6051864057360394
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "path": "/joints/2/attachment_a/rotation/2/1",
+      "recomputed": -0.7960837985490563,
+      "recorded": -0.7960837985490562
+    },
+    {
+      "absolute_difference": 9.020562075079397e-17,
+      "path": "/joints/2/attachment_a/rotation/2/2",
+      "recomputed": -1.3877787807814457e-16,
+      "recorded": -4.85722573273506e-17
+    },
+    {
+      "absolute_difference": 6.009178458119525e-17,
+      "path": "/joints/2/attachment_a/translation/1",
+      "recomputed": 4.246474619410069e-17,
+      "recorded": 1.0255653077529594e-16
+    }
+  ],
+  "linux_geometry_sha256": "b47fe4186903391906d9d14c10b8c5726900d275d281977c94843494d18fcaeb",
+  "producer_capsule": {
+    "checks": {
+      "source_closure": 4.965068306494546e-16,
+      "source_pointing": 2.220446049250313e-16,
+      "standalone_fast": 6.651053801589309e-16,
+      "standalone_independent": 1.2241484498905064e-15
+    },
+    "features": {
+      "partition": [
+        "UURU",
+        true,
+        0,
+        [
+          [
+            "a",
+            0,
+            1
+          ],
+          [
+            "b",
+            1,
+            1
+          ]
+        ],
+        [
+          "standalone_designated_observation",
+          "standalone_physical",
+          "standalone_physical",
+          "standalone_physical"
+        ],
+        [
+          "physical_rotation",
+          "physical_rotation",
+          "physical_rotation",
+          "physical_rotation",
+          "physical_rotation",
+          "physical_rotation",
+          "physical_rotation"
+        ],
+        "ZYZ_WORLD",
+        "ZYZ",
+        "pointing_S2",
+        "source_witness_fixed_lambda_numerical_v2"
+      ],
+      "periodic": [
+        [
+          0.6716916019015945,
+          0.7408308794420423
+        ],
+        [
+          0.9625550144442914,
+          0.27108641457688376
+        ],
+        [
+          -0.2389248228062171,
+          0.9710380677640902
+        ],
+        [
+          0.9210609940028851,
+          0.3894183423086504
+        ],
+        [
+          0.8253356149096782,
+          -0.5646424733950355
+        ],
+        [
+          0.3153223623952687,
+          0.9489846193555862
+        ],
+        [
+          0.9004471023526769,
+          0.4349655341112304
+        ],
+        [
+          0.9393727128473789,
+          -0.34289780745545145
+        ]
+      ],
+      "rotations": [
+        [
+          0.9071620675142531,
+          0.4085947537731759,
+          -0.10053512049181906,
+          -1.7519401262323516e-17,
+          -0.2389248228062173,
+          -0.9710380677640911,
+          -0.42078139605175785,
+          0.8808889011879166,
+          -0.21674353623736436
+        ],
+        [
+          0.9625550144442916,
+          -0.25465118067715636,
+          0.09295493718937323,
+          1.2143330053757888e-16,
+          0.34289780745545106,
+          0.9393727128473791,
+          -0.271086414576884,
+          -0.9041979151833831,
+          0.3300580040081983
+        ],
+        [
+          -0.43496553411123035,
+          8.43541738381849e-17,
+          0.900447102352677,
+          -9.592841889348176e-16,
+          -1.0000000000000004,
+          7.08371573579507e-17,
+          0.9004471023526767,
+          -1.1102230246251565e-16,
+          0.4349655341112306
+        ],
+        [
+          -2.3079383480269866e-17,
+          -0.60518640573604,
+          0.7960837985490556,
+          -5.2811298328179504e-17,
+          -0.7960837985490561,
+          -0.6051864057360401,
+          1.0,
+          5.600954811443277e-17,
+          1.3587556548341122e-17
+        ]
+      ],
+      "schema": "pa_uuru_directed_attachment_witness_v2",
+      "tool_direction_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translations": [
+        [
+          0.09705395143407856,
+          -0.0848997048077414,
+          1.7982201750184568
+        ],
+        [
+          -1.2670560054562045e-16,
+          -0.2375310758100339,
+          -2.637124694282832e-17
+        ],
+        [
+          0.4218811443023835,
+          4.2577717354080144e-16,
+          -0.8733603564717578
+        ],
+        [
+          -0.31207858319462245,
+          0.9392222398446168,
+          1.5722925009181256e-17
+        ]
+      ]
+    },
+    "parent": {
+      "L1": 1.0,
+      "L2": 0.98,
+      "architecture_id": "positive_control_suru_5r",
+      "home_pointing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "home_tool_point": [
+        2.2199999999999998,
+        0.0,
+        0.0
+      ],
+      "home_wrist_center": [
+        1.98,
+        0.0,
+        0.0
+      ],
+      "joint_limits": "not_modeled_unrestricted_periodic",
+      "natural_child_family": "UURU",
+      "natural_child_joint_roles": [
+        "U_v",
+        "U_phys",
+        "R_phys",
+        "U_phys"
+      ],
+      "parent_family": "SURU",
+      "parent_joint_roles": [
+        "S_v",
+        "U_phys",
+        "R_phys",
+        "U_phys"
+      ],
+      "r_max": 1.98,
+      "r_min": 0.020000000000000018,
+      "tool_offset": 0.24
+    },
+    "query": {
+      "chart_id": "ZYZ_WORLD",
+      "chart_sequence": "ZYZ",
+      "component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "contract": "pa_source_witness_query_v2",
+      "lambda_rad": 0.8343065114048661,
+      "parent_group": "uru-0.98-0.24",
+      "protocol": "source_witness_fixed_lambda_numerical_v2",
+      "query_slot": 0,
+      "source_coordinates": [
+        0.27452153028113724,
+        1.8120547815852843,
+        0.3999999999999999,
+        -0.6000000000000001,
+        1.25,
+        0.4500000000000002,
+        -0.3500000000000001
+      ],
+      "source_pointing_world": [
+        0.6522381152438909,
+        0.7193749857133723,
+        -0.23892482280621719
+      ],
+      "split": "train",
+      "target_m": [
+        1.6352984896183866,
+        0.797860264083979,
+        -0.08578216169977537
+      ],
+      "tool_direction_local": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "schema": "pa_source_ordered_uuru_v2",
+    "source": {
+      "child_contract": {
+        "ambient_dimension": 7,
+        "constraint_dimension": 6,
+        "joint_kind_sequence": [
+          "U",
+          "U",
+          "R",
+          "U"
+        ],
+        "joint_role_sequence": [
+          "U_v",
+          "U_phys",
+          "R_phys",
+          "U_phys"
+        ],
+        "periodic_coordinates": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "conventions": {
+        "angle_unit": "rad",
+        "frame": "W",
+        "length_unit": "m"
+      },
+      "fixed_position": {
+        "p_star": [
+          1.6352984896183866,
+          0.797860264083979,
+          -0.08578216169977537
+        ]
+      },
+      "independent_chain": {
+        "R0": [
+          [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "d0": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "home_axes": [
+          {
+            "r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "r": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "r": [
+              1.98,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "r": [
+              1.98,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "p0": [
+          2.2199999999999998,
+          0.0,
+          0.0
+        ]
+      },
+      "schema_id": "uuru_frozen_geometry_v1",
+      "source_chain": {
+        "R0": [
+          [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "d0": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "home_axes": [
+          {
+            "r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "r": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "r": [
+              1.98,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "r": [
+              1.98,
+              0.0,
+              0.0
+            ],
+            "w": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "joint_kind_sequence": [
+          "R",
+          "R",
+          "R",
+          "R",
+          "R"
+        ],
+        "joint_role_sequence": [
+          "R_phys",
+          "R_phys",
+          "R_phys",
+          "R_phys",
+          "R_phys"
+        ],
+        "p0": [
+          2.2199999999999998,
+          0.0,
+          0.0
+        ]
+      },
+      "virtual_closure": {
+        "basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "chart_id": "ZYZ_WORLD",
+        "lambda_fixed": 0.8343065114048661,
+        "reference": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "sequence": "ZYZ",
+        "singularity_tol": 1e-06
+      }
+    },
+    "standalone": {
+      "accepted_for_reconstruction": false,
+      "authority_note": "Standalone physical-mechanism control only; does not reinterpret R3A/H13 source-policy or component correspondence.",
+      "coordinate_map": "fixed_lambda_extrinsic_zyz_v2",
+      "designated_axis_source_map": [
+        {
+          "sf4_axis": "a",
+          "source_coordinate": "virtual_beta"
+        },
+        {
+          "sf4_axis": "b",
+          "source_coordinate": "virtual_alpha"
+        }
+      ],
+      "geometry": {
+        "accepted_for_reconstruction": false,
+        "angle_unit": "radian",
+        "bodies": [
+          {
+            "body_id": "B0",
+            "coincident_attachments_declared": false,
+            "name": "tool_link"
+          },
+          {
+            "body_id": "B1",
+            "coincident_attachments_declared": false,
+            "name": "forearm_link"
+          },
+          {
+            "body_id": "B2",
+            "coincident_attachments_declared": false,
+            "name": "upper_arm_link"
+          },
+          {
+            "body_id": "B3",
+            "coincident_attachments_declared": false,
+            "name": "fixed_point_ground"
+          }
+        ],
+        "designated_axes": [
+          {
+            "axis": "a",
+            "coordinate_name": "tool_a",
+            "joint_id": "J0",
+            "local_axis_index": 0,
+            "sign": 1
+          },
+          {
+            "axis": "b",
+            "coordinate_name": "tool_b",
+            "joint_id": "J0",
+            "local_axis_index": 1,
+            "sign": 1
+          }
+        ],
+        "designated_joint_id": "J0",
+        "family": "UURU",
+        "geometry_id": "source_uuru_fixed_lambda_1fb03fc710b8e679",
+        "ground_body_id": "B3",
+        "joints": [
+          {
+            "attachment_a": {
+              "rotation": [
+                [
+                  -0.3708675431517697,
+                  0.9118805948520766,
+                  -0.17587224388399855
+                ],
+                [
+                  0.9284737304734477,
+                  0.36002665145733276,
+                  -0.09119946305291673
+                ],
+                [
+                  -0.019844325569040325,
+                  -0.19711567916490805,
+                  -0.9801793773437942
+                ]
+              ],
+              "translation": [
+                1.8215764410032917,
+                1.1083744568215244e-16,
+                -2.3048066517839613e-17
+              ]
+            },
+            "attachment_b": {
+              "rotation": [
+                [
+                  -5.334274688628682e-16,
+                  -1.0,
+                  -1.1102230246251565e-16
+                ],
+                [
+                  1.0,
+                  -2.5934115965853266e-16,
+                  -3.122502256758253e-17
+                ],
+                [
+                  -2.42861286636753e-17,
+                  9.020562075079397e-17,
+                  1.0000000000000007
+                ]
+              ],
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_a": "B3",
+            "body_b": "B0",
+            "coordinates": [
+              {
+                "local_axis_index": 0,
+                "name": "tool_a",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              },
+              {
+                "local_axis_index": 1,
+                "name": "tool_b",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              }
+            ],
+            "joint_id": "J0",
+            "kind": "U",
+            "name": "virtual_U",
+            "registry_correspondence": "U_v",
+            "standalone_role": "standalone_designated_observation"
+          },
+          {
+            "attachment_a": {
+              "rotation": [
+                [
+                  -3.95516952522712e-16,
+                  -0.34289780745545106,
+                  -0.9393727128473791
+                ],
+                [
+                  0.9625550144442916,
+                  -0.25465118067715653,
+                  0.09295493718937274
+                ],
+                [
+                  -0.27108641457688376,
+                  -0.9041979151833826,
+                  0.33005800400819796
+                ]
+              ],
+              "translation": [
+                0.24,
+                0.0,
+                0.0
+              ]
+            },
+            "attachment_b": {
+              "rotation": [
+                [
+                  0.43496553411123035,
+                  3.2569433261464553e-16,
+                  -0.9004471023526768
+                ],
+                [
+                  0.900447102352677,
+                  2.2264900030600102e-17,
+                  0.43496553411123057
+                ],
+                [
+                  -6.245004513516506e-17,
+                  -1.0000000000000002,
+                  1.3704315460216776e-16
+                ]
+              ],
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_a": "B0",
+            "body_b": "B1",
+            "coordinates": [
+              {
+                "local_axis_index": 0,
+                "name": "j2_u1",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              },
+              {
+                "local_axis_index": 1,
+                "name": "j2_u2",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              }
+            ],
+            "joint_id": "J1",
+            "kind": "U",
+            "name": "wrist_U",
+            "registry_correspondence": "U_phys",
+            "standalone_role": "standalone_physical"
+          },
+          {
+            "attachment_a": {
+              "rotation": [
+                [
+                  0.7960837985490556,
+                  0.6051864057360395,
+                  -3.469446951953614e-17
+                ],
+                [
+                  4.9879771938988835e-17,
+                  -2.2055992387263397e-17,
+                  1.0
+                ],
+                [
+                  0.6051864057360394,
+                  -0.7960837985490562,
+                  -4.85722573273506e-17
+                ]
+              ],
+              "translation": [
+                0.98,
+                1.0255653077529594e-16,
+                -1.1102230246251565e-16
+              ]
+            },
+            "attachment_b": {
+              "rotation": [
+                [
+                  0.8253356149096783,
+                  -0.5646424733950357,
+                  2.7755575615628914e-17
+                ],
+                [
+                  0.5646424733950355,
+                  0.8253356149096783,
+                  4.85722573273506e-17
+                ],
+                [
+                  -6.392118113193366e-17,
+                  3.159311111172439e-17,
+                  1.0
+                ]
+              ],
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_a": "B1",
+            "body_b": "B2",
+            "coordinates": [
+              {
+                "local_axis_index": 2,
+                "name": "j3_r",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              }
+            ],
+            "joint_id": "J2",
+            "kind": "R",
+            "name": "elbow_R",
+            "registry_correspondence": "R_phys",
+            "standalone_role": "standalone_physical"
+          },
+          {
+            "attachment_a": {
+              "rotation": [
+                [
+                  2.7755575615628914e-17,
+                  -0.5646424733950357,
+                  -0.8253356149096783
+                ],
+                [
+                  4.85722573273506e-17,
+                  0.8253356149096783,
+                  -0.5646424733950355
+                ],
+                [
+                  1.0,
+                  3.159311111172439e-17,
+                  6.392118113193366e-17
+                ]
+              ],
+              "translation": [
+                1.0,
+                -1.5222198501696482e-16,
+                -1.1869224790436799e-17
+              ]
+            },
+            "attachment_b": {
+              "rotation": [
+                [
+                  0.05383399713467477,
+                  -0.047092265671007515,
+                  0.9974388298369353
+                ],
+                [
+                  0.9985498989797678,
+                  0.002538846479067874,
+                  -0.05377409698034816
+                ],
+                [
+                  2.224763533000954e-18,
+                  0.9988873173549295,
+                  0.04716065338259245
+                ]
+              ],
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_a": "B2",
+            "body_b": "B3",
+            "coordinates": [
+              {
+                "local_axis_index": 0,
+                "name": "j4_u1",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              },
+              {
+                "local_axis_index": 1,
+                "name": "j4_u2",
+                "period": 6.283185307179586,
+                "periodic": true,
+                "physical_limit": null,
+                "scope": "physical_rotation"
+              }
+            ],
+            "joint_id": "J3",
+            "kind": "U",
+            "name": "shoulder_U",
+            "registry_correspondence": "U_phys",
+            "standalone_role": "standalone_physical"
+          }
+        ],
+        "length_unit": "normalized_length",
+        "physical_scope": "ideal_rigid_joints_without_collision_or_compliance",
+        "provenance": "mechanism_explorer_only",
+        "reference_length": 1.010394110250823,
+        "schema_version": "sf4_body_local_geometry_v1"
+      },
+      "geometry_sha256": "cf134c36b3b754d96c6647ac2e4422ec2c0c43ee05766cca6be97cbb278f7f2e",
+      "ordered_joint_source_map": [
+        "virtual_U",
+        "physical_wrist_U_reversed",
+        "physical_elbow_R_reversed",
+        "physical_shoulder_U_reversed"
+      ],
+      "provenance": "mechanism_explorer_only",
+      "record_kind": "sf4_source_uuru_standalone_control_v2",
+      "source_chart_singular": false,
+      "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "source_coordinates": [
+        0.27452153028113724,
+        1.8120547815852843,
+        0.3999999999999999,
+        -0.6000000000000001,
+        1.25,
+        0.4500000000000002,
+        -0.3500000000000001
+      ],
+      "source_geometry_sha256": "1fb03fc710b8e679975d42169979e148f4b5155357004d2f8c3b5139fab8ecdb",
+      "source_joint_role_sequence": [
+        "U_v",
+        "U_phys",
+        "R_phys",
+        "U_phys"
+      ],
+      "source_problem_id": "uru-0.98-0.24-0",
+      "source_residual_norm": 4.965068306494546e-16,
+      "workspace_equivalence": false
+    },
+    "standalone_witness": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "source_receipt": "outputs/parameter_atlas/pa04-20261210/run/3/receipt.json",
+  "source_receipt_sha256": "ed5340d7fffd7bdd8da4473fe2714f2da8aba037222f7cbbeb552c82249d3663"
+}
