@@ -215,8 +215,10 @@ class SciPySobolDiscoveryBackend:
                 "component connectivity and separation not certified",
             ) + (
                 (
-                    "limited-domain candidates are admission-filtered; constrained search "
-                    "and additional nonperiodic lifts are not covered",
+                    (
+                        "limited-domain candidates are admission-filtered; constrained search "
+                        "and additional nonperiodic lifts are not covered"
+                    ),
                 )
                 if limited_domain else ()
             ),

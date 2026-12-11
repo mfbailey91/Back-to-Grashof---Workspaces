@@ -56,7 +56,7 @@ def select_admissible_seed_lift(
 
     if not math.isfinite(tolerance) or tolerance < 0.0:
         raise ValueError("physical-domain tolerance must be finite and nonnegative")
-    values = list(float(value) for value in coordinates)
+    values = [float(value) for value in coordinates]
     specs = tuple(spec for joint in geometry.joints for spec in joint.coordinates)
     if len(values) != len(specs) or not all(math.isfinite(value) for value in values):
         return None
