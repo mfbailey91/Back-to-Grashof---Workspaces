@@ -330,8 +330,11 @@ demonstration and animation are implemented. The spatial descriptor and eight-sl
 development pilot are recorded in the [PA review and pilot receipt](methods/parameter_atlas/PA_REVIEW_AND_PILOT_RECEIPT.md).
 The [fresh confirmations](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md)
 qualified signed winding on two nominated numerical UURU traces. Broader
-corpus coverage and source completeness remain open. PA-04 uses these as
-training controls for its bounded reciprocal comparison.
+corpus coverage and source completeness remain open. In the [PA-04 reciprocal
+comparison](methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md), one candidate
+encountered its target anchor and one required direct fallback. Neither
+assisted job was faster. The next experiment is a target-state proximity
+diagnostic on the saved paths before expanding the benchmark.
 
 **Question:** Can exact planar behavior regions make the workspace construction
 intelligible, and can geometry from the generated spatial subset support useful

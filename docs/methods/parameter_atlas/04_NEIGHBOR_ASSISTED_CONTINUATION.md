@@ -5,6 +5,11 @@ diagnosis; ordinary model for retrieval and benchmark plumbing. This is the best
 candidate for a longer resumable Codex task after the contracts are fixed.
 **Depends on:** PA-03B pilot and identity/evidence checks.
 
+**Status:** The four-job [reciprocal development comparison](PA_04_RECIPROCAL_RECEIPT.md)
+completed on the two trained controls. It yielded one numerical anchor
+encounter and one fallback. Broader performance evidence and Pass 2 remain
+open.
+
 ## Minimum context
 
 - PA-03A descriptor/output contract and PA-03B manifests.

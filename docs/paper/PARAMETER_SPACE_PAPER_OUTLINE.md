@@ -118,8 +118,18 @@ remain scheduled for later gates.
 The [overnight preflight](../methods/parameter_atlas/PA_OVERNIGHT_PREFLIGHT.md)
 replayed saved return brackets. Four rejected candidates passed the existing
 closure checks with corrected localization. The evidence concerns local
-return processing. Fresh winding qualification and timing comparisons remain
-pending.
+return processing. The [fresh confirmations](../methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md)
+support two numerical axis-A trace examples with winding −1 and 0. The
+zero-net-turn trace spans about 4.61 rad. The plotted source pointing curves
+are sampled images of the nominated traces.
+
+The [reciprocal PA-04 comparison](../methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md)
+found one nontrivial local anchor encounter and one returned candidate that
+required direct fallback. The timing measurements support no speed benefit
+on these two pairs. The parameter-space framing still asks how the source task
+maps into mechanism space and how behavior pulls back to workspace. Spatial
+reconstruction requires source component correspondence and completeness
+evidence that these trace results leave unresolved.
 
 | Experiment | Purpose | Required evidence |
 | --- | --- | --- |
