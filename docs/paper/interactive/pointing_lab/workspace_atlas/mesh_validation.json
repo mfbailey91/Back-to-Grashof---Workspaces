@@ -1,0 +1,2695 @@
+{
+  "versions": {
+    "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "python": "3.14.0",
+    "node": "v24.22.3",
+    "numpy": "2.5.1",
+    "scikit_image": "0.26.0",
+    "trimesh": "4.11.1"
+  },
+  "hashes": {
+    "build_meshes.py": "408b3ff21e97ae7c9fd6639554374b48f91c26dc294c15eac100cf7a11b4d7c7",
+    "workspace_cli.cjs": "1d46fa0d40c0f54fe08a2db6f8bbfbd0bd7bc702215ad7c11d4bdf6299def8a2",
+    "pointing_math.js": "bb50b9b46283f4a3f39be09e016e08d9b34e39776fc635260e4986c7ac700e83",
+    "workspace_cases.json": "e235e5450e60aa46fbbc9596473cf4a6719aa1e43bd4da09585d1efec1de4013"
+  },
+  "comparison_tolerance": "64 double eps times characteristic physical scale",
+  "analytical_volume_relative_tolerance": 0.005,
+  "resolution": {
+    "03": [
+      {
+        "axis_samples": 41,
+        "extent": 3.2,
+        "step": 0.16,
+        "grid_points": 68921,
+        "layers": {
+          "reachable": {
+            "closed_samples": 27609,
+            "solid_samples": 27609,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.960000005364418,
+                -2.960000005364418,
+                -2.960000005364418
+              ],
+              [
+                2.959999847412109,
+                2.959999847412109,
+                2.959999847412109
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 6606,
+                "triangles": 13208,
+                "median_radius": 3.0029318379057353,
+                "max_distance_to_expected_radius": 0.07042669646391264,
+                "orientation": "outward",
+                "signed_triangle_volume": 112.93013292573305
+              }
+            ],
+            "positive_volume_mesh_volume": 112.93013292573305,
+            "relative_volume_error": -0.0014783956024876366,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 7739,
+            "solid_samples": 7739,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -1.9999999523162844,
+                -1.9999999523162844,
+                -1.9999999523162844
+              ],
+              [
+                1.9999998092651365,
+                1.9999998092651365,
+                1.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 30,
+                "triangles": 56,
+                "median_radius": 0.1788854595248007,
+                "max_distance_to_expected_radius": 0.04000005722046829,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.018432002197265714
+              },
+              {
+                "vertices": 414,
+                "triangles": 824,
+                "median_radius": 0.7879085796014532,
+                "max_distance_to_expected_radius": 0.08000001907348309,
+                "orientation": "inward",
+                "signed_triangle_volume": -1.9449172437336995
+              },
+              {
+                "vertices": 2934,
+                "triangles": 5864,
+                "median_radius": 2.0063897215298585,
+                "max_distance_to_expected_radius": 0.07168473560178779,
+                "orientation": "outward",
+                "signed_triangle_volume": 33.55101747623724
+              }
+            ],
+            "positive_volume_mesh_volume": 31.62453223470081,
+            "relative_volume_error": 0.007177286843973674,
+            "expected_surface_orientations": [
+              "outward",
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.029408583010081202,
+          "reachable_mesh_extraction": 0.0022573340102098882,
+          "full_pointing_mesh_extraction": 0.0012724999687634408,
+          "total_after_normalized_membership": 0.015153833024669439
+        }
+      },
+      {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 61209,
+            "solid_samples": 61209,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.0400000333786013,
+                -2.0400000333786013,
+                -2.0400000333786013
+              ],
+              [
+                2.039999771118164,
+                2.039999771118164,
+                2.039999771118164
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03865601147461844
+              },
+              {
+                "vertices": 1830,
+                "triangles": 3656,
+                "median_radius": 0.7969944265594386,
+                "max_distance_to_expected_radius": 0.040000057220455965,
+                "orientation": "inward",
+                "signed_triangle_volume": -2.1093547055155626
+              },
+              {
+                "vertices": 11766,
+                "triangles": 23528,
+                "median_radius": 1.998799621080619,
+                "max_distance_to_expected_radius": 0.040000033378602584,
+                "orientation": "outward",
+                "signed_triangle_volume": 33.38982365565523
+              }
+            ],
+            "positive_volume_mesh_volume": 31.319124961614282,
+            "relative_volume_error": -0.0025493161111899143,
+            "expected_surface_orientations": [
+              "outward",
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.04179691697936505,
+          "reachable_mesh_extraction": 0.009419457986950874,
+          "reachable_obj_write": 0.054343707975931466,
+          "full_pointing_mesh_extraction": 0.005754625017289072,
+          "full_pointing_obj_write": 0.028255750017706305,
+          "total_after_normalized_membership": 0.14945104101207107
+        }
+      },
+      {
+        "axis_samples": 161,
+        "extent": 3.2,
+        "step": 0.04,
+        "grid_points": 4173281,
+        "layers": {
+          "reachable": {
+            "closed_samples": 1767063,
+            "solid_samples": 1767063,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -3.019999992847443,
+                -3.019999992847443,
+                -3.019999992847443
+              ],
+              [
+                3.01999979019165,
+                3.01999979019165,
+                3.01999979019165
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 105990,
+                "triangles": 211976,
+                "median_radius": 3.000066674699552,
+                "max_distance_to_expected_radius": 0.019999992847443693,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.0821860161559
+              }
+            ],
+            "positive_volume_mesh_volume": 113.0821860161559,
+            "relative_volume_error": -0.00013395110508784835,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 490449,
+            "solid_samples": 490449,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.0200000524520876,
+                -2.0200000524520876,
+                -2.0200000524520876
+              ],
+              [
+                2.01999979019165,
+                2.01999979019165,
+                2.01999979019165
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 486,
+                "triangles": 968,
+                "median_radius": 0.20099750103514175,
+                "max_distance_to_expected_radius": 0.020000076293955477,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03230934694418184
+              },
+              {
+                "vertices": 7470,
+                "triangles": 14936,
+                "median_radius": 0.7992496519258161,
+                "max_distance_to_expected_radius": 0.020000076293942404,
+                "orientation": "inward",
+                "signed_triangle_volume": -2.1332160138778655
+              },
+              {
+                "vertices": 47070,
+                "triangles": 94136,
+                "median_radius": 2.0000998599871638,
+                "max_distance_to_expected_radius": 0.020000052452088912,
+                "orientation": "outward",
+                "signed_triangle_volume": 33.48485287150737
+              }
+            ],
+            "positive_volume_mesh_volume": 31.383946204573686,
+            "relative_volume_error": -0.0004848908375072458,
+            "expected_surface_orientations": [
+              "outward",
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.09077466698363423,
+          "reachable_mesh_extraction": 0.04983387503307313,
+          "full_pointing_mesh_extraction": 0.034637541975826025,
+          "total_after_normalized_membership": 0.31996095803333446
+        }
+      }
+    ],
+    "08": [
+      {
+        "axis_samples": 41,
+        "extent": 3.2,
+        "step": 0.16,
+        "grid_points": 68921,
+        "layers": {
+          "reachable": {
+            "closed_samples": 27609,
+            "solid_samples": 27609,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.960000005364418,
+                -2.960000005364418,
+                -2.960000005364418
+              ],
+              [
+                2.959999847412109,
+                2.959999847412109,
+                2.959999847412109
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 6606,
+                "triangles": 13208,
+                "median_radius": 3.0029318379057353,
+                "max_distance_to_expected_radius": 0.07042669646391264,
+                "orientation": "outward",
+                "signed_triangle_volume": 112.93013292573305
+              }
+            ],
+            "positive_volume_mesh_volume": 112.93013292573305,
+            "relative_volume_error": -0.0014783956024876366,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 7,
+            "solid_samples": 7,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -0.23999996185302752,
+                -0.23999996185302752,
+                -0.23999996185302752
+              ],
+              [
+                0.2400000572204588,
+                0.2400000572204588,
+                0.2400000572204588
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 30,
+                "triangles": 56,
+                "median_radius": 0.1788854595248007,
+                "max_distance_to_expected_radius": 0.04000005722046829,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.01843200219726571
+              }
+            ],
+            "positive_volume_mesh_volume": 0.01843200219726571,
+            "relative_volume_error": -0.44996045110459115,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.03391166601795703,
+          "reachable_mesh_extraction": 0.002948375011328608,
+          "full_pointing_mesh_extraction": 0.00038758397568017244,
+          "total_after_normalized_membership": 0.013474708015564829
+        }
+      },
+      {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 81,
+            "solid_samples": 81,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -0.20000000000000018,
+                -0.20000000000000018,
+                -0.20000000000000018
+              ],
+              [
+                0.20000009536743146,
+                0.20000009536743146,
+                0.20000009536743146
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03865601147461844
+              }
+            ],
+            "positive_volume_mesh_volume": 0.03865601147461844,
+            "relative_volume_error": 0.15355536995047814,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.046591000049375,
+          "reachable_mesh_extraction": 0.010090666997712106,
+          "reachable_obj_write": 0.05564241699175909,
+          "full_pointing_mesh_extraction": 0.002533040998969227,
+          "full_pointing_obj_write": 0.0006762919947504997,
+          "total_after_normalized_membership": 0.1101613340433687
+        }
+      },
+      {
+        "axis_samples": 161,
+        "extent": 3.2,
+        "step": 0.04,
+        "grid_points": 4173281,
+        "layers": {
+          "reachable": {
+            "closed_samples": 1767063,
+            "solid_samples": 1767063,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -3.019999992847443,
+                -3.019999992847443,
+                -3.019999992847443
+              ],
+              [
+                3.01999979019165,
+                3.01999979019165,
+                3.01999979019165
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 105990,
+                "triangles": 211976,
+                "median_radius": 3.000066674699552,
+                "max_distance_to_expected_radius": 0.019999992847443693,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.0821860161559
+              }
+            ],
+            "positive_volume_mesh_volume": 113.0821860161559,
+            "relative_volume_error": -0.00013395110508784835,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 515,
+            "solid_samples": 515,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -0.21999998092651385,
+                -0.21999998092651385,
+                -0.21999998092651385
+              ],
+              [
+                0.22000007629394513,
+                0.22000007629394513,
+                0.22000007629394513
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 486,
+                "triangles": 968,
+                "median_radius": 0.20099750103514175,
+                "max_distance_to_expected_radius": 0.020000076293955477,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03230934694418184
+              }
+            ],
+            "positive_volume_mesh_volume": 0.03230934694418184,
+            "relative_volume_error": -0.035838948580457,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.10495341703062877,
+          "reachable_mesh_extraction": 0.05928500002482906,
+          "full_pointing_mesh_extraction": 0.021343874977901578,
+          "total_after_normalized_membership": 0.29210195800988004
+        }
+      }
+    ],
+    "09": [
+      {
+        "axis_samples": 41,
+        "extent": 3.2,
+        "step": 0.16,
+        "grid_points": 68921,
+        "layers": {
+          "reachable": {
+            "closed_samples": 27609,
+            "solid_samples": 27609,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.960000005364418,
+                -2.960000005364418,
+                -2.960000005364418
+              ],
+              [
+                2.959999847412109,
+                2.959999847412109,
+                2.959999847412109
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 6606,
+                "triangles": 13208,
+                "median_radius": 3.0029318379057353,
+                "max_distance_to_expected_radius": 0.07042669646391264,
+                "orientation": "outward",
+                "signed_triangle_volume": 112.93013292573305
+              }
+            ],
+            "positive_volume_mesh_volume": 112.93013292573305,
+            "relative_volume_error": -0.0014783956024876366,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 1,
+            "solid_samples": 0,
+            "shell_oracle_disagreements": 0,
+            "watertight": null,
+            "consistent_winding": null,
+            "bounds": null,
+            "components": [],
+            "positive_volume_mesh_volume": 0,
+            "relative_volume_error": null,
+            "expected_surface_orientations": [],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.03737958299461752,
+          "reachable_mesh_extraction": 0.002941375016234815,
+          "full_pointing_mesh_extraction": 1.8329592421650887e-06,
+          "total_after_normalized_membership": 0.013720042014028877
+        }
+      },
+      {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 1,
+            "solid_samples": 0,
+            "shell_oracle_disagreements": 0,
+            "watertight": null,
+            "consistent_winding": null,
+            "bounds": null,
+            "components": [],
+            "positive_volume_mesh_volume": 0,
+            "relative_volume_error": null,
+            "expected_surface_orientations": [],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.04345937498146668,
+          "reachable_mesh_extraction": 0.01118137501180172,
+          "reachable_obj_write": 0.05694166600005701,
+          "full_pointing_mesh_extraction": 1.0749965440481901e-05,
+          "full_pointing_obj_write": 0.0001901250216178596,
+          "total_after_normalized_membership": 0.1124238750198856
+        }
+      },
+      {
+        "axis_samples": 161,
+        "extent": 3.2,
+        "step": 0.04,
+        "grid_points": 4173281,
+        "layers": {
+          "reachable": {
+            "closed_samples": 1767063,
+            "solid_samples": 1767063,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -3.019999992847443,
+                -3.019999992847443,
+                -3.019999992847443
+              ],
+              [
+                3.01999979019165,
+                3.01999979019165,
+                3.01999979019165
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 105990,
+                "triangles": 211976,
+                "median_radius": 3.000066674699552,
+                "max_distance_to_expected_radius": 0.019999992847443693,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.0821860161559
+              }
+            ],
+            "positive_volume_mesh_volume": 113.0821860161559,
+            "relative_volume_error": -0.00013395110508784835,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 1,
+            "solid_samples": 0,
+            "shell_oracle_disagreements": 0,
+            "watertight": null,
+            "consistent_winding": null,
+            "bounds": null,
+            "components": [],
+            "positive_volume_mesh_volume": 0,
+            "relative_volume_error": null,
+            "expected_surface_orientations": [],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.07749812497058883,
+          "reachable_mesh_extraction": 0.05231366597581655,
+          "full_pointing_mesh_extraction": 3.8833997678011656e-05,
+          "total_after_normalized_membership": 0.24446329101920128
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "01",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 24.37623754470474,
+          "relative_volume_error": -0.002160828389401903,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -1.8,
+                  -1.8,
+                  -1.8
+                ],
+                [
+                  1.8,
+                  1.8,
+                  1.8
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 1.8,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 24.37623754470474
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06485358299687505,
+      "analytical_obj_write_seconds": 0.02199362503597513,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 47833,
+            "solid_samples": 47833,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -1.800000023841858,
+                -1.800000023841858,
+                -1.800000023841858
+              ],
+              [
+                1.7999999999999998,
+                1.7999999999999998,
+                1.7999999999999998
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 9582,
+                "triangles": 19160,
+                "median_radius": 1.8000001292758576,
+                "max_distance_to_expected_radius": 0.03695409686903384,
+                "orientation": "outward",
+                "signed_triangle_volume": 24.46685912121056
+              }
+            ],
+            "positive_volume_mesh_volume": 24.46685912121056,
+            "relative_volume_error": 0.0015487579922035533,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.03704454097896814,
+          "reachable_mesh_extraction": 0.011967375001404434,
+          "reachable_obj_write": 0.05719929200131446,
+          "full_pointing_mesh_extraction": 0.005001334007829428,
+          "full_pointing_obj_write": 0.019343750027474016,
+          "total_after_normalized_membership": 0.13976487499894574
+        }
+      }
+    },
+    {
+      "id": "02",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.81951368427134,
+          "relative_volume_error": -0.002160828389401681,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.2,
+                  -0.2,
+                  -0.2
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.2,
+                  "max_distance_to_expected_radius": 5.551115123125783e-17,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -0.033437911583957126
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 72.56026813718698,
+          "relative_volume_error": -0.002160828389401348,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -2.6,
+                  -2.6,
+                  -2.6
+                ],
+                [
+                  2.6,
+                  2.6,
+                  2.6
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 2.6,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 73.46309174995382
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.6,
+                  -0.6,
+                  -0.6
+                ],
+                [
+                  0.6,
+                  0.6,
+                  0.6
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.6,
+                  "max_distance_to_expected_radius": 1.1102230246251565e-16,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -0.9028236127668423
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06051595800090581,
+      "analytical_obj_write_seconds": 0.0423847499769181,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221038,
+            "solid_samples": 221038,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "inward",
+                "signed_triangle_volume": -0.03865601147461844
+              },
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491381
+              }
+            ],
+            "positive_volume_mesh_volume": 113.1356150934392,
+            "relative_volume_error": 0.0006349500887055104,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 141970,
+            "solid_samples": 141970,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.5999999761581423,
+                -2.5999999761581423,
+                -2.5999999761581423
+              ],
+              [
+                2.600000190734863,
+                2.600000190734863,
+                2.600000190734863
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 1062,
+                "triangles": 2120,
+                "median_radius": 0.6000000588099219,
+                "max_distance_to_expected_radius": 0.0329022452576061,
+                "orientation": "inward",
+                "signed_triangle_volume": -0.9093973003438437
+              },
+              {
+                "vertices": 19878,
+                "triangles": 39752,
+                "median_radius": 2.5999998996808023,
+                "max_distance_to_expected_radius": 0.03909093579726086,
+                "orientation": "outward",
+                "signed_triangle_volume": 73.57072965482591
+              }
+            ],
+            "positive_volume_mesh_volume": 72.66133235448207,
+            "relative_volume_error": -0.0007710066942204774,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.032958875002805144,
+          "reachable_mesh_extraction": 0.00973633403191343,
+          "reachable_obj_write": 0.054132541990838945,
+          "full_pointing_mesh_extraction": 0.007716291001997888,
+          "full_pointing_obj_write": 0.04322162497555837,
+          "total_after_normalized_membership": 0.17102570901624858
+        }
+      }
+    },
+    {
+      "id": "03",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 31.331323154167826,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.2,
+                  -0.2,
+                  -0.2
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.2,
+                  "max_distance_to_expected_radius": 5.551115123125783e-17,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 0.033437911583957126
+                }
+              ]
+            },
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -2.0,
+                  -2.0,
+                  -2.0
+                ],
+                [
+                  2.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 2.0,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 33.437911583957124
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.8,
+                  -0.8,
+                  -0.8
+                ],
+                [
+                  0.8,
+                  0.8,
+                  0.8
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.8,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -2.140026341373256
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06909804203314707,
+      "analytical_obj_write_seconds": 0.04295666702091694,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 61209,
+            "solid_samples": 61209,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.0400000333786013,
+                -2.0400000333786013,
+                -2.0400000333786013
+              ],
+              [
+                2.039999771118164,
+                2.039999771118164,
+                2.039999771118164
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03865601147461844
+              },
+              {
+                "vertices": 1830,
+                "triangles": 3656,
+                "median_radius": 0.7969944265594386,
+                "max_distance_to_expected_radius": 0.040000057220455965,
+                "orientation": "inward",
+                "signed_triangle_volume": -2.1093547055155626
+              },
+              {
+                "vertices": 11766,
+                "triangles": 23528,
+                "median_radius": 1.998799621080619,
+                "max_distance_to_expected_radius": 0.040000033378602584,
+                "orientation": "outward",
+                "signed_triangle_volume": 33.38982365565523
+              }
+            ],
+            "positive_volume_mesh_volume": 31.319124961614282,
+            "relative_volume_error": -0.0025493161111899143,
+            "expected_surface_orientations": [
+              "outward",
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.04179691697936505,
+          "reachable_mesh_extraction": 0.009419457986950874,
+          "reachable_obj_write": 0.054343707975931466,
+          "full_pointing_mesh_extraction": 0.005754625017289072,
+          "full_pointing_obj_write": 0.028255750017706305,
+          "total_after_normalized_membership": 0.14945104101207107
+        }
+      }
+    },
+    {
+      "id": "04",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 0.9028236127668423,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.6,
+                  -0.6,
+                  -0.6
+                ],
+                [
+                  0.6,
+                  0.6,
+                  0.6
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.6,
+                  "max_distance_to_expected_radius": 1.1102230246251565e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 0.9028236127668423
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.059161667013540864,
+      "analytical_obj_write_seconds": 0.021638958947733045,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 1791,
+            "solid_samples": 1791,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -0.6000000953674318,
+                -0.6000000953674318,
+                -0.6000000953674318
+              ],
+              [
+                0.599999952316284,
+                0.599999952316284,
+                0.599999952316284
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 1062,
+                "triangles": 2120,
+                "median_radius": 0.6000000588099219,
+                "max_distance_to_expected_radius": 0.0329022452576061,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.9093973003438437
+              }
+            ],
+            "positive_volume_mesh_volume": 0.9093973003438437,
+            "relative_volume_error": 0.005104691556581553,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.040217791975010186,
+          "reachable_mesh_extraction": 0.009420334012247622,
+          "reachable_obj_write": 0.05426004104083404,
+          "full_pointing_mesh_extraction": 0.002688167034648359,
+          "full_pointing_obj_write": 0.002502167015336454,
+          "total_after_normalized_membership": 0.10289920802460983
+        }
+      }
+    },
+    {
+      "id": "05",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 5.1828762955133545,
+          "relative_volume_error": -0.002160828389401348,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.8,
+                  -0.8,
+                  -0.8
+                ],
+                [
+                  0.8,
+                  0.8,
+                  0.8
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.8,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 2.140026341373256
+                }
+              ]
+            },
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -1.2,
+                  -1.2,
+                  -1.2
+                ],
+                [
+                  1.2,
+                  1.2,
+                  1.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 1.2,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 7.2225889021347385
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 1.0,
+                  "max_distance_to_expected_radius": 1.1102230246251565e-16,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -4.1797389479946405
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06524500000523403,
+      "analytical_obj_write_seconds": 0.04333741695154458,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 10099,
+            "solid_samples": 10099,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -1.2399999618530275,
+                -1.2399999618530275,
+                -1.2399999618530275
+              ],
+              [
+                1.2400000572204588,
+                1.2400000572204588,
+                1.2400000572204588
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 1902,
+                "triangles": 3800,
+                "median_radius": 0.8009993143447856,
+                "max_distance_to_expected_radius": 0.0400001049041776,
+                "orientation": "outward",
+                "signed_triangle_volume": 2.1236907064616117
+              },
+              {
+                "vertices": 2934,
+                "triangles": 5864,
+                "median_radius": 1.003194806578614,
+                "max_distance_to_expected_radius": 0.03584247264834706,
+                "orientation": "inward",
+                "signed_triangle_volume": -4.1938770922139375
+              },
+              {
+                "vertices": 4254,
+                "triangles": 8504,
+                "median_radius": 1.2006664628391073,
+                "max_distance_to_expected_radius": 0.04000005722046063,
+                "orientation": "outward",
+                "signed_triangle_volume": 7.227648219207654
+              }
+            ],
+            "positive_volume_mesh_volume": 5.157461833455328,
+            "relative_volume_error": -0.007053776690880809,
+            "expected_surface_orientations": [
+              "outward",
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.0389145840308629,
+          "reachable_mesh_extraction": 0.009269749978557229,
+          "reachable_obj_write": 0.05523150000954047,
+          "full_pointing_mesh_extraction": 0.0048957919934764504,
+          "full_pointing_obj_write": 0.019231584039516747,
+          "total_after_normalized_membership": 0.13303308299509808
+        }
+      }
+    },
+    {
+      "id": "06",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 110.71292525448204,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.8,
+                  -0.8,
+                  -0.8
+                ],
+                [
+                  0.8,
+                  0.8,
+                  0.8
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.8,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -2.140026341373256
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 66.24050284781907,
+          "relative_volume_error": -0.002160828389401459,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -2.6,
+                  -2.6,
+                  -2.6
+                ],
+                [
+                  2.6,
+                  2.6,
+                  2.6
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 2.6,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 73.46309174995382
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -1.2,
+                  -1.2,
+                  -1.2
+                ],
+                [
+                  1.2,
+                  1.2,
+                  1.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 1.2,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -7.2225889021347385
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06409025000175461,
+      "analytical_obj_write_seconds": 0.04236620798474178,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 216980,
+            "solid_samples": 216980,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 1830,
+                "triangles": 3656,
+                "median_radius": 0.7969944265594386,
+                "max_distance_to_expected_radius": 0.040000057220455965,
+                "orientation": "inward",
+                "signed_triangle_volume": -2.109354705515562
+              },
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 111.06491639939823,
+            "relative_volume_error": 0.0010116155836041862,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 129764,
+            "solid_samples": 129764,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.5999999761581423,
+                -2.5999999761581423,
+                -2.5999999761581423
+              ],
+              [
+                2.600000190734863,
+                2.600000190734863,
+                2.600000190734863
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 4182,
+                "triangles": 8360,
+                "median_radius": 1.1953243045398578,
+                "max_distance_to_expected_radius": 0.03999996185302512,
+                "orientation": "inward",
+                "signed_triangle_volume": -7.151872235351475
+              },
+              {
+                "vertices": 19878,
+                "triangles": 39752,
+                "median_radius": 2.5999998996808023,
+                "max_distance_to_expected_radius": 0.03909093579726086,
+                "orientation": "outward",
+                "signed_triangle_volume": 73.57072965482591
+              }
+            ],
+            "positive_volume_mesh_volume": 66.41885741947443,
+            "relative_volume_error": 0.0005258839751229871,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.03686108300462365,
+          "reachable_mesh_extraction": 0.009758833970408887,
+          "reachable_obj_write": 0.05702354200184345,
+          "full_pointing_mesh_extraction": 0.008714249997865409,
+          "full_pointing_obj_write": 0.04794870800105855,
+          "total_after_normalized_membership": 0.18494750000536442
+        }
+      }
+    },
+    {
+      "id": "07",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.81951368427134,
+          "relative_volume_error": -0.002160828389401681,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.2,
+                  -0.2,
+                  -0.2
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.2,
+                  "max_distance_to_expected_radius": 5.551115123125783e-17,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -0.033437911583957126
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 0,
+          "relative_volume_error": null,
+          "surfaces": []
+        }
+      },
+      "analytical_and_oracle_seconds": 0.07258570904377848,
+      "analytical_obj_write_seconds": 0.02695179096190259,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221038,
+            "solid_samples": 221038,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "inward",
+                "signed_triangle_volume": -0.03865601147461844
+              },
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491381
+              }
+            ],
+            "positive_volume_mesh_volume": 113.1356150934392,
+            "relative_volume_error": 0.0006349500887055104,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 0,
+            "solid_samples": 0,
+            "shell_oracle_disagreements": 0,
+            "watertight": null,
+            "consistent_winding": null,
+            "bounds": null,
+            "components": [],
+            "positive_volume_mesh_volume": 0,
+            "relative_volume_error": null,
+            "expected_surface_orientations": [],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.040081667015329,
+          "reachable_mesh_extraction": 0.010089459014125168,
+          "reachable_obj_write": 0.05789862497476861,
+          "full_pointing_mesh_extraction": 1.129100564867258e-05,
+          "full_pointing_obj_write": 0.0002636670251376927,
+          "total_after_normalized_membership": 0.10619533300632611
+        }
+      }
+    },
+    {
+      "id": "08",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 0.033437911583957126,
+          "relative_volume_error": -0.002160828389401792,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.2,
+                  -0.2,
+                  -0.2
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.2,
+                  "max_distance_to_expected_radius": 5.551115123125783e-17,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 0.033437911583957126
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06917650002287701,
+      "analytical_obj_write_seconds": 0.022891041007824242,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 81,
+            "solid_samples": 81,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -0.20000000000000018,
+                -0.20000000000000018,
+                -0.20000000000000018
+              ],
+              [
+                0.20000009536743146,
+                0.20000009536743146,
+                0.20000009536743146
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "outward",
+                "signed_triangle_volume": 0.03865601147461844
+              }
+            ],
+            "positive_volume_mesh_volume": 0.03865601147461844,
+            "relative_volume_error": 0.15355536995047814,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.046591000049375,
+          "reachable_mesh_extraction": 0.010090666997712106,
+          "reachable_obj_write": 0.05564241699175909,
+          "full_pointing_mesh_extraction": 0.002533040998969227,
+          "full_pointing_obj_write": 0.0006762919947504997,
+          "total_after_normalized_membership": 0.1101613340433687
+        }
+      }
+    },
+    {
+      "id": "09",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8529515958553,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 0,
+          "relative_volume_error": null,
+          "surfaces": [
+            {
+              "kind": "isolated_sphere",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -1.5,
+                  -1.5,
+                  -1.5
+                ],
+                [
+                  1.5,
+                  1.5,
+                  1.5
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 1.5,
+                  "max_distance_to_expected_radius": 2.220446049250313e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 14.106618949481913
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.07643220800673589,
+      "analytical_obj_write_seconds": 0.024207458016462624,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221119,
+            "solid_samples": 221119,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17427110491379,
+            "relative_volume_error": 0.000680259842738451,
+            "expected_surface_orientations": [
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 1,
+            "solid_samples": 0,
+            "shell_oracle_disagreements": 0,
+            "watertight": null,
+            "consistent_winding": null,
+            "bounds": null,
+            "components": [],
+            "positive_volume_mesh_volume": 0,
+            "relative_volume_error": null,
+            "expected_surface_orientations": [],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.04345937498146668,
+          "reachable_mesh_extraction": 0.01118137501180172,
+          "reachable_obj_write": 0.05694166600005701,
+          "full_pointing_mesh_extraction": 1.0749965440481901e-05,
+          "full_pointing_obj_write": 0.0001901250216178596,
+          "total_after_normalized_membership": 0.1124238750198856
+        }
+      }
+    },
+    {
+      "id": "10",
+      "analytical_diagnostics": {
+        "reachable": {
+          "positive_volume_mesh_volume": 112.8487718569073,
+          "relative_volume_error": -0.00216082838940157,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  3.0,
+                  3.0,
+                  3.0
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 3.0,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 112.8529515958553
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.1,
+                  -0.1,
+                  -0.1
+                ],
+                [
+                  0.1,
+                  0.1,
+                  0.1
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.1,
+                  "max_distance_to_expected_radius": 2.7755575615628914e-17,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -0.004179738947994641
+                }
+              ]
+            }
+          ]
+        },
+        "full_pointing": {
+          "positive_volume_mesh_volume": 101.90621529105732,
+          "relative_volume_error": -0.002160828389401792,
+          "surfaces": [
+            {
+              "kind": "outer",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -2.9,
+                  -2.9,
+                  -2.9
+                ],
+                [
+                  2.9,
+                  2.9,
+                  2.9
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 2.9,
+                  "max_distance_to_expected_radius": 4.440892098500626e-16,
+                  "orientation": "outward",
+                  "signed_triangle_volume": 101.93965320264128
+                }
+              ]
+            },
+            {
+              "kind": "cavity",
+              "watertight": true,
+              "consistent_winding": true,
+              "bounds": [
+                [
+                  -0.2,
+                  -0.2,
+                  -0.2
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              ],
+              "components": [
+                {
+                  "vertices": 2562,
+                  "triangles": 5120,
+                  "median_radius": 0.2,
+                  "max_distance_to_expected_radius": 5.551115123125783e-17,
+                  "orientation": "inward",
+                  "signed_triangle_volume": -0.033437911583957126
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analytical_and_oracle_seconds": 0.06989433302078396,
+      "analytical_obj_write_seconds": 0.04398974997457117,
+      "cartesian": {
+        "axis_samples": 81,
+        "extent": 3.2,
+        "step": 0.08,
+        "grid_points": 531441,
+        "layers": {
+          "reachable": {
+            "closed_samples": 221112,
+            "solid_samples": 221112,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.999999997019768,
+                -2.999999997019768,
+                -2.999999997019768
+              ],
+              [
+                2.9999998092651365,
+                2.9999998092651365,
+                2.9999998092651365
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 30,
+                "triangles": 56,
+                "median_radius": 0.08944278307451405,
+                "max_distance_to_expected_radius": 0.02000007629396444,
+                "orientation": "inward",
+                "signed_triangle_volume": -0.0023040002746582138
+              },
+              {
+                "vertices": 26526,
+                "triangles": 53048,
+                "median_radius": 3.0010664181883056,
+                "max_distance_to_expected_radius": 0.03921043439181515,
+                "orientation": "outward",
+                "signed_triangle_volume": 113.17427110491379
+              }
+            ],
+            "positive_volume_mesh_volume": 113.17196710463912,
+            "relative_volume_error": 0.0006969508576257777,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          },
+          "full_pointing": {
+            "closed_samples": 199724,
+            "solid_samples": 199724,
+            "shell_oracle_disagreements": 0,
+            "watertight": true,
+            "consistent_winding": true,
+            "bounds": [
+              [
+                -2.9199999988079073,
+                -2.9199999988079073,
+                -2.9199999988079073
+              ],
+              [
+                2.919999885559082,
+                2.919999885559082,
+                2.919999885559082
+              ]
+            ],
+            "components": [
+              {
+                "vertices": 126,
+                "triangles": 248,
+                "median_radius": 0.21540659936916454,
+                "max_distance_to_expected_radius": 0.02978266855466205,
+                "orientation": "inward",
+                "signed_triangle_volume": -0.03865601147461844
+              },
+              {
+                "vertices": 24894,
+                "triangles": 49784,
+                "median_radius": 2.9013100656572477,
+                "max_distance_to_expected_radius": 0.039659852426778386,
+                "orientation": "outward",
+                "signed_triangle_volume": 102.26218638527537
+              }
+            ],
+            "positive_volume_mesh_volume": 102.22353037380076,
+            "relative_volume_error": 0.0009462384209977248,
+            "expected_surface_orientations": [
+              "inward",
+              "outward"
+            ],
+            "resolved_surface_topology": true
+          }
+        },
+        "seconds": {
+          "normalized_membership_including_node_startup": 0.03602316603064537,
+          "reachable_mesh_extraction": 0.00962450000224635,
+          "reachable_obj_write": 0.05421266698976979,
+          "full_pointing_mesh_extraction": 0.00970133300870657,
+          "full_pointing_obj_write": 0.05168979201698676,
+          "total_after_normalized_membership": 0.1901738749584183
+        }
+      }
+    }
+  ],
+  "new_research_jobs": 0,
+  "total_seconds": 4.186559583002236
+}
