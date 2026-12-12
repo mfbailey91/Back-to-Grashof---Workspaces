@@ -287,15 +287,38 @@ def _rigid_attachment(frame: Array, point: Array) -> RigidTransform:
 
 
 def _freeze(parent: FixedPositionParent, q: Array, virtual: VirtualPose) -> FrozenChild:
-    state = fk(parent.family, parent.lengths, q)
-    definition = definition_for(CHILD_KINDS[parent.family])
-    points = [np.asarray(parent.target)]
+    geometry = source_leaf_geometry(
+        parent.family, parent.lengths, parent.target, q, virtual,
+        geometry_id=f"pl_abcd_{parent.family.lower()}_source_leaf",
+    )
+    return FrozenChild(parent, geometry, tuple(float(value) for value in q), virtual)
+
+
+def source_leaf_geometry(
+    family: str,
+    lengths: Vec3,
+    target: Vec3,
+    q: Array,
+    virtual: VirtualPose,
+    *,
+    geometry_id: str,
+    spherical_frame: Array | None = None,
+) -> SpatialFourBarGeometry:
+    """Build body-local SF4 joints at a verified source witness.
+
+    The optional spherical frame is the world orientation of the solver chart
+    in the seed pose. It changes the orientation coordinates, never the S
+    joint's center or its allowed relative rotations.
+    """
+    state = fk(family, lengths, q)
+    definition = definition_for(ARCHITECTURES[family].child)
+    points = [np.asarray(target)]
     axes = [np.array((virtual.direction, _rz(virtual.lam) @ _Y))]
-    architecture = ARCHITECTURES[parent.family]
+    architecture = ARCHITECTURES[family]
     for slot in range(len(architecture.groups)):
         indices = [index for index, source_slot in enumerate(architecture.slots) if source_slot == slot]
         center = state.axis_points[indices[0]]
-        if np.max(np.abs(state.axis_points[indices] - center)) > parent.scale * AXIS_TOLERANCE:
+        if np.max(np.abs(state.axis_points[indices] - center)) > sum(lengths) * AXIS_TOLERANCE:
             raise ValueError("Physical source group does not share a joint center")
         points.append(center)
         axes.append(state.axes[indices])
@@ -308,7 +331,11 @@ def _freeze(parent: FixedPositionParent, q: Array, virtual: VirtualPose) -> Froz
     body_lengths: list[float] = []
     for index, kind in enumerate(definition.joint_kinds):
         center = points[index]
-        attachment = _rigid_attachment(_joint_frame(kind, axes[index]), center)
+        frame = (
+            spherical_frame if kind is JointKind.S and spherical_frame is not None
+            else _joint_frame(kind, axes[index])
+        )
+        attachment = _rigid_attachment(frame, center)
         joints.append(
             JointSpec(
                 joint_id=f"J{index}",
@@ -334,19 +361,14 @@ def _freeze(parent: FixedPositionParent, q: Array, virtual: VirtualPose) -> Froz
         DesignatedAxisSpec(DesignatedAxisName.A, "J0", "tool_a", 0, -1),
         DesignatedAxisSpec(DesignatedAxisName.B, "J0", "tool_b", 1, -1),
     )
-    return FrozenChild(
-        parent,
-        SpatialFourBarGeometry(
-            geometry_id=f"pl_abcd_{parent.family.lower()}_source_leaf",
-            family=definition.family,
-            bodies=(bodies[0], bodies[1], bodies[2], bodies[3]),
-            joints=(joints[0], joints[1], joints[2], joints[3]),
-            ground_body_id="B0",
-            designated_joint_id="J0",
-            designated_axes=designated,
-            reference_length=sum(body_lengths) / 4.0,
-            length_unit="source_length",
-        ),
-        tuple(float(value) for value in q),
-        virtual,
+    return SpatialFourBarGeometry(
+        geometry_id=geometry_id,
+        family=definition.family,
+        bodies=(bodies[0], bodies[1], bodies[2], bodies[3]),
+        joints=(joints[0], joints[1], joints[2], joints[3]),
+        ground_body_id="B0",
+        designated_joint_id="J0",
+        designated_axes=designated,
+        reference_length=sum(body_lengths) / 4.0,
+        length_unit="source_length",
     )
