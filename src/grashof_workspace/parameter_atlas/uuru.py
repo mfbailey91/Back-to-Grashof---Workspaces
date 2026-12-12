@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from itertools import product
 from math import atan2, cos, isfinite, sin, sqrt, tau
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 import numpy as np
 
@@ -228,7 +228,7 @@ def _generate_capsule(parent: ParentDesign, slot: int, config: CampaignConfig) -
     chart = max(charts, key=lambda candidate: abs(sin(candidate.decompose(source.R).beta)))
     if abs(sin(chart.decompose(source.R).beta)) < 0.05:
         raise ValueError("Source witness fails the frozen regular-chart margin")
-    target = tuple(float(v) for v in source.p)
+    target = cast(tuple[float, float, float], tuple(float(v) for v in source.p))
     built = problem_from_source_seed(arm, chart, q, target, leaf_id=f"{parent.group}-{slot}")
     if built is None:
         raise ValueError("Source witness could not be lifted to its frozen leaf")

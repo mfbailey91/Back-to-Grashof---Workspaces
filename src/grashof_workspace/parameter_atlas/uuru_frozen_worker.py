@@ -3,6 +3,9 @@
 import hashlib
 import json
 import sys
+from collections.abc import Mapping
+from pathlib import Path
+from typing import cast
 
 from ..spatial_fourbar_solver.pilot_checkpoint import StalePilotCheckpointError, _atomic_write_bytes
 
@@ -92,11 +95,11 @@ _worker(input_path, output, row=row, config_bytes=config, observed_producer=obse
 """
 
 
-def _sha(data):
+def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def source_bytes(repo):
+def source_bytes(repo: Path) -> bytes:
     root = repo / "src"
     return json.dumps(
         {
@@ -108,11 +111,11 @@ def source_bytes(repo):
     ).encode()
 
 
-def identity(source):
+def identity(source: bytes) -> dict[str, str]:
     return {"source_sha256": _sha(source), "bootstrap_sha256": _sha(BOOTSTRAP.encode())}
 
 
-def preserve(path, contents):
+def preserve(path: Path, contents: bytes) -> None:
     if path.exists():
         if path.read_bytes() != contents:
             raise StalePilotCheckpointError(f"Frozen producer bytes differ: {path}")
@@ -120,17 +123,17 @@ def preserve(path, contents):
         _atomic_write_bytes(path, contents)
 
 
-def expected(manifest, input_sha):
-    producer = manifest["producer"]
+def expected(manifest: Mapping[str, object], input_sha: str) -> dict[str, object]:
+    producer = cast(Mapping[str, object], manifest["producer"])
     return {
-        **manifest["frozen_worker"],
+        **cast(Mapping[str, str], manifest["frozen_worker"]),
         "solver_config_sha256": producer["solver_config_sha256"],
         "runtime": producer["runtime"],
         "input_sha256": input_sha,
     }
 
 
-def command(producer_dir, observation):
+def command(producer_dir: Path, observation: Mapping[str, object]) -> tuple[str, ...]:
     return (
         sys.executable,
         "-I",

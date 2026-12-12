@@ -18,7 +18,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 from math import isfinite
-from typing import Any, Protocol
+from typing import Any, Protocol, TypeVar
 
 import numpy as np
 from numpy.typing import NDArray
@@ -27,6 +27,7 @@ from .implicit_manifold import ambient_distance, orthonormal_tangent_basis, wrap
 from .jacobians import matrix_rank_report
 
 Array = NDArray[np.floating]
+_Coordinates_contra = TypeVar("_Coordinates_contra", bound=Array, contravariant=True)
 
 RESIDUAL_TOL = 1e-10
 GAUGE_TOL = 1e-10
@@ -66,6 +67,10 @@ class ImplicitBranchProblem(Protocol):
     def jacobian(self, x: Array) -> Array: ...
 
 
+class _BranchJacobian(Protocol[_Coordinates_contra]):
+    def jacobian(self, x: _Coordinates_contra, /) -> Array: ...
+
+
 def _json_safe(obj: Any) -> Any:
     if isinstance(obj, dict):
         return {k: _json_safe(v) for k, v in obj.items()}
@@ -86,7 +91,9 @@ def wrap_state(x: Array, periodic: tuple[bool, ...]) -> Array:
     return y
 
 
-def branch_tangent(problem: ImplicitBranchProblem, x: Array, previous: Array | None = None) -> Array:
+def branch_tangent(
+    problem: _BranchJacobian[_Coordinates_contra], x: _Coordinates_contra, previous: Array | None = None
+) -> NDArray[np.float64]:
     jac = np.asarray(problem.jacobian(x), dtype=float)
     basis = orthonormal_tangent_basis(jac, expected_nullity=1)[:, 0]
     t = np.asarray(basis, dtype=float).reshape(-1)
@@ -478,7 +485,7 @@ def continue_implicit_branch(
         x_cur = x0.copy()
         # Encode direction exactly once. Negating both tangent and ds makes both
         # rays leave the seed in the same geometric direction.
-        t_cur = t0.copy()
+        t_cur: Array = t0.copy()
         s_cur = 0.0
         ds_local = sign * ds_mag
         easy = 0

@@ -8,20 +8,25 @@ import json
 import math
 import os
 import time
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import asdict
 from itertools import pairwise
+from pathlib import Path
+from typing import NotRequired, TypedDict, cast
 
 import numpy as np
 
 from ..spatial_experiments.branch_continuation import branch_tangent
 from ..spatial_experiments.implicit_manifold import wrapped_delta
 from ..spatial_fourbar_solver.behavior import _valid_returned_ray
-from ..spatial_fourbar_solver.constraints import FastLoopProblem, IndependentBodyProblem
+from ..spatial_fourbar_solver.constraints import Array, FastLoopProblem, IndependentBodyProblem
 from ..spatial_fourbar_solver.continuation import (
     EventKind,
     SeedStatus,
+    SF4ComponentTrace,
     SF4ContinuationSettings,
+    SF4RayTrace,
     _audit_passes,
     _independent_audit,
     _localize_seed_section,
@@ -29,6 +34,7 @@ from ..spatial_fourbar_solver.continuation import (
     physical_state_distance,
     refinement_settings,
 )
+from ..spatial_fourbar_solver.models import SpatialFourBarGeometry
 from ..spatial_fourbar_solver.pilot_checkpoint import (
     CHECKPOINT_SCHEMA_VERSION,
     _atomic_write_bytes,
@@ -56,42 +62,108 @@ SCHEDULE = (
 )
 
 
+class DonorMember(TypedDict):
+    divisor: int
+    sha256: str
+    gzip_base64: str
+
+
+class DonorPacket(TypedDict):
+    case: str
+    point_index: int
+    coordinate_sha256: str
+    receipts: list[DonorMember]
+
+
+class _TraceInput(TypedDict):
+    case_id: str
+    geometry: Mapping[str, object]
+    refinement_divisor: int
+
+
+class PA04Input(_TraceInput):
+    method: str
+    protocol: NotRequired[str]
+    donor: NotRequired[DonorPacket]
+
+
+class _ArcPoint(TypedDict):
+    arclength: float
+
+
+class _TracePoint(_ArcPoint):
+    lifted_coordinates: Sequence[float]
+    independent_audit: Mapping[str, float]
+    fast_residual_norm: float
+
+
+class _SerializedRay(TypedDict):
+    points: Sequence[_TracePoint]
+    rejections: Sequence[object]
+
+
+class _SerializedTrace(TypedDict):
+    rays: Sequence[_SerializedRay]
+    seed: Mapping[str, object]
+
+
+class _DonorEvidence(TypedDict):
+    case: _TraceInput
+    trace: _SerializedTrace
+
+
+class _DonorEnvelope(TypedDict):
+    identity: Mapping[str, object]
+    payload: Mapping[str, object]
+    schema_version: str
+    kind: str
+    identity_sha256: str
+    payload_sha256: str
+
+
 class CountedFast(FastLoopProblem):
-    def __init__(self, geometry):
+    counts: dict[str, int]
+
+    def __init__(self, geometry: SpatialFourBarGeometry) -> None:
         super().__init__(geometry)
         object.__setattr__(self, "counts", {"fast_residual_calls": 0, "fast_jacobian_calls": 0})
 
-    def residual(self, coordinates):
+    def residual(self, coordinates: Array) -> Array:
         self.counts["fast_residual_calls"] += 1
         return super().residual(coordinates)
 
-    def jacobian(self, coordinates, **kwargs):
+    def jacobian(self, coordinates: Array, *, step: float = 1e-7) -> Array:
         self.counts["fast_jacobian_calls"] += 1
-        return super().jacobian(coordinates, **kwargs)
+        return super().jacobian(coordinates, step=step)
 
 
-def selected_point(points):
+def selected_point(points: Sequence[_ArcPoint]) -> int:
     if len(points) < 3:
         raise ValueError("Donor has no interior sample")
     quarter = points[-1]["arclength"] / 4
     return min(range(1, len(points) - 1), key=lambda i: (abs(points[i]["arclength"] - quarter), i))
 
 
-def donor_bank(packet, target, base_settings, config_sha):
+def donor_bank(
+    packet: DonorPacket,
+    target: warm.Case,
+    base_settings: SF4ContinuationSettings,
+    config_sha: str,
+) -> tuple[warm.Donor]:
     """Validate embedded donor receipts and return a single eligible proposal."""
     case_id = packet["case"]
     if case_id not in CONTROL_POINTS or case_id == target.case_id:
         raise ValueError("Unscheduled donor or target leakage")
     index_expected, fine_digest = CONTROL_POINTS[case_id]
-    traces = []
+    traces: list[SF4ComponentTrace] = []
     donor = None
     for divisor, member in zip(reference.DIVISORS, packet["receipts"], strict=True):
         if divisor != member["divisor"]:
             raise ValueError("Donor resolution changed")
         raw = gzip.decompress(base64.b64decode(member["gzip_base64"], validate=True))
-        envelope = json.loads(raw)
+        envelope = cast(_DonorEnvelope, json.loads(raw))
         receipt_id, payload = envelope["identity"], envelope["payload"]
-        evidence = payload["evidence"]
+        evidence = cast(_DonorEvidence, payload["evidence"])
         row = evidence["case"]
         if (
             frozen._sha(raw) != member["sha256"]
@@ -111,12 +183,7 @@ def donor_bank(packet, target, base_settings, config_sha):
             donor = warm.Case.from_capsule(case_id, row["geometry"])
             problem = FastLoopProblem(donor.geometry)
         if (
-            warm.WitnessQuery(
-                **{
-                    k: tuple(v) if isinstance(v, list) else v
-                    for k, v in row["geometry"]["query"].items()
-                }
-            )
+            warm._witness_query(cast(Mapping[str, object], row["geometry"]["query"]))
             != donor.query
         ):
             raise ValueError("Donor query changed across refinement")
@@ -127,7 +194,7 @@ def donor_bank(packet, target, base_settings, config_sha):
         )
     if reference._qualify(problem, row, config_sha, traces)["status"] != "qualified_numerical":
         raise ValueError("Donor winding is not qualified")
-    points = payload["evidence"]["trace"]["rays"][0]["points"]
+    points = evidence["trace"]["rays"][0]["points"]
     index = selected_point(points)
     coordinates = points[index]["lifted_coordinates"]
     if (
@@ -137,12 +204,21 @@ def donor_bank(packet, target, base_settings, config_sha):
         or _canonical_sha256(coordinates) != packet["coordinate_sha256"]
     ):
         raise ValueError("Frozen interior donor sample changed")
+    # The fixed nonempty refinement sequence initializes the donor.
+    assert donor is not None
     if donor.query.split != "train" or donor.query.parent_group == target.query.parent_group:
         raise ValueError("Donor is outside the eligible parent partition")
     return (warm.Donor(donor, tuple(coordinates), True),)
 
 
-def _local_crossing(anchor, lift_left, lift_right, tangent, tolerance, max_step):
+def _local_crossing(
+    anchor: Array,
+    lift_left: Array,
+    lift_right: Array,
+    tangent: Array,
+    tolerance: float,
+    max_step: float,
+) -> tuple[Array, float, tuple[float, float], Array] | None:
     chord = lift_right - lift_left
     span = float(np.linalg.norm(chord))
     if not 0 < span <= 2 * max_step:
@@ -159,7 +235,9 @@ def _local_crossing(anchor, lift_left, lift_right, tangent, tolerance, max_step)
     return chord, span, sections, lift_left + fraction * chord
 
 
-def _local_displacement(left, chord, span, guess, localized, tolerance):
+def _local_displacement(
+    left: Array, chord: Array, span: float, guess: Array, localized: Array, tolerance: float
+) -> tuple[bool, float, float]:
     along = float((localized - left) @ chord / span**2)
     displacement = float(np.linalg.norm(localized - guess))
     # Stay within the accepted segment along its chord and within half a
@@ -172,7 +250,13 @@ def _local_displacement(left, chord, span, guess, localized, tolerance):
     )
 
 
-def anchor_encounter(fast, independent, target, ray, settings):
+def anchor_encounter(
+    fast: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    target: warm.Case,
+    ray: SF4RayTrace,
+    settings: SF4ContinuationSettings,
+) -> dict[str, object]:
     """Look for a local encounter on an accepted, regular, returned target ray."""
     bad = {
         EventKind.SINGULAR_BRACKET,
@@ -193,7 +277,7 @@ def anchor_encounter(fast, independent, target, ray, settings):
         if b.arclength <= a.arclength:
             continue
         left, right = np.asarray(a.lifted_coordinates), np.asarray(b.lifted_coordinates)
-        anchor_lift = left - wrapped_delta(np.asarray(a.coordinates), anchor, periodic)
+        anchor_lift = left - cast(Array, wrapped_delta(np.asarray(a.coordinates), anchor, periodic))
         if (
             np.linalg.norm(
                 right - anchor_lift - wrapped_delta(np.asarray(b.coordinates), anchor, periodic)
@@ -208,7 +292,7 @@ def anchor_encounter(fast, independent, target, ray, settings):
             continue
         chord, span, sections, guess = crossing
         endpoint_dots = [abs(float(np.asarray(p.tangent) @ chord / span)) for p in (a, b)]
-        diagnostic = {
+        diagnostic: dict[str, object] = {
             "segment_indices": [index, index + 1],
             "segment_arclength": [a.arclength, b.arclength],
             "section_values": list(sections),
@@ -223,7 +307,7 @@ def anchor_encounter(fast, independent, target, ray, settings):
             continue
         try:
             localized = _localize_seed_section(fast, guess, anchor, canonical, settings)
-            localized_lift = guess + wrapped_delta(localized, guess, periodic)
+            localized_lift = guess + cast(Array, wrapped_delta(localized, guess, periodic))
             local, fraction, displacement = _local_displacement(
                 left, chord, span, guess, localized_lift, tolerance
             )
@@ -274,15 +358,36 @@ def anchor_encounter(fast, independent, target, ray, settings):
     return {"status": "component_ambiguous", "candidate_segments": rejections}
 
 
-def _check_time(deadline):
+def _check_time(deadline: float) -> None:
     if time.monotonic() >= deadline:
         raise TimeoutError("The shared method deadline expired")
 
 
-def _compare_winding(evidence, fast, independent, target, settings, *, provisional):
+class _AxisWinding(TypedDict):
+    candidate_value: int | None
+
+
+class _BehaviorAxis(TypedDict):
+    axis: str
+    winding: _AxisWinding
+
+
+class _SerializedBehavior(TypedDict):
+    axes: Sequence[_BehaviorAxis]
+
+
+def _compare_winding(
+    evidence: Mapping[str, object],
+    fast: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    target: warm.Case,
+    settings: SF4ContinuationSettings,
+    *,
+    provisional: bool,
+) -> dict[str, object]:
     if evidence["status"] != "returned_numerical" or not evidence.get("behavior"):
         return {"status": "unresolved_return"}
-    trace = reference._trace_from_json(evidence["trace"])
+    trace = reference._trace_from_json(cast(dict[str, object], evidence["trace"]))
     ray = _valid_returned_ray(trace, preferred_direction=1)
     if ray is None:
         return {"status": "unresolved_return"}
@@ -294,9 +399,10 @@ def _compare_winding(evidence, fast, independent, target, settings, *, provision
             "orientation_sign": ray.direction,
         }
     )
-    axis = next(axis for axis in evidence["behavior"]["axes"] if axis["axis"] == "a")
+    behavior = cast(_SerializedBehavior, evidence["behavior"])
+    axis = next(axis for axis in behavior["axes"] if axis["axis"] == "a")
     raw = axis["winding"]["candidate_value"]
-    sign = match.get("orientation_sign")
+    sign = cast(int | None, match.get("orientation_sign"))
     first, last = (
         fast.geometry.designated_readouts(p.lifted_coordinates)["a"]
         for p in (ray.points[0], ray.points[-1])
@@ -310,8 +416,8 @@ def _compare_winding(evidence, fast, independent, target, settings, *, provision
     }
 
 
-def _summarize_trace(evidence):
-    trace = evidence.get("trace")
+def _summarize_trace(evidence: Mapping[str, object]) -> dict[str, object]:
+    trace = cast(_SerializedTrace | None, evidence.get("trace"))
     if trace is None:
         return {
             "status": evidence["status"],
@@ -338,14 +444,22 @@ def _summarize_trace(evidence):
     }
 
 
-def worker(_input_path, output, *, row, config_bytes, observed_producer):
+def worker(
+    _input_path: Path | None,
+    output: Path,
+    *,
+    row: PA04Input,
+    config_bytes: bytes,
+    observed_producer: Mapping[str, object],
+) -> None:
     """Run a method under the supervisor's single absolute deadline."""
     deadline = float(os.environ["PA_JOB_DEADLINE"])
-    stages, outcome = {}, {"fallback_reason": None, "candidate": None}
+    stages: dict[str, float] = {}
+    outcome: dict[str, object] = {"fallback_reason": None, "candidate": None}
     fast = None
     progress = output.with_name("worker-progress.json")
 
-    def checkpoint(phase):
+    def checkpoint(phase: str) -> None:
         data = {
             "phase": phase,
             "stage_seconds": stages,
@@ -355,7 +469,7 @@ def worker(_input_path, output, *, row, config_bytes, observed_producer):
         _atomic_write_bytes(progress, json.dumps(data, sort_keys=True, allow_nan=False).encode())
 
     @contextmanager
-    def measure(phase):
+    def measure(phase: str) -> Iterator[None]:
         _check_time(deadline)
         checkpoint(phase)
         start = time.monotonic()
@@ -367,9 +481,14 @@ def worker(_input_path, output, *, row, config_bytes, observed_producer):
     digest = frozen._sha(config_bytes)
     base = SF4ContinuationSettings.from_solver_config(json.loads(config_bytes))
     policy = refinement_settings(base, 2)
-    target_row = {key: row[key] for key in ("case_id", "geometry", "refinement_divisor")}
+    target_row: _TraceInput = {
+        "case_id": row["case_id"],
+        "geometry": row["geometry"],
+        "refinement_divisor": row["refinement_divisor"],
+    }
     final = None
-    trace_timings = outcome["trace_stage_seconds"] = {}
+    trace_timings: dict[str, dict[str, float]] = {}
+    outcome["trace_stage_seconds"] = trace_timings
     try:
         with measure("target_anchor_admission"):
             target = warm.Case.from_capsule(row["case_id"], row["geometry"])
@@ -435,15 +554,16 @@ def worker(_input_path, output, *, row, config_bytes, observed_producer):
                     )
                     candidate_file = output.with_name("candidate-evidence.json")
                     write_deterministic_report(candidate_file, evidence)
-                    outcome["candidate"] = {
+                    candidate = {
                         **_summarize_trace(evidence),
                         "sha256": pilot._file_sha(candidate_file),
                     }
+                    outcome["candidate"] = candidate
                 with measure("target_anchor_correspondence"):
                     match = _compare_winding(
                         evidence, fast, independent, target, policy, provisional=True
                     )
-                    outcome["candidate"]["correspondence"] = match
+                    candidate["correspondence"] = match
                     if (
                         match["status"] != "numerical_anchor_encounter"
                         or match["aligned_a_winding"] is None
