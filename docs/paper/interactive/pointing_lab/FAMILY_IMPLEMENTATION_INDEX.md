@@ -1,10 +1,23 @@
 # Pointing Lab implementation and review index
 
 Open the [offline V2 lab](v2.html) and select any family in the header.
-Family A is the original lab route. Families B, C and D share the new
+Family A is the original route. B, C, D, F and G share the expanded
 presentation and expose their own direct and measured evidence.
 
-## Current update
+## Six-family extension
+
+| Review item | Entry point |
+| --- | --- |
+| Scope, provenance and decision record | [Phase status](../../../../results/pointing_families_six/PLAN_STATUS.md) · [Implementation review](../../../../results/pointing_families_six/REVIEW.md) |
+| Matched B and F observations | [F source and workspace proof](../../../theory/POINTING_FAMILY_F.md) |
+| G section, rank obstruction and exceptional full sets | [G derivation and controls](../../../theory/POINTING_FAMILY_G.md) |
+| URSR and URRS source maps and numerical scope | [Leaf proof and returned controls](../../../theory/POINTING_FAMILIES_EXTENDED_LEAVES.md) |
+| Exact analytic roll and separate continuation | [Analytic roll record](../../../../results/pointing_families_six/leaves/G-analytic-roll.json) · [Measured comparisons](../../../../results/pointing_families_six/leaves/section_comparisons.json) · [Three-job ledger](../../../../results/pointing_families_six/leaves/ledger.json) |
+| Interactive galleries and plates | [F gallery](workspace_atlas/families.html?family=F) · [G gallery](workspace_atlas/families.html?family=G) · [F plates](workspace_atlas/family_plates_six/F-comparison.pdf) · [G plates](workspace_atlas/family_plates_six/G-comparison.pdf) |
+| Offline animation and printable slides | [F/G capture index](family_captures_six/README.md) |
+| Native verification and browser test | [F fixtures](../../../../tests/test_pointing_families_f.py) · [G fixtures](../../../../tests/test_pointing_families_g.py) · [Leaf checks](../../../../tests/test_pointing_families_extended_leaves.py) · [Six-family browser](check_families_six_browser.cjs) |
+
+## A–D parity update
 
 | Review item | Entry point |
 | --- | --- |

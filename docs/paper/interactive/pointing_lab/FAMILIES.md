@@ -1,9 +1,9 @@
-# Pointing Lab families A–D
+# Six-family Pointing Lab
 
 Open [the V2 Pointing Lab](index.html?lab=v2) from the checkout. Use the family
 switcher to compare physical chains. The lab uses local assets and runs offline.
 The [implementation index](FAMILY_IMPLEMENTATION_INDEX.md) covers both the
-original implementation and the pane-by-pane parity update.
+original implementation, the pane-by-pane A–D parity update and the F/G extension.
 
 | Family | Physical order | Parent → frozen child | Ideal pointing workspace | Nominated measured child evidence |
 | --- | --- | --- | --- | --- |
@@ -11,6 +11,8 @@ original implementation and the pane-by-pane parity update.
 | [B](index.html?lab=v2&family=B) | Offset base R / shoulder U / wrist U | SRUU → URUU | Exact meridional sphere extremum rule | Returned full-control ray pair, open partial-control ray pair |
 | [C](index.html?lab=v2&family=C) | Shoulder U / elbow U / terminal R | SUUR → UUUR | Exact implicit definition, certified cells and unresolved cells | Returned full-control ray pair, open partial-control ray pair |
 | [D](index.html?lab=v2&family=D) | Shoulder S / elbow R / wrist R | SSRR → USRR | Exact radial set equal to A for the same lengths | Returned full-control ray pair, open partial-control ray pair |
+| [F](index.html?lab=v2&family=F) | Offset base R / intermediate S / terminal R | SRSR → URSR | Same meridional direction set as B | Both full and partial controls returned |
+| [G](index.html?lab=v2&family=G) | Base R / elbow R / axial spherical wrist | SRRS → URRS | Empty full set for positive base and tool offsets, with exceptional point and surface cases | Returned regular internal roll with fixed pointing |
 
 U and S describe compound centers built out of the five physical revolutes.
 The diagrams retain all five instantaneous axes. Dashed gold marks the fixed
@@ -37,13 +39,15 @@ great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES
   group, show axes through the housings, change housing scale, or enable
   transparent reachable and full-pointing overlays. Four synchronized
   stages show the actual compound joints and virtual closure.
-- **Pointing sphere and fixed-λ section.** B and D have continuous section
-  intervals under their finite quartic and radial-shell rules. Ill-conditioned
+- **Pointing sphere and fixed-λ section.** B and F use the same scalar quartic section predicate. D uses the
+  radial-shell intervals. Ill-conditioned
   B boundaries use guarded angular cells. C has exact coplanar and
   whole-sphere cases, and displays conservative arc bounds and unresolved
   cells on generic planes. Shade samples, requested β, equality contacts,
   and saved child points are distinct layers. Purple replay points come
-  from saved component states.
+  from saved component states. G uses algebraic section points or an exceptional
+  complete circle. Its globe draws partial loci as curves or points at display
+  resolution. These carry zero solid angle.
 - **Physical workspace.** The central meridian, analytical or bounded cutaway,
   and Cartesian sampled mesh share the same orbit camera. Choose a region,
   show mesh lines, or export an OBJ, MTL and provenance. C's cached
@@ -51,7 +55,7 @@ great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES
   readout is a separate direct point query.
 - **Normalized mechanism space.** The four-radius glyph and square bipyramid
   show ordered `(a,b,c,ρ)/s`, with `s = a + b + c + ||P||`. The extra
-  signed inclination of B and C is held fixed on the horizontal and
+  signed inclination of B, C, F and G is held fixed on the horizontal and
   along-arm sections. Their full descriptor is `(a,b,c,r,z)/s`, where
   `r = hypot(Px,Py)` and `z` is signed height. A and D are radial. The
   measured child additionally retains λ, the fixed target, frames, the
@@ -79,6 +83,14 @@ great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES
   `P=(1.99−56/113, 7.5/113, 0)` and requests `d=(−112/113, 15/113, 0)`.
   C excludes that request by a strict sign bound and reaches P at another
   orientation.
+- **Compare this same query in Family F** carries B's lengths, target and heading
+  into F. The pointwise result stays the same at equal lengths. The physical
+  poses and measured components each belong to their own family.
+- In G use the **Regular roll control** to see a partial sphere and two isolated
+  directions on the selected meridian. The measured G roll returns at one
+  direction. **Analytical wrist roll** is a separate explicit motion. The two
+  exceptional full presets show a point and a wrist surface. Both have
+  rank-deficient position fibers.
 - D's **C comparison** sets exactly that same geometry, target, and request.
   D reaches it and covers the whole sphere at P. The existing Family A
   radial rule also classifies P as full for those lengths.
@@ -92,7 +104,11 @@ The [B and D derivations](../../../theory/POINTING_FAMILIES_BD.md) and
 geometry, formulas, and references. The
 [section comparisons](../../../../results/pointing_families/leaves/section_comparisons.json)
 and [bounded job ledger](../../../../results/pointing_families/leaves/ledger.json)
-contain the measured results. The [review](../../../../results/pointing_families/REVIEW.md)
+contain the measured results. The [F derivation](../../../theory/POINTING_FAMILY_F.md),
+[G derivation](../../../theory/POINTING_FAMILY_G.md) and
+[extended leaf notes](../../../theory/POINTING_FAMILIES_EXTENDED_LEAVES.md) cover the
+two new architectures. The [six-family review](../../../../results/pointing_families_six/REVIEW.md)
+records the new evidence and status. The [original review](../../../../results/pointing_families/REVIEW.md)
 records the implementation and research dispositions.
 
 ## Reproduction
@@ -103,6 +119,7 @@ The following checks read saved evidence and execute zero continuation jobs.
 ```sh
 python -m pytest tests/test_pointing_families_*.py
 node docs/paper/interactive/pointing_lab/check_families_leaves.cjs
+node docs/paper/interactive/pointing_lab/check_extended_families_leaves.cjs
 node docs/paper/interactive/pointing_lab/check_math.cjs
 node docs/paper/interactive/pointing_lab/check_workspace.cjs
 python scripts/check_markdown_links.py
@@ -116,6 +133,8 @@ Output paths are created for screenshots and the recorded browser poses.
 node docs/paper/interactive/pointing_lab/check_v2_browser.cjs /tmp/pa-a-browser
 node docs/paper/interactive/pointing_lab/check_families_browser.cjs /tmp/pa-abcd-browser
 python scripts/verify_pointing_family_browser.py /tmp/pa-abcd-browser/browser-poses.json
+node docs/paper/interactive/pointing_lab/check_families_six_browser.cjs /tmp/pa-six-browser
+python scripts/verify_pointing_family_browser.py /tmp/pa-six-browser/browser-poses.json --families F G
 ```
 
 The [C derivation](../../../theory/POINTING_FAMILY_C.md#bounded-meridional-map)

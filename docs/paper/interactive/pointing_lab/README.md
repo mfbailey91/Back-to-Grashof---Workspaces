@@ -1,9 +1,9 @@
 # Pointing Laboratory
 
-## Four architecture controls
+## Six architecture controls
 
 The [offline V2 family lab](index.html?lab=v2) includes the original A route
-and the B, C, and D physical chains. See the
+and the B, C, D, F and G physical chains. See the
 [family guide](FAMILIES.md) and the
 [implementation and review index](FAMILY_IMPLEMENTATION_INDEX.md) for the
 geometry, controls, offline assets, and evidence.

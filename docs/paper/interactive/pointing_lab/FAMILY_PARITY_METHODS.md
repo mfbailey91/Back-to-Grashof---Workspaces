@@ -2,8 +2,8 @@
 
 The physical source and archived numerical children are the controls defined in
 the original [family guide](FAMILIES.md). The additional views below reuse those
-models. A is the reference route. B, C and D use the same control layout with
-architecture-specific evidence.
+models. A is the reference route. B, C, D, F and G use the same control layout
+with architecture-specific evidence.
 
 ## Rendering and normalized sections
 
@@ -20,7 +20,7 @@ The order `(a,b,c,ρ)` yields a four-radius glyph and a geometric assemblability
 envelope. Let their sum be `s`. The viewer uses the same three affine coordinates
 of the normalized tuple as the original atlas. A horizontal plane fixes its third
 coordinate C. The trajectory plane contains the fixed-arm line and the contrast
-origin. In B and C, varying ρ varies both $r$ and $z$ at the active signed
+origin. In B, C, F and G, varying ρ varies both $r$ and $z$ at the active signed
 inclination. That inclination remains a physical query input. Identical glyphs
 can have different behavior at different inclinations. Color on these two cuts
 samples the family predicate, and the marker status comes from a separate direct
@@ -34,7 +34,7 @@ The face-on circle, strip and projected arcs share a direction-set calculation.
 Moving β changes the direction with the same target and physical dimensions.
 Tool roll and the combined numerical component image have separate scope.
 
-### B · Finite quartic section
+### B and F · Finite quartic section
 
 With $w=p-cd$, $R=\operatorname{hypot}(w_x,w_y)$, and
 $F=\|w\|^2+a^2-b^2$, the two shoulder-circle distance inequalities are
@@ -50,7 +50,8 @@ too poorly conditioned, the viewer uses guarded angular cells instead.
 The original clearance has Lipschitz constant at most $c$ in β, since the
 wrist moves at rate at most $c$ and the near/far distance functions are
 1-Lipschitz. The displayed lower and upper arc lengths account for uncertain
-cells.
+cells. F's source inverse solves the same set with its own spherical
+intermediate and terminal hinge rotations.
 
 ### C · Exact meridians and conservative angular cells
 
@@ -89,13 +90,25 @@ construction. Its fixed-λ direction set therefore uses the exact radial-shell
 interval evaluator. The arm shown for every accepted direction is always D's
 own forward-checked source pose.
 
+### G · Equality section and wrist roll
+
+G uses the same two-circle frames for display and solves the wrist distance
+as an equality in the direction section. Contact directions can be isolated.
+At an exceptional full meridian the section is a whole circle, while the
+sphere can still be partial. A regular saved roll and the separate analytical
+roll keep β fixed to within their respective numerical and exact contracts.
+See the [G derivation](../../../theory/POINTING_FAMILY_G.md) and the
+[measured comparison](../../../../results/pointing_families_six/leaves/section_comparisons.json).
+
 ## Workspaces, playback, and export
 
 The [mesh notes](workspace_atlas/FAMILY_MESHES.md) give implementation details
-and reproduction for the three family galleries. The analytical layer uses D's
-closed radial surfaces, B's display extraction from its direct meridional
-predicate, or C's certified and necessary bounds. A separate Cartesian grid
-builds the sampled mesh. Both physical-arm overlay toggles use the transparent
+and reproduction for the family galleries. The analytical layer uses D's closed radial
+surfaces, B/F's display extraction from their direct meridional predicate,
+C's certified and necessary bounds, or G's exact full-pointing strata with
+a display extraction of its ordinary position set. A separate Cartesian
+grid builds the sampled mesh. G's full point and full surface stay
+lower-dimensional in sampled display mode. Both physical-arm overlay toggles use the transparent
 analytical or bounded layer. The overlay never changes the request or chooses
 the arm configuration.
 

@@ -20,6 +20,18 @@ validates analytical reference workspaces for the restricted control and
 adds an FK-driven facsimile. See the [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
 and [mesh integration receipt](paper/interactive/pointing_lab/MESH_ROBOT_RECEIPT.md).
 
+## Six-family offline pointing controls
+
+The December 12 Pointing Lab implementation adds the RSR and axial RRS
+families to the existing A–D controls. F shares the ideal direction set
+of B and has independent source lifts and returned control traces.
+G's axial wrist has an empty regular full-pointing set and exceptional
+point and surface strata. Its measured return visits one of the two
+isolated directions in the nominated fixed-azimuth section. The measured
+children support local control evidence. See the
+[offline lab and implementation index](paper/interactive/pointing_lab/FAMILY_IMPLEMENTATION_INDEX.md)
+and [six-family review](../results/pointing_families_six/REVIEW.md).
+
 ## Machine-readable rung labels
 
 ```text
