@@ -33,6 +33,11 @@ const PointingLabPreview = (() => {
     back.textContent = "Open the original lab";
     document.querySelector("header").append(back);
 
+    const pointingPanel = document.getElementById("sphere").closest(".panel");
+    pointingPanel.querySelector("h2").textContent = "5 · Requested pointing direction";
+    pointingPanel.querySelector(".sub").textContent =
+      "Unit-sphere feasibility for the current fixed target. This is the exact all-assembly direction set.";
+
     const controls = document.createElement("div");
     controls.className = "preview-controls";
     controls.setAttribute("role","group");
