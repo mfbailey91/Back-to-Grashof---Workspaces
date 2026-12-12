@@ -93,6 +93,7 @@
   updateSliceUI();
   const animation=make('div',{id:'v2play'},'<h2>Animation</h2><div class="v2input"><label for="animMode">Demonstration</label><select id="animMode"><option value="great">Pointing great-circle</option><option value="target">Move the virtual ground</option><option value="morph">Morph physical link lengths</option><option value="story">Guided sequence</option><option value="joint">Isolated joint FK demo</option></select></div><div class="v2buttons"><button id="playpause" class="play">▶ Play</button><button id="resetAnim">↺ Reset</button><button id="stepFrame">Frame +</button></div><div class="v2input"><label for="animSpeed">Speed</label><select id="animSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Scrub animation"><div id="v2story">Fixed geometry, fixed target: only the requested pointing direction changes.</div><div class="v2note">Animation is illustrative; points outside the exact feasible set are shown as requests, never false assembled poses. The atlas stays fixed during a direction sweep at fixed geometry and target.</div>');
   $('sliders').after(animation);
+  if (preview) $('animMode').append(make('option',{value:'targetOrbit',text:'Move target in 3D'}));
   const orbitNote=make('div',{class:'v2note'},'Rotate any 3D canvas by dragging. The camera is shared across the robot, decompositions, atlas, pointing sphere, and cutaway. Front/Side/Top provide orthographic presets.');
   animation.after(orbitNote);
   const note=make('div',{id:'slideNotes'});decomp.appendChild(note);note.textContent='R₁ and R₂ share O, and R₄ and R₅ share W. The intermediate yokes are rigid bodies. Bearing placement along the axes is illustrative.';
@@ -623,6 +624,7 @@
   const animationDescriptions = {
     great: "Fixed arm and Cartesian target · directed great-circle request.",
     target: "Fixed links · change target radius and virtual ground.",
+    targetOrbit: "Fixed links and requested heading · target radius, azimuth and elevation change.",
     morph: "Design morph · the Cartesian target stays fixed.",
   };
 
@@ -695,6 +697,19 @@
     applyAnimation();
   }
 
+  function animateTargetOrbit(start,t) {
+    requestedDirection = baseline.direction;
+    if (t===0 || t===1) return;
+    const extent = Math.min(limits.rho[1],start.a+start.b+start.c+.35);
+    const radius = (start.rho<=.5*extent ? .8 : .25)*extent;
+    const elevation = start.el>=0 ? -28 : 28;
+    const excursion = (1-Math.cos(TWO*t))/2;
+    physicalTarget = null;
+    state.rho = start.rho+(radius-start.rho)*excursion;
+    state.az = ((start.az+360*t+180)%360+360)%360-180;
+    state.el = start.el+(elevation-start.el)*excursion;
+  }
+
   function applyAnimation() {
     if (trace) {
       traceIndex = Math.round(settings.phase*(trace.samples.length-1));
@@ -726,6 +741,8 @@
       sweep.beta = 360*t;
       displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
       if (story) $("v2story").textContent = animationDescriptions.great;
+    } else if (mode === "targetOrbit") {
+      animateTargetOrbit(b,t);
     } else {
       if (story) {
         directionMode = "direction";
@@ -787,7 +804,9 @@
   function setAnimationMode(mode) {
     setPlaying(false);
     if (trace) return;
-    if (!["great","target","morph","story","joint"].includes(mode)) throw new Error("Unknown animation mode");
+    const modes = ["great","target","morph","story","joint"];
+    if (preview) modes.push("targetOrbit");
+    if (!modes.includes(mode)) throw new Error("Unknown animation mode");
     const restored = Boolean(demoEntry);
     restoreDemo();
     if (mode==="joint") {
@@ -813,6 +832,7 @@
   $("lambda").oninput = e=>{
     setPlaying(false);
     sweep.lambda=+e.target.value;
+    if (settings.mode==="targetOrbit") baseline=null;
     if(directionMode==="sweep") displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
     render();
   };
@@ -830,7 +850,7 @@
       displayedDirection(baseline.direction);
       if (directionMode==="direction") requestedDirection=null;
     }
-    if (trace || demoEntry || settings.mode==="great") applyAnimation();
+    if (trace || demoEntry || ["great","targetOrbit"].includes(settings.mode)) applyAnimation();
     else render();
   };
   $("stepFrame").onclick=()=>{

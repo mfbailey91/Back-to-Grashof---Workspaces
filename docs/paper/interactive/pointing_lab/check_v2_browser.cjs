@@ -44,6 +44,7 @@ async function test() {
     assert.equal(original.pose.valid,false);
     assert.equal(original.sphere,"partial");
     assert.equal(await page.locator("#v2ClosestPose").count(),0);
+    assert.equal(await page.locator('#animMode option[value="targetOrbit"]').count(),0);
     assert.equal(await page.evaluate(() => typeof pointingLab.getDisplayedPose),"undefined");
 
     await go("v2.html");
@@ -122,6 +123,64 @@ async function test() {
       path:path.join(out,"v2-extended-arm-overlay.png"),
     });
 
+    await partial();
+    for (const width of [1470,1040,390]) {
+      await page.setViewportSize({width,height:1080});
+      await page.evaluate(() => pointingLab.setView("dashboard"));
+      const measure = () => page.evaluate(() => {
+        const readout = document.querySelector("#armread");
+        const panel = readout.closest(".panel");
+        const position = element => {
+          const {x,y,width,height} = element.getBoundingClientRect();
+          const bounds = panel.getBoundingClientRect();
+          return [x-bounds.x,y-bounds.y,width,height];
+        };
+        return [position(panel),position(readout),
+          ...[...readout.querySelectorAll(".preview-pose-fields dd")].map(position)
+            .map(([x,y,width]) => [x,y,width])];
+      });
+      await setRadius(1.03);
+      assert.match(await page.locator('[data-value="requested"]').innerText(),/1\.030/);
+      const base = await measure();
+      for (const radius of [.08,.3,1.01,1.04,1.31,1.6,2.3]) {
+        await setRadius(radius);
+        assert.deepEqual(await measure(),base,"Physical panel layout shifted at width "+width+", radius "+radius);
+      }
+    }
+
+    await page.setViewportSize({width:1470,height:1080});
+    await setRadius(1.03);
+    await page.selectOption("#animMode","targetOrbit");
+    const start = await raw();
+    const startState = await page.evaluate(() => pointingLab.getState());
+    const animate = phase => page.evaluate(t => pointingLab.scrub(t),phase);
+    await animate(.25);
+    const mid = await raw();
+    const midState = await page.evaluate(() => pointingLab.getState());
+    for (const key of ["a","b","c"]) assert.equal(midState[key],startState[key]);
+    for (const key of ["rho","az","el"]) assert.notEqual(midState[key],startState[key]);
+    assert(Math.abs(mid.target[2])>0);
+    assert.notDeepEqual(mid.atlas,start.atlas);
+    assert.deepEqual(mid.direction,start.direction);
+    if (out) {
+      await slide(0);
+      await page.locator("#arm").locator("xpath=ancestor::section[1]").screenshot({
+        path:path.join(out,"v2-moving-target.png"),
+      });
+    }
+    await animate(1);
+    assert.deepEqual((await raw()).target,start.target);
+    assert.deepEqual((await raw()).direction,start.direction);
+    await page.locator("#resetAnim").click();
+    await page.locator("#playpause").click();
+    await page.waitForFunction(() => pointingLab.getView().phase>0);
+    await page.evaluate(() => pointingLab.pause());
+    assert.notDeepEqual((await raw()).target,start.target);
+    assert.deepEqual((await raw()).direction,start.direction);
+    await page.locator("#resetAnim").click();
+    assert.deepEqual((await raw()).target,start.target);
+    await slide(0);
+
     await page.evaluate(() => pointingLab.setExample("07",{target:[1,0,0],direction:[1,0,0]}));
     assert.match(await page.locator(".preview-result").innerText(),/empty full-pointing set/);
     await page.setViewportSize({width:390,height:853});
@@ -129,7 +188,7 @@ async function test() {
     assert.deepEqual(errors,[]);
     assert(requests.every(url => url.startsWith("file:") || url.startsWith("blob:")));
     if (out) await fs.writeFile(path.join(out,"displayed-poses.json"),JSON.stringify(poses));
-    console.log("V2 passed offline original-view parity, both overlays, radius changes, heading/target preview, requested markers, camera, empty set and narrow layout.");
+    console.log("V2 passed offline original-view parity, both overlays, radius changes, heading/target preview, requested markers, stable arm readout, 3D target animation, camera and narrow layout.");
   } finally {
     await browser.close();
   }

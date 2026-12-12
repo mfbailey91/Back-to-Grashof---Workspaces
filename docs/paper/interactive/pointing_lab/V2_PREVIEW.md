@@ -7,7 +7,8 @@ Panel 1 has independent **Reachable** and **Full pointing** overlays.
 Both share the scale, shoulder origin and camera of the arm. Gray shows
 reachable workspace and teal shows the subset with every pointing direction
 available across assemblies. Translucent cutaways expose the shell cavities
-and the arm. The dashed gold segment represents virtual ground.
+and the arm. The dashed gold segment represents virtual ground. The
+position and FK residuals occupy fixed fields below the arm.
 
 The requested target and pointing direction stay on the atlas, workspace
 and direction-space plots. A green circle marks full pointing, an amber
@@ -18,6 +19,11 @@ solid teal arrow. The dashed arrow shows the request. At an unreachable
 target, the reference arm uses the closest reachable radius on the target
 ray. Its readout names both positions. Turning off **Show nearest feasible
 pose** shows the original request without the reference arm.
+
+Under **Animation**, **Move target in 3D** changes radius, azimuth and
+elevation in a loop around the shoulder. The physical links and the
+requested world heading stay fixed. Use the existing virtual-ground
+animation to vary radius alone.
 
 The preview uses the same analytical classifier, wrist-shell intervals and
 source forward kinematics as the original. Each pose is independently

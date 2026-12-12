@@ -16,9 +16,10 @@ const PointingLabPreview = (() => {
     const dot = a.reduce((sum,x,i) => sum+x*b[i],0);
     return Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI;
   };
-  const vec = p => p.map(value => value.toFixed(3)).join(", ");
+  const vec = p => "(" + p.map(value => (Math.abs(value)<.0005 ? 0 : value).toFixed(3)).join(", ") + ")";
+  const residual = value => Number.isFinite(value) ? value.toExponential(1) : "—";
   const coverage = atlas => atlas.full ? "full" : atlas.assembly ? "partial" : "unreachable";
-  let closest, reachable, full, result, summary, cachedKey, cachedPose;
+  let closest, reachable, full, result, summary, poseFields, cachedKey, cachedPose;
 
   function install(styleRow,readout,render) {
     document.body.classList.add("pointing-v2");
@@ -51,7 +52,24 @@ const PointingLabPreview = (() => {
     result.setAttribute("role","status");
     result.innerHTML = "<strong></strong><span></span>";
     summary = result.lastElementChild;
-    readout.before(result);
+    const footer = document.createElement("div");
+    footer.className = "preview-arm-footer";
+    readout.before(footer);
+    footer.append(result,readout);
+    readout.classList.add("preview-arm-readout");
+    readout.innerHTML = `<dl class="preview-pose-fields" aria-label="Tool position and forward kinematics">
+      <div><dt>Requested P</dt><dd data-value="requested"></dd></div>
+      <div class="preview-reference-field"><dt>Reference P</dt><dd data-value="reference"></dd></div>
+      <div><dt>FK Δp</dt><dd data-value="positionError"></dd></div>
+      <div><dt>FK Δd</dt><dd data-value="pointingError"></dd></div>
+    </dl>
+    <p class="preview-pose-key">
+      <span class="preview-ground-key">Virtual ground</span>
+      <span class="preview-heading-key requested">Requested heading</span>
+      <span class="preview-heading-key feasible">Feasible heading</span>
+    </p>`;
+    poseFields = Object.fromEntries([...readout.querySelectorAll("[data-value]")]
+      .map(element => [element.dataset.value,element]));
     // The text legends accompany the same marker shapes in both plot families.
     const key = '<span><b class="full">●</b> Full pointing</span>'
       + '<span><b class="partial">◆</b> Limited pointing</span>'
@@ -128,33 +146,39 @@ const PointingLabPreview = (() => {
     result.firstElementChild.textContent = status[classification].label;
     if (shown.kind === "heading") {
       const difference = angleBetween(shown.direction,direction).toFixed(1);
-      summary.textContent = "Closest feasible heading at the requested target · "
-        + difference+"° from the dashed request.";
+      summary.textContent = "Closest feasible heading · "+difference+"° from request.";
     } else if (shown.kind === "target") {
-      summary.textContent = "Reference arm at the nearest reachable point · distance "
-        + magnitude(shown.target,target).toFixed(3)+" from the requested target.";
+      summary.textContent = "Reference arm at nearest reachable point · offset "
+        + magnitude(shown.target,target).toFixed(3)+".";
     } else if (!pose.valid) {
-      summary.textContent = closest.checked
-        ? "The requested pose is unavailable." : "The requested pose is unavailable. Pose preview is off.";
+      summary.textContent = closest.checked ? "Requested pose unavailable." : "Pose preview is off.";
     } else {
-      summary.textContent = "The arm follows the requested direction.";
+      summary.textContent = shown.pose.singular
+        ? "Verified 5R source pose · singular assembly."
+        : "Verified 5R source pose.";
     }
-    if (overlayOptions().full && !PointingMath.workspaceIntervals(...lengths).full.length) {
-      summary.textContent += " This arm has an empty full-pointing set.";
+    const overlays = overlayOptions();
+    if (overlays.full && !PointingMath.workspaceIntervals(...lengths).full.length) {
+      summary.textContent += " Arm has an empty full-pointing set.";
     }
-    const mainReadout = document.getElementById("armread");
-    if (shown.kind === "heading" || shown.kind === "target") {
-      mainReadout.textContent = "Requested tool point ("+vec(target)+") · "
-        + (shown.kind === "target" ? "Reference tool point ("+vec(shown.target)+") · " : "")
-        + "Dashed direction request · solid teal preview";
+    const readout = document.getElementById("armread");
+    readout.dataset.referenceTarget = String(shown.kind === "target");
+    readout.dataset.previewHeading = String(shown.kind === "heading" || shown.kind === "target");
+    readout.dataset.overlay = String(overlays.reachable || overlays.full);
+    const values = {
+      requested: vec(target),
+      reference: shown.kind === "target" ? vec(shown.target) : "",
+      positionError: shown.pose.valid ? residual(shown.pose.positionError) : "—",
+      pointingError: shown.pose.valid ? residual(shown.pose.pointingError) : "—",
+    };
+    for (const [key,value] of Object.entries(values)) {
+      poseFields[key].textContent = value;
+      poseFields[key].title = value;
     }
     for (const id of ["atlasread","workread"]) {
       const element = document.getElementById(id);
       element.dataset.coverage = classification;
       element.textContent += " Requested target · "+status[classification].label+".";
-    }
-    if (overlayOptions().reachable || overlayOptions().full) {
-      mainReadout.textContent += " · Dashed gold line marks virtual ground";
     }
     const note = document.getElementById("v2DecompNote");
     note.hidden = shown.kind !== "heading" && shown.kind !== "target";
