@@ -1,0 +1,131 @@
+{
+  "schema": "PL-ABCD-review-v1",
+  "completion": "IMPLEMENTATION_COMPLETE",
+  "numerical_collective_reconstruction": "UNMEASURED",
+  "branch": "codex/pointing-families-abcd",
+  "baseline": "43d6745222d071cf6e8d62872cba226ca3c063d9",
+  "implementation_commit": "bd1831824f483e8511db7e9746d491ae9b8251e4",
+  "implementation_tree": "55ccd5da61902239fcd873c70d9d132c70bb5d12",
+  "phase_commits": {
+    "PL00": "71e8aa4",
+    "PL01–02": "6207077",
+    "PL03–05": "758a346",
+    "PL06": "443d202",
+    "PL07–08": "bd18318"
+  },
+  "entry": "docs/paper/interactive/pointing_lab/index.html?lab=v2",
+  "architectures": {
+    "A": {
+      "implementation": "PRESERVED",
+      "pointing_workspace": "EXACT_RADIAL_EXISTING",
+      "scientific_status": "HISTORICAL_SCOPE_PRESERVED"
+    },
+    "B": {
+      "implementation": "IMPLEMENTED_AND_TESTED",
+      "parent": "SRUU",
+      "child": "URUU",
+      "pointing_workspace": "FINITE_EXTREMA",
+      "full_control_return": "RETURNED_PHYSICAL_BOTH_RAYS",
+      "partial_control_return": "VERIFIED_OPEN_BOTH_RAYS",
+      "source_child_set_relation": "EXACT_ALL_ASSEMBLIES_ALL_LAMBDA",
+      "numerical_certificate": "LOCAL_ONLY",
+      "collective_reconstruction": "UNMEASURED"
+    },
+    "C": {
+      "implementation": "IMPLEMENTED_AND_TESTED",
+      "parent": "SUUR",
+      "child": "UUUR",
+      "pointing_workspace": "EXACT_IMPLICIT_WITH_CERTIFIED_MAP",
+      "full_control_return": "RETURNED_PHYSICAL_BOTH_RAYS",
+      "partial_control_return": "VERIFIED_OPEN_BOTH_RAYS",
+      "source_child_set_relation": "EXACT_ALL_ASSEMBLIES_ALL_LAMBDA",
+      "numerical_certificate": "LOCAL_ONLY",
+      "collective_reconstruction": "UNMEASURED"
+    },
+    "D": {
+      "implementation": "IMPLEMENTED_AND_TESTED",
+      "parent": "SSRR",
+      "child": "USRR",
+      "pointing_workspace": "EXACT_RADIAL",
+      "full_control_return": "RETURNED_PHYSICAL_BOTH_RAYS",
+      "partial_control_return": "VERIFIED_OPEN_BOTH_RAYS",
+      "source_child_set_relation": "EXACT_ALL_ASSEMBLIES_ALL_LAMBDA",
+      "numerical_certificate": "LOCAL_ONLY",
+      "collective_reconstruction": "UNMEASURED"
+    }
+  },
+  "validation": {
+    "family_python_passed": 38,
+    "focused_python_passed": 65,
+    "full_local": {
+      "passed": 830,
+      "skipped": 1,
+      "deselected": 3,
+      "worktree_write_blocked": 1,
+      "blocked_case_passed_with_write_access": true
+    },
+    "ruff": "PASS",
+    "strict_mypy_files": 153,
+    "markdown_links": "PASS",
+    "offline_browser_families": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "independent_rendered_poses": 19,
+    "rendered_pose_max_errors": {
+      "translation": 7.39e-12,
+      "unit_direction": 4.08e-16,
+      "link_length": 2.22e-16
+    },
+    "archived_ray_states_verified": 2028,
+    "archived_section_comparison_byte_reproduced": true,
+    "certified_map_byte_reproduced": true,
+    "preserved_pa_artifacts_sha256_verified": 521,
+    "hosted_ci": "BASELINE_GREEN; BRANCH_NOT_PUSHED"
+  },
+  "numerical_budget": {
+    "jobs": 6,
+    "rays": 12,
+    "retries": 0,
+    "max_steps_per_ray": 192,
+    "wall_cap_s": 90,
+    "rss_cap_kib": 524288,
+    "one_job_rss_unavailable": true,
+    "worker_cpu_seconds": null,
+    "c_map_cells_evaluated": 12408,
+    "c_map_solves": 0
+  },
+  "c_distinction": {
+    "lengths": [
+      1,
+      1,
+      0.5
+    ],
+    "target": [
+      1.4944247787610618,
+      0.06637168141592921,
+      0
+    ],
+    "direction": [
+      -0.9911504424778761,
+      0.13274336283185842,
+      0
+    ],
+    "family_c": "PARTIAL",
+    "family_a_and_d": "FULL",
+    "certified_inner_radius": 0.5,
+    "map_unknown_terminal_cells": 1818,
+    "unknown_cell_cover_volume_over_pi": "83949/16000",
+    "missed_of_feasible_section_bins": [
+      124,
+      339
+    ]
+  },
+  "retained_historical_status": {
+    "L5": "parent_incomplete",
+    "L6": "scaffold_only",
+    "new_pa_ledger_charges": 0
+  }
+}
