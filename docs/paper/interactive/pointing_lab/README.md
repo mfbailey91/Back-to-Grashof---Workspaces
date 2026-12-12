@@ -1,4 +1,43 @@
-# Pointing Laboratory V4
+# Pointing Laboratory
+
+[Offline laboratory](index.html) · [Ten-arm workspace atlas](workspace_atlas/index.html) · [Mesh exports and validation](workspace_atlas/MESH_EXPORTS.md) · [Integration receipt](MESH_ROBOT_RECEIPT.md)
+
+## Workspace atlas and articulated arm
+
+**Change arm only** sets the three ordered lengths and keeps the Cartesian
+target and requested direction. **Workspace atlas / Examples** opens the ten
+frozen cases at a common scale. Each row links back to the laboratory with
+its geometry, target and direction. The gallery compares reachable, full
+pointing and combined boundary meshes. Use the print view for the two
+five-arm plates and the central sections for interior gaps. The combined
+view overlays both layers. The orange dot marks the tool target.
+
+In the laboratory, **Central xy section** places the target's xy projection
+in the physical plane through the shoulder. **Analytical mesh** tessellates
+the exact radial intervals. **Sampled mesh** uses the saved 81³ Cartesian
+marching-cubes boundary for the frozen arms. For slider-defined lengths,
+**Build sampled mesh** runs a 41³ browser preview with a physical step shown
+in the readout. The offline [mesh generator](workspace_atlas/MESH_EXPORTS.md)
+provides higher-resolution comparisons and OBJ/MTL exports. The sampled
+preview may miss small regions. Case 09 has two isolated radii, represented
+by the origin and a sphere of radius 1.5. Both have zero analytical volume.
+Case 07's full-pointing set is empty.
+
+The facsimile uses the actual five-revolute source transforms. R₁ and R₂
+intersect at the shoulder and R₄ and R₅ at the wrist. Bearings can sit along
+their own axes, and the intervening yokes show the two intermediate bodies.
+Housing styles change appearance. The physical links, infinite joint axes
+and kinematics are fixed. The dashed virtual ground is shoulder to tool,
+and the virtual spherical closure is shown in the decomposition. The
+facsimile is an illustration of intersecting axes with unrestricted joints.
+
+**Isolated joint FK demo** alternates shoulder yaw, shoulder pitch, wrist
+yaw and wrist pitch. The target follows the FK tool point in this mode.
+Leaving the demo restores the saved target and direction. Use **Pointing
+great-circle** for a fixed-target sweep across independently solved poses,
+or **Saved trace** for actual archived samples.
+
+## V4 direction-space results
 
 [Open the offline laboratory](index.html) · [Plane comparison animation](captures/plane-comparison.gif) · [Printable pointing slide](captures/pointing-slide.pdf)
 
@@ -58,7 +97,7 @@ unwrapped measured A, sample span, qualified winding and confirmation run.
 The two replay controls retain windings −1 and 0. The second spans about
 4.612 rad. Requested sweep phase has its own controls and readout.
 
-## Checks and reproduction
+## Historical V4 checks and reproduction
 
 The app uses the supplied V3 HTML as its presentation baseline. The
 Downloads prototype was preserved. Its SHA-256 is
@@ -93,7 +132,7 @@ ruff check .
 python -B scripts/check_markdown_links.py
 ```
 
-**Research boundary.** Zero new research solves ran. The ledger remains
+**Research boundary.** The V4 integration ran zero new research solves. The ledger remains
 at 40 charges. Source-component identity remains unresolved,
 `accepted_for_reconstruction=false`, and existing L5/L6 and H13I gates
 remain in force. The next eligible contract work is a separately scoped

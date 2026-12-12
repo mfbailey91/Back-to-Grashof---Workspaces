@@ -8,8 +8,11 @@ comparison, and offline evidence. The [review and staged plan](methods/PARAMETER
 and the [research progression](research/PROGRESSION_TO_PARAMETER_SPACE.md)
 preserve the relationship to the reconstruction program. The
 [planar/spatial bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md) describes
-the restricted analytical control. The proposed direct transect awaits its
-own allocation. Existing H13I, L5, and other scientific gates apply.
+the restricted analytical control. The authorized direct transect completed
+18 jobs, and the [analytical slice](assets/parameter_space_bridge/transect_slice_and_3d_pointing.pdf)
+shows the six measured designs. The [ten-arm pointing atlas](paper/interactive/pointing_lab/workspace_atlas/index.html)
+provides analytical parent reference sets for the structured control.
+Existing H13I, L5 and other scientific gates apply.
 
 **Status:** ACTIVE (future dependency gates only)
 **Authority:** This file is the sole forward plan. Historical sprint numbering lives under `archive/`. Current evidence lives in [CURRENT_STATUS.md](CURRENT_STATUS.md).
@@ -345,9 +348,13 @@ corpus coverage and source completeness remain open. In the [PA-04 reciprocal
 comparison](methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md), one candidate
 encountered its target anchor and one required direct fallback. Neither
 assisted job was faster. The [Pass 1 closeout](methods/parameter_atlas/PA_04_CLOSEOUT.md)
-records the completed saved-path diagnostics and review repairs. A
+records the completed saved-path diagnostics and review repairs. The
 [bounded direct transect](methods/parameter_atlas/PA_04_DIRECT_TRANSECT_PROPOSAL.md)
-is proposed and awaits separate authorization.
+subsequently used its authorized 18 jobs. The current visualization
+[receipt](paper/interactive/pointing_lab/MESH_ROBOT_RECEIPT.md) records the
+ten-arm analytical mesh comparator and the five-revolute facsimile. The next
+eligible scientific design remains the independent source-child map and
+coverage union under the [pointing-slice contract](methods/SPATIAL_POINTING_SLICE_CONTRACT.md).
 
 **Question:** Can exact planar behavior regions make the workspace construction
 intelligible, and can geometry from the generated spatial subset support useful

@@ -11,10 +11,14 @@ As of December 11, 2026, two nominated numerical UURU controls have
 three-resolution signed axis-A winding of −1 and 0. PA-04 Pass 1 has four
 measured attempts across these two training controls. One assisted candidate
 had a numerical anchor encounter and one required direct fallback. Neither
-assisted attempt was faster. The 22-charge ledger is intact. Source component
-correspondence, broader corpus coverage, and reconstruction acceptance remain
-open. [Current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
-and [confirmation receipt](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md).
+assisted attempt was faster. The subsequent six-parent direct transect used
+18 jobs with zero retries, giving 40 cumulative charges. Its six reported
+ray span comparisons agreed within the receipt tolerances. Source-component
+correspondence, broader corpus coverage and reconstruction acceptance remain
+open. The [ten-arm workspace atlas](paper/interactive/pointing_lab/workspace_atlas/index.html)
+validates analytical reference workspaces for the restricted control and
+adds an FK-driven facsimile. See the [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+and [mesh integration receipt](paper/interactive/pointing_lab/MESH_ROBOT_RECEIPT.md).
 
 ## Machine-readable rung labels
 

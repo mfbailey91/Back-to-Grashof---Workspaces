@@ -170,7 +170,7 @@ async function main() {
     for(const endpoint of section.lineEndpoints) close(endpoint.reduce((v,x,i)=>v+x*section.normal[i],0),0);
     await image(page,"atlas-armline");
     await slide(page,4);
-    await page.locator("#workspace3d").check();
+    await page.selectOption("#workspaceRoute","analytical");
     assert.equal(await page.locator("#workspace").getAttribute("data-three-d"),"true");
     await slide(page,1);
     assert.equal(await page.locator(".decompcell:visible").count(),4);

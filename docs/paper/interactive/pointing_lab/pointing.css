@@ -30,3 +30,18 @@
   .pointing-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .query-summary { margin: 0 0 10px; color: #2b4654; font: 12px ui-monospace, Menlo, monospace; }
+.gallery-link { display: inline-block; color: #146b70; font-weight: 650; font-size: 13px; margin: 5px 0; }
+.workspace-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; font-size: 12px; }
+.workspace-controls select, .workspace-controls button { background: white; color: #2d4b59; border: 1px solid #c5d5d9; border-radius: 6px; padding: 5px 7px; font: inherit; }
+.workspace-controls input { accent-color: #14777b; }
+.workspace-controls button:disabled { opacity: .65; }
+.gallery-slide { display: none; }
+.gallery-plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+.gallery-plates img { width: 100%; height: auto; border: 1px solid #dbe6e9; }
+@media print {
+  .workspace-controls, .gallery-slide .gallery-link { display: none; }
+  .gallery-plates img { height: 6.25in; object-fit: contain; border: none; }
+}
+
+#workspaceExample { width: 100%; max-width: 166px; min-width: 0; }
+#jointDemoStamp { border-left: 3px solid #18877e; padding-left: 8px; }

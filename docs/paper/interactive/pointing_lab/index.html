@@ -10,13 +10,15 @@
 <body>
 <header>
 <h1>Pointing Laboratory</h1>
-<p>Structured 5R · fixed-target workspace and directed great-circle sections</p>
+<p>Structured 5R · physical workspace, mechanism parameter space and directed great circles</p>
 </header>
 <div class="app">
 <aside class="controls">
 <h2>Arm and query</h2>
 <div id="sliders">
 </div>
+<div class="v2input"><label for="workspaceExample">Change arm only</label><select id="workspaceExample"><option value="">Custom lengths</option></select></div>
+<a id="workspaceGallery" class="gallery-link" href="workspace_atlas/index.html">Workspace atlas / Examples</a>
 <p class="footnote">The Cartesian target remains fixed when you change the physical link lengths.</p>
 <div class="presets">
 <button data-preset="default">Ball + shell</button>
@@ -59,7 +61,15 @@
 </section>
 <section class="panel">
 <h2>4 · Recovered pointing workspace</h2>
-<p class="sub">Atlas-line intersections pull back into radial balls/shells around the shoulder</p>
+<p class="sub">Atlas-line intersections pull back into balls and shells around the shoulder. The orange marker shows the tool target.</p>
+<div class="workspace-controls">
+  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option></select></label>
+  <label>Regions <select id="workspaceGroup"><option value="combined">Combined overlay</option><option value="reachable">Reachable</option><option value="full_pointing">Full pointing</option></select></label>
+  <label><input type="checkbox" id="workspaceCutaway" checked> Cutaway</label>
+  <label><input type="checkbox" id="workspaceWire"> Mesh lines</label>
+  <button id="generateWorkspaceMesh" hidden>Build sampled mesh</button>
+  <button id="downloadWorkspaceMesh">Export analytical OBJ</button>
+</div>
 <canvas class="viz" id="workspace">
 </canvas>
 <div id="workread" class="readout">
@@ -122,6 +132,13 @@
 <script src="v3_base.js"></script>
 <script src="great_circle_view.js"></script>
 <script src="replay_data.js"></script>
+<script src="workspace_cases.js"></script>
+<script src="articulated_robot.js"></script>
+<script src="workspace_atlas/mesh_view.js"></script>
+<script src="workspace_atlas/sampled_view.js"></script>
+<script src="workspace_atlas/gallery_data.js"></script>
+<script src="live_workspace_mesh.js"></script>
+<script src="lab_workspace_view.js"></script>
 <script src="enhancements.js"></script>
 </body>
 </html>

@@ -11,7 +11,9 @@ source-generated mechanisms?
 | PA-04 Pass 1 | Complete. Four returned numerical jobs, one assisted local anchor encounter and one direct fallback. Neither assisted attempt was faster. [Measured receipt](PA_04_RECIPROCAL_RECEIPT.md). |
 | PA04-R1 and R2 | Repaired on the PA branch. Both archived capsules replay the observed Linux regeneration. Incomplete receipts keep diagnostic results separate from accepted scores. [Closeout](PA_04_CLOSEOUT.md). |
 | Analytical control | Closed reachability inequalities for unrestricted planar heading and the specified spatial 5R family. The full sphere and fixed-lambda circle boundaries are distinct. [Derivation and figures](../../theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md). |
-| Still gated | The [bounded direct proposal](PA_04_DIRECT_TRANSECT_PROPOSAL.md), wider corpus, PA-04 Pass 2 and PA-05. `UNRESOLVED_SOURCE_COMPONENT` and `accepted_for_reconstruction=false` remain in force. |
+| Direct transect | The [bounded direct proposal](PA_04_DIRECT_TRANSECT_PROPOSAL.md) completed 18 jobs, with no retries. The [analytical slice and saved traces](../../assets/parameter_space_bridge/transect_slice_and_3d_pointing.pdf) show all six parents. |
+| Pointing laboratory | The [ten-arm comparison](../../paper/interactive/pointing_lab/workspace_atlas/index.html) and [articulated 5R viewer](../../paper/interactive/pointing_lab/index.html) use independent shell validation and source FK. [Integration receipt](../../paper/interactive/pointing_lab/MESH_ROBOT_RECEIPT.md). |
+| Still gated | Wider corpus, PA-04 Pass 2 and PA-05. `UNRESOLVED_SOURCE_COMPONENT` and `accepted_for_reconstruction=false` remain in force. |
 
 The [independent review and staged plan](../PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
 records the defects at the measured export revision. The [research progression](../../research/PROGRESSION_TO_PARAMETER_SPACE.md)
@@ -43,4 +45,5 @@ provide no validated rejection cutoff or wall-time savings estimate.
 
 The measured producer is `1a5a816`. The original producer hashes and receipts
 remain intact. The evidence ledger records 12 historical, 6 confirmation and
-4 reciprocal charges. Checkpoint Tasks 0–4 allocate zero new research jobs.
+4 reciprocal charges. The direct transect added 18 authorized charges for 40
+cumulative. The mesh and facsimile integration allocated zero new research jobs.

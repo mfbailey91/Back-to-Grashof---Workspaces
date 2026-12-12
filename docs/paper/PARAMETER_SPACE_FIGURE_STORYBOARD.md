@@ -210,3 +210,21 @@ face-on circle and exact interval strip. With the same arm and target at
 The parent sphere is partial in both views. The
 [figure and playback notes](interactive/pointing_lab/README.md)
 distinguish analytical requests from the two archived measured traces.
+
+
+### Ten-arm workspace plates and articulated 5R
+
+The [workspace atlas and print view](interactive/pointing_lab/workspace_atlas/index.html)
+show the ten frozen ordered arms at equal scale. Gray shows reachable
+boundary geometry, teal shows full pointing, and the central sections expose
+the excluded gaps. Plate 1 includes the separate inner ball and shell in
+cases 03 and 05. Plate 2 contrasts case 07's empty full-pointing set with
+case 09's isolated origin and sphere. The latter has zero full-pointing volume.
+
+The [laboratory](interactive/pointing_lab/index.html) shows the five source
+revolute joints and their mechanical facsimile at the same query as the
+bipyramid and selected great circle. Each yoke joins two intersecting
+revolute axes. The independent-joint animation follows FK with a moving
+tool target. The fixed-target great-circle sweep and archived sample replay
+remain separate. The [integration receipt](interactive/pointing_lab/MESH_ROBOT_RECEIPT.md)
+links the export commands, validation and interpretation limits.

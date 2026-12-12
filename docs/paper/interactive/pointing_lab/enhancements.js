@@ -2,26 +2,33 @@
 // V2 PRESENTATION LAYER. Existing exact geometry, atlas and IK functions stay authoritative.
 (function(){
   const palettes={base:'#53687a', a:'#8261b3', b:'#14848d', c:'#d08345', v:'#d2a43a', positive:'#087e7c', other:'#886bb0', partial:'#cf8453', non:'#96a5b2'};
-  const settings={view:'dashboard',slide:0,mode:'great',playing:false,phase:0,speed:1,focus:'all',cam:{az:-55,el:26,zoom:1},workspace3d:false,planes:false,sliceMode:'horizontal',sliceFollow:true,sliceHeight:0};
+  const settings={view:'dashboard',slide:0,mode:'great',playing:false,phase:0,speed:1,focus:'all',cam:{az:-55,el:26,zoom:1},showAxes:false,housingScale:1,planes:false,sliceMode:'horizontal',sliceFollow:true,sliceHeight:0};
   const scenes=[
     ['Physical 5R arm','The assembled robot-like shell and the simple five-axis joint/link model show the same configuration.'],
     ['Individual decompositions','R₁–R₅, their U–R–U grouping, virtual Sᵥ closure, and an illustrative single-coordinate slice.'],
     ['Four normalized radii','These are geometry parameters, not physical links arranged on four Cartesian axes.'],
     ['Square-bipyramid atlas + plane section','A gold cutting plane exposes the colored cross-section. Choose C=constant or a plane containing the fixed-arm trajectory.'],
     ['Pointing workspace','The atlas-line intersections pull back to exact radial balls and shells for the specified 5R family.'],
-    ['Pointing sphere','The colored directions are existence over assemblies, not a verified single-component numerical UURU image.']
+    ['Pointing sphere','The colored directions represent existence across admissible assemblies.'],
+    ['Workspace atlas · ten arms','Same physical scale and three workspace views for every geometry.']
   ];
   const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
   function make(tag,attrs,contents){let el=document.createElement(tag);for(let [k,v] of Object.entries(attrs||{})){if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else el.setAttribute(k,v)}if(contents!==undefined)el.innerHTML=contents;return el}
   const panelArm=$('arm').closest('.panel'),topgrid=document.querySelector('.topgrid'),main=document.querySelector('.main');
   const armCanvas=$('arm'),armOldParent=armCanvas.parentNode;
   const duo=make('div',{class:'armduo'});
-  const fac=make('div',{},'<div class="vizlabel">Robot-like facsimile · illustrative housing</div>');
+  const fac=make('div',{},'<div class="vizlabel">Articulated 5R facsimile</div>');
   const axis=make('div',{},'<div class="vizlabel">Original links and five revolute joint axes</div>');
   armOldParent.insertBefore(duo,armCanvas);fac.appendChild(armCanvas);duo.append(fac,axis);axis.appendChild(make('canvas',{id:'armSkeleton',class:'viz tall'}));
   const pa=panelArm.querySelector('.sub');pa.innerHTML='Same 5R kinematics, two render styles. <span class="cam-hint">Drag a 3D canvas to rotate · scroll to zoom.</span>';
-  const focusRow=make('div',{class:'panellabels'});focusRow.style.marginBottom='8px';focusRow.innerHTML='<span class="cam-hint">Inspect joints: <select id="armfocus"><option value="all">All R₁–R₅</option><option value="shoulder">R₁ + R₂ · Shoulder U</option><option value="elbow">R₃ · Elbow R</option><option value="wrist">R₄ + R₅ · Wrist U</option><option value="closure">Virtual Sᵥ closure</option><option value="slice">Frozen-λ illustration</option></select></span><span class="cam-hint">Joint axes are shown at the selected pose.</span>';
+  const focusRow=make('div',{class:'panellabels'});focusRow.style.marginBottom='8px';focusRow.innerHTML='<span class="cam-hint">Inspect joints: <select id="armfocus"><option value="all">All R₁–R₅</option><option value="shoulder">R₁ + R₂ · Shoulder U</option><option value="elbow">R₃ · Elbow R</option><option value="wrist">R₄ + R₅ · Wrist U</option><option value="closure">Virtual Sᵥ closure</option><option value="slice">Frozen-λ illustration</option></select></span><span class="cam-hint">Shoulder and wrist bearing pairs share a true axis intersection.</span>';
   duo.before(focusRow);
+  const styleRow = make('div',{class:'workspace-controls robot-controls'},
+    '<label><input id="armaxes" type="checkbox"> Show axes through housings</label>'
+    + '<label>Housing style <select id="housingScale"><option value="1">Standard</option><option value=".8">Compact</option></select></label>');
+  duo.before(styleRow);
+  const jointDemoStamp = make('div',{id:'jointDemoStamp',class:'readout',hidden:''});
+  duo.after(jointDemoStamp);
   const decomp=make('section',{class:'panel decomp-panel'},'<h2>Decomposing the five-joint manipulator</h2><p class="sub">Each miniature shares the same lengths, target, pose, and camera. Colors identify physical joint groups; dashed gold is virtual ground.</p><div id="decompgrid" class="decompgrid"></div><div class="decompfoot">Grouping five physical revolutes as shoulder U + elbow R + wrist U does <b>not</b> remove a degree of freedom. Fixing the tool position and introducing a virtual spherical joint gives the 2-DOF parent closure. A further valid independent slice may produce 1 DOF; the final card is an illustration, <b>not</b> a certified UURU child.</div>');
   topgrid.after(decomp);
   const cards=[
@@ -37,11 +44,19 @@
   head.after(slideBar);
   [panelArm,decomp,...document.querySelectorAll('.topgrid > .panel:not(:first-child)'),...document.querySelectorAll('.bottomgrid > .panel'),$('sphere').closest('.panel')].forEach((e,i)=>e.dataset.slide=String(i));
   let paneList=[panelArm,decomp,document.querySelector('#radii').closest('.panel'),document.querySelector('#atlas').closest('.panel'),document.querySelector('#workspace').closest('.panel'),document.querySelector('#sphere').closest('.panel')];
+  const gallerySlide = make('section',{class:'panel gallery-slide'},
+    '<h2>Ten-arm pointing workspace atlas</h2><p class="sub">Analytical-radius cutaways at a common physical scale. The cases include disconnected shells, empty coverage and isolated radii.</p>'
+    + '<a class="gallery-link" href="workspace_atlas/index.html">Open the interactive atlas</a>'
+    + '<div class="gallery-plates"><img src="workspace_atlas/plates/plate-1.png" alt="Analytical comparison plate, cases 01 to 05">'
+    + '<img src="workspace_atlas/plates/plate-2.png" alt="Analytical comparison plate, cases 06 to 10"></div>');
+  main.appendChild(gallerySlide);
+  paneList.push(gallerySlide);
   paneList.forEach((e,i)=>e.dataset.slide=String(i));
   const azlegend=make('div',{id:'atlaslegend'},'<span><b style="background:#13877d"></b>Full pointing</span><span><b style="background:#886bb0"></b>Other Grashof region</span><span><b style="background:#d9a178"></b>Assemblable, not Grashof</span><span><b style="background:#bdcbd2"></b>Equality planes</span>');
   $('atlas').after(azlegend);
   $('atlas').closest('.panel').querySelector('.sub').textContent='Colored behavior sectors, with an interactive gold cutting plane and its exact 2D cross-section below.';
-  $('workspace').closest('.panel').querySelector('.sub').innerHTML='Full pointing from atlas-line pullback. <label class="cam-hint"><input id="workspace3d" type="checkbox"> 3D cutaway</label>';
+  const visualWorkspace = LabWorkspaceView.init(
+    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render());
   const showplanes=make('label',{class:'check'},'<input id="planes" type="checkbox"> Show change-point planes in atlas');
   $('atlaslegend').after(showplanes);
   const slicePanel=make('section',{class:'slice-panel'},`<div class="slice-head"><strong>Plane through mechanism-parameter space</strong><span id="sliceStatus" class="slice-badge">live section</span></div>
@@ -69,66 +84,114 @@
     $('sliceStatus').textContent=horizontal?'horizontal cross-section':'arm-trajectory cross-section';
   }
   updateSliceUI();
-  const animation=make('div',{id:'v2play'},'<h2>Animation</h2><div class="v2input"><label for="animMode">Demonstration</label><select id="animMode"><option value="great">Pointing great-circle</option><option value="target">Move the virtual ground</option><option value="morph">Morph physical link lengths</option><option value="story">Guided sequence</option></select></div><div class="v2buttons"><button id="playpause" class="play">▶ Play</button><button id="resetAnim">↺ Reset</button><button id="stepFrame">Frame +</button></div><div class="v2input"><label for="animSpeed">Speed</label><select id="animSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Scrub animation"><div id="v2story">Fixed geometry, fixed target: only the requested pointing direction changes.</div><div class="v2note">Animation is illustrative; points outside the exact feasible set are shown as requests, never false assembled poses. The atlas stays fixed during a direction sweep at fixed geometry and target.</div>');
+  const animation=make('div',{id:'v2play'},'<h2>Animation</h2><div class="v2input"><label for="animMode">Demonstration</label><select id="animMode"><option value="great">Pointing great-circle</option><option value="target">Move the virtual ground</option><option value="morph">Morph physical link lengths</option><option value="story">Guided sequence</option><option value="joint">Isolated joint FK demo</option></select></div><div class="v2buttons"><button id="playpause" class="play">▶ Play</button><button id="resetAnim">↺ Reset</button><button id="stepFrame">Frame +</button></div><div class="v2input"><label for="animSpeed">Speed</label><select id="animSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Scrub animation"><div id="v2story">Fixed geometry, fixed target: only the requested pointing direction changes.</div><div class="v2note">Animation is illustrative; points outside the exact feasible set are shown as requests, never false assembled poses. The atlas stays fixed during a direction sweep at fixed geometry and target.</div>');
   $('sliders').after(animation);
   const orbitNote=make('div',{class:'v2note'},'Rotate any 3D canvas by dragging. The camera is shared across the robot, decompositions, atlas, pointing sphere, and cutaway. Front/Side/Top provide orthographic presets.');
   animation.after(orbitNote);
-  const note=make('div',{id:'slideNotes'});decomp.appendChild(note);note.textContent='The colored link casings are conceptual robot housings, not a manufacturable CAD architecture.';
+  const note=make('div',{id:'slideNotes'});decomp.appendChild(note);note.textContent='R₁ and R₂ share O, and R₄ and R₅ share W. The intermediate yokes are rigid bodies. Bearing placement along the axes is illustrative.';
   function refreshSlide(){paneList.forEach((el,i)=>el.classList.toggle('active-slide',i===settings.slide));$('slideTitle').textContent=`${settings.slide+1} · ${scenes[settings.slide][0]}`;$('slidePage').textContent=`${settings.slide+1} / ${scenes.length}`; if(settings.view==='slides')setTimeout(render,20)}
   function setView(which){settings.view=which;document.body.classList.toggle('slide-mode',which==='slides');$('slides').classList.toggle('selected',which==='slides');$('dashboard').classList.toggle('selected',which==='dashboard');refreshSlide();render()}
   $('dashboard').onclick=()=>setView('dashboard');$('slides').onclick=()=>setView('slides');$('slideBack').onclick=()=>{settings.slide=(settings.slide+scenes.length-1)%scenes.length;refreshSlide()};$('slideForward').onclick=()=>{settings.slide=(settings.slide+1)%scenes.length;refreshSlide()};$('slidePrint').onclick=()=>window.print();
   window.addEventListener('keydown',e=>{if(settings.view!=='slides'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'){settings.slide=(settings.slide+1)%scenes.length;refreshSlide()}if(e.key==='ArrowLeft'){settings.slide=(settings.slide+scenes.length-1)%scenes.length;refreshSlide()}});
-  $('armfocus').onchange=e=>{settings.focus=e.target.value;render()};$('workspace3d').onchange=e=>{settings.workspace3d=e.target.checked;$('workspace').dataset.threeD=String(settings.workspace3d);render()};$('planes').onchange=e=>{settings.planes=e.target.checked;render()};
-  const views={iso:[-55,26],front:[0,7],side:[-90,7],top:[-55,89]};
+  $('armfocus').onchange=e=>{settings.focus=e.target.value;render()};
+  $('armaxes').onchange=e=>{settings.showAxes=e.target.checked;render()};
+  $('housingScale').onchange=e=>{settings.housingScale=+e.target.value;render()};
+  $('planes').onchange=e=>{settings.planes=e.target.checked;render()};
+  const views={iso:[-55,26],front:[0,0],side:[-90,0],top:[-55,90]};
   function setCamera(preset){[settings.cam.az,settings.cam.el]=views[preset];document.querySelectorAll('[data-camera]').forEach(b=>b.classList.toggle('selected',b.dataset.camera===preset));render()}
   document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));
-  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';canvas.addEventListener('pointerdown',e=>{if(canvas.id==='workspace'&&!settings.workspace3d)return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(canvas.id==='workspace'&&!settings.workspace3d)return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
+  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';canvas.addEventListener('pointerdown',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
   ['arm','armSkeleton','atlas','sphere','workspace','decomp-axes','decomp-groups','decomp-closure','decomp-slice'].forEach(id=>attachOrbit($(id)));
   // 3D orthographic orbit projection, independent of the analytical geometry.
   const cameraBasis=()=>{const a=angle(settings.cam.az),e=angle(settings.cam.el);const right=[-Math.sin(a),Math.cos(a),0],up=[-Math.sin(e)*Math.cos(a),-Math.sin(e)*Math.sin(a),Math.cos(e)],toward=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)];return {right,up,toward}}
   const view=(xyz,w,h,scale,origin=[0,0,0])=>{const b=cameraBasis(),p=sub(xyz,origin);return [w*.5+scale*dot(p,b.right),h*.535-scale*dot(p,b.up),dot(p,b.toward)]};
   const contrast=o=>[(o.v+o.w)/2,(o.v-o.w)/2,o.u];
   function fillPoly(g,points,fill,stroke='#c5d1d5',lineWidth=.7){g.beginPath();points.forEach((pt,i)=>i?g.lineTo(pt[0],pt[1]):g.moveTo(pt[0],pt[1]));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=lineWidth;g.stroke()}}
-  function tint(hex,scale){const cc=hex.slice(1).match(/../g).map(v=>parseInt(v,16));return `rgb(${cc.map(v=>Math.round(clamp(v*scale,0,255))).join(',')})`}
   function stroke3D(g,P,a,b,c,width=2,dash=[]){line(g,P(a),P(b),c,width,dash)}
-  function capsuleMeshes(A,B,r,hex,n=12){let dir=unit(sub(B,A)),helper=Math.abs(dir[2])<.8?[0,0,1]:[0,1,0],side=unit(cross(dir,helper)),side2=unit(cross(dir,side));let faces=[];for(let i=0;i<n;i++){let t0=TWO*i/n,t1=TWO*(i+1)/n;let n0=add(mul(side,Math.cos(t0)),mul(side2,Math.sin(t0))),n1=add(mul(side,Math.cos(t1)),mul(side2,Math.sin(t1))),A0=add(A,mul(n0,r)),A1=add(A,mul(n1,r)),B0=add(B,mul(n0,r)),B1=add(B,mul(n1,r));faces.push({pts:[A0,B0,B1,A1],normal:unit(add(n0,n1)),color:hex});}return faces}
-  function axesFor(s){let q=s.jointAngles||[0,0,0,0,0],yaw=q[0],end=q[1]+q[2],wz=q[3];let hx=[Math.cos(yaw),Math.sin(yaw),0],hy=[-Math.sin(yaw),Math.cos(yaw),0],axis4=add(mul(hx,Math.sin(end)),[0,0,Math.cos(end)]),axis5=add(add(mul(hx,-Math.sin(wz)*Math.cos(end)),mul(hy,Math.cos(wz))),[0,0,Math.sin(wz)*Math.sin(end)]);return [[0,0,1],hy,hy,axis4,unit(axis5)]}
   function drawRing(g,P,center,axis,r,col,thick=2.4){let n=36,helper=Math.abs(dot(axis,[0,0,1]))>.85?[1,0,0]:[0,0,1],u=unit(cross(axis,helper)),v=unit(cross(axis,u)),points=[];for(let i=0;i<=n;i++){let t=TWO*i/n;points.push(P(add(center,add(mul(u,r*Math.cos(t)),mul(v,r*Math.sin(t))))))}g.save();g.strokeStyle=col;g.lineWidth=thick;g.beginPath();points.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore()}
   function axisArrow(g,P,pt,vec,len,col,tag){let p=P(add(pt,mul(vec,len))),q=P(add(pt,mul(vec,-len)));line(g,q,p,col,2.3);circle(g,p,3,col);if(tag)text(g,tag,p[0]+5,p[1]-6,col,10)}
   function chip(g,t,x,y,color='#445b6b'){g.font='10px system-ui';let width=g.measureText(t).width+12;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(x-4,y-13,width,17);text(g,t,x,y,color,10)}
-  function drawBase(g,P,sc){let O=P([0,0,-.07]);let a=sc*.22,b=sc*.12;g.fillStyle='#bdc9d0';g.beginPath();g.ellipse(O[0],O[1]+5,a,b,0,0,TWO);g.fill();g.strokeStyle='#82919b';g.stroke();g.fillStyle='#e2e9ed';g.beginPath();g.ellipse(O[0],O[1]-2,a*.82,b*.8,0,0,TWO);g.fill();g.stroke()}
   function drawScene(g,w,h,s,p,d,opts={}){
     const {a,b,c}=state,stage=opts.stage||'all',robot=opts.style==='robot',compact=!!opts.compact;
     const O=[0,0,0],W=s.W,T=s.valid?s.P:p,E=s.E||null;
-    const pts=s.valid?[O,E,W,T]:[O,W,T],mid=mul(pts.reduce(add,[0,0,0]),1/pts.length);
+    const pts=s.valid?[O,E,W,T,add(T,mul(d,.21))]:[O,W,T];
     const basis=cameraBasis(),xx=pts.map(q=>dot(q,basis.right)),yy=pts.map(q=>dot(q,basis.up));
-    const extentX=Math.max(...xx)-Math.min(...xx),extentY=Math.max(...yy)-Math.min(...yy);
+    const [xmin,xmax]=[Math.min(...xx),Math.max(...xx)], [ymin,ymax]=[Math.min(...yy),Math.max(...yy)];
+    // Center the projected span. A centroid can shift to one side when
+    // several joints fold together, leaving the pedestal outside the canvas.
+    const mid=add(mul(basis.right,(xmin+xmax)/2),mul(basis.up,(ymin+ymax)/2));
+    const extentX=xmax-xmin,extentY=ymax-ymin;
     const nominal=Math.min(w,h)*.96/Math.max(1.35,(a+b+c)*.79,norm(p)+c,.6);
     const fit=Math.min((w-65)/Math.max(.4,extentX),(h-60)/Math.max(.4,extentY));
     const scale=Math.min(nominal,fit)*settings.cam.zoom;
     const P=t=>view(t,w,h,scale,mid).slice(0,2);
-    const currentPos=[O,E,W,T],colorFor=[palettes.a,palettes.b,palettes.c];
-    const opacity=robot?1:.92; g.save();g.lineCap='round';g.lineJoin='round';
+    g.save();g.lineCap='round';g.lineJoin='round';
     // Minimal orthographic grid and world reference lines.
     for(let k=-2;k<=2;k++){stroke3D(g,P,[-2,k,0],[2,k,0],'#e5ecee',.7);stroke3D(g,P,[k,-2,0],[k,2,0],'#e5ecee',.7)}
     const stages={axes:[0,1,2,3,4],groups:[0,1,2,3,4],shoulder:[0,1],elbow:[2],wrist:[3,4],closure:[0,1,2,3,4],slice:[0,1,2,3,4],all:[0,1,2,3,4]};
     const highlight=stages[stage]||stages.all;
-    const showGround=stage==='closure'||stage==='slice'||stage==='all'||stage==='groups'||opts.showGround;
+    const showGround=stage==='closure'||stage==='slice'||stage==='all'||opts.showGround;
     if(showGround){stroke3D(g,P,O,p,palettes.v,2,[8,5]);if(!compact)chip(g,'virtual ground ρ',...P(mul(p,.5)),palettes.v)}
     if(!s.valid){stroke3D(g,P,O,W,'#d39379',1.5,[5,4]);circle(g,P(W),4,'#c47b5a');circle(g,P(T),5,palettes.v);chip(g,'No assembled pose for this request',14,23,'#bb633d');chip(g,'P',...P(T));axisArrow(g,P,T,d,.19,'#b86638','request');g.restore();return}
-    if(robot){drawBase(g,P,scale);let meshes=[...capsuleMeshes(O,E,.055*a+.027,palettes.a),...capsuleMeshes(E,W,.055*b+.027,palettes.b),...(c>1e-7?capsuleMeshes(W,T,.04*c+.02,palettes.c):[])];let basis=cameraBasis(),light=unit([-.35,-.55,.75]);meshes.sort((f1,f2)=>dot(f1.pts.reduce((p,q)=>add(p,q),[0,0,0]).map(v=>v/4),basis.toward)-dot(f2.pts.reduce((p,q)=>add(p,q),[0,0,0]).map(v=>v/4),basis.toward));meshes.forEach(f=>{const lum=.78+.28*Math.max(0,dot(f.normal,light));fillPoly(g,f.pts.map(P),tint(f.color,lum),'rgba(40,60,80,.08)',.5)})}
-    else{stroke3D(g,P,O,E,'#a6adba',4);stroke3D(g,P,E,W,'#a6adba',4);stroke3D(g,P,W,T,'#a6adba',3)}
-    if(robot){stroke3D(g,P,O,E,palettes.a,2.2);stroke3D(g,P,E,W,palettes.b,2.2);stroke3D(g,P,W,T,palettes.c,2.2)}
-    const joints=[O,O,E,W,W],axs=axesFor(s),tags=['R₁','R₂','R₃','R₄','R₅'];
-    for(let i=0;i<5;i++){let pt=joints[i],active=highlight.includes(i),col=i<2?palettes.a:i===2?palettes.b:palettes.c;
-      if(robot&&active){drawRing(g,P,pt,axs[i],.065+(i===1||i===4?.012:0),col,2.3)}
-      if(active){axisArrow(g,P,pt,axs[i],(.09+.035*(i%2)),col,compact?'':(stage==='axes'||stage==='all'||stage==='shoulder'||stage==='elbow'||stage==='wrist')?tags[i]:'')}
+    if (robot) {
+      PointingRobot.draw(g,P,basis.toward,[a,b,c],s,{
+        showAxes:settings.showAxes,focus:stage,viewport:[w,h],housingScale:settings.housingScale,
+      });
+      if (stage!=='closure' && stage!=='slice') {
+        stroke3D(g,P,T,add(T,mul(d,.21)),'#b86638',2.3);
+        g.restore();
+        return;
+      }
     }
-    // Joint centers and physical link labels.
-    [[O,'O',palettes.a],[E,'E',palettes.b],[W,'W',palettes.c],[T,'P',palettes.v]].forEach(([p,label,col])=>{let pt=P(p);circle(g,pt,robot?6:4,col);circle(g,pt,robot?2.3:1.7,'white');if(!compact)chip(g,label,pt[0]+8,pt[1]-8,col)});
-    if(!compact&&(stage==='groups'||stage==='closure'||stage==='all')){chip(g,'U shoulder',...P(add(O,[0,0,.17])),palettes.a);chip(g,'R elbow',...P(add(E,[0,0,.15])),palettes.b);chip(g,'U wrist',...P(add(W,[0,0,.18])),palettes.c)}
+    const links=[[O,E,palettes.a],[E,W,palettes.b],[W,T,palettes.c]];
+    if(!robot) links.forEach(([start,end,color],i)=>stroke3D(g,P,start,end,compact?'#a6adba':color,i===2?3:4));
+    const grouped=['groups','closure','slice'].includes(stage);
+    const source=PointingMath.sourceFrames(a,b,c,s.jointAngles);
+    const tags=['R₁','R₂','R₃','R₄','R₅'];
+    const markers=[[O,'O',palettes.a],[E,'E',palettes.b],[W,'W',palettes.c],[T,'P',palettes.v]];
+    const occupied=markers.map(([q])=>{const [x,y]=P(q);return [x-7,y-7,x+7,y+7];});
+    function label(caption, [x,y], color, offsets){
+      g.font='10px system-ui';
+      const width=g.measureText(caption).width+12;
+      const positions=[...offsets,[width/2+9,4],[-width/2-9,4],[0,23],[0,-23],[width/2+9,-19],[-width/2-9,-19],[0,39],[0,-39],[width/2+10,30],[-width/2-10,30]];
+      const bounds=positions.map(([dx,dy])=>[x+dx-width/2,y+dy-8,x+dx+width/2,y+dy+9]);
+      const free=bounds.find(([l,t,r,b])=>l>2&&t>2&&r<w-2&&b<h-2
+        &&occupied.every(([ol,ot,or,ob])=>r<=ol||b<=ot||l>=or||t>=ob));
+      if(!free) return;
+      occupied.push(free);
+      chip(g,caption,free[0]+4,free[1]+13,color);
+    }
+    source.joints.forEach(({anchor,axis},i)=>{
+      if(!highlight.includes(i)) return;
+      const col=i<2?palettes.a:i===2?palettes.b:palettes.c;
+      const length=.09+.035*(i%2);
+      axisArrow(g,P,anchor,axis,length,grouped?`${col}80`:col);
+      if(!grouped){
+        const tip=P(add(anchor,mul(axis,length)));
+        label(tags[i],tip,col,i%2?[[12,-13],[-12,-13]]:[[-13,13],[13,13]]);
+      }
+    });
+    markers.forEach(([q,name,col])=>{
+      const point=P(q);
+      circle(g,point,robot?6:4,col);
+      circle(g,point,robot?2.3:1.7,'white');
+      if(!compact&&!grouped) label(name,point,col,[[14,-14],[-14,-14]]);
+    });
+    if(grouped){
+      [[O,'U shoulder',palettes.a],[E,'R elbow',palettes.b],[W,'U wrist',palettes.c]].forEach(([q,name,col])=>{
+        label(name,P(q),col,[[0,-21],[0,21]]);
+      });
+    } else if(!robot){
+      links.forEach(([start,end,color],i)=>{
+        const pos=P(mul(add(start,end),.5));
+        const p0=P(start),p1=P(end),dx=p1[0]-p0[0],dy=p1[1]-p0[1];
+        const length=Math.hypot(dx,dy)||1;
+        const normal=[15*dy/length,-15*dx/length];
+        label(compact?`L${i+1}`:`Link ${i+1}`,pos,color,[normal,normal.map(n=>-n)]);
+      });
+    }
     if(stage==='closure'||stage==='slice'){
-      const d1=unit(p.length&&norm(p)>1e-10?p:[1,0,0]);drawRing(g,P,T,[0,0,1],.105,palettes.v,2.4);drawRing(g,P,T,[0,1,0],.105,palettes.v,1.7);drawRing(g,P,T,[1,0,0],.105,palettes.v,1.4);if(!compact)chip(g,'Sᵥ (virtual)',...P(add(T,[0,0,.23])),palettes.v);
+      drawRing(g,P,T,[0,0,1],.105,palettes.v,2.4);drawRing(g,P,T,[0,1,0],.105,palettes.v,1.7);drawRing(g,P,T,[1,0,0],.105,palettes.v,1.4);label('Sᵥ (virtual)',P(T),palettes.v,[[0,-22],[0,22]]);
     }
     if(stage==='slice'){
       let ref=norm(T)>1e-8?unit(T):[1,0,0],u=unit(cross(ref,[0,0,1]));if(norm(u)<1e-8)u=[0,1,0];let v=unit(cross(ref,u)),center=mul(T,.48),q=[add(center,mul(u,.4)),sub(center,mul(u,.4)),sub(center,add(mul(u,.4),mul(v,.35))),add(center,add(mul(u,.4),mul(v,.35)))];fillPoly(g,q.map(P),'rgba(195,151,73,.09)','rgba(192,141,62,.35)');if(!compact)chip(g,'λ = const (illustration)',...P(add(T,mul(u,.25))),'#9f773c')
@@ -265,22 +328,13 @@
     let pt=P(contrast(query));circle(g,pt,7,'#263844');circle(g,pt,3,'#fff');chip(g,'active (a,b,c,ρ)',pt[0]+10,pt[1]-13);
     chip(g,'8 mechanism-behavior sectors',13,h-15,'#59717c');
   }
-  function drawWorkspace3D(g,w,h,bands,rho,a,b,c){
-    let max=Math.max(a+b+c,rho,.5),scale=Math.min(w,h)*.40/max*settings.cam.zoom, P=t=>view(t,w,h,scale).slice(0,2),basis=cameraBasis();
-    for(let [lo,hi] of bands){
-      for(let rr of [hi,...(lo>0?[lo]:[])]){let color=rr===hi?'#168783':'#a36f57';for(let phi of [0,PI/4,PI/2,3*PI/4]){let dir=unit([Math.cos(phi),Math.sin(phi),0]),prev=null;for(let i=0;i<=65;i++){let th=TWO*i/65,xyz=add(mul(dir,rr*Math.cos(th)),[0,0,rr*Math.sin(th)]),pt=P(xyz);if(prev)line(g,prev,pt,color,rr===hi?1.3:1,[rr===hi?0:3,rr===hi?0:4].filter(Boolean));prev=pt}}
-      }
-      // cut-away annular radial wedge at z=0 communicates the internal cavity
-      let K=48,poly=[];for(let i=0;i<=K;i++){let th=PI*.83*i/K,pt=[hi*Math.cos(th),hi*Math.sin(th),0];poly.push(P(pt))}for(let i=K;i>=0;i--){let th=PI*.83*i/K,pt=[lo*Math.cos(th),lo*Math.sin(th),0];poly.push(P(pt))}fillPoly(g,poly,'rgba(25,141,131,.19)','rgba(25,141,131,.55)',1.1)
-    }
-    let target=P([rho,0,0]);circle(g,target,6,'#c47847');chip(g,'ρ target',target[0]+10,target[1]-10,'#b76b42');chip(g,'3D radial cutaway',12,h-15,'#617886');
-  }
-  const originalDrawWorkspace=drawWorkspace;
   drawArm=function(g,w,h,a,b,c,p,d,s){drawScene(g,w,h,s,p,d,{style:'robot',stage:settings.focus})};
   drawAtlas=function(g,w,h,q,a,b,c){drawColoredAtlas(g,w,h,q,a,b,c)};
-  drawWorkspace=function(g,w,h,bands,rho,a,b,c){if(settings.workspace3d)drawWorkspace3D(g,w,h,bands,rho,a,b,c);else originalDrawWorkspace(g,w,h,bands,rho,a,b,c)};
+  drawWorkspace=function(g,w,h) {
+    visualWorkspace.draw(g,w,h,{azimuth:angle(settings.cam.az),elevation:angle(settings.cam.el),zoom:settings.cam.zoom});
+  };
   const previousRender=render;
-  render=function(){previousRender();renderPointing();
+  render=function(){previousRender();renderPointing();visualWorkspace.update();visualWorkspace.updateReadout();
     const query=atlas(state.a,state.b,state.c,norm(point()));
     if(settings.sliceFollow){settings.sliceHeight=contrast(query)[2];$('sliceHeight').value=String(settings.sliceHeight);}
     updateSliceUI();const plane=sectionPlane(state.a,state.b,state.c,query),section=ctx('atlasSection');
@@ -289,12 +343,12 @@
     $('sliceReadout').textContent=plane.kind==='horizontal'
       ? `C = ${plane.height.toFixed(3)} · square width ${(1-Math.abs(plane.height)).toFixed(3)} in each axis · ${Math.abs(activeSigned)<1e-8?'active query lies on section':'active query is off section by ΔC = '+activeSigned.toFixed(3)}${Math.abs(plane.height)<1e-9?' · equality/change-point plane':''}`
       : `Contains the fixed (a,b,c) trajectory as ρ varies · ${outline.length}-vertex planar intersection · teal = full pointing, purple = other Grashof, orange = non-Grashof.`;
-    let s=ik(state.a,state.b,state.c,point(),pointing()),p=point(),d=pointing();let C=ctx('armSkeleton');drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:settings.focus});for(let scene of cards){let [name]=scene,id='decomp-'+name;C=ctx(id);drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:name,showGround:name!=='axes',compact:true});}for(let k of Object.keys(limits)){let n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';$('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;}if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000)};
+    let s=ik(state.a,state.b,state.c,point(),pointing()),p=point(),d=pointing();let C=ctx('armSkeleton');drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:settings.focus});for(let scene of cards){let [name]=scene,id='decomp-'+name;C=ctx(id);drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:name,compact:true});}for(let k of Object.keys(limits)){let n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';$('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;}if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000)};
   // Requested sweep angles and measured replay samples are separate state.
   let directionMode = "direction";
   const sweep = { lambda: 0, beta: 0, turn: 0 };
   let trace = null, traceIndex = 0, preReplay = null;
-  let baseline = null, clock = null, frame = null;
+  let baseline = null, clock = null, frame = null, demoEntry = null;
   const traces = window.PointingReplay || [];
   const controls = make("section", { class: "sweep-controls" });
   controls.innerHTML = '<div class="v2input"><label for="directionMode">Pointing input</label>'
@@ -327,17 +381,61 @@
     state.phi = degrees(phi);
   }
 
+  const examples = $("workspaceExample");
+  for (const item of PointingCases) examples.append(make("option",{
+    value:item.id,text:item.id+" · "+item.name,
+  }));
+
+  function setTarget(p) {
+    physicalTarget = p;
+    state.rho = norm(p);
+    state.az = degrees(Math.atan2(p[1],p[0]));
+    state.el = degrees(Math.atan2(p[2],Math.hypot(p[0],p[1])));
+  }
+
+  function setExample(id,{target,direction}={}) {
+    const item = PointingCases.find(entry => entry.id===id);
+    if (!item) return;
+    setPlaying(false);
+    restoreReplay();
+    restoreDemo();
+    [state.a,state.b,state.c] = item.lengths_decimal.map(Number);
+    if (target) setTarget(target);
+    if (direction) {
+      directionMode = "direction";
+      displayedDirection(direction);
+    }
+    baseline = null;
+    render();
+  }
+
+  function linkedExample() {
+    const query = new URLSearchParams(location.search);
+    const vector = key => {
+      if (!query.has(key)) return undefined;
+      const pieces = query.get(key).split(",");
+      if (pieces.length!==3 || pieces.some(value => !value.trim())) return undefined;
+      const values = pieces.map(Number);
+      return values.every(Number.isFinite) && Number.isFinite(norm(values)) ? values : undefined;
+    };
+    const d = vector("direction");
+    setExample(query.get("example"),{
+      target:vector("target"),direction:d && norm(d)>0 ? unit(d) : undefined,
+    });
+  }
+
+  examples.onchange = () => setExample(examples.value);
   function syncInputs() {
     for (const key of Object.keys(limits)) {
       $(key).value = state[key];
-      $(key).disabled = !!trace || (directionMode === "sweep" && ["theta","phi"].includes(key));
+      $(key).disabled = !!trace || !!demoEntry || (directionMode === "sweep" && ["theta","phi"].includes(key));
     }
-    for (const button of document.querySelectorAll("[data-preset]")) button.disabled = !!trace;
+    for (const button of document.querySelectorAll("[data-preset]")) button.disabled = !!trace || !!demoEntry;
     $("animMode").disabled = !!trace;
     $("lambda").value = sweep.lambda;
     $("beta").value = sweep.beta;
-    $("lambda").disabled = !!trace;
-    $("beta").disabled = directionMode !== "sweep";
+    $("lambda").disabled = !!trace || !!demoEntry;
+    $("beta").disabled = !!demoEntry || directionMode !== "sweep";
     $("lambdaValue").textContent = angularText(sweep.lambda);
     $("betaValue").textContent = trace ? "saved phase" : angularText(sweep.beta);
     $("sweepPhase").textContent = trace
@@ -347,6 +445,13 @@
         : "λ selects the plane independently of the ordinary direction request.";
     $("directionMode").value = directionMode;
     $("tracePicker").hidden = !trace;
+    examples.disabled = Boolean(trace || demoEntry);
+    const current = PointingCases.find(item => item.lengths_decimal.every(
+      (length,i) => Number(length)===[state.a,state.b,state.c][i]));
+    examples.value = current?.id || "";
+    const query = new URLSearchParams({target:point().join(","),direction:pointing().join(",")});
+    if (current) query.set("example",current.id);
+    $("workspaceGallery").href = "workspace_atlas/index.html?"+query;
   }
 
   function restoreReplay() {
@@ -359,6 +464,21 @@
     savedPose = null;
     requestedDirection = preReplay.direction;
     preReplay = null;
+  }
+
+  function restoreDemo() {
+    if (!demoEntry) return;
+    Object.assign(state,demoEntry.state);
+    physicalTarget = demoEntry.target;
+    requestedDirection = demoEntry.direction;
+    directionMode = demoEntry.directionMode;
+    Object.assign(sweep,demoEntry.sweep);
+    demoEntry = null;
+    savedPose = null;
+    settings.mode = "great";
+    $("animMode").value = "great";
+    settings.phase = sweep.beta/360;
+    baseline = null;
   }
 
   function enterSweep(d) {
@@ -381,6 +501,7 @@
 
   function selectMode(mode) {
     setPlaying(false);
+    restoreDemo();
     if (mode === "replay") {
       loadReplay($("traceChoice").value);
       return;
@@ -402,6 +523,7 @@
 
   function setSweep(lambda,beta) {
     setPlaying(false);
+    restoreDemo();
     if (trace || settings.mode !== "great") baseline = null;
     restoreReplay();
     directionMode = "sweep";
@@ -416,6 +538,7 @@
 
   function loadReplay(id) {
     setPlaying(false);
+    restoreDemo();
     const record = traces.find(candidate => candidate.case_id === id);
     if (!record) return;
     if (!trace) {
@@ -455,7 +578,13 @@
 
   function renderPointing() {
     syncInputs();
+    jointDemoStamp.hidden = !demoEntry;
+    jointDemoStamp.textContent = demoEntry
+      ? "Isolated "+savedPose?.activeJoint+" articulation · target follows source FK."
+      : "";
     if (trace) $("v2story").textContent = "Playback follows the recorded positive ray.";
+    else if (demoEntry) $("v2story").textContent = "FK demo · "+savedPose?.activeJoint
+      +" articulates in isolation. The target follows the tool.";
     else if (settings.mode !== "story") $("v2story").textContent = animationDescriptions[settings.mode];
     const {a,b,c} = state, p = point(), d = pointing();
     const lam = angle(sweep.lambda);
@@ -520,6 +649,14 @@
     if (trace) {
       traceIndex = Math.round(settings.phase*(trace.samples.length-1));
       applyReplay();
+      render();
+      return;
+    }
+    if (demoEntry) {
+      const pose = PointingRobot.demo([state.a,state.b,state.c],settings.phase);
+      setTarget(pose.P);
+      displayedDirection(pose.d);
+      savedPose = {...pose,positionError:0,pointingError:0};
       render();
       return;
     }
@@ -600,11 +737,23 @@
   function setAnimationMode(mode) {
     setPlaying(false);
     if (trace) return;
-    if (!["great","target","morph","story"].includes(mode)) throw new Error("Unknown animation mode");
+    if (!["great","target","morph","story","joint"].includes(mode)) throw new Error("Unknown animation mode");
+    const restored = Boolean(demoEntry);
+    restoreDemo();
+    if (mode==="joint") {
+      demoEntry = {state:{...state},target:physicalTarget,direction:requestedDirection,
+        directionMode,sweep:{...sweep}};
+      settings.mode=mode;
+      $("animMode").value=mode;
+      settings.phase=0;
+      directionMode="direction";
+      applyAnimation();
+      return;
+    }
     settings.mode=mode;
     $("animMode").value=mode;
     initial();
-    if (mode==="great" && directionMode!=="sweep") enterSweep(pointing());
+    if (!restored && mode==="great" && directionMode!=="sweep") enterSweep(pointing());
     settings.phase=mode==="great"?sweep.beta/360:0;
     render();
   }
@@ -631,7 +780,7 @@
       displayedDirection(baseline.direction);
       if (directionMode==="direction") requestedDirection=null;
     }
-    if (trace || settings.mode==="great") applyAnimation();
+    if (trace || demoEntry || settings.mode==="great") applyAnimation();
     else render();
   };
   $("stepFrame").onclick=()=>{
@@ -652,10 +801,10 @@
     }
   };
   // Do not silently change pose, geometry, or the exact oracle when switching views.
-  $('capture').onclick=()=>{let focus=settings.view==='slides'?paneList[settings.slide].querySelector('canvas'):$('arm');if(!focus)return;let link=document.createElement('a');link.href=focus.toDataURL('image/png');link.download=`pointing-${settings.view}-${scenes[settings.slide][0].replaceAll(' ','-')}.png`;link.click()};
-  refreshSlide();render();
-  window.pointingLab={getState:()=>({...state}),getView:()=>({...settings}),setView,goToSlide:i=>{settings.slide=clamp(i,0,5);refreshSlide()},setCamera,setAnimationMode,play:()=>setPlaying(true),pause:()=>setPlaying(false),scrub,
-    selectMode, setSweep, loadReplay,
+  $('capture').onclick=()=>{if(settings.view==='slides'&&settings.slide===6){window.print();return}let focus=settings.view==='slides'?paneList[settings.slide].querySelector('canvas'):$('arm');if(!focus)return;let link=document.createElement('a');link.href=focus.toDataURL('image/png');link.download=`pointing-${settings.view}-${scenes[settings.slide][0].replaceAll(' ','-')}.png`;link.click()};
+  refreshSlide();linkedExample();render();
+  window.pointingLab={getState:()=>({...state}),getView:()=>({...settings}),setView,goToSlide:i=>{settings.slide=clamp(i,0,scenes.length-1);refreshSlide()},setCamera,setAnimationMode,play:()=>setPlaying(true),pause:()=>setPlaying(false),scrub,
+    selectMode, setSweep, loadReplay, setExample,
     getPointing:()=>({mode:directionMode,lambda:sweep.lambda,beta:sweep.beta,turn:sweep.turn,
       direction:pointing(),target:point(),pose:ik(state.a,state.b,state.c,point(),pointing()),
       sphere:PointingMath.radialCoverage(state.a,state.b,state.c,point()),
