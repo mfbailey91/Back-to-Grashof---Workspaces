@@ -33,9 +33,13 @@ ARCHITECTURES: Final = {
                       "SUUR", "UUUR"),
     "D": Architecture(("S", "R", "R"), ("z", "y", "z", "y", "y"), (0, 0, 0, 1, 2),
                       "SSRR", "USRR"),
+    "F": Architecture(("R", "S", "R"), ("z", "z", "y", "x", "y"), (0, 1, 1, 1, 2),
+                      "SRSR", "URSR"),
+    "G": Architecture(("R", "R", "S"), ("z", "y", "z", "y", "z"), (0, 1, 2, 2, 2),
+                      "SRRS", "URRS"),
 }
 
-_AXIS_INDEX: Final = {"y": 1, "z": 2}
+_AXIS_INDEX: Final = {"x": 0, "y": 1, "z": 2}
 
 
 @dataclass(frozen=True)
@@ -56,17 +60,24 @@ class Pose:
 
 def _rotation(axis: str, angle: float) -> Vector:
     c, s = np.cos(angle), np.sin(angle)
+    if axis == "x":
+        return np.array([[1., 0., 0.], [0., c, -s], [0., s, c]])
     if axis == "y":
         return np.array([[c, 0., s], [0., 1., 0.], [-s, 0., c]])
     return np.array([[c, -s, 0.], [s, c, 0.], [0., 0., 1.]])
 
 
+def _validate_lengths(family: str, lengths: Lengths) -> None:
+    a, b, c = lengths
+    if (not np.isfinite(lengths).all() or b <= 0 or c < 0 or a < 0
+            or (a == 0 and family not in ("F", "G"))):
+        raise ValueError("Require a,b > 0 and c >= 0, with a = 0 supported for F and G")
+
+
 def fk(family: str, lengths: Lengths, q: ArrayLike) -> Pose:
     """Evaluate the ordered physical chain with one transform per R joint."""
     spec = ARCHITECTURES[family]
-    a, b, c = lengths
-    if not np.isfinite(lengths).all() or min(a, b) <= 0 or c < 0:
-        raise ValueError("Require finite positive proximal lengths and nonnegative tool offset")
+    _validate_lengths(family, lengths)
     angles = np.asarray(q, dtype=float)
     if angles.shape != (5,) or not np.isfinite(angles).all():
         raise ValueError("Expected five finite physical angles")
@@ -105,29 +116,27 @@ class Query:
 
     @property
     def meridional(self) -> bool:
-        return self.family in ("B", "C")
+        return self.family in ("B", "C", "F", "G")
 
 
 def query(family: str, lengths: Lengths, target: ArrayLike) -> Query:
     """Normalize by physical perimeter plus virtual ground length.
 
-    B/C retain signed height and perpendicular radius. A/D retain only
+    B/C/F/G retain signed height and perpendicular radius. A/D retain only
     task-relevant radius. The resulting descriptor classifies ideal pointing
     capability, while child geometry still needs the original target/frame.
     """
     spec = ARCHITECTURES[family]
-    a, b, c = lengths
-    if not np.isfinite(lengths).all() or min(a, b) <= 0 or c < 0:
-        raise ValueError("Require finite positive proximal lengths and nonnegative tool offset")
+    _validate_lengths(family, lengths)
     p = np.asarray(target, dtype=float)
     if p.shape != (3,) or not np.isfinite(p).all():
         raise ValueError("Expected a finite Cartesian target")
     r = float(np.hypot(p[0], p[1]))
     z = float(p[2])
     rho = float(np.hypot(r, z))
-    scale = a + b + c + rho
+    scale = sum(lengths) + rho
     if not np.isfinite(scale):
         raise ValueError("Normalization scale overflow")
-    dimensional = (*lengths, r, z) if family in ("B", "C") else (*lengths, rho)
+    dimensional = (*lengths, r, z) if family in ("B", "C", "F", "G") else (*lengths, rho)
     return Query(family, tuple(x / scale for x in dimensional), scale,
                  float(np.arctan2(p[1], p[0])) if r else 0., spec.axes, spec.slots, rho == 0.)

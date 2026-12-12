@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "program": "PL-ABCDFG",
+  "scope": "nominated ideal geometries; planning fixture expectations; not repository acceptance results",
+  "axis_convention": {
+    "O": [
+      0,
+      0,
+      0
+    ],
+    "E": "a*e_x",
+    "W": "(a+b)*e_x",
+    "home_TCP": "(a+b+c)*e_x",
+    "home_pointing": [
+      1,
+      0,
+      0
+    ],
+    "length_order": [
+      "a",
+      "b",
+      "c"
+    ],
+    "coordinate_units": "common length units; angles radians",
+    "A_note": "verify actual existing model and preserve it if different"
+  },
+  "families": [
+    {
+      "id": "A",
+      "physical": "URU",
+      "parent": "SURU",
+      "candidate_leaf": "UURU",
+      "home_axes": [
+        "O:z",
+        "O:y",
+        "E:y",
+        "W:z",
+        "W:y"
+      ]
+    },
+    {
+      "id": "B",
+      "physical": "RUU",
+      "parent": "SRUU",
+      "candidate_leaf": "URUU",
+      "home_axes": [
+        "O:z",
+        "E:z",
+        "E:y",
+        "W:z",
+        "W:y"
+      ]
+    },
+    {
+      "id": "C",
+      "physical": "UUR",
+      "parent": "SUUR",
+      "candidate_leaf": "UUUR",
+      "home_axes": [
+        "O:z",
+        "O:y",
+        "E:z",
+        "E:y",
+        "W:y"
+      ]
+    },
+    {
+      "id": "D",
+      "physical": "SRR",
+      "parent": "SSRR",
+      "candidate_leaf": "USRR",
+      "home_axes": [
+        "O:z",
+        "O:y",
+        "O:z",
+        "E:y",
+        "W:y"
+      ]
+    },
+    {
+      "id": "F",
+      "physical": "RSR",
+      "parent": "SRSR",
+      "candidate_leaf": "URSR",
+      "home_axes": [
+        "O:z",
+        "E:z",
+        "E:y",
+        "E:x",
+        "W:y"
+      ]
+    },
+    {
+      "id": "G",
+      "physical": "RRS",
+      "parent": "SRRS",
+      "candidate_leaf": "URRS",
+      "home_axes": [
+        "O:z",
+        "E:y",
+        "W:z",
+        "W:y",
+        "W:z"
+      ]
+    }
+  ],
+  "deferred": [
+    "E: ungrouped/skew RRRRR",
+    "extra virtual dimension/torus",
+    "6R",
+    "off-axis RRS"
+  ],
+  "fixtures": [
+    {
+      "id": "AD-shell-full",
+      "families": [
+        "A",
+        "D"
+      ],
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expected": "FULL",
+      "radial_full_intervals": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "AD-shell-hole",
+      "families": [
+        "A",
+        "D"
+      ],
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        0.3,
+        0,
+        0
+      ],
+      "expected": "PARTIAL",
+      "missing_direction": [
+        1,
+        0,
+        0
+      ],
+      "feasible_direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BF-full",
+      "families": [
+        "B",
+        "F"
+      ],
+      "lengths": [
+        0.5,
+        1,
+        0.2
+      ],
+      "p": [
+        0.8,
+        0,
+        0
+      ],
+      "expected": "FULL"
+    },
+    {
+      "id": "BF-partial",
+      "families": [
+        "B",
+        "F"
+      ],
+      "lengths": [
+        0.5,
+        1,
+        0.2
+      ],
+      "p": [
+        1.4,
+        0,
+        0
+      ],
+      "expected": "PARTIAL",
+      "feasible_direction": [
+        1,
+        0,
+        0
+      ],
+      "missing_direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BF-none",
+      "families": [
+        "B",
+        "F"
+      ],
+      "lengths": [
+        0.5,
+        1,
+        0.2
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "expected": "NONE"
+    },
+    {
+      "id": "C-full-inner-ball",
+      "families": [
+        "C"
+      ],
+      "lengths": [
+        1,
+        1,
+        0.5
+      ],
+      "p": [
+        0.1,
+        0,
+        0
+      ],
+      "expected": "FULL",
+      "certified_inner_ball_radius": 0.1
+    },
+    {
+      "id": "C-separation",
+      "families": [
+        "A",
+        "C",
+        "D"
+      ],
+      "lengths": [
+        1,
+        1,
+        0.5
+      ],
+      "p_expression": [
+        "1.99-56/113",
+        "7.5/113",
+        "0"
+      ],
+      "p": [
+        1.4944247787610618,
+        0.06637168141592921,
+        0
+      ],
+      "expected_by_family": {
+        "A": "FULL",
+        "C": "PARTIAL",
+        "D": "FULL"
+      },
+      "C_missing_direction": [
+        -0.9911504424778761,
+        0.13274336283185842,
+        0
+      ],
+      "C_feasible_direction": "p/||p||",
+      "C_g_lower_bound_strictly_greater_than": 0.0304
+    },
+    {
+      "id": "G-REGULAR",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        1,
+        0.6,
+        0.3
+      ],
+      "p": [
+        1.7,
+        0.2,
+        0.2
+      ],
+      "expected": "PARTIAL",
+      "source_q_expression": [
+        "0",
+        "0",
+        "atan2(2,1)",
+        "-asin(2/3)",
+        "0"
+      ],
+      "feasible_direction": [
+        0.3333333333333333,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "missing_direction": [
+        -1,
+        0,
+        0
+      ],
+      "position_rank": 3,
+      "task_rank": 4,
+      "fixed_lambda_augmented_rank": 4,
+      "virtual_lambda_expression": "atan2(2,1)",
+      "virtual_beta_expression": "acos(2/3)",
+      "internal_roll_circuit_beta_winding": 0,
+      "internal_roll_circuit_pointing_span": 0
+    },
+    {
+      "id": "G-EMPTY",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        1,
+        0.6,
+        0.3
+      ],
+      "p": [
+        3,
+        0,
+        0
+      ],
+      "expected": "NONE"
+    },
+    {
+      "id": "G-SINGLETON",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        0,
+        1,
+        1
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "expected": "FULL",
+      "workspace_geometry": "singleton",
+      "position_rank_max": 2
+    },
+    {
+      "id": "G-SINGLETON-off-center",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        0,
+        1,
+        1
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expected": "PARTIAL",
+      "feasible_direction_expression": [
+        "1/2",
+        "sqrt(3)/2",
+        "0"
+      ],
+      "missing_direction": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "G-ZERO-TOOL",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        1,
+        0.6,
+        0
+      ],
+      "p": [
+        1.6,
+        0,
+        0
+      ],
+      "expected": "FULL",
+      "workspace_geometry": "wrist surface",
+      "position_rank_max": 2
+    },
+    {
+      "id": "G-ZERO-TOOL-interior",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        1,
+        0.6,
+        0
+      ],
+      "p": [
+        1.5,
+        0,
+        0
+      ],
+      "expected": "NONE"
+    },
+    {
+      "id": "G-singular-full-section",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        1,
+        0.6,
+        0.6
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expected": "PARTIAL",
+      "full_section": "xz great circle",
+      "missing_direction": [
+        0,
+        1,
+        0
+      ],
+      "regular_leaf_required": false
+    },
+    {
+      "id": "G-spindle-negative-branch",
+      "families": [
+        "G"
+      ],
+      "lengths": [
+        0.4,
+        1,
+        0.2
+      ],
+      "p": [
+        0.8,
+        0,
+        0
+      ],
+      "expected": "PARTIAL",
+      "feasible_direction": [
+        1,
+        0,
+        0
+      ],
+      "required_signed_radius": -0.6
+    }
+  ]
+}

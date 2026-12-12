@@ -1,0 +1,48 @@
+{
+  "program": "PL-ABCDFG",
+  "base_commit": "37f2ccaa4a2b142d0f472a579b623737eefeae18",
+  "base_tree": "27f90987b37e539e2f9e3f3291d5e170959ef426",
+  "packet_named_worktree_commit": "43d6745222d071cf6e8d62872cba226ca3c063d9",
+  "base_branch": "codex/pointing-families-abcd",
+  "base_clean": true,
+  "execution_branch": "codex/pointing-six-families",
+  "archive_sha256": "e8d6c496f13b8a659470cfa133a3b441c225732e0eb53acda05178044d1b1553",
+  "verified_attachment_sha256": {
+    "README_extended_family.md": "cbf8017a9f0b3bc0f91768e9220a2509b92e342628c933a67464449857bb8702",
+    "POINTING_FAMILIES_6_PLAN.md": "bc9c337655b80905031da8729c5328f651cd2fd8b7b44525e4a1b05057cce530",
+    "ANALYTICAL_FIXTURES.json": "e47f4a2ae04dd1e0cf52f5d5206944251ddf02568d348ff0483227804b71c3de",
+    "PLANNING_CHECK_RESULTS.json": "7be2c3987846257f91dd9f8cf2b9e8fda3ac5053051ece52d841e3cb64173266",
+    "CHECK_ANALYTICAL_CONTROLS.py": "fa88eb0c942011c54c474714a296bebf5ec52a39ff6bb5ef84f90c2518a30527"
+  },
+  "baseline_a_offline": "PASS",
+  "planning_checker": {
+    "status": "PASS",
+    "scope": "standalone numerical fixture checks only; no repository, certification, continuation or Pointing Lab acceptance",
+    "physical_fk_witnesses": {
+      "A": 135,
+      "B": 135,
+      "C": 135,
+      "D": 135,
+      "F": 135,
+      "G": 336
+    },
+    "g_regular_internal_roll_frames": 129,
+    "max_position_error": 1.5942108744226857e-14,
+    "max_direction_vector_error": 5.317573422962632e-14,
+    "max_jacobian_fd_error": 4.26392227081962e-10,
+    "C_negative_bound": 0.03045358416774023,
+    "C_negative_target_radius": 1.4958979308325238,
+    "G_regular_ranks": {
+      "position": 3,
+      "position_plus_direction": 4,
+      "position_plus_lambda": 4
+    },
+    "G_regular_min_abs_sin_physical_wrist_middle_angle": 0.6666666666666665,
+    "G_regular_max_world_zyz_frame_error": 5.324442579404919e-16
+  },
+  "adopted_prior_continuation_attempts": {
+    "B": 2,
+    "C": 2,
+    "D": 2
+  }
+}
