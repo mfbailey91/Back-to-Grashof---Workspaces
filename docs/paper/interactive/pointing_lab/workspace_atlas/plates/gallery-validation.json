@@ -1,0 +1,22 @@
+{
+  "cases": 10,
+  "workspaceCanvases": 30,
+  "cartesianSections": 10,
+  "sampledCase03Triangles": {
+    "reachable": 53048,
+    "fullPointing": 27432
+  },
+  "exactCase09": {
+    "isolatedPoint": true,
+    "isolatedSphereTriangles": 5120
+  },
+  "checkedObjCavityWinding": true,
+  "desktopNarrowAndPrint": true,
+  "externalRequests": 0,
+  "browserErrors": 0,
+  "timingsMs": {
+    "sampledCheck": 194,
+    "print": 1099,
+    "total": 3465
+  }
+}

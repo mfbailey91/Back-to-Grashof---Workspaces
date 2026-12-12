@@ -1,0 +1,976 @@
+{
+  "aggregate_disposition": {
+    "disproved": [
+      "normalized link-length ratios determine the defining equations"
+    ],
+    "proved": [
+      "exact ordered body-local defining equations",
+      "cyclic loop-reading closure equivalence",
+      "loop-reversal closure equivalence",
+      "uniform-scale invariance of normalized equations",
+      "world-frame invariance"
+    ],
+    "unresolved": [
+      "normalized link-length ratios determine A/B behavior",
+      "universal necessary-and-sufficient spatial Grashof inequalities",
+      "closed-form global component-count rules",
+      "transfer of a behavior criterion between family orders without a role map"
+    ]
+  },
+  "code_commit": "fd1e19996266613d1402e1a50bc53162042267cb",
+  "families": [
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "uuur_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint UUUR specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "uuur_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone UUUR component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared UUUR body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic UUUR configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_u1",
+          "j2_u2",
+          "j3_u1",
+          "j3_u2",
+          "j4_r"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "cut_joint_index": 0,
+        "cut_joint_kind": "U",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "UUUR",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_U(q[2:4]) B_1^-1",
+          "A_2 M_U(q[4:6]) B_2^-1",
+          "A_3 M_R(q[6:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "U",
+          "U",
+          "R"
+        ],
+        "reduced_ambient_dimension": 5,
+        "reduced_constraint_dimension": 4,
+        "reduced_constraints": [
+          "cut U center coincidence x",
+          "cut U center coincidence y",
+          "cut U center coincidence z",
+          "cut U compatibility x_A\u00b7y_B=0"
+        ],
+        "solver_class": "three_u_one_r"
+      },
+      "family": "UUUR",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "f11d2a118d56cef372c796648ad6eeae5a4eef65c48cca1f0f54031925e7450a",
+        "base_residual_norm": 3.1115592197442044e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "uuur_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "UUUR",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.7959001467775503,
+          1.2619033559471675,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "ab2aaf0c4998ab90d2da4de8ad90d1e512a0f2be3f2328f76c0711b013c4056c",
+        "perturbed_residual_norm": 0.5031525803925666,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5031525803925664,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "uuru_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint UURU specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "uuru_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone UURU component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared UURU body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic UURU configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_u1",
+          "j2_u2",
+          "j3_r",
+          "j4_u1",
+          "j4_u2"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "cut_joint_index": 0,
+        "cut_joint_kind": "U",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "UURU",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_U(q[2:4]) B_1^-1",
+          "A_2 M_R(q[4:5]) B_2^-1",
+          "A_3 M_U(q[5:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "U",
+          "R",
+          "U"
+        ],
+        "reduced_ambient_dimension": 5,
+        "reduced_constraint_dimension": 4,
+        "reduced_constraints": [
+          "cut U center coincidence x",
+          "cut U center coincidence y",
+          "cut U center coincidence z",
+          "cut U compatibility x_A\u00b7y_B=0"
+        ],
+        "solver_class": "three_u_one_r"
+      },
+      "family": "UURU",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "513e723ff40f9795a1b7adfb6e5e350dc80d96dbe1dbd97ec862ae303a38270d",
+        "base_residual_norm": 3.1115592197442044e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "uuru_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "UURU",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.7959001467775503,
+          1.2619033559471675,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "86ad7aece569bf89000122cf40ae30cdd5167423b36bf0ece16eb79a31f37178",
+        "perturbed_residual_norm": 0.5031525803925666,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5031525803925664,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "uruu_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint URUU specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "uruu_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone URUU component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared URUU body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic URUU configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_r",
+          "j3_u1",
+          "j3_u2",
+          "j4_u1",
+          "j4_u2"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "cut_joint_index": 0,
+        "cut_joint_kind": "U",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "URUU",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_R(q[2:3]) B_1^-1",
+          "A_2 M_U(q[3:5]) B_2^-1",
+          "A_3 M_U(q[5:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "R",
+          "U",
+          "U"
+        ],
+        "reduced_ambient_dimension": 5,
+        "reduced_constraint_dimension": 4,
+        "reduced_constraints": [
+          "cut U center coincidence x",
+          "cut U center coincidence y",
+          "cut U center coincidence z",
+          "cut U compatibility x_A\u00b7y_B=0"
+        ],
+        "solver_class": "three_u_one_r"
+      },
+      "family": "URUU",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "bab830991ef284486a3c2afabbdf105625cbdbf7a979f33e65325a2f08d49a83",
+        "base_residual_norm": 3.1115592197442044e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "uruu_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "URUU",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.7959001467775503,
+          1.2619033559471675,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "d783cf6b24003e5b8f33ff14ccafebd04f7bad6d908dcdc204405202fe0239f1",
+        "perturbed_residual_norm": 0.5031525803925666,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5031525803925664,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "usrr_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint USRR specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "usrr_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone USRR component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared USRR body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic USRR configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_s1",
+          "j2_s2",
+          "j2_s3",
+          "j3_r",
+          "j4_r"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "cut_joint_index": 1,
+        "cut_joint_kind": "S",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "USRR",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_S(q[2:5]) B_1^-1",
+          "A_2 M_R(q[5:6]) B_2^-1",
+          "A_3 M_R(q[6:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "S",
+          "R",
+          "R"
+        ],
+        "reduced_ambient_dimension": 4,
+        "reduced_constraint_dimension": 3,
+        "reduced_constraints": [
+          "cut S center coincidence x",
+          "cut S center coincidence y",
+          "cut S center coincidence z"
+        ],
+        "solver_class": "one_u_one_s_two_r"
+      },
+      "family": "USRR",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "b1d6c55f13443bd826cfc61e4c627931da50f4ae0467612572553f6ff3266945",
+        "base_residual_norm": 3.7615324569033604e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "usrr_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "USRR",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.79590014677755,
+          1.2619033559471668,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "6aca25a90702d4b07600555e643f41e20e96c2fa9d011f4d8a583652c02e225d",
+        "perturbed_residual_norm": 0.506018049577264,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5060180495772642,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "ursr_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint URSR specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "ursr_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone URSR component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared URSR body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic URSR configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_r",
+          "j3_s1",
+          "j3_s2",
+          "j3_s3",
+          "j4_r"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "cut_joint_index": 2,
+        "cut_joint_kind": "S",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "URSR",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_R(q[2:3]) B_1^-1",
+          "A_2 M_S(q[3:6]) B_2^-1",
+          "A_3 M_R(q[6:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "R",
+          "S",
+          "R"
+        ],
+        "reduced_ambient_dimension": 4,
+        "reduced_constraint_dimension": 3,
+        "reduced_constraints": [
+          "cut S center coincidence x",
+          "cut S center coincidence y",
+          "cut S center coincidence z"
+        ],
+        "solver_class": "one_u_one_s_two_r"
+      },
+      "family": "URSR",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "14ab3e3902a90c5e4c3ca254f272d645b84b6d623258cd969f21547f9da5bffd",
+        "base_residual_norm": 3.7615324569033604e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "ursr_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "URSR",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.79590014677755,
+          1.2619033559471668,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "5bc59bad32d0d4f1c3b822c0777d45ae246a5a5b786c0c9905a3257e325c272b",
+        "perturbed_residual_norm": 0.506018049577264,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5060180495772642,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "criteria": [
+        {
+          "criterion_id": "exact_body_local_defining_equations",
+          "disposition": "PROVED_WITHIN_SCOPE",
+          "evidence_ids": [
+            "urrs_equation_summary_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "standalone ideal-joint URRS specimens in the declared charts",
+          "statement": "The ordered body-local SE(3) loop and reduced cut equations are explicit."
+        },
+        {
+          "criterion_id": "length_ratios_determine_equations",
+          "disposition": "DISPROVED",
+          "evidence_ids": [
+            "urrs_length_only_equation_v1"
+          ],
+          "remaining_obligations": [],
+          "scope": "the bounded SF4 body-local geometry schema",
+          "statement": "Normalized body attachment lengths alone do not determine closure equations."
+        },
+        {
+          "criterion_id": "length_ratios_determine_behavior",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Produce a pair with identical normalized lengths, complete independent component accounting, and unequal validated A/B behavior, or prove a restricted theorem."
+          ],
+          "scope": "standalone URRS component behavior",
+          "statement": "No length-only behavior classification is established."
+        },
+        {
+          "criterion_id": "universal_spatial_grashof_inequality",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Eliminate the full attachment geometry with denominator and singular sets retained, then prove both necessity and sufficiency or provide a minimal counterexample."
+          ],
+          "scope": "the full declared URRS body-local parameter domain",
+          "statement": "No universal necessary-and-sufficient Grashof inequality is claimed."
+        },
+        {
+          "criterion_id": "global_component_count_rule",
+          "disposition": "UNRESOLVED",
+          "evidence_ids": [],
+          "remaining_obligations": [
+            "Complete the independent global ledger, including singular connections and periodic seams, before attempting an algebraic component-count rule."
+          ],
+          "scope": "unrestricted periodic URRS configuration domains",
+          "statement": "The defining equations do not yet imply a closed-form component count."
+        }
+      ],
+      "equation_summary": {
+        "coordinate_names": [
+          "tool_a",
+          "tool_b",
+          "j2_r",
+          "j3_r",
+          "j4_s1",
+          "j4_s2",
+          "j4_s3"
+        ],
+        "coordinate_slices": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "cut_joint_index": 3,
+        "cut_joint_kind": "S",
+        "defining_loop": "\u03a0_i [A_i M_i(q_i) B_i^-1] = I_SE(3)",
+        "family": "URRS",
+        "full_ambient_dimension": 7,
+        "full_constraint_dimension": 6,
+        "loop_terms": [
+          "A_0 M_U(q[0:2]) B_0^-1",
+          "A_1 M_R(q[2:3]) B_1^-1",
+          "A_2 M_R(q[3:4]) B_2^-1",
+          "A_3 M_S(q[4:7]) B_3^-1"
+        ],
+        "ordered_joint_kinds": [
+          "U",
+          "R",
+          "R",
+          "S"
+        ],
+        "reduced_ambient_dimension": 4,
+        "reduced_constraint_dimension": 3,
+        "reduced_constraints": [
+          "cut S center coincidence x",
+          "cut S center coincidence y",
+          "cut S center coincidence z"
+        ],
+        "solver_class": "one_u_one_s_two_r"
+      },
+      "family": "URRS",
+      "length_only_equation_counterexample": {
+        "attachment_rotation_perturbation_rad": 0.37,
+        "base_geometry_sha256": "c58f05c95ac23f52136c09729b39f7e30d3f5e351abe4d85b2c14676352cca13",
+        "base_residual_norm": 3.7615324569033604e-16,
+        "behavior_disposition": {
+          "criterion": "normalized link lengths determine component behavior",
+          "remaining_obligation": "Trace and independently validate complete component behavior for both geometries; unequal equations alone do not prove unequal behavior.",
+          "status": "UNRESOLVED"
+        },
+        "counterexample_id": "urrs_length_only_equation_v1",
+        "evidence_kind": "deterministic_numerical_witness_in_original_residual",
+        "exact_invariant": "rotation-only attachment perturbation preserves all four body attachment lengths",
+        "family": "URRS",
+        "normalized_body_lengths": [
+          0.948928728670603,
+          0.79590014677755,
+          1.2619033559471668,
+          0.9932677686046804
+        ],
+        "perturbed_geometry_sha256": "0cb7ec4a1475f54fd308ec4d1dcf5b9ad306a264fb6d438f5e424d1e2b8b86e1",
+        "perturbed_residual_norm": 0.506018049577264,
+        "proved_disposition": {
+          "criterion": "normalized link lengths determine the defining equations",
+          "status": "DISPROVED"
+        },
+        "residual_separation": 0.5060180495772642,
+        "witness_coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "heldout_freeze": {
+    "corpus_content_sha256": "20ce91ef812bd7b50fedc0bf77faeb4c75c7b69c03bac16ced4ecf799f8465ad",
+    "manifest_file_sha256": "0ec77fc7d7e2e889000fbb114db97af975d44a86050d6518e222f0acf340b654",
+    "outcomes_consulted": false
+  },
+  "program_status": "PARTIAL_WITH_OPEN_PROOFS",
+  "proved_transformations": [
+    {
+      "disposition": "PROVED_WITHIN_SCOPE",
+      "not_implied": [
+        "designated-axis role equivalence",
+        "family-order equivalence"
+      ],
+      "preserved": [
+        "closure feasibility",
+        "physical rank under invertible coordinate maps"
+      ],
+      "proof_identity": "T1 T2 T3 T0 = T0^-1 (T0 T1 T2 T3) T0",
+      "statement": "Changing the starting joint cyclically preserves loop closure.",
+      "transformation_id": "cyclic_loop_reading"
+    },
+    {
+      "disposition": "PROVED_WITHIN_SCOPE",
+      "not_implied": [
+        "coordinate signs",
+        "A/B role identity",
+        "monotone driveability"
+      ],
+      "preserved": [
+        "closure feasibility"
+      ],
+      "proof_identity": "T3^-1 T2^-1 T1^-1 T0^-1 = (T0 T1 T2 T3)^-1",
+      "statement": "Reversing loop traversal and inverting every transition preserves closure.",
+      "transformation_id": "loop_reversal"
+    },
+    {
+      "disposition": "PROVED_WITHIN_SCOPE",
+      "not_implied": [
+        "raw translation error",
+        "collision or compliance behavior"
+      ],
+      "preserved": [
+        "normalized closure",
+        "joint-axis constraints"
+      ],
+      "proof_identity": "t -> s t and L -> s L leaves t/L invariant; rotations are unchanged",
+      "statement": "Uniform positive scaling preserves the normalized loop equations.",
+      "transformation_id": "uniform_length_scale"
+    },
+    {
+      "disposition": "PROVED_WITHIN_SCOPE",
+      "not_implied": [
+        "equivalence between different attachment geometries"
+      ],
+      "preserved": [
+        "body-local geometry",
+        "physical closure",
+        "designated roles"
+      ],
+      "proof_identity": "(W X_a)^-1 (W X_b) = X_a^-1 X_b; body-local A_i,B_i stay fixed",
+      "statement": "A common proper world-frame transform preserves physical constraints.",
+      "transformation_id": "world_rigid_frame"
+    }
+  ],
+  "recorded_date": "2026-12-08",
+  "schema_version": "sf4_analytical_investigation_v1",
+  "scope": {
+    "accepted_for_reconstruction": false,
+    "note": "Unequal closure equations at fixed length ratios do not by themselves prove unequal behavior; the behavior counterexample search remains open.",
+    "provenance": "mechanism_explorer_only",
+    "universal_family_classification_claimed": false
+  },
+  "solver_config_sha256": "ee6cbc1bad905619e01bb47a84590f4585cc932450a7b7717f9ff57edbeec4ab",
+  "task": "SF4-11"
+}

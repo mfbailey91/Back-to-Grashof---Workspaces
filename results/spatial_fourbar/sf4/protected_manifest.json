@@ -1,0 +1,83 @@
+{
+  "schema_version": "sf4_protected_manifest_v1",
+  "recorded_date": "2026-12-08",
+  "base_commit": "b164dca9ab7687949eb4853943f681361a956f59",
+  "planning_commit": "c8b7d64846d9571d3c48c4f9cc430ffcf99b6042",
+  "branch": "research/spatial-fourbar-family-solvers",
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "authority": "ADR-064"
+  },
+  "protected_path_patterns": [
+    "configs/l5_positive_control*.json",
+    "results/l5_reconstruction/r3a/**",
+    "results/l5_reconstruction/h13h/**"
+  ],
+  "protected_semantics": [
+    "historical_H12_H13_acceptance_thresholds_and_receipts",
+    "shared_source_campaign_continuation_defaults",
+    "H13H_documented_stop_and_H13I_gate",
+    "L5_parent_incomplete_and_L6_scaffold_only",
+    "source_h_equals_c_is_distinct_from_natural_UURU"
+  ],
+  "aggregate_hashes": {
+    "configs_l5_positive_controls": {
+      "file_count": 10,
+      "sha256_of_sorted_shasum_lines": "8a46ad9dad5d710949c1d6686a36683defd4ddf9fea465856ef805ba822255e8"
+    },
+    "results_l5_reconstruction_r3a": {
+      "file_count": 87,
+      "sha256_of_sorted_shasum_lines": "a0b8d5856316ec3b8f9b6a81290c4ccd80286d50212bc8734117cf7570eeb978"
+    },
+    "results_l5_reconstruction_h13h": {
+      "file_count": 9,
+      "sha256_of_sorted_shasum_lines": "d0d0591f656928acfe040fca99bc80ebb548b9e7740565d91d0d2e2823b2517e"
+    }
+  },
+  "key_files": [
+    {
+      "path": "results/l5_reconstruction/r3a/compact_manifest.json",
+      "sha256": "1f75c2483b8feeeafac6c7daedf50d01b71a07293917d18fc1b8727eb53d09ff"
+    },
+    {
+      "path": "configs/l5_positive_control_v1.json",
+      "sha256": "f4f583325e425ad0faf0d5f243558f689288e35c609d24b75272b6d42e358137"
+    },
+    {
+      "path": "configs/l5_positive_control_h13_source_pilot_v1.json",
+      "sha256": "86e952a0968ded585907c1462fa7520578cc55e5970ec32a264d26e8bcdc6c09"
+    },
+    {
+      "path": "configs/l5_positive_control_h13_source_v1.json",
+      "sha256": "1563c0872f19b97eb1f8f8d97acf48b6a81187c62a1b9e7fae029409f6f132a4"
+    },
+    {
+      "path": "configs/l5_positive_control_h13g_source_pilot_v1.json",
+      "sha256": "13234cc165d5c02ad1db824b6523ac46a5f402c48a6cd8354a3b91d715f8617e"
+    },
+    {
+      "path": "results/l5_reconstruction/h13h/h13h0_baseline_receipt.json",
+      "sha256": "dc80d37ccc35a70d19b444adf095ed76521c0ae68ba1b23d828d21c22aa26cbb"
+    },
+    {
+      "path": "results/l5_reconstruction/h13h/h13h6_documented_stop.json",
+      "sha256": "ea1149de39ed4f945fde811b04b220365c553cd0f2847de7fdcdbe923b66543b"
+    }
+  ],
+  "retained_raw_reference": {
+    "declared_by": "results/l5_reconstruction/r3a/compact_manifest.json",
+    "archive": "r3a_full_all5_8a656dec0227232b83a51bb891f541f4ec160a7b93cf2add944d3b5caf6fdffa_9505a877a489469186afb5fb3a8dfc89bb6a75ad.tar.zst",
+    "sha256": "d65e7a369e6c529a7e6cd2c30e38ff0ba0a6b3d10b6a92656bb02fb1b8cab3ec",
+    "availability_not_reverified_by_sf4": true
+  },
+  "mutation_policy": "SF4 must not rewrite protected files or reinterpret their scientific status.",
+  "verification": {
+    "status": "MATCHED_AT_SF4_00",
+    "commands": [
+      "shasum -a 256 configs/l5_positive_control*.json | shasum -a 256",
+      "find results/l5_reconstruction/r3a -type f -print0 | sort -z | xargs -0 shasum -a 256 | shasum -a 256",
+      "find results/l5_reconstruction/h13h -type f -print0 | sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+    ]
+  }
+}

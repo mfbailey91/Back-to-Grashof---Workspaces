@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointing Workspace Atlas</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<main>
+<header class="page-header">
+  <a href="../index.html" id="back-lab">← Pointing Laboratory</a>
+  <h1>Pointing Workspace Atlas</h1>
+  <p>Ten structured five-revolute arms at a common physical scale. Full pointing means every direction on S² is attainable at a fixed tool point.</p>
+</header>
+<div class="controls">
+  <div class="control-group">
+    <label for="example">Inspect case</label>
+    <select id="example"></select>
+    <a id="open-lab" class="action" href="../index.html">Open this query in the lab</a>
+  </div>
+  <div class="control-group">
+    <label for="route">Mesh route</label>
+    <select id="route">
+      <option value="analytical">Atlas-boundary tessellation</option>
+      <option value="sampled">Cartesian marching cubes · 81³</option>
+    </select>
+    <label><input type="checkbox" id="cutaway" checked> Quarter cutaway</label>
+    <label><input type="checkbox" id="wire"> Mesh lines</label>
+    <label><input type="checkbox" id="robot" checked> Five-R hardware</label>
+  </div>
+  <div class="control-group camera-group">
+    <label><input type="checkbox" id="linked" checked> Link cameras</label>
+    <span>Drag to orbit</span>
+    <button id="camera-3d" type="button">Reset 3D</button>
+    <button id="camera-front" type="button">Front</button>
+    <button id="camera-side" type="button">Side</button>
+    <button id="camera-top" type="button">Top</button>
+    <label for="zoom">Zoom</label>
+    <input id="zoom" type="range" min=".7" max="2" step=".05" value="1">
+  </div>
+  <div class="control-group">
+    <label for="export">Mesh export</label>
+    <select id="export">
+      <option value="reachable">Reachable OBJ</option>
+      <option value="full_pointing">Full-pointing OBJ</option>
+      <option value="combined">Combined overlay OBJ</option>
+    </select>
+    <button id="download" type="button">Download OBJ</button>
+    <button id="materials" type="button">Download MTL</button>
+    <a href="plates/comparison.pdf">Print plates</a>
+  </div>
+</div>
+<p id="route-status" class="method-note" aria-live="polite"></p>
+<div id="plates"></div>
+<section id="section-plate" class="section-plate">
+  <h2>Physical workspace sections</h2>
+  <p>Central Cartesian planes through the shoulder, at equal scale. Gray marks reachable positions. Teal marks full pointing. A dashed teal circle and isolated dot denote zero-volume equality sets.</p>
+  <div id="sections" class="sections"></div>
+  <p class="section-legend">O is the shoulder origin. <span class="active-query-note">The amber dot is a radial readout for the active target. </span>Each section spans −3.6 to 3.6 common length units along both axes.</p>
+</section>
+<footer>
+  <a href="README.md">Regeneration and validation notes</a>
+</footer>
+</main>
+<script src="../pointing_math.js"></script>
+<script src="../workspace_cases.js"></script>
+<script src="../articulated_robot.js"></script>
+<script src="mesh_view.js"></script>
+<script src="sampled_view.js"></script>
+<script src="gallery_data.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+{
+  "scope": "Proposed analytical controls, not executed repository tests. Unrestricted structured 5R, world Z polar axis, world +X target axis.",
+  "classification": "partial includes nonempty singleton sets; full is closed all-direction feasibility.",
+  "angle_unit": "degree",
+  "cases": [
+    {
+      "id": "full-0",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "full",
+      "expected_sphere": "full",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "full-90",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "lambda_deg": 90,
+      "expected_circle": "full",
+      "expected_sphere": "full",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "inner-gap",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        0.3,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "partial",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 282.11511746203723
+    },
+    {
+      "id": "inner-perpendicular-plane",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        0.3,
+        0,
+        0
+      ],
+      "lambda_deg": 90,
+      "expected_circle": "full",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "outer-gap",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        1.6,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "partial",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 255.84330156858357
+    },
+    {
+      "id": "outer-perpendicular-plane",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        1.6,
+        0,
+        0
+      ],
+      "lambda_deg": 90,
+      "expected_circle": "full",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "empty-section-not-empty-sphere",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "lambda_deg": 90,
+      "expected_circle": "none",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 0
+    },
+    {
+      "id": "outer-tangency",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        2.1,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "partial",
+      "expected_sphere": "partial",
+      "expected_feasible_degrees": 0,
+      "notes": "Exactly one direction beta=90\u00b0 is feasible; do not label none. Exact decimal math; compare with documented tolerance."
+    },
+    {
+      "id": "outside-position-workspace",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        2.2,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "none",
+      "expected_sphere": "none",
+      "expected_feasible_degrees": 0
+    },
+    {
+      "id": "equal-links-fold-contact",
+      "lengths": [
+        1,
+        1,
+        0.3
+      ],
+      "p": [
+        0.3,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "full",
+      "expected_sphere": "full",
+      "expected_feasible_degrees": 360,
+      "notes": "At beta=90\u00b0 wrist is at shoulder, fold contact inside full-pointing ball."
+    },
+    {
+      "id": "zero-offset-reachable",
+      "lengths": [
+        1,
+        0.8,
+        0
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "full",
+      "expected_sphere": "full",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "zero-offset-unreachable",
+      "lengths": [
+        1,
+        0.8,
+        0
+      ],
+      "p": [
+        0.1,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "none",
+      "expected_sphere": "none",
+      "expected_feasible_degrees": 0
+    },
+    {
+      "id": "origin-reachable",
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "lambda_deg": 0,
+      "expected_circle": "full",
+      "expected_sphere": "full",
+      "expected_feasible_degrees": 360
+    },
+    {
+      "id": "origin-unreachable",
+      "lengths": [
+        1,
+        0.8,
+        0.1
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "lambda_deg": 90,
+      "expected_circle": "none",
+      "expected_sphere": "none",
+      "expected_feasible_degrees": 0
+    }
+  ]
+}

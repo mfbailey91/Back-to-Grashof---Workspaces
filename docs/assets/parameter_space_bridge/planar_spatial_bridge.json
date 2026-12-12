@@ -1,0 +1,561 @@
+{
+  "schema": "analytical_planar_spatial_continuity_v1",
+  "evidence_file": "analytical_inputs.json",
+  "evidence_sha256": "06e29505a927825a198c2a5032bcd64248ef25ee8daed18b768200a72b80ec2e",
+  "source_audit": {
+    "audit_filename": "known-family-pointing.json",
+    "audit_sha256": "bc14813ead1e1de30c3b004e81980901ebf7799f22ddb62f0a657e06d4254aa7",
+    "archive_filename": "PA04_REVIEW_1a5a816_20261210.zip",
+    "archive_sha256": "a7b071fae270b307179ac93d3d0d9a16be4e5b1c82e7c829fbcda387b27838b0",
+    "executed_commit": "1a5a81637db8a2cacc840f5524111052ab847280",
+    "scope": "Derived fields from the read-only known-family audit of the supplied PA04 export. This is not a fresh solve, remote Git provenance claim, or independent component-completeness certificate."
+  },
+  "elementary_fk_agreement_with_recorded_vectors": {
+    "u1": 0.0,
+    "u2": 1.1102230246251565e-16,
+    "d0": 2.7755575615628914e-16
+  },
+  "research_jobs_started": 0,
+  "correction_or_continuation_calls": 0,
+  "pointwise_scope": "Union of admissible assemblies; source-component correspondence remains unresolved.",
+  "shared_inequalities": "abs(x-t)>=abs(1-r) and x+t<=1+r",
+  "shared_panel_domain": {
+    "r": 0.68,
+    "x": [
+      0.0,
+      2.1
+    ],
+    "t": [
+      0.0,
+      0.85
+    ],
+    "t_zero": "Zero terminal length is a displayed limiting boundary for the planar model."
+  },
+  "spatial_panel_domain": {
+    "r": [
+      0.5,
+      1.2
+    ],
+    "t": [
+      0.05,
+      0.35
+    ]
+  },
+  "source_q0": [
+    0.3999999999999999,
+    -0.6000000000000001,
+    1.25,
+    0.4500000000000002,
+    -0.3500000000000001
+  ],
+  "lambda_rad": 0.8343065114048661,
+  "u1": [
+    0.7601844418546906,
+    0.32140082700641753,
+    0.5646424733950355
+  ],
+  "u2": [
+    0.733241734801186,
+    0.31000963316974695,
+    -0.6051864057360394
+  ],
+  "d0": [
+    0.652238115243891,
+    0.7193749857133724,
+    -0.23892482280621694
+  ],
+  "plane_normal": [
+    -0.7408308794420423,
+    0.6716916019015945,
+    0.0
+  ],
+  "moving_target": "p/L1=u1+r*u2+t*d0",
+  "whole_sphere_boundary": "t=r*(1-cos(q3))/(1+r+(u1+r*u2).d0)",
+  "fixed_circle_boundary": "t=r*(1-cos(q3))/((u1+r*u2).d0+sqrt((1+r)^2-((u1+r*u2).n)^2))",
+  "inner_shell_projection_lower_bound": 0.5150495986805652,
+  "grid_validation": {
+    "r_samples": 351,
+    "t_samples": 301,
+    "both_boundary_predicates_match_direct_inequalities": true,
+    "minimum_sampled_inner_margin": 0.6986629980314198,
+    "full_circle_partial_sphere_grid_points": 2328
+  },
+  "controls": [
+    {
+      "case_id": "uru-0.68-0.14-0",
+      "r": 0.68,
+      "t": 0.14,
+      "rho": 1.4958888376241992,
+      "full_s2_outer_boundary_t": 0.16351638696597215,
+      "full_fixed_lambda_circle_outer_boundary_t": 0.1695602301947777,
+      "s2_area_fraction": 1.0,
+      "planar_s1_length_fraction": 1.0,
+      "fixed_lambda_s1_length_fraction": 1.0,
+      "recomputed_circle_arc_rad": 6.283185307179586,
+      "saved_analytical_arc_agreement_abs_rad": 0.0,
+      "recomputed_target_agreement_norm": 4.236704743275018e-16,
+      "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "accepted_for_reconstruction": false
+    },
+    {
+      "case_id": "uru-0.98-0.24-0",
+      "r": 0.98,
+      "t": 0.24,
+      "rho": 1.821576441003292,
+      "full_s2_outer_boundary_t": 0.1972867411043836,
+      "full_fixed_lambda_circle_outer_boundary_t": 0.20442831324987193,
+      "s2_area_fraction": 0.8114628587872306,
+      "planar_s1_length_fraction": 0.7140561226169876,
+      "fixed_lambda_s1_length_fraction": 0.7340321465949081,
+      "recomputed_circle_arc_rad": 4.612059998482619,
+      "saved_analytical_arc_agreement_abs_rad": 1.7763568394002505e-15,
+      "recomputed_target_agreement_norm": 2.118352371637509e-16,
+      "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
+      "accepted_for_reconstruction": false
+    }
+  ],
+  "threshold_checks": {
+    "offset_step": 1e-06,
+    "equality_atol": 1e-12,
+    "fixed_ratio_equalities": [
+      {
+        "edge": "origin_inner_edge",
+        "x": 0.0,
+        "t": 0.31999999999999995,
+        "margin_below_at_above": [
+          -9.999999999732445e-07,
+          0.0,
+          9.999999999732445e-07
+        ]
+      },
+      {
+        "edge": "right_inner_edge",
+        "x": 0.65,
+        "t": 0.33000000000000007,
+        "margin_below_at_above": [
+          9.999999999732445e-07,
+          0.0,
+          -9.999999999732445e-07
+        ]
+      },
+      {
+        "edge": "outer_edge",
+        "x": 1.1,
+        "t": 0.5800000000000001,
+        "margin_below_at_above": [
+          1.0000000000287557e-06,
+          0.0,
+          -1.0000000000287557e-06
+        ]
+      }
+    ],
+    "moving_target_equalities": [
+      {
+        "r": 0.68,
+        "sphere": {
+          "t": 0.16351638696597215,
+          "outer_margin_below_at_above": [
+            1.8775695551642713e-06,
+            2.220446049250313e-16,
+            -1.8775697063766472e-06
+          ]
+        },
+        "section": {
+          "t": 0.1695602301947777,
+          "outer_margin_below_at_above": [
+            1.8311063243459103e-06,
+            2.220446049250313e-16,
+            -1.8311066554144162e-06
+          ]
+        }
+      },
+      {
+        "r": 0.98,
+        "sphere": {
+          "t": 0.1972867411043836,
+          "outer_margin_below_at_above": [
+            1.907799868305915e-06,
+            0.0,
+            -1.907799967115764e-06
+          ]
+        },
+        "section": {
+          "t": 0.20442831324987193,
+          "outer_margin_below_at_above": [
+            1.8622446407157156e-06,
+            2.220446049250313e-16,
+            -1.8622448927363422e-06
+          ]
+        }
+      }
+    ],
+    "full_circle_partial_sphere": {
+      "r": 0.882,
+      "t": 0.191,
+      "sphere_outer_margin": -0.006590410786898815,
+      "section_outer_margin": 0.006234345715752099
+    }
+  },
+  "transect_overlay": {
+    "file": "transect-h4-saved-pointing.json",
+    "sha256": "6ee7e361c98861a97d2e3ec11054f63a0718daa2cff90c7b21d18e662fce83e9",
+    "run_sha256": "1148b23f4d4f31067192ebc5a841491fc217d10fc2c0f06cfcbb31c3ff63ca5b",
+    "run_summary_sha256": "0972a62e3f281b9234a86d15eb2ce8905b8b00508749ab438719e56354036dc2",
+    "producer_commit": "6ab99831d8a9a5ad3ce2cf3d6e617a5b7f46b309",
+    "sampling": "Every saved world direction on each positive returned h/4 ray",
+    "cases": [
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.0467528381314306,
+            0.017490512896608523
+          ],
+          "sphere": "COMPLETE",
+          "sphere_margins_m": [
+            1.033398677686931,
+            0.006601322313069202
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T1",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1600",
+        "r": 0.68,
+        "receipt": "3/receipt.json",
+        "receipt_sha256": "5d9ced4d36f22a97f7b845109bf6c3245615e7867983201c36b85b7ae5547ac7",
+        "sample_count": 580,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.297826026601396,
+        "signed_a_winding": -1,
+        "t": 0.16,
+        "target_m": [
+          1.3631469199585196,
+          0.6473073752759851,
+          0.11488774584553363
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 1.0075273948473296e-14,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.017491971641200976
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.0464485049569374,
+            0.005602051015836329
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.0326026147468483,
+            -0.005602614746848422
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T2",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1665",
+        "r": 0.68,
+        "receipt": "6/receipt.json",
+        "receipt_sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285",
+        "sample_count": 585,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.286364841149795,
+        "signed_a_winding": -1,
+        "t": 0.1665,
+        "target_m": [
+          1.3673864677076053,
+          0.6519833126831223,
+          0.11333473449729314
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 1.2323475573339238e-14,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.005602221864991153
+      },
+      {
+        "analytical": {
+          "arc_rad": 5.691752309655158,
+          "beta_endpoints": [
+            -1.3543162430941675,
+            4.337436066560991
+          ],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              4.33743606656099
+            ],
+            [
+              4.9288690640854185,
+              6.283185307179586
+            ]
+          ],
+          "circle": "PARTIAL",
+          "circle_margins_m": [
+            1.046146915390871,
+            -0.0063005387064754
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.0318129231603694,
+            -0.0178129231603692
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0015446612104863533,
+          "h4_discrepancy_rad": 0.00012532852862534583,
+          "status": "agrees"
+        },
+        "label": "T3",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.68-0.1730",
+        "r": 0.68,
+        "receipt": "9/receipt.json",
+        "receipt_sha256": "6b4f754c15fd007e1f2f4677c8e1e762053d7e13d897c3707f2bd6b37c107710",
+        "sample_count": 1107,
+        "saved_h4_span_proxy_rad": 5.691626981126532,
+        "saved_h4_unwrapped_span_rad": 5.691626981126532,
+        "signed_a_winding": 0,
+        "t": 0.173,
+        "target_m": [
+          1.3716260154566904,
+          0.6566592500902592,
+          0.11178172314905288
+        ],
+        "sphere_boundary_t": 0.16351638696597215,
+        "section_boundary_t": 0.1695602301947777,
+        "maximum_pointing_plane_error": 2.6836866062751596e-12,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 2.397167077505813e-06
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.5819433491064074,
+            0.01940624077563835
+          ],
+          "sphere": "COMPLETE",
+          "sphere_margins_m": [
+            1.565730089431508,
+            0.006269910568492021
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T4",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.1940",
+        "r": 0.98,
+        "receipt": "12/receipt.json",
+        "receipt_sha256": "e606d3b5062b39a33ca4e688cece7492ae01ab4505a412815377df11617ad9c2",
+        "sample_count": 575,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.298874228448362,
+        "signed_a_winding": -1,
+        "t": 0.194,
+        "target_m": [
+          1.6052955363171677,
+          0.7647690147411639,
+          -0.07479161985068938
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 4.9960036108132044e-15,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.019406547466751745
+      },
+      {
+        "analytical": {
+          "arc_rad": 6.283185307179586,
+          "beta_endpoints": [],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              6.283185307179586
+            ]
+          ],
+          "circle": "FULL",
+          "circle_margins_m": [
+            1.581822557120146,
+            0.006382873048224047
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.5650848339729422,
+            -0.00708483397294235
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0,
+          "h4_discrepancy_rad": 0.0,
+          "status": "agrees"
+        },
+        "label": "T5",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.2010",
+        "r": 0.98,
+        "receipt": "15/receipt.json",
+        "receipt_sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f",
+        "sample_count": 579,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "saved_h4_unwrapped_span_rad": 6.283967153303625,
+        "signed_a_winding": -1,
+        "t": 0.201,
+        "target_m": [
+          1.609861203123875,
+          0.7698046396411578,
+          -0.07646409361033313
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 5.67774993687209e-15,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 0.006385145873922582
+      },
+      {
+        "analytical": {
+          "arc_rad": 5.728531403459769,
+          "beta_endpoints": [
+            -1.2463891979873911,
+            4.482142205472378
+          ],
+          "beta_intervals_mod_tau": [
+            [
+              0.0,
+              4.482142205472378
+            ],
+            [
+              5.036796109192196,
+              6.283185307179586
+            ]
+          ],
+          "circle": "PARTIAL",
+          "circle_margins_m": [
+            1.581702775954694,
+            -0.00665295701988966
+          ],
+          "sphere": "PARTIAL",
+          "sphere_margins_m": [
+            1.5644443860461674,
+            -0.020444386046167384
+          ]
+        },
+        "comparison": {
+          "fine_refinement_delta_rad": 0.0014073389611999332,
+          "h4_discrepancy_rad": 0.00046730000647610126,
+          "status": "agrees"
+        },
+        "label": "T6",
+        "lambda_rad": 0.8343065114048661,
+        "parent_group": "transect-0.98-0.2080",
+        "r": 0.98,
+        "receipt": "18/receipt.json",
+        "receipt_sha256": "de450ef4615dccb7e7fce57c4e1c020145dea2f618bfee13285c2075b7b718b2",
+        "sample_count": 1132,
+        "saved_h4_span_proxy_rad": 5.728064103453292,
+        "saved_h4_unwrapped_span_rad": 5.728064103453292,
+        "signed_a_winding": 0,
+        "t": 0.208,
+        "target_m": [
+          1.6144268699305824,
+          0.7748402645411514,
+          -0.07813656736997665
+        ],
+        "sphere_boundary_t": 0.1972867411043836,
+        "section_boundary_t": 0.20442831324987193,
+        "maximum_pointing_plane_error": 3.4824920724929598e-12,
+        "maximum_unit_norm_error": 2.220446049250313e-16,
+        "minimum_saved_wrist_margin_m": 4.984870694002552e-08
+      }
+    ]
+  },
+  "observed_pointing": {
+    "file": "pa04-h4-saved-pointing.json",
+    "sha256": "377d5e22591346ce08634bb6a23ffde4791731472168c51127bcd2b977c9b2f4",
+    "controls": [
+      {
+        "case_id": "uru-0.68-0.14-0",
+        "receipt_sha256": "03d4b27fd94286de3de374fa9a999b0790ce340416556f5c563e22e0ad20c853",
+        "analytic_section_arc_rad": 6.283185307179586,
+        "analytic_endpoints": [],
+        "saved_pointing_samples": 568,
+        "saved_axis_a_span_rad": 6.283661068638428,
+        "saved_axis_a_winding": -1,
+        "plane_error_max": 5.88418203051333e-15,
+        "pointing_unit_error_max": 2.220446049250313e-16,
+        "wrist_margin_min": 0.05397957884665194
+      },
+      {
+        "case_id": "uru-0.98-0.24-0",
+        "receipt_sha256": "043af6b2b187da1af39c4740258f62b653ca0b48c0838d43bf469245e2199d34",
+        "analytic_section_arc_rad": 4.612059998482617,
+        "analytic_endpoints": [
+          {
+            "beta_rad": -0.6845034123116598,
+            "margin_m": 0.0,
+            "relative_a_rad": -2.496558193896944,
+            "status": "BOUNDARY"
+          },
+          {
+            "beta_rad": 3.927556586170957,
+            "margin_m": -2.220446049250313e-16,
+            "relative_a_rad": 2.115501804585673,
+            "status": "BOUNDARY"
+          }
+        ],
+        "saved_pointing_samples": 1049,
+        "saved_axis_a_span_rad": 4.611927389726873,
+        "saved_axis_a_winding": 0,
+        "plane_error_max": 4.838435208043279e-12,
+        "pointing_unit_error_max": 2.220446049250313e-16,
+        "wrist_margin_min": 8.935138722243607e-07
+      }
+    ]
+  },
+  "fraction_formulas": {
+    "definitions": "lo=(x^2+t^2-(1+r)^2)/(2*x*t), hi=(x^2+t^2-(1-r)^2)/(2*x*t); clip to [-1,1]",
+    "s2_area": "max(0,clipped_hi-clipped_lo)/2",
+    "planar_s1_length": "max(0,acos(clipped_lo)-acos(clipped_hi))/pi",
+    "degenerate_x_times_t": "All or no outputs according to constant wrist radius; handled separately."
+  },
+  "figure_claim": "Special-family analytical control and planar continuity, not a generic spatial Grashof classifier."
+}

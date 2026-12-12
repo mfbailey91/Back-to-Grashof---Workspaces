@@ -1003,4 +1003,97 @@ remains blocked on source-policy validation. Natural UURU remains not interprete
 Next action is reopen source diagnosis on the remaining projection MIXED bins and
 P5 budget/raster failures before any freeze attempt.
 
+## ADR-064 — Standalone spatial four-bar family solutions
 
+**Status:** AUTHORIZED PLAN (2026-12-08; implementation and scientific acceptance
+pending)
+
+**Decision:** Execute a separate mechanism-analysis program for `UUUR`, `UURU`,
+`URUU`, `USRR`, `URSR`, and `URRS` on
+`research/spatial-fourbar-family-solvers`, following the
+[SF4 execution plan](../methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md).
+The current user request authorizes autonomous implementation, numerical
+experiments, standalone geometry/descriptor study, conservative behavior maps,
+and analytical investigation on a new branch. Begin with the existing all-six
+closure/local-continuation kernel and add independent validation and explicit
+global configuration-domain accounting.
+
+**Reason:** The user requested a concrete plan to let Codex work toward solutions
+for these mechanisms independently. Existing reconstruction sequencing and the
+descriptor deferral in research-code rule 28 govern the workspace program. This
+new standalone scope permits mechanism research now; it does not assert that
+the blocked parent-reconstruction prerequisite has been met. Preserve the rule
+and document this scope explicitly rather than editing it to manufacture
+permission or scientific acceptance.
+
+**Consequence:** Standalone results remain `mechanism_explorer_only` with
+`accepted_for_reconstruction=false`. Preserve role/ground/axis maps and any
+source-derived control's original provenance. Numerical benchmark validation,
+specimen-domain certification, parameter-region certification, and proved
+analytical criteria have separate evidence requirements. A finite specimen bank
+cannot authorize a universal family theorem or workspace classification.
+
+R3A/H13 source-policy gates, R3C source round-trip requirements, R7 workspace
+promotion, and L6 prerequisites remain unchanged. H13H remains a documented stop;
+H13I remains blocked; L5 remains `parent_incomplete`; L6 remains `scaffold_only`.
+SF4 needs no H13H rerun and cannot replace historical configs, thresholds or
+results. This planning decision contains no new solved-family evidence and does
+not change the scientific status ledger.
+
+## ADR-065 — Parameter-space controls and source-generated spatial atlases
+
+**Status:** AUTHORIZED STAGED WORK (2026-12-08; repair patches and planning
+materials provided; new spatial results not claimed).
+
+**Decision:** Repair physical joint-domain admission and directed-loop input
+validation. Record the exact normalized planar atlas, its designated-terminal
+behavior region, and the fixed-arm parameter-space line. Add literature notes,
+paper outline, and coupled arm/workspace/atlas figure plans. Stage a restricted
+source-generated UURU program with unrestricted joints, a 5R pointing output,
+neighbor-assisted solving first, and empirical prediction only at the achieved
+evidence level. Use the
+[Cursor / Codex packets](../methods/parameter_atlas/README.md) and their small,
+resumable execution units.
+
+**Reason:** The user explicitly requested these repairs and research/documentation
+steps, and asked to conserve Codex allowance by moving suitable tasks to Cursor.
+Tool choice is separate from reasoning strength. Explicit planar mathematics,
+ordinary software plumbing and visualization can use general coding models;
+spatial descriptor sufficiency, component correspondence and evaluation design
+deserve stronger review. Long deterministic computations should checkpoint and
+run without consuming continuous model reasoning.
+
+**Consequence:** Physical limits supplied through the software contract are
+enforced even though the initial research domain has none. The parameter-space
+view and inverse-image identity are retained without claiming they alone are a
+new theorem. Angular geometry is preserved. The aligned-terminal-roll 6R case
+is documented as a conditional extension of 5R pointing, not a generic reduction.
+
+Restricted descriptor and numerical behavior exploration is authorized within
+the standalone scope of ADR-064, including actual source-generated geometries.
+This explicitly scopes earlier descriptor deferrals to workspace use/promotion;
+it does not establish their reconstruction prerequisites. Keep all current
+SF4 family qualification and R3A/R3C/R7 acceptance gates, source provenance, and
+unresolved component identities. Do not alter H12/H13 artifacts, corpus splits,
+historical thresholds, or current L5/L6 status to make a packet appear accepted.
+
+The supplied patches are software corrections. The supplied paper figure is an
+exact planar illustration. The future UURU atlas, speedup, classifier and spatial
+workspace statements remain hypotheses until their own evidence exists.
+
+## ADR-066 — Retain two linked planar ratio views
+
+**Decision:** Pair the square bipyramid with a 2D slice through the fixed-arm
+line in PA-02B Stage 2. The slice replaces the four-normalized-radii display.
+Map canonical PA-02A coordinates through \(A=(v+w)/2,\ B=(v-w)/2,\ C=u\) for the
+bipyramid.
+
+**Reason:** The slice makes the mechanism’s region legible. The bipyramid shows
+where that same mechanism and fixed-arm line sit in the full three-dimensional
+domain. The
+[visual selection note](../paper/PARAMETER_SPACE_VISUAL_SELECTION.md) records
+the display and its units.
+
+**Consequence:** Heading motion has its own feasible branch within the shared
+state. Changes to radius or physical design update the atlas state. The
+browser adapter is checked against the reference PA-02A and four-bar routines.

@@ -1,0 +1,62 @@
+{
+  "schema_version": "sf4_global_control_config_v1",
+  "bank_id": "sf4_global_controls_v1",
+  "program_seed": 20261208,
+  "families": ["UUUR", "UURU", "URUU", "USRR", "URSR", "URRS"],
+  "controls_per_family": {
+    "regular_full_periodic_candidates": 12,
+    "polygon_excluded_full_periodic": 4,
+    "total": 16
+  },
+  "regular_selection": {
+    "source_distribution": "sf4_regular_planted_v1",
+    "split": "calibration",
+    "case_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "known_witness": "q_zero",
+    "global_completeness_preassigned": false,
+    "selection_used_behavior_outcomes": false
+  },
+  "empty_selection": {
+    "construction": "independent_body_local_links_not_derived_from_an_assembly",
+    "length_patterns": [
+      [3.5, 1.0, 1.0, 1.0],
+      [4.0, 1.25, 1.0, 0.75],
+      [3.0, 0.75, 0.75, 0.75],
+      [5.0, 1.5, 1.25, 1.0]
+    ],
+    "proof": "exact_binary_rational_center_distance_polygon_inequality",
+    "selection_used_behavior_outcomes": false
+  },
+  "discovery_defaults_frozen_before_execution": {
+    "backend": "scipy_sobol_reduced_discovery",
+    "sobol_power": 3,
+    "maximum_function_evaluations": 300,
+    "reduced_residual_tolerance": 1e-9,
+    "fast_residual_tolerance": 1e-8,
+    "independent_residual_tolerance": 1e-8,
+    "state_translation_tolerance": 1e-7,
+    "state_rotation_tolerance": 1e-7
+  },
+  "evidence_policy": {
+    "discovery_is_not_completeness": true,
+    "failed_discovery_is_not_no_assembly": true,
+    "polygon_exclusion_may_issue_specimen_domain_empty_certificate": true,
+    "feasible_specimen_certification_requires_complete_region_ledger": true,
+    "box_adjacency_is_not_component_connectivity": true
+  },
+  "release_counting_contract": {
+    "minimum_certified_total_per_family": 12,
+    "minimum_feasible_full_periodic_per_family": 8,
+    "minimum_empty_or_limit_excluded_per_family": 2,
+    "maximum_empty_counted_per_family": 4,
+    "intrinsic_geometries_only": true,
+    "all_attempts_retained": true,
+    "known_multicomponent_controls_mandatory": true
+  },
+  "manifest_path": "configs/sf4/global_controls_v1/manifest.json",
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "heldout_outcomes_consulted": false
+  }
+}

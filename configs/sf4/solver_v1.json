@@ -1,0 +1,70 @@
+{
+  "schema_version": "sf4_solver_config_v1",
+  "config_id": "sf4_solver_v1",
+  "version_status": "initial_calibration_candidate",
+  "program_seed": 20261208,
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "self_collision_modeled": false,
+    "compliance_modeled": false
+  },
+  "residuals": {
+    "translation_over_reference_length_max": 1e-8,
+    "rotation_or_joint_axis_rad_max": 1e-8,
+    "corrector_norm_max": 1e-10
+  },
+  "derivatives": {
+    "relative_error_max": 1e-5,
+    "absolute_error_floor": 1e-10,
+    "rank_absolute_tolerance": 1e-10,
+    "rank_relative_tolerance": 1e-9,
+    "finite_difference_steps": [1e-5, 1e-6, 1e-7]
+  },
+  "continuation": {
+    "initial_step": 0.04,
+    "minimum_step": 1e-5,
+    "maximum_step": 0.1,
+    "maximum_steps_per_ray": 512,
+    "newton_max_iterations": 25,
+    "maximum_step_reductions": 8,
+    "maximum_tangent_rotation_rad": 0.5,
+    "augmented_condition_limit": 1e12,
+    "maximum_correction_to_step_ratio": 2.0,
+    "easy_steps_before_growth": 4,
+    "growth_factor": 1.5,
+    "shrink_factor": 0.5,
+    "singular_value_absolute_threshold": 1e-8,
+    "event_localization_tolerance": 1e-8,
+    "s_chart_transition_abs_cos_pitch_min": 0.1
+  },
+  "cycle_return": {
+    "normalized_physical_state_max": 1e-6,
+    "minimum_arclength": 1.5,
+    "minimum_abs_tangent_dot": 0.99,
+    "require_section_crossing": true,
+    "section_localization_tolerance": 1e-8
+  },
+  "behavior": {
+    "range_endpoint_refinement_rad_max": 1e-4,
+    "refinement_step_divisors": [1, 2, 4],
+    "require_stable_integer_winding": true,
+    "certified_winding_requires_interval_enclosure": true
+  },
+  "resources": {
+    "normal_case_wall_seconds": 120,
+    "extended_case_wall_seconds": 1800,
+    "hard_case_wall_seconds": 7200,
+    "maximum_recovery_attempts_per_campaign_version": 3,
+    "maximum_cases_per_batch": 32,
+    "maximum_total_solver_memory_gib": 8,
+    "maximum_available_memory_fraction": 0.6,
+    "checkpoint_each_case": true
+  },
+  "notes": [
+    "Initial SF4-owned configuration; historical H13 continuation defaults are unchanged.",
+    "Continuation controls were finalized from the pre-existing shared adaptive engine before any frozen held-out outcome was evaluated.",
+    "Any calibration-driven revision requires a new config version and written justification.",
+    "Floating-point tolerances do not create certified evidence."
+  ]
+}

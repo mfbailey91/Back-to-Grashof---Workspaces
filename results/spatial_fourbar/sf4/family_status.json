@@ -1,0 +1,544 @@
+{
+  "schema_version": "sf4_family_status_v2",
+  "updated_date": "2026-12-08",
+  "program_status": "PARTIAL_WITH_BLOCKERS",
+  "active_task": null,
+  "next_executable_work": "Implement and validate a materially different global formulation, chart cover, or critical-point real-component method; do not repeat the exhausted interval subdivision campaign unchanged.",
+  "scope": {
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false,
+    "universal_family_classification_claimed": false,
+    "heldout_outcomes_consulted": false
+  },
+  "artifact_identity": {
+    "continuation_report_sha256": "510139112ad789c80bb2c9b4d87a2199e6ca74fa2723891890c5e3ac323b62a8",
+    "equation_audit_sha256": "b1218781c59ca08bc1c1d9fcee48553259fd56710b6bc42712ac25e2df55f7ce",
+    "global_pilot_sha256": "f51cbfdd943a51ff9da214384934ef8d3840703af32f6827c2f7d2a4569d75d8",
+    "global_recovery_sha256": "31a6ddda67caef2aadc91858a4d98897ceb29d9725338d5fa0507868d07ae1df",
+    "behavior_pilot_sha256": "1f625a6f8e0e59f187d174f00d973acca02f156c49e7fe2941067fcdd22f3593",
+    "analytical_report_sha256": "0e9b062505f9d5bfef151ecd059d7944382137f66c10159ed8614e2799f5efb7"
+  },
+  "heldout_contract": {
+    "frozen": true,
+    "freeze_task": "SF4-01",
+    "corpus_id": "sf4_regular_planted_v1",
+    "manifest_path": "configs/sf4/corpus_v1/heldout_manifest.json",
+    "manifest_file_sha256": "0ec77fc7d7e2e889000fbb114db97af975d44a86050d6518e222f0acf340b654",
+    "corpus_content_sha256": "20ce91ef812bd7b50fedc0bf77faeb4c75c7b69c03bac16ced4ecf799f8465ad",
+    "domain_content_sha256": "b0cb8e00eb55a8ddee5d7226bc063841ef86b4ea342ba2ade90bf0a8769430bd",
+    "release_denominator_per_family": 64,
+    "minimum_resolved_per_family": 52,
+    "attempted_per_family": 0,
+    "resolved_per_family": 0,
+    "unresolved_cases_remain_in_denominator": true
+  },
+  "task_status": {
+    "SF4-00": "ACCEPTED",
+    "SF4-01": "ACCEPTED",
+    "SF4-02": "ACCEPTED",
+    "SF4-03": "ACCEPTED",
+    "SF4-04": "BLOCKED_AFTER_DOCUMENTED_RECOVERY",
+    "SF4-05": "PARTIAL_WITH_GLOBAL_CERTIFICATION_BLOCKER",
+    "SF4-06": "BLOCKED_NOT_QUALIFIED",
+    "SF4-07": "BLOCKED_NOT_QUALIFIED",
+    "SF4-08": "BLOCKED_NOT_QUALIFIED",
+    "SF4-09": "NOT_READY",
+    "SF4-10": "NOT_READY",
+    "SF4-11": "PARTIAL_WITH_QUALIFICATION_BLOCKERS",
+    "SF4-12": "NOT_READY"
+  },
+  "aggregate_evidence": {
+    "equations": {
+      "families_checked": 6,
+      "fast_rank_nullity": [
+        6,
+        1
+      ],
+      "independent_body_rank_nullity": [
+        20,
+        1
+      ]
+    },
+    "continuation": {
+      "resolved_pilot_cases": 12,
+      "attempted_pilot_cases": 12,
+      "deep_controls_passed": 6,
+      "deep_controls_attempted": 6,
+      "animations": 6,
+      "all_h_h2_h4_physical_overlaps_passed": true
+    },
+    "global": {
+      "discovery_witnesses": 12,
+      "discovery_attempts": 12,
+      "certified_empty_controls": 24,
+      "empty_control_attempts": 24,
+      "regular_specimen_domains_certified": 0,
+      "regular_specimen_domains_attempted": 6,
+      "component_connectivity_certified": false
+    },
+    "behavior": {
+      "specimens_attempted": 12,
+      "axis_records_attempted": 24,
+      "globally_accounted_specimens": 0,
+      "certified_behavior_specimens": 0
+    }
+  },
+  "families": [
+    {
+      "family": "UUUR",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_AND_VERIFIED_RETURNED_CYCLES",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) loop and reduced cut equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Establish or disprove a length-only behavior rule and universal spatial Grashof criterion.",
+        "Derive a closed-form global component-count rule or retain it as unresolved."
+      ],
+      "next_open_problem": "Replace the exhausted global subdivision formulation with a validated chart cover or critical-point component method."
+    },
+    {
+      "family": "UURU",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; source_control_non_equivalent; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_SOURCE_CONTROL_AND_VERIFIED_RETURNED_CYCLES",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) loop and reduced cut equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Keep the frozen source-derived control distinct from natural-workspace equivalence.",
+        "Establish or disprove length-only behavior, Grashof, and component-count rules."
+      ],
+      "next_open_problem": "Replace the exhausted global subdivision formulation with a validated chart cover or critical-point component method."
+    },
+    {
+      "family": "URUU",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_EQUATIONS_AND_VERIFIED_RETURNED_CYCLES",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) loop and reduced cut equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Establish or disprove length-only behavior, Grashof, and component-count rules."
+      ],
+      "next_open_problem": "Replace the exhausted global subdivision formulation with a validated chart cover or critical-point component method."
+    },
+    {
+      "family": "USRR",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; reduced_S_controls; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_FULL_REDUCED_EQUATIONS_VERIFIED_CYCLES_AND_SINGULAR_THRESHOLD_BRACKETS",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) and reduced S-center equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Distinguish numerical singular-value thresholds from genuine physical singular sets globally.",
+        "Establish or disprove length-only behavior, Grashof, and component-count rules."
+      ],
+      "next_open_problem": "Introduce a non-Euler global chart cover or critical-point component method; three interval recoveries left unknown boxes."
+    },
+    {
+      "family": "URSR",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; reduced_S_controls; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_FULL_REDUCED_EQUATIONS_AND_VERIFIED_RETURNED_CYCLES",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 2,
+          "local_trace_scope": 0,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 1,
+            "unknown": 1
+          },
+          "certified_behavior": 0,
+          "status": "NUMERICAL_ONLY_GLOBAL_UNKNOWN"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) and reduced S-center equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Establish or disprove length-only behavior, Grashof, and component-count rules."
+      ],
+      "next_open_problem": "Replace the exhausted global subdivision formulation with a validated chart cover or critical-point component method."
+    },
+    {
+      "family": "URRS",
+      "geometry_domain": "sf4_regular_planted_v1:pilot_controls; reduced_S_controls; heldout_v1_frozen_unrun",
+      "numerical_maturity": "INDEPENDENT_FULL_REDUCED_EQUATIONS_AND_VERIFIED_REDUCED_CYCLES",
+      "calibration_passed": false,
+      "continuation_resolved": 2,
+      "continuation_attempted": 2,
+      "continuation_deep_control_passed": true,
+      "heldout_resolved": 0,
+      "heldout_attempted": 0,
+      "heldout_release_denominator": 64,
+      "independently_verified": 0,
+      "independently_verified_attempted": 0,
+      "pilot_independent_body_audited": 2,
+      "pilot_independent_body_attempted": 2,
+      "globally_certified_specimens": 4,
+      "global_unresolved_specimens": 12,
+      "global_accounting": {
+        "release_bank": 16,
+        "attempted": 6,
+        "discovery_witnesses": 2,
+        "certified_empty": 4,
+        "attempted_unresolved": 2,
+        "unattempted": 10,
+        "feasible_full_periodic_certified": 0,
+        "feasible_full_periodic_required": 8,
+        "distinct_certified_toward_quota": 4,
+        "distinct_required": 12,
+        "regular_domain_certified": 0,
+        "component_connectivity_certified": false
+      },
+      "axes": [
+        {
+          "axis": "a",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 0,
+          "local_trace_scope": 2,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "certified_behavior": 0,
+          "status": "LOCAL_NUMERICAL_ONLY_REDUCED_CYCLE_AXIS_TANGENT_PENDING"
+        },
+        {
+          "axis": "b",
+          "attempted": 2,
+          "local_driveable_true": 2,
+          "returned_cycle_scope": 0,
+          "local_trace_scope": 2,
+          "monotone_driveable": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "certified_behavior": 0,
+          "status": "LOCAL_NUMERICAL_ONLY_REDUCED_CYCLE_AXIS_TANGENT_PENDING"
+        }
+      ],
+      "atlas_disposition": "NOT_READY",
+      "proved_rules": [
+        "Exact body-local SE(3) and reduced S-center equations are explicit within the declared chart scope."
+      ],
+      "counterexamples": [
+        "Equal normalized body attachment lengths do not determine the defining closure equations."
+      ],
+      "remaining_mathematical_obligations": [
+        "Carry designated-axis tangents through the reduced returned cycle before promoting behavior-cycle evidence.",
+        "Certify a nontrivial full periodic regular domain and its component connectivity.",
+        "Establish or disprove length-only behavior, Grashof, and component-count rules."
+      ],
+      "next_open_problem": "Combine reduced-cycle axis tangents with a validated global component method."
+    }
+  ],
+  "notes": [
+    "SF4-03 is accepted only at the local/verified-cycle scope recorded by the clean production report; it makes no component-completeness claim.",
+    "The four globally certified specimens per family are empty controls. No nontrivial regular specimen domain is globally certified.",
+    "The 12 global unresolved specimens per family comprise two attempted regular domains with retained unknown boxes plus ten unattempted bank members.",
+    "The held-out corpus remains frozen and untouched: zero outcomes were consulted, zero cases were attempted, and all 64 per family remain in the release denominator.",
+    "SF4-05 and SF4-11 contain useful numerical/analytical work but cannot be accepted while their global/qualification gates remain unmet.",
+    "No task after SF4-05 is ready under the queue dependencies; progress requires a materially different global component method."
+  ]
+}

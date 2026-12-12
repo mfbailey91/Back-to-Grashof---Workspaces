@@ -1238,9 +1238,12 @@ def replay_selected_case(
     if str(summary.get("mode") or "") != mode:
         raise DiagnosticError("case mode does not match the campaign source-control mode")
     probe_scope = _probe_scope(campaign_root)
-    if list(probe_scope) != list(case.get("ordered_probe_scope") or probe_scope):
-        if case.get("ordered_probe_scope") is not None and list(case["ordered_probe_scope"]) != list(probe_scope):
-            raise DiagnosticError("case ordered probe scope does not match the campaign")
+    if (
+        list(probe_scope) != list(case.get("ordered_probe_scope") or probe_scope)
+        and case.get("ordered_probe_scope") is not None
+        and list(case["ordered_probe_scope"]) != list(probe_scope)
+    ):
+        raise DiagnosticError("case ordered probe scope does not match the campaign")
     if str(case["probe_id"]) not in probe_scope:
         raise DiagnosticError(f"case probe {case['probe_id']} is outside the campaign scope")
     validate_campaign_tree(

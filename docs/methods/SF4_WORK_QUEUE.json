@@ -1,0 +1,196 @@
+{
+  "schema_version": "sf4_execution_queue_v1",
+  "document_kind": "execution_plan_not_results",
+  "created_date": "2026-12-08",
+  "base_commit": "b164dca9ab7687949eb4853943f681361a956f59",
+  "branch": "research/spatial-fourbar-family-solvers",
+  "authority": "User-requested standalone mechanism research; ADR-064",
+  "plan_path": "docs/methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md",
+  "runbook_path": "docs/methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md",
+  "program_status": "PLANNED",
+  "families": ["UUUR", "UURU", "URUU", "USRR", "URSR", "URRS"],
+  "designated_axes": ["a", "b"],
+  "provenance_scope": "mechanism_explorer_only",
+  "accepted_for_reconstruction": false,
+  "primary_target": "benchmark_validated_for_all_six_with_global_specimen_controls",
+  "stronger_targets": ["specimen_domain_certified", "parameter_region_certified", "analytical_rule_proved"],
+  "runtime_state_path": "outputs/sf4/state/program_state.json",
+  "compact_status_path": "results/spatial_fourbar/sf4/family_status.json",
+  "run_log_path": "docs/methods/SF4_RUN_LOG.md",
+  "scheduling_contract": {
+    "depends_on": "Prerequisites for starting implementation.",
+    "qualification_requires": "Additional mandatory acceptance dependencies; pending dependencies prevent ACCEPTED status.",
+    "certified_mode_requires": "Mandatory dependencies for accepting the certified mode; local implementation may remain pending.",
+    "preferred_after": "Scheduling advice, not a mandatory acceptance dependency.",
+    "family_scoped_tasks": ["SF4-04", "SF4-05", "SF4-06", "SF4-07", "SF4-08", "SF4-09", "SF4-10", "SF4-11"],
+    "family_dependency_resolution": "Resolve dependencies for the corresponding family subrecord; ignore dependencies assigned exclusively to other families. Shared prerequisites remain shared. Verify acceptance gates transitively.",
+    "aggregate_acceptance": "Every assigned family subrecord must pass. Missing task families means all six for family-scoped tasks.",
+    "partial_reporting_allowed": true
+  },
+  "protected_path_patterns": [
+    "configs/l5_positive_control*.json",
+    "results/l5_reconstruction/r3a/**",
+    "results/l5_reconstruction/h13h/**"
+  ],
+  "protected_semantics": [
+    "historical_H12_H13_acceptance_thresholds_and_receipts",
+    "shared_source_campaign_continuation_defaults",
+    "H13H_documented_stop_and_H13I_gate",
+    "L5_parent_incomplete_and_L6_scaffold_only",
+    "source_h_equals_c_is_distinct_from_natural_UURU"
+  ],
+  "resource_policy": {
+    "max_workers": 4,
+    "max_total_solver_memory_gib": 8,
+    "max_fraction_available_memory": 0.6,
+    "normal_case_wall_seconds": 120,
+    "extended_case_wall_seconds": 1800,
+    "hard_case_wall_seconds": 7200,
+    "max_materially_different_recovery_attempts_per_campaign_version": 3,
+    "max_cases_per_batch": 32,
+    "checkpoint_each_case": true,
+    "long_job_checkpoint_seconds_when_supported": 300,
+    "batch_session_wall_hours_before_checkpoint_and_resume": 12,
+    "analytical_criterion_work_session_hours": 4,
+    "calibrate_on_pilot_before_expansion": true,
+    "paid_compute_authorized": false
+  },
+  "corpus_defaults": {
+    "program_seed": 20261208,
+    "seed_derivation": "stable_sha256_of_program_family_split_case",
+    "pilot_per_family": 2,
+    "pilot_may_be_calibration_member": true,
+    "calibration_per_family": 24,
+    "development_per_family": 128,
+    "final_heldout_per_family": 64,
+    "stress_per_family": 32,
+    "minimum_globally_checked_specimens_per_family": 12,
+    "minimum_globally_checked_feasible_full_periodic_domains_per_family": 8,
+    "minimum_globally_checked_empty_or_limit_excluded_controls_per_family": 2,
+    "maximum_empty_controls_counted_toward_global_quota_per_family": 4,
+    "global_quota_counts_distinct_intrinsic_geometries_only": true,
+    "minimum_regular_heldout_resolved_fraction": 0.8,
+    "minimum_heldout_resolved_count_per_family": 52,
+    "all_64_heldout_cases_remain_in_denominator": true,
+    "heldout_geometry_freeze_task": "SF4-01",
+    "heldout_symmetry_relatives_share_split": true,
+    "counts_are_not_mathematical_completeness_claims": true
+  },
+  "tasks": [
+    {
+      "id": "SF4-00",
+      "title": "Baseline and reproducible execution",
+      "depends_on": [],
+      "state": "PLANNED",
+      "outputs": ["protected manifest", "baseline test record", "program state"],
+      "acceptance": "Existing all-six local controls reproducible; baseline failures separated; identity and resume recorded."
+    },
+    {
+      "id": "SF4-01",
+      "title": "General geometry, grounding and roles",
+      "depends_on": ["SF4-00"],
+      "state": "PLANNED",
+      "outputs": ["body-local geometry", "family adapters", "independent assembled and unassembled fixtures", "frozen held-out geometry/domain/split manifest"],
+      "acceptance": "Finite deterministic roundtrip, frame/scale/role invariance, real ground support, valid negative inputs; held-out inputs frozen before solver tuning."
+    },
+    {
+      "id": "SF4-02",
+      "title": "Independent equations and numerical controls",
+      "depends_on": ["SF4-01"],
+      "state": "PLANNED",
+      "outputs": ["fast loop model", "independent body verifier", "reduced S-center model", "UURU source adapter"],
+      "acceptance": "Independent physical pose/feasibility checks, own-Jacobian finite differences and mapped tangent/chain-rule checks pass; chart singularity is distinct from physical rank loss."
+    },
+    {
+      "id": "SF4-03",
+      "title": "Robust arbitrary-seed continuation",
+      "depends_on": ["SF4-02"],
+      "state": "PLANNED",
+      "outputs": ["adaptive branch adapter", "event and return evidence", "six grounded motion examples"],
+      "acceptance": "All-six nontrivial motion, reversal/reseeding/refinement, honest terminations and verified return."
+    },
+    {
+      "id": "SF4-04",
+      "title": "Global assembly and component backend",
+      "depends_on": ["SF4-02"],
+      "state": "PLANNED",
+      "outputs": ["independent global backend", "coverage/exclusion ledger", "component verifier"],
+      "acceptance": "Per-family nontrivial feasible and empty-domain controls globally accounted; multi-component obligations explicit."
+    },
+    {
+      "id": "SF4-05",
+      "title": "Behavior certificates",
+      "depends_on": ["SF4-03"],
+      "certified_mode_requires": ["SF4-04"],
+      "state": "PLANNED",
+      "outputs": ["separate angle image, winding and driveability", "per-component evidence", "false-success regressions"],
+      "acceptance": "Both axes evaluated; local and full-cycle monotone driving distinct; unknowns preserved; no-assembly/global claims require proper evidence."
+    },
+    {
+      "id": "SF4-06",
+      "title": "UURU complete specimen qualification",
+      "depends_on": ["SF4-05"],
+      "qualification_requires": ["SF4-04"],
+      "state": "PLANNED",
+      "families": ["UURU"],
+      "outputs": ["UURU dossier", "independent formulation comparisons", "qualified controls"],
+      "acceptance": "Per-family qualification passes with independent global controls and explicit remaining geometries."
+    },
+    {
+      "id": "SF4-07",
+      "title": "UUUR and URUU qualification",
+      "depends_on": ["SF4-05"],
+      "preferred_after": ["SF4-06"],
+      "qualification_requires": ["SF4-04"],
+      "state": "PLANNED",
+      "families": ["UUUR", "URUU"],
+      "outputs": ["two family dossiers", "verified role maps", "qualified controls"],
+      "acceptance": "Same qualification as UURU; standalone analysis does not reverse rejected source equivalence."
+    },
+    {
+      "id": "SF4-08",
+      "title": "USRR, URSR and URRS qualification",
+      "depends_on": ["SF4-05"],
+      "qualification_requires": ["SF4-04"],
+      "state": "PLANNED",
+      "families": ["USRR", "URSR", "URRS"],
+      "outputs": ["three family dossiers", "reduced/full formulation comparisons", "S-chart controls"],
+      "acceptance": "All-three qualification; physical component identity survives S-chart changes."
+    },
+    {
+      "id": "SF4-09",
+      "title": "Frozen benchmark campaign",
+      "depends_on": ["SF4-06", "SF4-07", "SF4-08"],
+      "state": "PLANNED",
+      "outputs": ["execution of previously frozen corpus", "all-six numerical release matrix", "hard-case register"],
+      "acceptance": "Section 7 per-family gates pass, including 52 of all 64 held-out cases and the distinct-geometry global quota; all denominators and proof scopes retained."
+    },
+    {
+      "id": "SF4-10",
+      "title": "Conservative behavior maps",
+      "depends_on": ["SF4-09"],
+      "state": "PLANNED",
+      "outputs": ["mechanism-only empirical maps", "lookup with direct-solver fallback", "held-out surrogate disposition"],
+      "acceptance": "Validated bounded support and OOD handling, or explicit surrogate rejection with direct solver retained."
+    },
+    {
+      "id": "SF4-11",
+      "title": "Analytical relations and counterexample search",
+      "depends_on": ["SF4-02"],
+      "qualification_requires": ["SF4-05", "SF4-09"],
+      "state": "PLANNED",
+      "outputs": ["six equation/behavior notes", "proofs where established", "counterexamples", "open proof obligations"],
+      "acceptance": "Every criterion is proved within scope, disproved reproducibly, or explicitly unresolved."
+    },
+    {
+      "id": "SF4-12",
+      "title": "Reproduction, gallery and release",
+      "depends_on": ["SF4-10", "SF4-11"],
+      "state": "PLANNED",
+      "outputs": ["clean reproduced release", "six family pages and twelve axis panels", "status matrix", "resume handoff"],
+      "acceptance": "Section 10 scoped gates pass; independent audit and retained reproducible artifacts support every claim."
+    }
+  ],
+  "terminal_outcomes": ["COMPLETE_SCOPED", "PARTIAL_WITH_BLOCKERS", "EXTERNAL_BLOCK"],
+  "overall_completion_rule": "No universal family-solved flag; state achieved numerical and certified domains separately."
+}

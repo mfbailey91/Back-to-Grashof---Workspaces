@@ -1,0 +1,99 @@
+{
+  "schema_version": "sf4_continuation_recovery_v1",
+  "task": "SF4-03",
+  "status": "ACCEPTED_PRODUCTION_RECORDED",
+  "failed_diagnostic": {
+    "code_commit": "7f37ddfc313ac1c42d62233cb0bf2bf36345b0e4",
+    "report_sha256": "3095ad474c4edcdf201a2e5ab5e5cfbc2b56c837da30de15f75414ae32e05aee",
+    "heldout_outcomes_consulted": false,
+    "disposition": "REJECTED_FOR_ACCEPTANCE_AND_SUPERSEDED",
+    "failed_gates": [
+      {
+        "family": "UUUR",
+        "gate": "reseed_bidirectional_physical_overlap",
+        "left_covered_fraction": 0.6935483870967742,
+        "right_covered_fraction": 0.6774193548387096,
+        "minimum_required": 0.8
+      },
+      {
+        "family": "URRS",
+        "gate": "reversal_bidirectional_physical_overlap",
+        "left_covered_fraction": 0.016260162601626018,
+        "right_covered_fraction": 0.014285714285714285,
+        "minimum_required": 0.8
+      },
+      {
+        "family": "ALL_SIX",
+        "gate": "h_h2_h4_physical_overlap",
+        "disposition": "NOT_RECORDED; label stability alone was insufficient"
+      }
+    ],
+    "animation_sha256": {
+      "UUUR": "ec737c9879c3495d5d4a06e81ce83061bb6199d51564ccf62f68814d5417bdc0",
+      "UURU": "a2809a6db6bd8f13eb334919512001977925bd50ffb4bc84ca00647f6efc2bec",
+      "URUU": "ef37c9d66713c0a0abb920b591924333b8119cd522d21655f2a6ccd861237bd8",
+      "USRR": "dc975775019607cd047a5133bdcf72c5e14bf3142454eacda9718e835bded15a",
+      "URSR": "b01df06309c2927b08344a2d4a91231b5c0603bf5615ef428b1a425e7e7fae11",
+      "URRS": "46f5f7009117ddeec3e56641919303d054c04e0fdde70a499e5860f7e4908b0d"
+    }
+  },
+  "diagnosis_and_recovery": [
+    {
+      "failure": "UUUR reseed comparison",
+      "diagnosis": "stride-phase alias in downsampled trace comparison, not branch loss",
+      "recovery": "compare every accepted physical state against the full target set",
+      "regression": "shifted-grid physical overlap cannot alias"
+    },
+    {
+      "failure": "URRS direct-coordinate reversal",
+      "diagnosis": "the direct Euler chart terminated at the S seam and did not represent the complete physical arc",
+      "recovery": "trace the reduced spherical-center component, prove bidirectional direct-to-reduced seam identity, and perform reversal/reseed/refinement checks in physical pose space",
+      "pilot_control_result": "seam, reversal, reseed and h/h2/h4 overlap each 1.0/1.0"
+    },
+    {
+      "failure": "refinement checked labels only",
+      "diagnosis": "identical termination labels do not establish that refinements recover the same arc",
+      "recovery": "require bidirectional physical overlap for every h/h2/h4 trace"
+    },
+    {
+      "failure": "singular candidate lacked a localized bracket",
+      "diagnosis": "a termination label alone could not distinguish a numerical threshold from physical rank loss",
+      "recovery": "retain and refine regular-to-threshold endpoint brackets and report both fast and independent-body ranks without promoting a threshold to a physical singularity"
+    }
+  ],
+  "policy": {
+    "path": "configs/sf4/continuation_evidence_v1.json",
+    "selection_scope": "pilot and planted controls only",
+    "heldout_outcomes_consulted": false,
+    "solver_v1_changed": false
+  },
+  "accepted_production": {
+    "code_commit": "c8a12453cd82dc2c8b5955cea8f9ece064b98bf5",
+    "report_path": "results/spatial_fourbar/sf4/continuation_pilot.json",
+    "report_sha256": "510139112ad789c80bb2c9b4d87a2199e6ca74fa2723891890c5e3ac323b62a8",
+    "scientific_identity_sha256": "cd874eea183510d50c041870571a5dffb33a243db7e9598d7bb51e2e46580e09",
+    "continuation_evidence_config_sha256": "aebba3481f12c2f86b4441c958526d84aea878747c163764a046578b4ec5137a",
+    "source_tree_clean_before_output_write": true,
+    "heldout_outcomes_consulted": false,
+    "resolved_pilot_cases": 12,
+    "attempted_pilot_cases": 12,
+    "deep_controls_passed": 6,
+    "deep_controls_attempted": 6,
+    "all_reversal_reseed_and_refinement_overlaps": "1.0/1.0 bidirectional physical coverage",
+    "urrs_cross_chart_overlap": "1.0/1.0 with seed physical distance 1.1141567843527005e-15",
+    "singular_threshold_control": {
+      "family": "USRR",
+      "refinement_divisors": [
+        1,
+        2,
+        4
+      ],
+      "maximum_bracket_width": 9.536743178065353e-9,
+      "maximum_adjacent_bracket_physical_distance": 7.029235197633816e-10,
+      "classification": "numerical threshold bracket; not a certified physical singularity"
+    },
+    "animation_count": 6,
+    "animation_contract": "72 frames, 640x560 pixels, raw solved poses, fixed ground, no endpoint snapping",
+    "exact_resume_verified_without_recomputation": true
+  }
+}

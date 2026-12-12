@@ -1,5 +1,10 @@
 # Mathematical Notes
 
+The [parameter-space formulation](PARAMETER_SPACE_WORKSPACE_FORMULATION.md)
+derives the normalized four-link atlas and its role-aware task region. It keeps
+physical labels \((l_1,l_2,l_3,r)\); the four-bar convention below remains
+\((d,a,b,c)=(r,l_3,l_2,l_1)\). Normalization does not require renaming physical links.
+
 ## 1. Planar 3R chain
 
 For link lengths \(l_1,l_2,l_3>0\), let the end-effector position be \(p\), with

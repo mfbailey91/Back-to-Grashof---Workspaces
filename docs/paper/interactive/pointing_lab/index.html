@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointing Laboratory · Great-circle workspace</title>
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="pointing.css">
+</head>
+<body>
+<header>
+<h1>Pointing Laboratory</h1>
+<p>Structured 5R · physical workspace, mechanism parameter space and directed great circles</p>
+</header>
+<div class="app">
+<aside class="controls">
+<h2>Arm and query</h2>
+<div id="sliders">
+</div>
+<div class="v2input"><label for="workspaceExample">Change arm only</label><select id="workspaceExample"><option value="">Custom lengths</option></select></div>
+<a id="workspaceGallery" class="gallery-link" href="workspace_atlas/index.html">Workspace atlas / Examples</a>
+<p class="footnote">The Cartesian target remains fixed when you change the physical link lengths.</p>
+<div class="presets">
+<button data-preset="default">Ball + shell</button>
+<button data-preset="equal">Equal proximal links</button>
+<button data-preset="partial">Partial pointing</button>
+<button data-preset="empty">No full-pointing region</button>
+</div>
+<div class="status" id="status" aria-live="polite">
+</div>
+<p class="footnote">Angles select a requested pointing direction. Infeasible configurations are not drawn as assembled arms. Rotate the target separately by changing target azimuth and elevation.</p>
+</aside>
+<main class="main">
+<div class="sectionHeading">Geometry and mechanism encoding</div>
+<div class="topgrid">
+<section class="panel">
+<h2>1 · Physical five-joint arm</h2>
+<p class="sub">Shoulder U (z,y), elbow R (y), wrist U (z,y); dashed virtual ground O → P</p>
+<canvas class="viz tall" id="arm">
+</canvas>
+<div id="armread" class="readout">
+</div>
+</section>
+<section class="panel">
+<h2>2 · Four normalized radii</h2>
+<p class="sub">Right: a · Left: b · Up: c · Down: virtual ground ρ</p>
+<canvas class="viz tall" id="radii">
+</canvas>
+<div id="radread" class="readout">
+</div>
+</section>
+</div>
+<div class="bottomgrid">
+<section class="panel">
+<h2>3 · Assemblable ratios: square bipyramid</h2>
+<p class="sub">A fixed arm traces a line as virtual ground ρ varies; cyan marks full pointing</p>
+<canvas class="viz" id="atlas">
+</canvas>
+<div id="atlasread" class="readout">
+</div>
+</section>
+<section class="panel">
+<h2>4 · Recovered pointing workspace</h2>
+<p class="sub">Atlas-line intersections pull back into balls and shells around the shoulder. The orange marker shows the tool target.</p>
+<div class="workspace-controls">
+  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option></select></label>
+  <label>Regions <select id="workspaceGroup"><option value="combined">Combined overlay</option><option value="reachable">Reachable</option><option value="full_pointing">Full pointing</option></select></label>
+  <label><input type="checkbox" id="workspaceCutaway" checked> Cutaway</label>
+  <label><input type="checkbox" id="workspaceWire"> Mesh lines</label>
+  <button id="generateWorkspaceMesh" hidden>Build sampled mesh</button>
+  <button id="downloadWorkspaceMesh">Export analytical OBJ</button>
+</div>
+<canvas class="viz" id="workspace">
+</canvas>
+<div id="workread" class="readout">
+</div>
+</section>
+</div>
+<section class="panel wide">
+<h2>Direction-space section</h2>
+<p class="sub">Orbit the direction sphere at the tool point or read the same section face-on. Coverage is across admissible assemblies.</p>
+<p class="query-summary" id="pointingQuery"></p>
+<div class="pointing-pair">
+      <div class="pointing-pane">
+        <h3>3D direction sphere</h3>
+        <canvas class="viz" id="sphere" role="img" aria-label="Rotatable pointing sphere and selected great-circle plane">
+</canvas>
+      </div>
+      <div class="pointing-pane">
+        <h3>Face-on section <span>β increases clockwise</span>
+</h3>
+        <canvas class="viz" id="faceCircle" role="img" aria-label="Face-on circle with exact feasible arcs and contacts">
+</canvas>
+      </div>
+    </div>
+    <div class="circle-key">
+<span class="feasible-key">Feasible arc</span>
+<span class="infeasible-key">Infeasible arc</span>
+<span class="contact-key">Equality contact</span>
+<span class="request-key">Current direction</span>
+</div>
+    <div class="pointing-coverage" id="coverage" aria-live="polite">
+      <div>
+<span>Selected circle</span>
+<strong id="circleCoverage">
+</strong>
+<small id="circleArc">
+</small>
+</div>
+      <div>
+<span>Full sphere</span>
+<strong id="sphereCoverage">
+</strong>
+<small id="requestCoverage">
+</small>
+</div>
+    </div>
+    <canvas class="viz interval-strip" id="circleStrip" role="img" aria-label="Exact closed feasible intervals from zero to 360 degrees">
+</canvas>
+    <div class="readout" id="circleIntervals">
+</div>
+    <div id="replayNote" class="replay-note" hidden>
+</div>
+<div class="readout" id="sphereread">
+</div>
+</section>
+<div class="explain">
+<strong>Mathematical distinction:</strong> The parameter atlas colors classify all-direction existence for this fixed-axis architecture. Its binary full-pointing region is <span class="formula">u ≥ 0, v·w ≤ 0</span>, and the fixed-arm query is a straight line in normalized four-link space. The selected direction-space plane can change the circle result at the same atlas point. Source-component identity remains unresolved.</div>
+</main>
+</div>
+<script src="pointing_math.js"></script>
+<script src="v3_base.js"></script>
+<script src="great_circle_view.js"></script>
+<script src="replay_data.js"></script>
+<script src="workspace_cases.js"></script>
+<script src="articulated_robot.js"></script>
+<script src="workspace_atlas/mesh_view.js"></script>
+<script src="workspace_atlas/sampled_view.js"></script>
+<script src="workspace_atlas/gallery_data.js"></script>
+<script src="live_workspace_mesh.js"></script>
+<script src="lab_workspace_view.js"></script>
+<script src="enhancements.js"></script>
+</body>
+</html>

@@ -314,8 +314,10 @@ def render_markdown(receipt: dict[str, Any]) -> str:
                 f"`accepted_reconstruction` `{hub['accepted_reconstruction']}`."
             ),
             "",
-            "Protected configs and hub hashes are copied from the H13H-0 baseline receipt. "
-            "This package does not mutate the hub.",
+            (
+                "Protected configs and hub hashes are copied from the H13H-0 baseline receipt. "
+                "This package does not mutate the hub."
+            ),
             "",
             "## 4. Attempted settings",
             "",

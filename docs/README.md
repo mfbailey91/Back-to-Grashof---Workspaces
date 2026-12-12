@@ -15,6 +15,22 @@ Documents under `archive/` preserve the project’s research lineage. They may c
 superseded plans, rejected hypotheses, or earlier terminology and are not current
 implementation authority.
 
+## Research context checkpoint — 2026-12-11
+
+Start at the [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+for the live integrated implementation and the corresponding receipts.
+
+Read [Progression to parameter space](research/PROGRESSION_TO_PARAMETER_SPACE.md)
+for a connected account of the initial idea, unsuccessful reductions, literature,
+mathematics, and the PA04 experiment. The
+[planar/spatial analytical bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md)
+explains the clean parameter region and its limits. The
+[implementation review and next packets](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+records the two defects at the reviewed revision and the bounded sequence.
+
+This checkpoint preserves historical documents and distinguishes the reviewed PA
+archive from integrated Git history. It does not change the L3–L7 scientific gates.
+
 ## Read first (CANONICAL / ACTIVE)
 
 | Document | Label | Role |
@@ -30,6 +46,13 @@ implementation authority.
 
 | Document | Label | Role |
 |---|---|---|
+| [methods/parameter_atlas/README.md](methods/parameter_atlas/README.md) | CURSOR / CODEX HANDOFF | Two repair patches; exact planar atlas and figures; restricted UURU dataset, neighbor assistance and prediction packets |
+| [theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md](theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md) | THEORY / PAPER NOTE | Normalized four-link space, exact task region, fixed-arm line, inverse-image formulation and 5R pointing scope |
+| [paper/PARAMETER_SPACE_PAPER_OUTLINE.md](paper/PARAMETER_SPACE_PAPER_OUTLINE.md) | PAPER OUTLINE | Contribution hierarchy, planned experiments and evidence boundaries |
+| [paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md](paper/PARAMETER_SPACE_FIGURE_STORYBOARD.md) | FIGURE DEVELOPMENT | Initial exact still and staged coupled arm/workspace/atlas animation |
+| [reference/PARAMETER_SPACE_LITERATURE_REVIEW.md](reference/PARAMETER_SPACE_LITERATURE_REVIEW.md) | LITERATURE NOTES | Barker classification, planar design geometry and spherical real/complex configuration spaces |
+| [methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md](methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md) | AUTHORIZED STANDALONE PLAN | Six-family mechanism solvers, component accounting, behavior maps and analytical investigation; no workspace promotion |
+| [methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md](methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md) | CODEX HANDOFF | Start/resume instructions, autonomous work queue and scoped acceptance |
 | [methods/NATURAL_LEAF_FAMILY_CONTRACT.md](methods/NATURAL_LEAF_FAMILY_CONTRACT.md) | ACTIVE METHOD | Source-derived natural mechanism leaves and stitching gates |
 | [methods/R3A_L5_FIVE_POINT_EXECUTION.md](methods/R3A_L5_FIVE_POINT_EXECUTION.md) | ACTIVE EXECUTION | Five-point L5 positive-control implementation program |
 | [methods/R3A_HARDENING_EXECUTION.md](methods/R3A_HARDENING_EXECUTION.md) | H0–H6 CONTRACT | Evidence semantics, real family audits, independent comparison, and closeout |

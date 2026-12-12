@@ -36,6 +36,10 @@ L7 remain blocked/deferred.
 
 Live ledger: [`docs/CURRENT_STATUS.md`](docs/CURRENT_STATUS.md).
 
+Research context: [How we arrived at the parameter-space checkpoint](docs/research/PROGRESSION_TO_PARAMETER_SPACE.md)
+traces the ideas, rejected constructions, methods, and December 2026 experiments.
+It distinguishes reviewed PA archive evidence from code integrated on `main`.
+
 ## 3. What “Grashof” means here
 
 Classical Grashof classification is one mechanism-behavior description used in
@@ -82,5 +86,8 @@ Package name, console scripts, and import paths remain `grashof_workspace` /
 - Matching DOF counts or visually similar topologies do not establish equivalence.
 - Spatial four-bar explorer results are mechanism-lab evidence, not workspace evidence, without source provenance and reconstruction.
 - A collection of one-dimensional fibers is not a complete higher-dimensional parent.
-- Descriptor discovery and broad atlas rules stay blocked until reconstruction succeeds.
+- Workspace use of descriptors and broad atlas rules requires successful reconstruction.
+  The separately authorized standalone SF4 and restricted parameter-atlas programs
+  may investigate mechanism descriptors now, while retaining explorer-only evidence
+  and the existing reconstruction gates. See [the parameter-atlas packets](docs/methods/parameter_atlas/README.md).
 - `dexterous_workspace` means full declared orientation coverage; pointing-complete is an explicit \(S^2\) claim when roll is excluded.

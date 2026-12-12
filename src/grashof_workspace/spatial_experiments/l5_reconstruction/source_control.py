@@ -512,13 +512,16 @@ def write_source_control_stage(
         value = policy_raw.get("policy_version")
         if value is not None:
             raw_token = str(value)
-    if raw_token is not None and raw_token.strip() != "":
-        if raw_token not in KNOWN_SOURCE_POLICY_VERSIONS:
-            raise ValueError(
-                f"unknown source_control.policy_version={raw_token!r}; "
-                f"known tokens are {sorted(KNOWN_SOURCE_POLICY_VERSIONS)}, "
-                "exact spelling is required, and an absent policy_version selects the H12 path"
-            )
+    if (
+        raw_token is not None
+        and raw_token.strip() != ""
+        and raw_token not in KNOWN_SOURCE_POLICY_VERSIONS
+    ):
+        raise ValueError(
+            f"unknown source_control.policy_version={raw_token!r}; "
+            f"known tokens are {sorted(KNOWN_SOURCE_POLICY_VERSIONS)}, "
+            "exact spelling is required, and an absent policy_version selects the H12 path"
+        )
 
     arm = build_positive_control_arm(config.geometry)
     budgets = resolve_stage_budgets(config, mode)

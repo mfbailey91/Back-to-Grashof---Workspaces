@@ -1,0 +1,50 @@
+{
+  "artifact": {
+    "byte_size": 728835,
+    "file_sha256": "ec737c9879c3495d5d4a06e81ce83061bb6199d51564ccf62f68814d5417bdc0",
+    "frame_count": 72,
+    "pixel_size": [
+      640,
+      560
+    ]
+  },
+  "artifact_sha256": "15d5bf33b96cb4e13ca000ff322934cbbe22773c8d3897d0a4d31b9fa948f231",
+  "identity": {
+    "animation_coordinates_sha256": "060c3e258e90ac9a7b6f27bbf37ab7b7774040f369af857abd576bdfc734c728",
+    "case_checkpoint_payload_sha256": "b7c12beedd2bd3a7f0e8b098b767b209e15944210e183b92d15c2535224ae61c",
+    "case_id": "sf4-uuur-pilot-000",
+    "expected_artifact_contract": {
+      "frame_count": 72,
+      "pixel_size": [
+        640,
+        560
+      ]
+    },
+    "family": "UUUR",
+    "geometry_sha256": "65469fb881aa06443bda4e0db33dfa9beb6a4412b882827f8ace526870102dc8",
+    "render_provenance": {
+      "closure_error_visible": true,
+      "container": "GIF",
+      "dpi": 100,
+      "figure_size_inches": [
+        6.4,
+        5.6
+      ],
+      "font_family": "DejaVu Sans",
+      "font_file": "/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+      "font_file_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+      "fps": 12,
+      "matplotlib_backend": "Agg",
+      "matplotlib_version": "3.11.1",
+      "maximum_frames": 72,
+      "pillow_version": "12.3.0",
+      "pose_contract": "raw solved body poses; ground fixed; no endpoint snapping",
+      "writer": "matplotlib.animation.PillowWriter"
+    },
+    "run_identity_sha256": "cd874eea183510d50c041870571a5dffb33a243db7e9598d7bb51e2e46580e09",
+    "unit_kind": "animation"
+  },
+  "identity_sha256": "41961c3ed3a445d524d389bbb41382dc47d058ea91dd30a47c8d8cdfb5fe4c64",
+  "schema_version": "sf4_animation_resume_v1",
+  "state": "COMPLETE"
+}

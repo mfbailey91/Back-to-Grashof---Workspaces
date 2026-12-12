@@ -1,5 +1,19 @@
 # Roadmap
 
+## Parameter-space checkpoint — 2026-12-11
+
+The [current PA checkpoint](methods/parameter_atlas/PA_CURRENT_CHECKPOINT.md)
+records the portable capsule and timed-score repairs, completed reciprocal
+comparison, and offline evidence. The [review and staged plan](methods/PARAMETER_SPACE_CHECKPOINT_REVIEW_AND_PLAN.md)
+and the [research progression](research/PROGRESSION_TO_PARAMETER_SPACE.md)
+preserve the relationship to the reconstruction program. The
+[planar/spatial bridge](theory/PLANAR_SPATIAL_PARAMETER_BRIDGE.md) describes
+the restricted analytical control. The authorized direct transect completed
+18 jobs, and the [analytical slice](assets/parameter_space_bridge/transect_slice_and_3d_pointing.pdf)
+shows the six measured designs. The [ten-arm pointing atlas](paper/interactive/pointing_lab/workspace_atlas/index.html)
+provides analytical parent reference sets for the structured control.
+Existing H13I, L5 and other scientific gates apply.
+
 **Status:** ACTIVE (future dependency gates only)
 **Authority:** This file is the sole forward plan. Historical sprint numbering lives under `archive/`. Current evidence lives in [CURRENT_STATUS.md](CURRENT_STATUS.md).
 
@@ -273,3 +287,117 @@ Detailed program: [methods/L5_BEHAVIOR_ATLAS_ROUND_TRIP.md](methods/L5_BEHAVIOR_
 **Pass/fail gate:** No rule is promoted beyond the mechanism and architecture domain on which parent reconstruction has been validated.
 
 **Blockers:** R3C round-trip evidence and subsequent reconstruction gates. Broad mathematical coverage of arbitrary spatial four-bars remains downstream of source-derived support.
+
+---
+
+## SF4 — Standalone spatial four-bar family solutions (parallel)
+
+**Status:** IMPLEMENTED IN PART; scientific acceptance pending. Execution evidence
+and blockers are recorded in the
+[family status report](../results/spatial_fourbar/sf4/family_status.json) and
+[SF4 run log](methods/SF4_RUN_LOG.md); the recorded program disposition is
+`PARTIAL_WITH_BLOCKERS`.
+
+**Question:** For explicit standalone geometry in `UUUR`, `UURU`, `URUU`, `USRR`,
+`URSR`, and `URRS`, which assemblies and motion components exist, what are the
+designated U-axis ranges/windings/driveability, and what scope can be independently
+verified or certified?
+
+**Authority and scope:** [ADR-064](reference/DECISIONS.md#adr-064--standalone-spatial-four-bar-family-solutions)
+records the current user-requested parallel mechanism program. Standalone
+geometry, descriptor and behavior-map investigation may proceed independently
+of the blocked reconstruction program. The R7 and research-code descriptor
+deferrals continue to govern workspace use and promotion; SF4 does not satisfy
+those prerequisites.
+
+**Required inputs:** Existing all-six geometry/closure kernel, adaptive branch
+engine, family/role registry, explicit geometry/domain contracts and an
+independent constraint/global-search path. H13H completion is not a prerequisite.
+
+**Deliverable:** Six runnable family paths, twelve designated-axis readouts,
+frozen numerical benchmarks, globally checked specimen controls, conservative
+mechanism behavior maps, and six equation/analytical-result notes with exact open
+questions. Implement through the ordered
+[SF4 execution plan](methods/SPATIAL_FOURBAR_FAMILY_SOLVER_EXECUTION.md),
+[Codex runbook](methods/CODEX_SPATIAL_FOURBAR_FAMILY_SOLVERS.md), and
+[machine-readable queue](methods/SF4_WORK_QUEUE.json).
+
+**Pass/fail gate:** Every reported claim has independently inspectable evidence
+and a stated geometry/joint domain. Numerical validation, specimen completeness,
+parameter-region certification and analytical proof remain distinct. Missing
+components, chart seams, unresolved regions and failed cases remain visible.
+One blocked family does not prevent work on another; all-six acceptance requires
+every corresponding family gate. Planning documents are not implementation or
+scientific evidence.
+
+**Workspace boundary:** Standalone records retain `mechanism_explorer_only` and
+`accepted_for_reconstruction=false`. R3A/H13H, R3C, R7 and L6 scientific gates and
+historical evidence remain as recorded above.
+
+---
+
+## PA — Parameter-space control, communication, and restricted spatial exploration
+
+**Status:** AUTHORIZED STAGED WORK (2026-12-08); corrective patches and paper notes
+provided. The planar atlas, static paper figures, and offline interactive
+demonstration and animation are implemented. The spatial descriptor and eight-slot
+development pilot are recorded in the [PA review and pilot receipt](methods/parameter_atlas/PA_REVIEW_AND_PILOT_RECEIPT.md).
+The [fresh confirmations](methods/parameter_atlas/PA_03B_CONFIRMED_CONTROLS.md)
+qualified signed winding on two nominated numerical UURU traces. Broader
+corpus coverage and source completeness remain open. In the [PA-04 reciprocal
+comparison](methods/parameter_atlas/PA_04_RECIPROCAL_RECEIPT.md), one candidate
+encountered its target anchor and one required direct fallback. Neither
+assisted job was faster. The [Pass 1 closeout](methods/parameter_atlas/PA_04_CLOSEOUT.md)
+records the completed saved-path diagnostics and review repairs. The
+[bounded direct transect](methods/parameter_atlas/PA_04_DIRECT_TRANSECT_PROPOSAL.md)
+subsequently used its authorized 18 jobs. The current visualization
+[receipt](paper/interactive/pointing_lab/MESH_ROBOT_RECEIPT.md) records the
+ten-arm analytical mesh comparator and the five-revolute facsimile. The next
+eligible scientific design remains the independent source-child map and
+coverage union under the [pointing-slice contract](methods/SPATIAL_POINTING_SLICE_CONTRACT.md).
+
+**Question:** Can exact planar behavior regions make the workspace construction
+intelligible, and can geometry from the generated spatial subset support useful
+reuse of mechanism solutions and qualified behavior prediction?
+
+**Authority:** [ADR-065](reference/DECISIONS.md#adr-065--parameter-space-controls-and-source-generated-spatial-atlases)
+records the user's requested repairs, paper updates and separately executable
+Cursor/Codex tasks. This restricted experimental branch of the standalone
+mechanism program may proceed while parent reconstruction remains incomplete.
+
+| Step | Deliverable | Gate before advancing |
+|---|---|---|
+| PA-01A/B | Joint-domain admission and directed-loop validation repairs | Reproductions fail safely; valid unrestricted controls pass |
+| PA-02A | Exact normalized planar parameter atlas | Independent planar oracle, role preservation, origin/equality cases |
+| PA-02B | Coupled arm/workspace/atlas paper figures, [interactive view](methods/parameter_atlas/02B_STAGE2_RETAINED_VIEWS.md), and animation | Exact classification and solved poses; browser checks and visual inspection of exports |
+| PA-03A | Restricted source-generated UURU descriptor/output contract | Geometry round trip, invariances, observable/component scope |
+| PA-03B | Reproducible unrestricted UURU dataset and bounded pilot | Independent witness checks, grouped splits, honest unresolved records, resume |
+| PA-04 | Neighbor-assisted continuation benchmark | Target correction and independent validation; fair direct-solve comparison |
+| PA-05 | Empirical predictive evaluation | Frozen calibration, abstention, grouped holdout and evidence-qualified claims |
+
+**Execution:** [Packet index](methods/parameter_atlas/README.md) and
+[dependency queue](methods/parameter_atlas/PA_WORK_QUEUE.json). Ordinary coding
+models handle explicit contracts and figures; stronger reasoning is reserved for
+spatial equivalence, components, continuation failures and evaluation design.
+Numerical campaigns are bounded, checkpointed and resumable in either tool.
+
+**Research assumptions:** Unrestricted ideal joints; 5R pointing first. The joint
+limit repair protects supplied inputs without adding constrained-workspace
+research. Keep physical link numbers and separate dimensional scale from angular
+geometry. Start from mechanisms generated by the manipulator, then expand their
+supported parameter region.
+
+**Paper framing:** Preserve the fixed-arm line through normalized four-bar space
+and the inverse-image formulation. Barker's parameter-space classification is
+prior art. The spatial research goal is a sufficient descriptor and a validated
+connection from behavior regions to parent task coverage, not the set-theoretic
+identity alone. References and figure plans are in the
+[paper outline](paper/PARAMETER_SPACE_PAPER_OUTLINE.md).
+
+**Evidence boundary:** PA-03/04/05 are exploratory mechanism results. They neither
+satisfy nor weaken SF4 family qualification or R3A/R3C workspace reconstruction
+gates. Keep `mechanism_explorer_only`, `accepted_for_reconstruction=false`, and
+unresolved source component IDs. H12/H13 evidence, H13H's stop, H13I's gate, L5
+`parent_incomplete`, and L6 `scaffold_only` remain unchanged. A conditional
+aligned-roll derivation may be documented now; activating the L6 numerical
+program still requires the existing R3 completion gate.

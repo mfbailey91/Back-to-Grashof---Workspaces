@@ -1,0 +1,56 @@
+{
+  "schema_version": "sf4_corpus_config_v1",
+  "corpus_id": "sf4_regular_planted_v1",
+  "program_seed": 20261208,
+  "families": ["UUUR", "UURU", "URUU", "USRR", "URSR", "URRS"],
+  "splits": {
+    "pilot": 2,
+    "calibration": 24,
+    "development": 128,
+    "heldout": 64,
+    "stress": 32
+  },
+  "seed_contract": {
+    "key_format": "sf4_regular_planted_v1|20261208|{family}|{split}|{case_index:04d}|{attempt:04d}",
+    "digest": "sha256",
+    "integer_mapping": "unsigned_big_endian_first_8_digest_bytes",
+    "python_process_hash_forbidden": true
+  },
+  "regular_distribution": {
+    "construction": "perturbed_planted_assembly_then_body_local_serialization",
+    "known_witness": "q_zero",
+    "center_perturbation_over_base_reference_length": 0.12,
+    "frame_rotation_perturbation_degrees": 12.0,
+    "length_ratio_min": 0.25,
+    "length_ratio_max": 4.0,
+    "minimum_reference_length": 1e-06,
+    "required_fast_jacobian_rank_at_witness": 6,
+    "rank_relative_tolerance": 1e-08,
+    "maximum_candidate_attempts_per_case": 64,
+    "unrestricted_ideal_joint_domain": true,
+    "universal_axes_orthogonal": true,
+    "self_collision_modeled": false,
+    "compliance_modeled": false
+  },
+  "split_policy": {
+    "intrinsic_geometry_occurs_in_exactly_one_split": true,
+    "rigid_scale_and_role_relatives_share_split": true,
+    "heldout_frozen_before_sf4_02_tuning": true,
+    "heldout_may_not_be_used_for_selection_or_fitting": true,
+    "all_heldout_cases_remain_in_denominator": true
+  },
+  "freeze": {
+    "split": "heldout",
+    "cases_per_family": 64,
+    "total_cases": 384,
+    "record_actual_geometry_not_only_seed": true,
+    "manifest_path": "configs/sf4/corpus_v1/heldout_manifest.json",
+    "case_root": "configs/sf4/corpus_v1/heldout"
+  },
+  "scope": {
+    "distribution_claim": "bounded regular planted-assembly engineering distribution",
+    "not_claimed": "all mathematical spatial four-bars",
+    "provenance": "mechanism_explorer_only",
+    "accepted_for_reconstruction": false
+  }
+}
