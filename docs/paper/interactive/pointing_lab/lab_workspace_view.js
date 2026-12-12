@@ -7,7 +7,7 @@ const LabWorkspaceView = (() => {
     ? "{"+fmt(lo)+"}" : "["+fmt(lo)+", "+fmt(hi)+"]").join(" ∪ ") || "∅";
   const modeLayers = (layers,mode) => mode==="combined" ? layers : {[mode]:layers[mode]};
 
-  function section(g,w,h,reachable,full,{extent,target},mode) {
+  function section(g,w,h,reachable,full,{extent,target,targetMarker},mode) {
     const center = [w/2,h/2], scale = Math.min(w,h)*.46/extent;
     const drawBands = (bands,fill,stroke) => {
       for (const [lo,hi] of bands) {
@@ -44,12 +44,14 @@ const LabWorkspaceView = (() => {
     g.stroke();
     g.setLineDash([]);
     WorkspaceMeshView.mark(g,center,"#263c50",2.2);
-    WorkspaceMeshView.mark(g,[center[0]+target[0]*scale,center[1]-target[1]*scale],"#c57524",4);
+    const projected = [center[0]+target[0]*scale,center[1]-target[1]*scale];
+    if (targetMarker) targetMarker(g,projected);
+    else WorkspaceMeshView.mark(g,projected,"#c57524",4);
     if (mode==="full_pointing" && !full.length) WorkspaceMeshView.label(g,w,h,"∅ Full-pointing set");
     g.restore();
   }
 
-  function init(readState,renderLab) {
+  function init(readState,renderLab,targetMarker) {
     const lookup = id => document.getElementById(id);
     const cache = new Map();
     const route = lookup("workspaceRoute"), group = lookup("workspaceGroup");
@@ -127,7 +129,7 @@ const LabWorkspaceView = (() => {
       const {lengths,target} = readState();
       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
       const mode = visibleLayer(), extent = 1.12*Math.max(lengths.reduce((a,b) => a+b),Math.hypot(...target));
-      const options = {extent,target,cutaway:cutaway.checked,wire:wire.checked};
+      const options = {extent,target,targetMarker,cutaway:cutaway.checked,wire:wire.checked};
       if (route.value==="section") {
         section(g,w,h,reachable,full,options,mode);
       } else if (route.value==="sampled") {

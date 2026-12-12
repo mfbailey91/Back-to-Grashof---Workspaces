@@ -97,6 +97,7 @@ const WorkspaceMeshView = (() => {
     g.clearRect(0, 0, width, height);
     if (mode === "full_pointing" && !fullPointing.length) {
       label(g, width, height, "∅  Empty full-pointing set");
+      if (target && options.targetMarker) options.targetMarker(g,project(target));
       return;
     }
     const polys = [];
@@ -176,7 +177,10 @@ const WorkspaceMeshView = (() => {
     const hasOrigin = mode !== "reachable" && fullPointing.some(([lo, hi]) => lo === 0 && hi === 0);
     if (hasOrigin || originMark) mark(g, project(origin), hasOrigin ? "#087e72" : "#263c50",
       hasOrigin ? 4.2 : 2.7);
-    if (target) mark(g, project(target), "#c57524", 4);
+    if (target) {
+      if (options.targetMarker) options.targetMarker(g,project(target));
+      else mark(g, project(target), "#c57524", 4);
+    }
   }
 
   function drawSection(g, size, data, targetRadius = null) {

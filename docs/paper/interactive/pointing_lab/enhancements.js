@@ -27,10 +27,13 @@
     '<label><input id="armaxes" type="checkbox"> Show axes through housings</label>'
     + '<label>Housing style <select id="housingScale"><option value="1">Standard</option><option value=".8">Compact</option></select></label>');
   duo.before(styleRow);
+  const preview = PointingLabPreview;
+  preview?.install(styleRow,$('armread'),()=>render());
   const jointDemoStamp = make('div',{id:'jointDemoStamp',class:'readout',hidden:''});
   duo.after(jointDemoStamp);
   const decomp=make('section',{class:'panel decomp-panel'},'<h2>Decomposing the five-joint manipulator</h2><p class="sub">Each miniature shares the same lengths, target, pose, and camera. Colors identify physical joint groups; dashed gold is virtual ground.</p><div id="decompgrid" class="decompgrid"></div><div class="decompfoot">Grouping five physical revolutes as shoulder U + elbow R + wrist U does <b>not</b> remove a degree of freedom. Fixing the tool position and introducing a virtual spherical joint gives the 2-DOF parent closure. A further valid independent slice may produce 1 DOF; the final card is an illustration, <b>not</b> a certified UURU child.</div>');
   topgrid.after(decomp);
+  if (preview) decomp.append(make('p',{id:'v2DecompNote',class:'readout',hidden:''}));
   const cards=[
     ['axes','1 · Five revolute axes','R₁ and R₂ intersect at O; R₃ sits at E; R₄ and R₅ intersect at W.'],
     ['groups','2 · U – R – U grouping','Shoulder U (2R), elbow R (1R), wrist U (2R): five physical DOF.'],
@@ -56,7 +59,11 @@
   $('atlas').after(azlegend);
   $('atlas').closest('.panel').querySelector('.sub').textContent='Colored behavior sectors, with an interactive gold cutting plane and its exact 2D cross-section below.';
   const visualWorkspace = LabWorkspaceView.init(
-    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render());
+    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render(),
+    preview ? (g,position) => {
+      const query = atlas(state.a,state.b,state.c,norm(point()));
+      preview.mark(g,position,preview.coverage(query));
+    } : undefined);
   const showplanes=make('label',{class:'check'},'<input id="planes" type="checkbox"> Show change-point planes in atlas');
   $('atlaslegend').after(showplanes);
   const slicePanel=make('section',{class:'slice-panel'},`<div class="slice-head"><strong>Plane through mechanism-parameter space</strong><span id="sliceStatus" class="slice-badge">live section</span></div>
@@ -86,6 +93,7 @@
   updateSliceUI();
   const animation=make('div',{id:'v2play'},'<h2>Animation</h2><div class="v2input"><label for="animMode">Demonstration</label><select id="animMode"><option value="great">Pointing great-circle</option><option value="target">Move the virtual ground</option><option value="morph">Morph physical link lengths</option><option value="story">Guided sequence</option><option value="joint">Isolated joint FK demo</option></select></div><div class="v2buttons"><button id="playpause" class="play">▶ Play</button><button id="resetAnim">↺ Reset</button><button id="stepFrame">Frame +</button></div><div class="v2input"><label for="animSpeed">Speed</label><select id="animSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Scrub animation"><div id="v2story">Fixed geometry, fixed target: only the requested pointing direction changes.</div><div class="v2note">Animation is illustrative; points outside the exact feasible set are shown as requests, never false assembled poses. The atlas stays fixed during a direction sweep at fixed geometry and target.</div>');
   $('sliders').after(animation);
+  if (preview) $('animMode').append(make('option',{value:'targetOrbit',text:'Move target in 3D'}));
   const orbitNote=make('div',{class:'v2note'},'Rotate any 3D canvas by dragging. The camera is shared across the robot, decompositions, atlas, pointing sphere, and cutaway. Front/Side/Top provide orthographic presets.');
   animation.after(orbitNote);
   const note=make('div',{id:'slideNotes'});decomp.appendChild(note);note.textContent='R₁ and R₂ share O, and R₄ and R₅ share W. The intermediate yokes are rigid bodies. Bearing placement along the axes is illustrative.';
@@ -113,9 +121,21 @@
   function chip(g,t,x,y,color='#445b6b'){g.font='10px system-ui';let width=g.measureText(t).width+12;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(x-4,y-13,width,17);text(g,t,x,y,color,10)}
   function drawScene(g,w,h,s,p,d,opts={}){
     const {a,b,c}=state,stage=opts.stage||'all',robot=opts.style==='robot',compact=!!opts.compact;
+    const lengths = [a,b,c], request = {target:p,direction:d};
+    const shown = preview?.resolve(lengths,p,d,s);
+    if (shown) ({pose:s,target:p,direction:d} = shown);
+    const isReference = shown?.kind==='heading' || shown?.kind==='target';
+    const overlay = opts.overlay ? preview?.overlayOptions() : null;
+    const overlayRadius = overlay ? PointingV2Overlay.outerRadius(lengths,overlay) : 0;
     const O=[0,0,0],W=s.W,T=s.valid?s.P:p,E=s.E||null;
     const pts=s.valid?[O,E,W,T,add(T,mul(d,.21))]:[O,W,T];
+    const arrowLength = overlayRadius ? Math.max(.21,.20*overlayRadius) : .21;
+    if (isReference && !compact) pts.push(request.target,add(request.target,mul(request.direction,arrowLength)));
     const basis=cameraBasis(),xx=pts.map(q=>dot(q,basis.right)),yy=pts.map(q=>dot(q,basis.up));
+    if (overlayRadius>0) {
+      xx.push(-overlayRadius,overlayRadius);
+      yy.push(-overlayRadius,overlayRadius);
+    }
     const [xmin,xmax]=[Math.min(...xx),Math.max(...xx)], [ymin,ymax]=[Math.min(...yy),Math.max(...yy)];
     // Center the projected span. A centroid can shift to one side when
     // several joints fold together, leaving the pedestal outside the canvas.
@@ -125,20 +145,24 @@
     const fit=Math.min((w-65)/Math.max(.4,extentX),(h-60)/Math.max(.4,extentY));
     const scale=Math.min(nominal,fit)*settings.cam.zoom;
     const P=t=>view(t,w,h,scale,mid).slice(0,2);
+    const drawReference = () => preview.posedReference(
+      g,P,shown,request.target,request.direction,arrowLength);
     g.save();g.lineCap='round';g.lineJoin='round';
     // Minimal orthographic grid and world reference lines.
     for(let k=-2;k<=2;k++){stroke3D(g,P,[-2,k,0],[2,k,0],'#e5ecee',.7);stroke3D(g,P,[k,-2,0],[k,2,0],'#e5ecee',.7)}
+    if (overlay) PointingV2Overlay.draw(g,P,basis.toward,lengths,overlay);
     const stages={axes:[0,1,2,3,4],groups:[0,1,2,3,4],shoulder:[0,1],elbow:[2],wrist:[3,4],closure:[0,1,2,3,4],slice:[0,1,2,3,4],all:[0,1,2,3,4]};
     const highlight=stages[stage]||stages.all;
     const showGround=stage==='closure'||stage==='slice'||stage==='all'||opts.showGround;
-    if(showGround){stroke3D(g,P,O,p,palettes.v,2,[8,5]);if(!compact)chip(g,'virtual ground ρ',...P(mul(p,.5)),palettes.v)}
+    if(showGround){stroke3D(g,P,O,p,palettes.v,2,[8,5]);if(!compact&&!overlayRadius)chip(g,shown?.kind==='target'?'virtual ground · preview':'virtual ground ρ',...P(mul(p,.5)),palettes.v)}
     if(!s.valid){stroke3D(g,P,O,W,'#d39379',1.5,[5,4]);circle(g,P(W),4,'#c47b5a');circle(g,P(T),5,palettes.v);chip(g,'No assembled pose for this request',14,23,'#bb633d');chip(g,'P',...P(T));axisArrow(g,P,T,d,.19,'#b86638','request');g.restore();return}
     if (robot) {
       PointingRobot.draw(g,P,basis.toward,[a,b,c],s,{
         showAxes:settings.showAxes,focus:stage,viewport:[w,h],housingScale:settings.housingScale,
       });
       if (stage!=='closure' && stage!=='slice') {
-        stroke3D(g,P,T,add(T,mul(d,.21)),'#b86638',2.3);
+        if (isReference) drawReference();
+        else stroke3D(g,P,T,add(T,mul(d,.21)),'#b86638',2.3);
         g.restore();
         return;
       }
@@ -187,7 +211,7 @@
         const p0=P(start),p1=P(end),dx=p1[0]-p0[0],dy=p1[1]-p0[1];
         const length=Math.hypot(dx,dy)||1;
         const normal=[15*dy/length,-15*dx/length];
-        label(compact?`L${i+1}`:`Link ${i+1}`,pos,color,[normal,normal.map(n=>-n)]);
+        label(compact||overlayRadius?`L${i+1}`:`Link ${i+1}`,pos,color,[normal,normal.map(n=>-n)]);
       });
     }
     if(stage==='closure'||stage==='slice'){
@@ -196,7 +220,13 @@
     if(stage==='slice'){
       let ref=norm(T)>1e-8?unit(T):[1,0,0],u=unit(cross(ref,[0,0,1]));if(norm(u)<1e-8)u=[0,1,0];let v=unit(cross(ref,u)),center=mul(T,.48),q=[add(center,mul(u,.4)),sub(center,mul(u,.4)),sub(center,add(mul(u,.4),mul(v,.35))),add(center,add(mul(u,.4),mul(v,.35)))];fillPoly(g,q.map(P),'rgba(195,151,73,.09)','rgba(192,141,62,.35)');if(!compact)chip(g,'λ = const (illustration)',...P(add(T,mul(u,.25))),'#9f773c')
     }
-    let head=P(add(T,mul(d,.21)));line(g,P(T),head,'#b86638',2.3);circle(g,head,3,'#b86638');g.restore();
+    if (isReference && !compact) drawReference();
+    else {
+      const head=P(add(T,mul(d,.21)));
+      line(g,P(T),head,'#b86638',2.3);
+      circle(g,head,3,'#b86638');
+    }
+    g.restore();
   }
   // V3 exact affine plane / convex-polytope intersection utilities.
   // Coordinates: A=x1-x2, B=x3-x4, C=x1+x2-x3-x4.
@@ -301,10 +331,15 @@
     }
     if(s.kind==='horizontal'&&Math.abs(secSigned(current,s))>1e-8){
       let ghost=[current[0],current[1],s.height];let p=Q(ghost);
-      circle(g,p,5,'#fff');g.strokeStyle='#aa6c3e';g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],5,0,TWO);g.stroke();
+      if (preview) preview.mark(g,p,preview.coverage(query));
+      else {
+        circle(g,p,5,'#fff');g.strokeStyle='#aa6c3e';g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],5,0,TWO);g.stroke();
+      }
       text(g,'query projected (off plane)',13,h-18,'#9c633f',10);
-    }else{let p=Q(current);circle(g,p,6.5,'#203849');circle(g,p,3,'white');
-      text(g,'active',Math.min(w-46,p[0]+9),Math.max(17,p[1]-11),'#243e4f',10);
+    }else{let p=Q(current);
+      if (preview) preview.mark(g,p,preview.coverage(query));
+      else {circle(g,p,6.5,'#203849');circle(g,p,3,'white');}
+      text(g,preview?'request':'active',Math.min(w-46,p[0]+9),Math.max(17,p[1]-11),'#243e4f',10);
     }
     if(s.kind==='horizontal'){
       text(g,'A = x₁ − x₂ →',w-12,h-15,'#456371',11,'right');
@@ -325,10 +360,13 @@
     drawPlaneOverlay(g,P,sectionPlane(a,b,c,query));
     const params={A:[1,0,0],B:[0,1,0],C:[0,0,1]};for(let [label,axis] of Object.entries(params)){stroke3D(g,P,[0,0,0],mul(axis,label==='C'?1.13:.64),'#8297a0',1.1,[3,4]);chip(g,label,...P(mul(axis,label==='C'?1.18:.69)))}
     let max=a+b+c+1.5,ns=160;let prev=null;for(let i=0;i<=ns;i++){let r=max*i/ns,pt=atlas(a,b,c,r);let pp=P(contrast(pt));if(prev){line(g,prev[0],pp,prev[1]&&pt.full&&pt.assembly?'#116f79':'#ad6346',3.4)}prev=[pp,pt.full&&pt.assembly]}
-    let pt=P(contrast(query));circle(g,pt,7,'#263844');circle(g,pt,3,'#fff');chip(g,'active (a,b,c,ρ)',pt[0]+10,pt[1]-13);
+    const pt=P(contrast(query));
+    if (preview) preview.mark(g,pt,preview.coverage(query));
+    else {circle(g,pt,7,'#263844');circle(g,pt,3,'#fff');}
+    chip(g,preview?'request (a,b,c,ρ)':'active (a,b,c,ρ)',pt[0]+10,pt[1]-13);
     chip(g,'8 mechanism-behavior sectors',13,h-15,'#59717c');
   }
-  drawArm=function(g,w,h,a,b,c,p,d,s){drawScene(g,w,h,s,p,d,{style:'robot',stage:settings.focus})};
+  drawArm=function(g,w,h,a,b,c,p,d,s){drawScene(g,w,h,s,p,d,{style:'robot',stage:settings.focus,overlay:true})};
   drawAtlas=function(g,w,h,q,a,b,c){drawColoredAtlas(g,w,h,q,a,b,c)};
   drawWorkspace=function(g,w,h) {
     visualWorkspace.draw(g,w,h,{azimuth:angle(settings.cam.az),elevation:angle(settings.cam.el),zoom:settings.cam.zoom});
@@ -343,7 +381,20 @@
     $('sliceReadout').textContent=plane.kind==='horizontal'
       ? `C = ${plane.height.toFixed(3)} · square width ${(1-Math.abs(plane.height)).toFixed(3)} in each axis · ${Math.abs(activeSigned)<1e-8?'active query lies on section':'active query is off section by ΔC = '+activeSigned.toFixed(3)}${Math.abs(plane.height)<1e-9?' · equality/change-point plane':''}`
       : `Contains the fixed (a,b,c) trajectory as ρ varies · ${outline.length}-vertex planar intersection · teal = full pointing, purple = other Grashof, orange = non-Grashof.`;
-    let s=ik(state.a,state.b,state.c,point(),pointing()),p=point(),d=pointing();let C=ctx('armSkeleton');drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:settings.focus});for(let scene of cards){let [name]=scene,id='decomp-'+name;C=ctx(id);drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:name,compact:true});}for(let k of Object.keys(limits)){let n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';$('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;}if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000)};
+    const {a,b,c}=state,p=point(),d=pointing(),s=ik(a,b,c,p,d);
+    let C=ctx('armSkeleton');
+    drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:settings.focus,overlay:true});
+    for (const [name] of cards) {
+      C=ctx('decomp-'+name);
+      drawScene(C.x,C.w,C.h,s,p,d,{style:'skeleton',stage:name,compact:true});
+    }
+    for (const k of Object.keys(limits)) {
+      const n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';
+      $('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;
+    }
+    if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000);
+    preview?.update([a,b,c],p,d,s,query);
+  };
   // Requested sweep angles and measured replay samples are separate state.
   let directionMode = "direction";
   const sweep = { lambda: 0, beta: 0, turn: 0 };
@@ -573,6 +624,7 @@
   const animationDescriptions = {
     great: "Fixed arm and Cartesian target · directed great-circle request.",
     target: "Fixed links · change target radius and virtual ground.",
+    targetOrbit: "Fixed links and requested heading · target radius, azimuth and elevation change.",
     morph: "Design morph · the Cartesian target stays fixed.",
   };
 
@@ -626,7 +678,12 @@
         +" rad · confirmation run "+trace.run;
     }
     const orbit = ctx("sphere"), face = ctx("faceCircle"), strip = ctx("circleStrip");
-    plotDirectionSphere(orbit.x,orbit.w,orbit.h,cameraBasis(),settings.cam.zoom,lam,d,section,trace?.samples);
+    const basis = cameraBasis();
+    if (preview) {
+      plotV2DirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,a,b,c,p,d,trace?.samples);
+    } else {
+      plotDirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,lam,d,section,trace?.samples);
+    }
     plotFaceCircle(face.x,face.w,face.h,section,beta);
     plotIntervalStrip(strip.x,strip.w,strip.h,section,beta);
     $("progress").value = Math.round((directionMode==="sweep"&&settings.mode==="great"
@@ -643,6 +700,19 @@
     setPlaying(false);
     settings.phase = t;
     applyAnimation();
+  }
+
+  function animateTargetOrbit(start,t) {
+    requestedDirection = baseline.direction;
+    if (t===0 || t===1) return;
+    const extent = Math.min(limits.rho[1],start.a+start.b+start.c+.35);
+    const radius = (start.rho<=.5*extent ? .8 : .25)*extent;
+    const elevation = start.el>=0 ? -28 : 28;
+    const excursion = (1-Math.cos(TWO*t))/2;
+    physicalTarget = null;
+    state.rho = start.rho+(radius-start.rho)*excursion;
+    state.az = ((start.az+360*t+180)%360+360)%360-180;
+    state.el = start.el+(elevation-start.el)*excursion;
   }
 
   function applyAnimation() {
@@ -676,6 +746,8 @@
       sweep.beta = 360*t;
       displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
       if (story) $("v2story").textContent = animationDescriptions.great;
+    } else if (mode === "targetOrbit") {
+      animateTargetOrbit(b,t);
     } else {
       if (story) {
         directionMode = "direction";
@@ -737,7 +809,9 @@
   function setAnimationMode(mode) {
     setPlaying(false);
     if (trace) return;
-    if (!["great","target","morph","story","joint"].includes(mode)) throw new Error("Unknown animation mode");
+    const modes = ["great","target","morph","story","joint"];
+    if (preview) modes.push("targetOrbit");
+    if (!modes.includes(mode)) throw new Error("Unknown animation mode");
     const restored = Boolean(demoEntry);
     restoreDemo();
     if (mode==="joint") {
@@ -763,6 +837,7 @@
   $("lambda").oninput = e=>{
     setPlaying(false);
     sweep.lambda=+e.target.value;
+    if (settings.mode==="targetOrbit") baseline=null;
     if(directionMode==="sweep") displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
     render();
   };
@@ -780,7 +855,7 @@
       displayedDirection(baseline.direction);
       if (directionMode==="direction") requestedDirection=null;
     }
-    if (trace || demoEntry || settings.mode==="great") applyAnimation();
+    if (trace || demoEntry || ["great","targetOrbit"].includes(settings.mode)) applyAnimation();
     else render();
   };
   $("stepFrame").onclick=()=>{
@@ -815,4 +890,8 @@
     setSectionHeight:z=>{settings.sliceHeight=clamp(z,-1,1);settings.sliceFollow=false;$('sliceFollow').checked=false;updateSliceUI();render()},
     setSectionFollow:on=>{settings.sliceFollow=!!on;$('sliceFollow').checked=!!on;updateSliceUI();render()},
     getSection:()=>{let query=atlas(state.a,state.b,state.c,norm(point())),s=sectionPlane(state.a,state.b,state.c,query);return {kind:s.kind,height:s.height??null,normal:s.normal,axisX:s.axisX,axisY:s.axisY,origin:s.anchor,activeSignedDistance:secSigned(contrast(query),s),outline:planeEdgePolygon(octaVertices,octaEdges,s),zones:sliceRegions(s).map(t=>({kind:t.kind,vertices:t.poly})),query:contrast(query),lineEndpoints:s.kind==='armline'?[s.start,s.end]:null}}};
+  if (preview) window.pointingLab.getDisplayedPose = () => {
+    const {a,b,c}=state,p=point(),d=pointing();
+    return preview.resolve([a,b,c],p,d,ik(a,b,c,p,d));
+  };
 })();
