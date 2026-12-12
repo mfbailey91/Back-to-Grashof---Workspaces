@@ -144,7 +144,10 @@ const SampledWorkspaceView = (() => {
       g.clearRect(0,0,w,h);
       g.drawImage(scratch,0,0,w,h);
       WorkspaceMeshView.mark(g,project([0,0,0]),"#263c50",2.7);
-      if (target) WorkspaceMeshView.mark(g,project(target),"#c57524",4);
+      if (target) {
+        if (options.targetMarker) options.targetMarker(g,project(target));
+        else WorkspaceMeshView.mark(g,project(target),"#c57524",4);
+      }
       if (mode === "full_pointing" && !layers.full_pointing.indices.length) {
         WorkspaceMeshView.label(g,w,h,"∅  Sampled solid");
       }
