@@ -64,7 +64,7 @@
     return faces;
   }
 
-  function sphere(canvas,camera,faces,q,kind,exact,sampled,traceDirections,shown,missing,section) {
+  function sphere(canvas,camera,faces,q,kind,exact,sampled,traceDirections,shown,missing,section,locus=null) {
     const {w,h,g}=base(canvas);
     const {point:proj,depth}=projection(camera,[w*.50,h*.49],.40*Math.min(w,h)*(camera.zoom || 1));
     const origin=proj([0,0,0]);
@@ -87,6 +87,19 @@
     if (section) {
       const onSphere=beta=>proj(meridian(q.lambda,beta));
       drawSectionArcs(g,onSphere,section,3,true);
+    }
+    // Lines and points on the direction sphere carry no area.
+    if (locus) {
+      for (const curve of locus.lines || []) {
+        for (let i=1;i<curve.length;i++) {
+          const a=proj(curve[i-1]),b=proj(curve[i]);
+          if (a[2]>=0 && b[2]>=0) segment(g,a,b,"#087e75",2.8);
+        }
+      }
+      for (const d of locus.points || []) {
+        const at=proj(d);
+        if (at[2]>=0) marker(g,at,"#13776e",3.8);
+      }
     }
     for (const d of traceDirections) {
       const at=proj(d);

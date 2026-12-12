@@ -1,4 +1,4 @@
-"""Encode browser-captured B–D frames and index their printable artifacts."""
+"""Encode browser-captured family frames and index their printable artifacts."""
 
 import argparse
 import hashlib
@@ -9,7 +9,7 @@ from shutil import copyfile
 
 from PIL import Image
 
-FAMILIES = ("B", "C", "D")
+SUPPORTED_GROUPS = {("B", "C", "D"), ("F", "G")}
 
 
 def digest(path: Path) -> str:
@@ -73,7 +73,10 @@ def main() -> None:
     run = json.loads((args.capture / "capture-run.json").read_text(encoding="utf-8"))
     duration = int(run["gifFrameDurationMs"])
     products = {}
-    for family in FAMILIES:
+    families = tuple(sorted(run["captures"]))
+    if families not in SUPPORTED_GROUPS:
+        raise ValueError(f"Unsupported family capture set: {families}")
+    for family in families:
         folder = args.capture / family
         capture = run["captures"][family]
         for subdir, name, frames in (

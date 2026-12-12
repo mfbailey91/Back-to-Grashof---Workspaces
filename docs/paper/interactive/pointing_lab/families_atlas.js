@@ -37,12 +37,14 @@
     return norm(p)===0 ? 0 : Math.atan2(p[2],Math.hypot(p[0],p[1]));
   }
 
-  function classifyAt(point, inclination, oracle) {
+  function classifyAt(point, inclination, oracle, family) {
     if (!envelope(point)) return "OUTSIDE";
     const [a,b,c,rho]=inverse(point).map(x=>Math.max(0,x));
-    if (a<=tolerance || b<=tolerance) return "LIMIT";
+    if (b<=tolerance || (a<=tolerance && family!=="F" && family!=="G")) return "LIMIT";
     const radial=Math.abs(inclination)===Math.PI/2 ? 0 : rho*Math.cos(inclination);
-    return oracle.classify([a,b,c],[radial,0,rho*Math.sin(inclination)]).kind;
+    const kind=oracle.classify([a,b,c],[radial,0,rho*Math.sin(inclination)]).kind;
+    // A sampled equality must never color a positive-area G display cell.
+    return family==="G" && kind==="FULL" ? "LIMIT" : kind;
   }
 
   function slicePlane(start,point,options) {
@@ -115,6 +117,56 @@
     return value;
   }
 
+  function gRadii(lengths,inclination,oracle) {
+    const [a,b,c]=lengths;
+    const workspace=oracle.fullWorkspace(lengths);
+    if (workspace.kind==="singleton") return [0];
+    if (workspace.kind!=="surface") return [];
+    const disc=b*b-a*a*Math.sin(inclination)**2;
+    if (disc < 0) return [];
+    const mid=a*Math.cos(inclination), half=Math.sqrt(disc);
+    return [mid-half,mid+half,-mid-half,-mid+half].filter(r=>r>=0 &&
+      oracle.classify([a,b,c],[r*Math.cos(inclination),0,r*Math.sin(inclination)]).kind==="FULL");
+  }
+
+  function gStrata(inclination) {
+    const singleton=contrast([0,.5,.5,0]),cos=Math.cos(inclination),sin=Math.sin(inclination);
+    const curves=[];
+    // c = 0. The parameter a / (a + b) gives the two meridional
+    // circle branches on the edge of the geometry envelope.
+    for (const baseSign of [-1,1]) for (const rootSign of [-1,1]) {
+      let curve=[];
+      for (let i=0;i<=128;i++) {
+        const a=i/129,b=1-a,disc=b*b-a*a*sin*sin;
+        const r=disc>=0 ? baseSign*a*cos+rootSign*Math.sqrt(disc) : -1;
+        if (r>=0) {
+          const total=1+r;
+          curve.push(contrast([a/total,b/total,0,r/total]));
+        } else if (curve.length) {
+          curves.push(curve);curve=[];
+        }
+      }
+      if (curve.length) curves.push(curve);
+    }
+    return {singleton,curves};
+  }
+
+  function drawGStrata(g,project,strata,plane=null) {
+    if (!strata) return;
+    const near=p=>!plane || Math.abs(signed(p,plane))<=tolerance;
+    if (near(strata.singleton)) dotMarker(g,project(strata.singleton),4.4,linePalette.FULL);
+    for (const curve of strata.curves) {
+      for (let i=1;i<curve.length;i++) {
+        const a=curve[i-1],b=curve[i];
+        if (near(a) && near(b)) line(g,project(a),project(b),linePalette.FULL,1.8);
+        else if (plane) {
+          const da=signed(a,plane),db=signed(b,plane);
+          if (da*db<0) dotMarker(g,project(blend(a,b,da/(da-db))),2.2,linePalette.FULL);
+        }
+      }
+    }
+  }
+
   function pathData(family,lengths,start,end,inclination,oracle) {
     const leg=lengths.reduce((a,b)=>a+b,0);
     const exact=family==="D" ? oracle.intervals(lengths) : null;
@@ -124,10 +176,11 @@
     const pieces=critical.slice(1).map((hi,i)=>{
       const lo=critical[i],mid=(lo+hi)/2;
       return {a:blend(start,end,lo),b:blend(start,end,hi),
-        kind:classifyAt(blend(start,end,mid),inclination,oracle)};
+
+        kind:classifyAt(blend(start,end,mid),inclination,oracle,family)};
     });
-    const contacts=exact?.full.filter(([lo,hi])=>Math.abs(hi-lo)<=tolerance*leg)
-      .map(([r])=>blend(start,end,t(r))) || [];
+    const contacts=family==="G" ? gRadii(lengths,inclination,oracle).map(r=>blend(start,end,t(r))) :
+      exact?.full.filter(([lo,hi])=>Math.abs(hi-lo)<=tolerance*leg).map(([r])=>blend(start,end,t(r))) || [];
     return {pieces,contacts};
   }
 
@@ -143,7 +196,7 @@
     const exact=family==="D";
     const hue=exact ? "D" : family+":"+inclination;
     const classification=oracle.classify(lengths,p);
-    const classify=x=>classifyAt(x,inclination,oracle);
+    const classify=x=>classifyAt(x,inclination,oracle,family);
     const solid=cached("solid",hue,()=>exact ? sectors.map(({face,kind})=>({points:face,kind})) :
       sectors.flatMap(({face})=>triangulated(face,5,classify)));
     const section=cached("section",hue+":"+plane.height+":"+plane.normal.join(","),()=>exact ?
@@ -152,7 +205,7 @@
       pathData(family,lengths,start,end,inclination,oracle));
     return {family,normalized,rho,point,plane,inclination,classification,solid,section,trajectory,start,end,
       assembly:ratio.assembly,assemblyBoundary:ratio.assemblyBoundary,grashof:ratio.grashof,
-      planes:Boolean(options.planes),exact};
+      planes:Boolean(options.planes),exact,strata:family==="G"?cached("strata",hue,()=>gStrata(inclination)):null};
   }
 
   function surface(canvas) {
@@ -251,6 +304,7 @@
       line(g,project(ZERO),p,slate,1,[3,4]);
       text(g,name,[p[0]+6,p[1]-5],dark);
     }
+    drawGStrata(g,project,model.strata);
     drawTrajectory(g,project,model);
     markQuery(g,project,model.point,model);
     text(g,model.exact?"Affine behavior sectors":"Sampled family behavior on length-envelope faces",
@@ -286,6 +340,7 @@
       text(g,"ρ = 0",[s[0]-7,clamp(s[1]-10,19,h-31)],slate,13,"right");
       text(g,"ρ → ∞",[e[0]+7,clamp(e[1]-10,19,h-31)],slate,13);
     }
+    drawGStrata(g,project,model.strata,plane);
     markQuery(g,project,projected,model,offPlane);
     text(g,plane.kind==="horizontal"?"B ↑":"Vertical = within the cutting plane",[13,20],slate,13);
     text(g,plane.kind==="horizontal"?"A = x₁ − x₂ →":"Horizontal → increasing ρ",[w-13,h-14],slate,13,"right");
@@ -298,7 +353,7 @@
       "Fixed-arm trajectory · "+plane.outline.length+"-vertex section";
     const support=model.exact?"exact affine sectors":"sampled "+model.family+" oracle at elevation "+
       (model.inclination*180/Math.PI).toFixed(1)+"°";
-    return section+" · "+support;
+    return section+" · "+support+(model.strata?" · G full set drawn only as limit curves and a point":"");
   }
 
   function legend(model) {
@@ -306,7 +361,8 @@
       ["FULL","Full pointing"],["OTHER","Other Grashof"],["PARTIAL","Assemblable, non-Grashof"],
       ["EQUALITY","Length equality"]
     ] : [
-      ["FULL","Full pointing"],["PARTIAL","Partial pointing"],["NONE","Unreachable"],
+      ["FULL",model.strata?"Full pointing · curves / point":"Full pointing"],
+      ["PARTIAL","Partial pointing"],["NONE","Unreachable"],
       ["UNKNOWN","Unresolved"],["LIMIT","Limit geometry"]
     ];
     return labels.map(([kind,label])=>({kind,label,color:palette[kind]}));

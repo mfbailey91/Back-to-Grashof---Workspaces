@@ -52,6 +52,22 @@
     ]
   };
 
+  // Matched B/F examples exercise equal output sets with different physical chains.
+  examples.F=examples.B.map(x=>({...x,name:x.id==="full"?"Offset spherical joint · full control":x.name}));
+  examples.F[4]=example("zero-base","Coincident base and spherical centers",[0,1,.2],[.95,0,0]);
+  examples.G=[
+    example("regular","Regular internal wrist roll",[1,.6,.3],[1.7,.2,.2],[1/3,2/3,2/3]),
+    example("unreachable","Beyond the ordinary workspace",[1,.6,.3],[3,0,0]),
+    example("singleton","Full pointing only at the origin",[0,1,1],[0,0,0]),
+    example("zero-tool","Full pointing on the wrist surface",[1,.6,0],[1.6,0,0]),
+    example("section","Full meridian, partial sphere",[1,.6,.6],[1,0,0],[0,0,1]),
+    example("spindle","Negative signed-radius spindle branch",[.3,.7,.2],[.6,0,0]),
+    example("horn","Horn-axis contact",[.6,.6,.3],[0,0,.3],[0,0,1]),
+    example("ring-hole","Unreachable central hole",[1,.6,.3],[0,0,0]),
+    example("off-singleton","Away from the full-pointing singleton",[0,1,1],[1,0,0],[.5,Math.sqrt(.75),0]),
+    example("off-surface","Inside the tube, off the wrist surface",[1,.6,0],[1.5,0,0])
+  ];
+
   const compare = (a,b) => a.length === b.length && a.every((x,i) => x === b[i]);
   const size = lengths => lengths.reduce((a,b) => a+b,0);
   const positionEnvelope = lengths => [[Math.max(0,2*Math.max(...lengths)-size(lengths)),size(lengths)]];
@@ -178,6 +194,37 @@
     return intervals.flatMap(([lo,hi])=>hi<=radius?[]:[[Math.max(lo,radius),hi]]);
   }
 
+  // The signed meridian crosses the symmetry axis in spindle geometry.
+  // Insert these axis vertices explicitly, then mirror each negative branch.
+  function wristMeridian([a,b]) {
+    const roots=a<=b ? [Math.acos(-a/b),TAU-Math.acos(-a/b)] : [];
+    const angles=[...new Set([...Array.from({length:97},(_,i)=>i*TAU/96),...roots])]
+      .sort((x,y)=>x-y);
+    const at=theta=>{
+      if (theta===TAU) theta=0;
+      return [roots.includes(theta)?0:a+b*Math.cos(theta),-b*Math.sin(theta)];
+    };
+    return angles.slice(1).map((hi,i)=>{
+      const a0=at(angles[i]),a1=at(hi);
+      const pair=[a0,a1].map(([r,z])=>[Math.abs(r),z]);
+      return a0[0]+a1[0]<0 ? pair.reverse() : pair;
+    });
+  }
+
+  function gGeometry(lengths) {
+    const oracle=globalThis.PointingFamiliesG;
+    const strata=oracle.fullWorkspace(lengths);
+    const empty=()=>({position:new Float32Array(),indices:new Uint32Array()});
+    if (strata.kind==="surface") {
+      const meridian=wristMeridian(lengths),surface=revolve(meridian);
+      return {strata,meridian,mesh:{reachable:surface,full_pointing:surface}};
+    }
+    const reachable=meridionalContour(lengths,([r,z])=>oracle.classify(lengths,[r,0,z]).reachMargin>0);
+    const full=strata.kind==="singleton" ?
+      {position:new Float32Array([0,0,0]),indices:new Uint32Array(),points:[0]} : empty();
+    return {strata,mesh:{reachable,full_pointing:full}};
+  }
+
   function analytic(family,lengths) {
     const exact=intervals=>{
       const raw=LiveWorkspaceMesh.exact(intervals);
@@ -188,7 +235,8 @@
       const radial=oracle.intervals(lengths);
       return {...radial,mesh:{reachable:exact(radial.reachable),full_pointing:exact(radial.full)}};
     }
-    if (family==="B") {
+    if (family==="G") return gGeometry(lengths);
+    if (family==="B" || family==="F") {
       return {mesh:{
         reachable:meridionalContour(lengths,([r,z])=>oracle.classify(lengths,[r,0,z]).reachMargin>0),
         full_pointing:meridionalContour(lengths,([r,z])=>oracle.classify(lengths,[r,0,z]).margin>0)
@@ -211,6 +259,10 @@
 
   function sample(family,lengths,n=41) {
     const extent=size(lengths)*16/15, spacing=2*extent/(n-1);
+    if (family==="G" && lengths[2]===0) {
+      // Equality cannot be rasterized as a filled Cartesian solid.
+      return {...gGeometry(lengths),n,extent,spacing};
+    }
     const masks={reachable:new Uint8Array(n**3), full_pointing:new Uint8Array(n**3)};
     if (family==="C") masks.unresolved=new Uint8Array(n**3);
     const analyticRadial=family==="D"?PointingFamiliesD.intervals(lengths):null;
@@ -231,9 +283,9 @@
       const key=r2*n+k;
       if (!classAt.has(key)) classAt.set(key,oracle.classify(lengths,[r,0,z]));
       const cls=classAt.get(key);
-      if (family==="B") {
+      if (family==="B" || family==="F" || family==="G") {
         masks.reachable[index]=Number(cls.reachMargin>0);
-        masks.full_pointing[index]=Number(cls.margin>0);
+        if (family!=="G") masks.full_pointing[index]=Number(cls.margin>0);
       } else {
         masks.reachable[index]=Number(inside(cReach,rho,true));
         // An axial singleton is a valid query result but has no sampled volume.
@@ -248,6 +300,9 @@
     }
     const mesh=Object.fromEntries(Object.entries(masks).map(([name,mask])=>
       [name,LiveWorkspaceMesh.contour(mask,n,extent)]));
+    if (family==="G" && oracle.fullWorkspace(lengths).kind==="singleton") {
+      mesh.full_pointing={position:new Float32Array([0,0,0]),indices:new Uint32Array(),points:[0]};
+    }
     return {mesh,n,extent,spacing};
   }
 
@@ -297,15 +352,25 @@
       }
     }
     g.clearRect(0,0,w,h);
-    if (family==="B") {
-      const classifier=PointingFamiliesB.classify;
+    if (data?.meridian) {
+      g.beginPath();
+      for (const sign of [-1,1]) for (const [[ra,za],[rb,zb]] of data.meridian) {
+        g.moveTo(...world([sign*ra,za]));
+        g.lineTo(...world([sign*rb,zb]));
+      }
+      g.strokeStyle=paint(colors[mode==="reachable"?"reachable":"full_pointing"],1);
+      g.lineWidth=2;
+      g.stroke();
+    } else if (family==="B" || family==="F" || family==="G") {
+      const classifier=globalThis["PointingFamilies"+family].classify;
       // Raster sample of meridional sections, independent of mesh topology.
       const n=76, step=extent*2/n, pixel=step*factor;
       for (let j=0;j<n;j++) for (let i=0;i<n/2;i++) {
         const r=(i+.5)*step,z=(j+.5)*step-extent;
         const {kind}=classifier(lengths,[r,0,z]);
-        if (kind==="NONE" || (kind!=="FULL" && mode==="full_pointing")) continue;
-        const layer=kind==="FULL" && mode!=="reachable" ? "full_pointing" : "reachable";
+        if (kind==="NONE" || (kind!=="FULL" && mode==="full_pointing") ||
+            (family==="G" && mode==="full_pointing")) continue;
+        const layer=kind==="FULL" && mode!=="reachable" && family!=="G" ? "full_pointing" : "reachable";
         g.fillStyle=paint(colors[layer],.67);
         for (const x of [i*step,-(i+1)*step]) {
           const [left,top]=world([x,z+step/2]);
@@ -337,6 +402,9 @@
     g.fillText("z",center[0]+6,18);
     g.fillText("horizontal @ target azimuth",w-174,h-10);
     WorkspaceMeshView.mark(g,center,"#263c50",2.7);
+    if (data?.strata?.kind==="singleton" && mode!=="reachable") {
+      WorkspaceMeshView.mark(g,center,paint(colors.full_pointing,1),6);
+    }
     const target=world([Math.hypot(p[0],p[1]),p[2]]);
     if (targetMarker) targetMarker(g,target); else WorkspaceMeshView.mark(g,target,orange,4.7);
   }
@@ -432,6 +500,16 @@
     const ready=lengths=>sCache.has(key(lengths));
 
     function readout(lengths,route) {
+      if (family==="G") {
+        const strata=globalThis.PointingFamiliesG.fullWorkspace(lengths);
+        const full={empty:"Full pointing ∅", singleton:"Full pointing at O · 0D",
+          surface:"Full pointing on wrist surface · 2D"}[strata.kind];
+        if (route==="sampled" && !ready(lengths)) return "Build the sampled mesh for these lengths. "+full+".";
+        const reach=strata.kind==="surface"
+          ? "Wrist surface rendered as a surface in each mesh route."
+          : "Ordinary reachability from the exact sphere-to-wrist-surface distance interval. Meshes are display approximations.";
+        return full+" · "+reach;
+      }
       if (route==="sampled") {
         const data=sCache.get(key(lengths));
         if (!data) return "Build the sampled mesh for these lengths.";
@@ -439,7 +517,7 @@
           " physical units. "+(family==="C" ? "Teal samples satisfy the C certificate. Purple samples are unresolved." :
           "Isolated equalities are available in the analytical view when present.");
       }
-      if (family==="B") return "Exact query predicate from meridional sphere extrema. "+
+      if (family==="B" || family==="F") return "Exact query predicate from meridional sphere extrema. "+
         (route==="section" ? "Section raster" : "Refined 40 × 80 meridional contour revolved into a mesh")+
         " is a display approximation. Equality sets may have zero volume.";
       if (family==="D") {
@@ -466,13 +544,13 @@
         (ctx,position)=>markRequest(ctx,position,options.targetKind) : undefined;
       const renderOpts={extent,target,cutaway,wire,targetMarker};
       if (route==="section") {
-        appendSection(g,w,h,family,query,{mode,extent,targetMarker},family==="B"?null:direct(lengths));
+        appendSection(g,w,h,family,query,{mode,extent,targetMarker},family==="B" || family==="F"?null:direct(lengths));
       } else if (route==="sampled") {
         const data=sCache.get(key(lengths));
         if (!data) {
           g.clearRect(0,0,w,h);
           WorkspaceMeshView.label(g,w,h,"Build a Cartesian sampled mesh");
-        } else if (!SampledWorkspaceView.draw(g,w,h,camera,mode,data.mesh,renderOpts)) {
+        } else if (family==="G" || !SampledWorkspaceView.draw(g,w,h,camera,mode,data.mesh,renderOpts)) {
           drawTriangles(g,w,h,camera,mode,data.mesh,renderOpts);
         }
       } else if (family==="D") {
@@ -480,7 +558,7 @@
         WorkspaceMeshView.draw(g,w,h,camera,{reachable,full_pointing:full},mode,renderOpts);
       } else {
         const {mesh}=direct(lengths);
-        if (!SampledWorkspaceView.draw(g,w,h,camera,mode,mesh,renderOpts)) {
+        if (family==="G" || !SampledWorkspaceView.draw(g,w,h,camera,mode,mesh,renderOpts)) {
           drawTriangles(g,w,h,camera,mode,mesh,renderOpts);
         }
       }
@@ -508,8 +586,12 @@
       const chosen=[...(reachable?["reachable"]:[]),...(full_pointing?["full_pointing"]:[])];
       if (!chosen.length) return null;
       const {mesh}=direct(lengths);
-      return (g,project,toward,azimuth)=>paintTriangles(g,project,toward,azimuth,mesh,chosen,
-        {cutaway,wire,overlay:true});
+      return (g,project,toward,azimuth)=>{
+        paintTriangles(g,project,toward,azimuth,mesh,chosen,{cutaway,wire,overlay:true});
+        if (family==="G" && full_pointing && mesh.full_pointing.points?.length) {
+          WorkspaceMeshView.mark(g,project([0,0,0]),"rgb("+colors.full_pointing.join(",")+")",5);
+        }
+      };
     }
 
     function manifest(lengths,route) {
@@ -517,10 +599,12 @@
       return {
         family,physical_lengths:[...lengths],angle_and_length_convention:"world z up, physical length units",
         route,readout:readout(lengths,route),
-        extraction: route==="sampled" ?
-          {method:"Cartesian contour",grid_size:rec?.n ?? null,spacing:rec?.spacing ?? null} :
-          {method:family==="B"?"meridional contour and revolution":family==="C"?"certified and necessary bounds":"exact radius tessellation",
-            meridional_bins:family==="B"?[40,80]:null},
+        extraction: family==="G" && lengths[2]===0 ? {method:"Analytic wrist surface tessellation"} :
+          route==="sampled" ?
+            {method:"Cartesian contour",grid_size:rec?.n ?? null,spacing:rec?.spacing ?? null} :
+            {method:family==="C"?"certified and necessary bounds":family==="D"?"exact radius tessellation":
+              "meridional contour and revolution",meridional_bins:family==="D" || family==="C"?null:[40,80]},
+        full_pointing_stratum:family==="G"?globalThis.PointingFamiliesG.fullWorkspace(lengths):null,
         radial:rec?.reachable ? {reachable:rec.reachable,full:rec.full,necessary_outer:rec.outer ?? null}:null,
         unresolved:family==="C"?(rec?.grid?"rational meridional map cells":"certification gap"):null,
         geometry:rec ? Object.fromEntries(Object.entries(rec.mesh).map(([name,m])=>

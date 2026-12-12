@@ -1,4 +1,4 @@
-/* Local Chromium capture of the three family workspace comparison galleries. */
+/* Local Chromium capture of the offline family workspace comparison galleries. */
 "use strict";
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
@@ -6,7 +6,11 @@ const path=require("node:path");
 const {createHash}=require("node:crypto");
 const {pathToFileURL}=require("node:url");
 const {chromium}=require(process.env.PA_POINTING_PLAYWRIGHT || "playwright");
-const output=path.resolve(process.argv[2] || path.join(__dirname,"family_plates"));
+const selection=process.argv[3] || "BCD";
+const families={BCD:["B","C","D"],FG:["F","G"]}[selection];
+if (!families) throw new Error("Usage: node capture_family_plates.cjs [OUTPUT_DIR] [BCD|FG]");
+const folder=selection==="FG"?"family_plates_six":"family_plates";
+const output=path.resolve(process.argv[2] || path.join(__dirname,folder));
 const digest=buffer=>createHash("sha256").update(buffer).digest("hex");
 
 async function run() {
@@ -19,7 +23,15 @@ async function run() {
     const requests=[],errors=[];
     page.on("request",request=>requests.push(request.url()));
     page.on("pageerror",error=>errors.push(error.message));
-    for (const family of ["B","C","D"]) {
+    page.on("requestfailed",request=>errors.push(request.url()));
+    const files=["families.html","families_gallery.js","families_gallery.css","gallery.css",
+      "mesh_view.js","sampled_view.js","../families_source.js","../families_robot.js",
+      "../families_workspace.js","../families_bd.js","../families_c.js","../families_c_map.js",
+      "../families_f.js","../families_g.js","../live_workspace_mesh.js"];
+    const sourceHashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>
+      [file,digest(await fs.readFile(path.join(__dirname,file)))])));
+    const sourcesSha256=await sourceHashes();
+    for (const family of families) {
       const route=pathToFileURL(path.join(__dirname,"families.html"));
       route.searchParams.set("family",family);
       route.searchParams.set("raster","2");
@@ -46,10 +58,12 @@ async function run() {
       assets.push({family,name,pages,sha256:digest(buffer)});
     }
     assert.deepEqual(errors,[]);
+    assert.deepEqual(await sourceHashes(),sourcesSha256);
     assert(requests.every(url=>url.startsWith("file:")||url.startsWith("blob:")));
     await fs.writeFile(path.join(output,"assets.json"),JSON.stringify({
       schema:"pointing-family-comparison-assets-v1",source:"families.html",
-      query:{family:["B","C","D"],raster:2},renderer:"offline Chromium "+browser.version(),pixel_ratio:2,case_count_per_family:10,assets
+      query:{family:families,raster:2},renderer:"offline Chromium "+browser.version(),
+      pixel_ratio:2,case_count_per_family:10,sourcesSha256,assets
     },null,2)+"\n");
     console.log(assets.map(a=>a.name+" "+(a.pages ? a.pages+" pages" : a.width+"×"+a.height)).join("\n"));
   } finally {

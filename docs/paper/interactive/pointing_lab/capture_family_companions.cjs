@@ -9,15 +9,20 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require(process.env.PA_POINTING_PLAYWRIGHT || "playwright");
 
 const lab = path.resolve(process.argv[2] || __dirname);
-if (!process.argv[3]) throw new Error("Usage: node capture_family_companions.cjs LAB OUTPUT_DIR");
+const groups = { BCD: ["B", "C", "D"], FG: ["F", "G"] };
+const selection = process.argv[4] || "BCD";
+const families = groups[selection];
+if (!process.argv[3] || !families) {
+  throw new Error("Usage: node capture_family_companions.cjs LAB OUTPUT_DIR [BCD|FG]");
+}
 const out = path.resolve(process.argv[3]);
-const families = ["B", "C", "D"];
 const files = [
   "index.html", "v3.css", "pointing.css", "v2_preview.css", "families.css", "families_lab.js",
   "families_panels.js", "families_draw.js", "families_atlas.js", "families_robot.js",
   "families_workspace.js", "families_source.js", "families_sections.js", "families_bd.js",
   "families_c.js", "families_c_map.js", "families_evidence.js", "pointing_math.js",
-  "live_workspace_mesh.js", "workspace_atlas/mesh_view.js", "workspace_atlas/sampled_view.js"
+  "live_workspace_mesh.js", "workspace_atlas/mesh_view.js", "workspace_atlas/sampled_view.js",
+  "families_f.js", "families_g.js", "families_fg_evidence.js"
 ];
 const TAU = 2 * Math.PI;
 const close = (a, b) => assert(Math.abs(a - b) <= 2e-10, `${a} ≠ ${b}`);
@@ -74,7 +79,8 @@ async function capture() {
       url.search = "?lab=v2&family=" + family;
       await page.goto(url.href);
       await page.waitForFunction(() => window.pointingFamilyLab?.getResult());
-      await page.locator('[data-family-preset="partial"]').click();
+      const sectionPreset = family === "G" ? "section" : "partial";
+      await page.locator('[data-family-preset="'+sectionPreset+'"]').click();
       await button(page, "slides");
       for (let i = 0; i < 5; i++) await button(page, "slide-next");
       await select(page, "direction-mode", "sweep");
@@ -92,7 +98,14 @@ async function capture() {
         else await range(page, "lambda", family === "C" || index === 1 ? 90 : 0);
         await settle(page);
         const first = await read(page);
-        assert.equal(first.result.section.status, index ? "full" : "partial");
+        const expected = family === "G" ? (index ? "partial" : "full") :
+          (index ? "full" : "partial");
+        assert.equal(first.result.section.status, expected);
+        if (family === "G" && index === 1) {
+          assert.equal(first.result.section.measure, 0);
+          assert.deepEqual(first.result.section.singletons, [0, Math.PI]);
+          assert.equal(first.result.section.unresolved.length, 0);
+        }
         assert.equal(first.state.directionMode, "sweep");
         const lambda = first.state.lambda;
         const heading = { lambdaDegrees: lambda * 360 / TAU, sectionStatus: first.result.section.status,
@@ -102,6 +115,7 @@ async function capture() {
           continuous: first.result.section.continuous,
           intervalCount: first.result.section.intervals.length,
           unresolvedCount: first.result.section.unresolved.length,
+          contactDegrees: first.result.section.singletons.map(beta => beta * 360 / TAU),
           statusLabel: first.circle, extentLabel: first.circleMeasure };
         sweeps.push(heading);
         for (let i = 0; i < 32; i++) {
@@ -123,14 +137,18 @@ async function capture() {
         }
       }
 
-      await range(page, "beta", 60);
+      // Print the selected nontrivial comparison at a feasible direction.
+      // On G's second meridian beta=0 is its north-pole contact.
+      const printableBetaDegrees = family === "G" ? 0 : 60;
+      await range(page, "beta", printableBetaDegrees);
       await settle(page);
       assert.equal((await read(page)).result.requested.feasible, true);
       await page.pdf({ path: path.join(folder, "pointing-slide.pdf"), printBackground: true,
         preferCSSPageSize: true });
 
       await button(page, "dashboard");
-      await page.locator('[data-family-preset="full"]').click();
+      const articulationPreset = family === "G" ? "regular" : "full";
+      await page.locator('[data-family-preset="'+articulationPreset+'"]').click();
       await button(page, "slides");
       for (let i = 0; i < 5; i++) await button(page, "slide-prev");
       await page.locator("#pa-axes").check();
@@ -168,7 +186,7 @@ async function capture() {
         entry: url.search, sphere: initial.result.classification.kind,
         lengths: initial.state.lengths, target: initial.state.p, sweeps,
         planeFrames: 64, jointFrames: 60, articulationLengths,
-        joints: ["R1", "R2", "R3", "R4", "R5"], printableBetaDegrees: 60
+        joints: ["R1", "R2", "R3", "R4", "R5"], printableBetaDegrees
       };
       console.log(`Captured Family ${family}: 64 section frames, 60 FK frames and one printable pointing slide.`);
     }

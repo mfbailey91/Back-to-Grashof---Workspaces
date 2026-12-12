@@ -1,7 +1,7 @@
 /* Evidence panels and controls shared by the offline B/C/D family routes. */
 (function (root) {
   "use strict";
-  root.PointingFamiliesPanels=function ({family,names,spec,groupInfo,traces,examples,gallery,docs}) {
+  root.PointingFamiliesPanels=function ({family,names,spec,groupInfo,traces,examples,gallery,docs,extended,axial,galleryAssets,companionAssets}) {
     function slider(id,name,min,max,step=.1) {
       return `<label class="pa-slider">${name}<output id="pa-${id}-out"></output>
         <input id="pa-${id}" type="range" min="${min}" max="${max}" step="${step}"></label>`;
@@ -17,11 +17,11 @@
       <fieldset>
         <legend>Physical lengths</legend>
         <div class="pa-three">
-          <label>a<input data-length="0" type="number" min="0.001" step="any"></label>
+          <label>a<input data-length="0" type="number" min="${extended?0:.001}" step="any"></label>
           <label>b<input data-length="1" type="number" min="0.001" step="any"></label>
           <label>c<input data-length="2" type="number" min="0" step="any"></label>
         </div>
-        ${slider("length-a","Link 1 · a",.001,3,.001)}
+        ${slider("length-a","Link 1 · a",extended?0:.001,3,.001)}
         ${slider("length-b","Link 2 · b",.001,3,.001)}
         ${slider("length-c","Terminal link · c",0,3,.001)}
       </fieldset>
@@ -43,11 +43,16 @@
       </label></div>
       <a class="gallery-link" id="pa-gallery" href="${gallery}">Workspace atlas / Examples</a>
       <div class="pa-seeds">
+        ${axial?`<button type="button" data-family-preset="regular">Regular roll control</button>
+          <button type="button" data-family-preset="empty">Unreachable target</button>
+          <button type="button" data-family-preset="singleton">Full-pointing singleton</button>
+          <button type="button" data-family-preset="surface">Full-pointing wrist surface</button>
+          <button type="button" data-family-preset="section">Full circle · partial sphere</button>`:`
         <button type="button" data-family-preset="full">Full control</button>
         <button type="button" data-family-preset="equal">Equal proximal links</button>
         <button type="button" data-family-preset="partial">Partial control</button>
         <button type="button" data-family-preset="empty">No full-pointing region</button>
-        ${family==="D"?'<button type="button" data-family-preset="comparison">C comparison</button>':""}
+        ${family==="D"?'<button type="button" data-family-preset="comparison">C comparison</button><button type="button" data-family-preset="matchA">A matched lengths and target</button>':""}`}
       </div>
       <fieldset>
         <legend>Requested direction</legend>
@@ -86,7 +91,8 @@
       </fieldset>
       <div class="status pa-class" id="pa-status" aria-live="polite"></div>
       <a class="pa-doclink" href="FAMILY_IMPLEMENTATION_INDEX.md">Implementation and review index</a>
-      <a class="pa-doclink" id="pa-compare">Compare this query in Family ${family==="B"?"C":"B"}</a>`;
+      <a class="pa-doclink" id="pa-compare">Compare this query in Family ${family==="B"?"C":"B"}</a>
+      ${family==="B"?'<a class="pa-doclink" id="pa-matched-f">Compare this same query in Family F</a>':""}`;
 
     return `
       <aside class="controls pa-controls">${controls}</aside>
@@ -131,7 +137,7 @@
             <div><h3>Original links and five revolute joint axes</h3>${canvas("arm-skeleton","Physical links and all five instantaneous revolute axes",true)}</div>
           </div>
           <dl class="pa-readout" id="pa-arm-read"></dl>
-          <a class="pa-doclink" href="family_captures/${family}-articulated-joint-demo.gif">Isolated joint animation · GIF</a>
+          <a class="pa-doclink" href="${companionAssets}/${family}-articulated-joint-demo.gif">Isolated joint animation · GIF</a>
           <div class="pa-key"><span class="pa-ink-gold">Dashed virtual ground O → P</span>
             <span class="pa-ink-orange">Requested direction</span><span class="pa-ink-teal">Verified heading</span></div>
         </section>
@@ -149,11 +155,12 @@
               ${canvas("child","Saved child motion with its physical source and fixed virtual ground",true)}</div>
             <div>
               <div class="pa-toggles">
-                <label>Measured trace <select id="pa-trace"><option value="">Current query</option>
+                <label>${axial?"Motion evidence":"Measured trace"} <select id="pa-trace"><option value="">Current query</option>
                   ${traces.map((t,i)=>`<option value="${i}">${t.id}</option>`).join("")}</select></label>
                 <button id="pa-play" type="button" disabled>Play</button>
+                ${axial?'<button id="pa-analytic-roll" type="button">Analytical wrist roll</button>':""}
               </div>
-              ${slider("phase","Measured phase",0,1,1)}
+              ${slider("phase",axial?"Selected motion phase":"Measured phase",0,1,1)}
               <dl class="pa-readout" id="pa-child-read"></dl>
             </div>
           </div>
@@ -235,7 +242,7 @@
           </div>
           <div class="pa-toggles">
             <label><input type="checkbox" id="pa-exact" checked> Proven whole-sphere class</label>
-            <label><input type="checkbox" id="pa-sampled" checked> Sampled direct directions</label>
+            <label><input type="checkbox" id="pa-sampled" checked> ${axial?"Display feasible directions as curves / points":"Sampled direct directions"}</label>
             <label><input type="checkbox" id="pa-measured" checked> Measured child samples</label>
           </div>
           <div class="pointing-coverage">
@@ -245,18 +252,18 @@
           ${canvas("interval-strip","Directed angle strip from zero through 360 degrees",false,true)}
           <div class="readout" id="pa-circle-intervals"></div>
           <div class="pa-note" id="pa-heading-read"></div>
-          <div class="pa-links"><a href="family_captures/${family}-plane-comparison.gif">Plane comparison · GIF</a>
-            <a href="family_captures/${family}-pointing-slide.pdf">Printable pointing slide · PDF</a></div>
+          <div class="pa-links"><a href="${companionAssets}/${family}-plane-comparison.gif">Plane comparison · GIF</a>
+            <a href="${companionAssets}/${family}-pointing-slide.pdf">Printable pointing slide · PDF</a></div>
         </section>
         <section class="panel" data-pa-slide="6">
           <h2>Workspace atlas · Family ${family}</h2>
           <p class="sub">Predefined arms at a common scale, with reachable, full-pointing and combined views.</p>
           <a class="gallery-link" href="${gallery}">Open the interactive atlas</a>
           <div class="pa-gallery-assets" id="pa-plate-assets">
-            <a href="workspace_atlas/family_plates/${family}-comparison.pdf">Comparison plates · PDF</a>
-            <a href="workspace_atlas/family_plates/${family}-cross-sections.png">Physical workspace sections · PNG</a>
-            <img src="workspace_atlas/family_plates/${family}-plate-1.png" alt="Family ${family} comparison plate, cases 01–05">
-            <img src="workspace_atlas/family_plates/${family}-plate-2.png" alt="Family ${family} comparison plate, cases 06–10">
+            <a href="workspace_atlas/${galleryAssets}/${family}-comparison.pdf">Comparison plates · PDF</a>
+            <a href="workspace_atlas/${galleryAssets}/${family}-cross-sections.png">Physical workspace sections · PNG</a>
+            <img loading="lazy" src="workspace_atlas/${galleryAssets}/${family}-plate-1.png" alt="Family ${family} comparison plate, cases 01–05">
+            <img loading="lazy" src="workspace_atlas/${galleryAssets}/${family}-plate-2.png" alt="Family ${family} comparison plate, cases 06–10">
           </div>
         </section>
         <section class="panel" id="pa-evidence-panel">
@@ -265,9 +272,10 @@
           <dl class="pa-readout" id="pa-evidence-read"></dl>
           <div class="pa-links">
             <a href="${docs.url}">Direction and workspace derivation</a>
-            <a href="../../../theory/POINTING_FAMILIES_LEAVES.md">Parent ↔ child maps</a>
-            <a href="../../../../results/pointing_families/leaves/section_comparisons.json">Measured section audit</a>
-            <a href="../../../../results/pointing_families/PLAN_STATUS.md">Phase status</a>
+            <a href="../../../theory/${extended?"POINTING_FAMILIES_EXTENDED_LEAVES":"POINTING_FAMILIES_LEAVES"}.md">Parent ↔ child maps</a>
+            <a href="../../../../results/${extended?"pointing_families_six/leaves/section_comparisons":"pointing_families/leaves/section_comparisons"}.json">Measured section audit</a>
+
+            <a href="../../../../results/${extended?"pointing_families_six":"pointing_families"}/PLAN_STATUS.md">Phase status</a>
             <a href="FAMILY_IMPLEMENTATION_INDEX.md">Implementation and review index</a>
           </div>
         </section>

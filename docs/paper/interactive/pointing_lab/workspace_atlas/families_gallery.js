@@ -3,7 +3,8 @@
   "use strict";
   const query=new URLSearchParams(location.search);
   const requested=query.get("family")?.toUpperCase();
-  const family=["B","C","D"].includes(requested)?requested:"B";
+  const family=["B","C","D","F","G"].includes(requested)?requested:"B";
+  const extended=family==="F" || family==="G";
   const S=PointingFamiliesSource, W=PointingFamiliesWorkspace;
   const workspace=W.create(family,{cacheSize:14,gridSize:81});
   const oracle=globalThis["PointingFamilies"+family];
@@ -12,14 +13,16 @@
   const vectors=name=>(query.get(name)||"").split(",").map(Number);
   const validVector=x=>x.length===3 && x.every(Number.isFinite);
   const target=vectors("target"), lengths=vectors("lengths"), direction=vectors("direction");
-  if (validVector(lengths) && lengths[0]>0 && lengths[1]>0 && lengths[2]>=0 && validVector(target)) {
+  if (validVector(lengths) && (extended?lengths[0]>=0:lengths[0]>0) &&
+    lengths[1]>0 && lengths[2]>=0 && validVector(target)) {
     examples.unshift({id:"lab-query",name:"Current lab query",lengths,p:target,
       d:validVector(direction)&&S.norm(direction)?S.unit(direction):[1,0,0]});
   }
   const extent=1.12*Math.max(...examples.map(e=>Math.max(e.lengths.reduce((a,b)=>a+b,0),S.norm(e.p))));
   const $=id=>document.getElementById(id);
   const rounded=x=>Number(x.toPrecision(5)).toString();
-  const headings=["Physical five-R arm","Reachable workspace","Full-pointing workspace","Combined cutaway"];
+  const headings=["Physical five-R arm","Reachable workspace",
+    family==="G"?"Full-pointing strata":"Full-pointing workspace","Combined cutaway"];
   const modes=["arm","reachable","full_pointing","combined"];
   const state=new Map();
   let requestedFrame=0,built=false,building=false,buildError=null;
@@ -115,7 +118,9 @@
         const methods={
           B:["Finite-extrema solid","Finite-extrema region","Pointwise analytical test"],
           C:["Exact position shell","Certified subset + unresolved","Certified bounds"],
-          D:["Exact radial shell","Exact radial intervals","Pointwise analytical test"]
+          D:["Exact radial shell","Exact radial intervals","Pointwise analytical test"],
+          F:["Finite-extrema solid","Finite-extrema region","Exact B/F output equivalence"],
+          G:["Ordinary position set","Zero-volume strata","Exact point and surface cases"]
         };
         const method=make("span",caption,methods[family][i-1]);
         method.dataset.method=i;
@@ -150,7 +155,7 @@
     const {lengths,p,d}=data;
     const requested=oracle.direction(lengths,p,d);
     function validate(witness,aim) {
-      if (witness?.feasible!==true) return null;
+      if (witness?.feasible!==true || !Array.isArray(witness.q)) return null;
       const pose=S.fk(family,lengths,witness.q);
       if (S.norm(S.sub(pose.position,p))>4e-8*Math.max(...lengths,S.norm(p)) ||
           S.norm(S.sub(pose.direction,aim))>4e-8) return null;
@@ -179,6 +184,13 @@
       item.solved.unresolved?"Requested heading unresolved":"No verified pose for this request";
     item.armCaption.textContent=item.solved.requested?"Requested pose":
       item.solved.pose?"Alternate heading at P":"No verified pose";
+    if (family==="G") {
+      item.canvases[2].parentElement.querySelector("[data-method]").dataset.analytical={
+        empty:"Exact empty full-pointing set",
+        singleton:"Full pointing only at the origin",
+        surface:"Full pointing on wrist surface only"
+      }[oracle.fullWorkspace(data.lengths).kind];
+    }
     item.radius.value=rounded(S.norm(data.p));
     item.open.href=labLink(data);
   }
@@ -209,7 +221,8 @@
           cutaway:$("cutaway").checked,wire:$("wire").checked,extent});
         const method=item.canvases[i].parentElement.querySelector("[data-method]");
         if (!method.dataset.analytical) method.dataset.analytical=method.textContent;
-        method.textContent=route==="sampled"?"Cartesian sampled boundary":
+        method.textContent=family==="G" && i===2?method.dataset.analytical:
+          route==="sampled"?"Cartesian sampled boundary":
           route==="section"?"Meridional section":method.dataset.analytical;
       }
       if (!item.sectionDrawn || item.sectionPoint!==item.data.p) {
@@ -255,7 +268,10 @@
       option.value=example.id;
       createRow(example,plate);
     }
-    make("p",plate,"Gray · reachable   /   Teal · full pointing   /   Purple · unresolved   /   Amber · tool target","plate-legend");
+    const legend=family==="G"
+      ?"Gray · reachable   /   Teal · full-pointing strata only   /   Amber · tool target"
+      :"Gray · reachable   /   Teal · full pointing   /   Purple · unresolved   /   Amber · tool target";
+    make("p",plate,legend,"plate-legend");
   }
   $("route").addEventListener("change",generateSampled);
   for (const id of ["wire","cutaway","robot"]) $(id).addEventListener("change",invalidate);
@@ -296,7 +312,7 @@
   for (const [id,suffix] of [
     ["pdf-plates","comparison.pdf"],["png-plate-1","plate-1.png"],
     ["png-plate-2","plate-2.png"],["png-sections","cross-sections.png"]
-  ]) $(id).href="family_plates/"+family+"-"+suffix;
+  ]) $(id).href=(extended?"family_plates_six/":"family_plates/")+family+"-"+suffix;
   $("print-plates").addEventListener("click",()=>window.print());
   invalidate();
 })();

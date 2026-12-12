@@ -215,7 +215,8 @@
 
   function section(query,oracle,wholeClass) {
     const {family,lengths,p,lambda}=query;
-    if (family==="B") return bSection(lengths,p,lambda,oracle);
+    if (family==="B" || (family==="F" && lengths[0]>0)) return bSection(lengths,p,lambda,oracle);
+    if (family==="G") return oracle.section(lengths,p,lambda);
     if (family==="C") return cSection(lengths,p,lambda,oracle,wholeClass);
     return exact(radial.circleCoverage(...lengths,p,lambda),"Exact wrist-shell intervals");
   }

@@ -12,10 +12,14 @@ from grashof_workspace.pointing_families.source import fk
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("poses", type=Path)
+    parser.add_argument(
+        "--families", nargs="+", choices=("A", "B", "C", "D", "F", "G"),
+        default=["B", "C", "D"], help="Expected set of families in the capture",
+    )
     args = parser.parse_args()
     rows = json.loads(args.poses.read_text(encoding="utf-8"))
-    if not rows or {row["family"] for row in rows} != {"B", "C", "D"}:
-        raise ValueError("Expected browser captures for B, C, and D")
+    if not rows or {row["family"] for row in rows} != set(args.families):
+        raise ValueError(f"Expected browser captures for {', '.join(args.families)}")
     max_position, max_direction, max_length = 0., 0., 0.
     for row in rows:
         lengths = tuple(row["lengths"])

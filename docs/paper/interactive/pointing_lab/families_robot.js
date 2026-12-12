@@ -14,7 +14,9 @@
     A: ["Shoulder", "Elbow", "Wrist"],
     B: ["Base", "Offset shoulder", "Wrist"],
     C: ["Shoulder", "Elbow", "Terminal hinge"],
-    D: ["Spherical shoulder", "Elbow", "Wrist hinge"]
+    D: ["Spherical shoulder", "Elbow", "Wrist hinge"],
+    F: ["Base", "Offset spherical shoulder", "Terminal hinge"],
+    G: ["Base", "Elbow", "Spherical wrist"]
   };
 
   function groups(family) {

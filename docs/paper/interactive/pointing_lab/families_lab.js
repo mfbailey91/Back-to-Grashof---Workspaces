@@ -5,7 +5,7 @@
   if (current.get("lab")!=="v2") return;
   const family=current.get("family")?.toUpperCase() || "A";
   const header=document.querySelector("header"),nav=document.createElement("nav");
-  const names={A:"U–R–U",B:"R–U–U",C:"U–U–R",D:"S–R–R"};
+  const names={A:"U–R–U",B:"R–U–U",C:"U–U–R",D:"S–R–R",F:"R–S–R",G:"R–R–S"};
   nav.className="pa-family-nav";
   nav.setAttribute("aria-label","Five-joint architecture");
   for (const [key,name] of Object.entries(names)) {
@@ -17,12 +17,18 @@
     nav.append(link);
   }
   header.append(nav);
-  if (!["B","C","D"].includes(family)) return;
+  if (family==="A" || !names[family]) return;
 
   const S=PointingFamiliesSource,D=PointingFamiliesDraw,A=PointingFamiliesAtlas;
   const Robot=PointingFamiliesRobot,W=PointingFamiliesWorkspace.create(family);
   const Sections=PointingFamiliesSections,spec=S.spec[family],oracle=globalThis["PointingFamilies"+family];
-  const traces=globalThis.PointingFamiliesEvidence[family],examples=PointingFamiliesWorkspace.examples[family];
+  const traces=[...(globalThis.PointingFamiliesEvidence[family] || []),
+    ...(globalThis.PointingFamiliesExtendedEvidence?.[family] || []),
+    ...(globalThis.PointingFamiliesAnalyticEvidence?.[family] || [])];
+  const examples=PointingFamiliesWorkspace.examples[family];
+  const axial=family==="G", extended=family==="F" || axial;
+  const galleryAssets=extended?"family_plates_six":"family_plates";
+  const companionAssets=extended?"family_captures_six":"family_captures";
   const RAD=Math.PI/180,TAU=2*Math.PI,X=[1,0,0],epsilon=4e-8;
   const docs={
     B:{name:"Offset base with two universals",meaning:"The shoulder traverses a horizontal circle. The workspace depends on radius and height.",
@@ -33,7 +39,17 @@
       method:"Implicit workspace with certified inner and outer bounds",url:"../../../theory/POINTING_FAMILY_C.md"},
     D:{name:"Spherical shoulder with two hinges",meaning:"The shoulder orients the hinge plane freely. The ideal radial set agrees with A at equal lengths.",
       law:"|ρ − c| ≥ |a − b| and ρ + c ≤ a + b",method:"Closed radial intervals",
-      url:"../../../theory/POINTING_FAMILIES_BD.md"}
+      url:"../../../theory/POINTING_FAMILIES_BD.md"},
+    F:{name:"Offset base with spherical shoulder and terminal hinge",
+      meaning:"The ideal direction set agrees with B at equal lengths. The physical spherical shoulder has its own ZYX coordinates.",
+      law:"(R−a)²+Z² ≤ b² ≤ (R+a)²+Z²",
+      method:"Meridional sphere extrema · same scalar predicate as B",
+      url:"../../../theory/POINTING_FAMILY_F.md"},
+    G:{name:"Two proximal revolutes and an axial spherical wrist",
+      meaning:"The wrist moves on a surface. The physical roll can return on a regular leaf while the pointing direction stays fixed.",
+      law:"(R−a)²+Z² = b² or (R+a)²+Z² = b²",
+      method:"Exact axial-tool rank obstruction and empty / singleton / surface full set",
+      url:"../../../theory/POINTING_FAMILY_G.md"}
   }[family];
   const d0=[.2,.3,Math.sqrt(.87)];
   const comparison=[[1,1,.5],[1.99-56/113,7.5/113,0],[-112/113,15/113,0]];
@@ -43,10 +59,17 @@
     C:{full:[[1,1,.5],[.05,0,0],d0],partial:comparison,
       equal:[[1,1,.25],[.1,0,0],X],empty:[[1,1,2.25],[1,0,0],X]},
     D:{full:[[1,1,.5],[1.2,0,0],d0],partial:[[1,1,.5],[1.7,0,0],[-1,0,0]],comparison,
-      equal:[[1,1,.3],[.3,0,0],X],empty:[[1.6,.6,.8],[1.5,0,0],X]}
+      matchA:[[1,.8,.3],[1,0,0],d0],
+      equal:[[1,1,.3],[.3,0,0],X],empty:[[1.6,.6,.8],[1.5,0,0],X]},
+    F:{full:[[.5,1,.2],[.8,0,0],d0],partial:[[.5,1,.2],[1.4,0,0],[-1,0,0]],
+      equal:[[1,1,.3],[.6,0,0],X],empty:[[.5,1,1.6],[1.4,0,0],X]},
+    G:{regular:[[1,.6,.3],[1.7,.2,.2],[1/3,2/3,2/3]],
+      partial:[[1,.6,.3],[1.7,.2,.2],[-1,0,0]],empty:[[1,.6,.3],[3,0,0],X],
+      singleton:[[0,1,1],[0,0,0],X],surface:[[1,.6,0],[1.6,0,0],X],
+      section:[[1,.6,.6],[1,0,0],[0,0,1]]}
   }[family];
-  const [lengths,p,d]=presets.full;
-  const state={lengths:[...lengths],p:[...p],d:[...d],lambda:0,beta:0,directionMode:"direction",
+  const [lengths,p,d]=axial?presets.regular:presets.full;
+  const state={lengths:[...lengths],p:[...p],d:[...d],lambda:axial?Math.atan2(2,1):0,beta:0,directionMode:"direction",
     trace:null,phase:0,workspace:"section",region:"combined",cutaway:true,wire:false,
     reach:false,full:false,sampled:true,exact:true,measured:true,reference:true,
     targetAngles:{az:0,el:0},directionAz:0,focus:"all",showAxes:false,housingScale:1,plane:{mode:"horizontal",follow:true,height:0,planes:false},
@@ -76,7 +99,8 @@
   const dashboard=document.createElement("div");
   dashboard.className="app pa-family-app";
 
-  dashboard.innerHTML=PointingFamiliesPanels({family,names,spec,groupInfo,traces,examples,gallery,docs});
+  dashboard.innerHTML=PointingFamiliesPanels({family,names,spec,groupInfo,traces,examples,gallery,docs,
+    extended,axial,galleryAssets,companionAssets});
 
   app.after(dashboard);
   const $=id=>document.getElementById("pa-"+id);
@@ -172,6 +196,7 @@
     staticEdit();
     const [a,b,c]=presets[key];
     state.lengths=[...a]; state.p=[...b]; state.d=[...c]; state.directionMode="direction";
+    if (axial) state.lambda=(key==="regular" || key==="partial")?Math.atan2(2,1):0;
     syncInputs(); requestRender();
   }
 
@@ -199,7 +224,7 @@
 
   function nearTarget() {
     const [a,b,c]=state.lengths,{rho,az}=spherical(state.p);
-    if (family!=="B") {
+    if (family!=="B" && family!=="F") {
       const max=a+b+c,min=Math.max(0,2*Math.max(a,b,c)-max);
       return S.scale(rho?S.unit(state.p):X,Math.min(max,Math.max(min,rho)));
     }
@@ -235,7 +260,7 @@
   }
 
   function referencePose(classification) {
-    if (!state.reference) return null;
+    if (!state.reference || (axial && classification.kind==="NONE")) return null;
     const kind=classification.kind==="NONE"?"target-reference":"heading-reference";
     const target=kind==="target-reference"?nearTarget():state.p;
     for (const d of candidateDirections(target)) {
@@ -473,7 +498,9 @@
     $("slice-height").disabled=state.plane.follow || height===null;
     if (height!==null) setSlider("slice-height",height,fmt(height));
     $("slice-read").textContent=A.readout(model);
-    $("atlas-note").textContent=family==="D"?
+    $("atlas-note").textContent=axial?
+      "The active inclination fixes this slice. Exceptional full-pointing strata are drawn as a point and limit curves.":
+      family==="D"?
       "Exact radial behavior on the geometric length envelope. Gold marks the selected section and the fixed-arm trajectory.":
       "Geometric four-length envelope with family-specific behavior at the active target inclination. The face-on cut samples the corresponding predicate.";
     fields("radii-read",[
@@ -518,32 +545,39 @@
   }
 
   function renderPointing(q,classification,section,shown,request,missing,child) {
-    const beta=selectedBeta(), samples=q.measured && q.trace?q.trace.samples:[];
+    const beta=selectedBeta(), samples=q.measured && q.trace && !q.trace.analytic?q.trace.samples:[];
+    const analyticSamples=q.trace?.analytic?q.trace.samples:[];
     const shownSet=q.sampled?section:{...section,samples:[]};
     if ($("sphere").offsetParent!==null) {
-      const proof=q.exact && ["FULL","NONE"].includes(classification.kind)?
-        classification.kind==="FULL":undefined;
+      const proof=axial?classification.kind==="FULL" && q.exact:
+        q.exact && ["FULL","NONE"].includes(classification.kind)?classification.kind==="FULL":undefined;
       const quick=motion.playing && proof===undefined;
       const key=[...q.lengths,...q.p,proof,quick].join(",");
       if (cache.globeKey!==key) {
         cache.globeKey=key;
         cache.globe=D.sphereSamples(q,oracle,proof,quick);
+        cache.locus=axial && classification.kind==="PARTIAL"?oracle.locus(q.lengths,q.p):null;
       }
       const shownDirection=shown?.kind==="heading-reference"?shown.direction:null;
-      D.sphere($("sphere"),camera,cache.globe,q,classification.kind,q.exact,q.sampled,
-        samples.map(p=>D.meridian(q.lambda,p.beta)),shownDirection,missing,shownSet);
+      D.sphere($("sphere"),camera,cache.globe,q,classification.kind,q.exact,axial || q.sampled,
+        samples.map(p=>D.meridian(q.lambda,p.beta)),shownDirection,missing,shownSet,
+        axial && q.sampled?cache.locus:null);
       D.circle($("circle"),q,shownSet,samples,beta);
       D.intervalStrip($("interval-strip"),shownSet,beta,samples);
     }
     $("heading-query").textContent="(a, b, c) = ("+vec(q.lengths)+") · P = ("+vec(q.p)+
       ") · ρ = "+fmt(S.norm(q.p));
     const caps=s=>s[0].toUpperCase()+s.slice(1);
-    $("circle-class").textContent=section.singletons.length && !section.measure?"Partial · contact only":
+    $("circle-class").textContent=section.singletons.length && !section.measure?
+      (axial?"Partial · isolated directions":"Partial · contact only"):
       caps(section.status);
     $("circle-measure").textContent=(section.continuous?fmtAngle(section.measure):
       fmtAngle(section.measure)+" to "+fmtAngle(section.upperMeasure))+" of 360° · "+section.method;
     $("sphere-class").textContent=classNames[classification.kind];
-    $("request-class").textContent=request.feasible===true?"Requested heading is feasible":
+    const measuredRounding=axial && child && !q.trace.analytic && request.feasible!==true;
+    $("request-class").textContent=measuredRounding?
+      "Verified measured pose; rounded heading falls outside the tighter direct equality test":
+      request.feasible===true?"Requested heading is feasible":
       request.feasible===false?"Requested heading is infeasible":"Requested heading is unresolved";
     const arc=([lo,hi])=>"["+fmtAngle(lo)+", "+fmtAngle(hi)+"]";
     const display=(rows,limit=6)=>rows.slice(0,limit).join(" ∪ ")+(rows.length>limit?" · +"+(rows.length-limit)+" more":"");
@@ -551,8 +585,14 @@
     $("circle-intervals").textContent=(section.continuous?"Feasible set ":"Established arcs ")+
       (display(feasible) || "∅")+(section.unresolved.length?" · Unresolved "+display(section.unresolved.map(arc)):"")+
       (section.constantContact?" · equality throughout":"");
-    $("heading-read").textContent=(child?"Purple marks the saved component. ":"")+
-      "A blocked or feasible sample refers to its selected direction. Arc colors and extent use the section method shown above."+
+    const motionScope=analyticSamples.length?
+      "Analytical roll playback keeps the heading fixed. ":child?"Purple marks the measured component. ":"";
+    const scope=axial?
+      "The partial direction locus has zero solid angle. The displayed curves are resolution-qualified; the selected section has its own algebraic roots.":
+      "A blocked or feasible sample refers to its selected direction. Arc colors and extent use the section method shown above.";
+    const rollComparison=axial && child && section.singletons.length>1 ?
+      " This roll component covers one of the "+section.singletons.length+" isolated section directions." : "";
+    $("heading-read").textContent=motionScope+scope+rollComparison+
       (beta===null?" The request lies off the selected plane.":"");
   }
 
@@ -565,9 +605,10 @@
     const classification=cache.classification,descriptor=S.query(family,q.lengths,q.p);
     const {requested,picked}=getPose(classification);
     const sample=q.trace?.samples[q.phase];
-    const child=sample?validated(sample.q,D.meridian(q.trace.lambda,sample.beta),"leaf"):null;
+    const child=sample?validated(sample.q,D.meridian(q.trace.lambda,sample.beta),
+      q.trace.analytic?"analytic-roll":"leaf"):null;
     const shown=child || picked;
-    const missing=requested.feasible===false?q.d:missingHeading(classification);
+    const missing=requested.feasible===false && !(axial && child)?q.d:missingHeading(classification);
     const section=getSection(q,classification),model=A.build(q,oracle,q.plane);
     renderedPose=shown;
     const wrist=S.norm(S.sub(q.p,S.scale(q.d,q.lengths[2])));
@@ -580,7 +621,12 @@
       atlas:{point:model.point,normalized:model.normalized,assembly:model.assembly,
         plane:model.plane,exact:model.exact,inclination:model.inclination},
       pointing_exact_class:classification.kind,evidence_method:classification.method,
-      singular_contact:contact,strict_margin:family==="C"?null:classification.margin,
+      singular_contact:contact,strict_margin:family==="C" || axial?null:classification.margin,
+      workspace_dimension:classification.workspaceDimension ?? null,
+      workspace_kind:classification.workspaceKind ?? null,
+      source_ranks:q.trace?.source_ranks || (requested.positionRank==null?null:{
+        position_rank:requested.positionRank,task_rank:requested.taskRank}),
+      selected_motion:q.trace?.analytic?"ANALYTICAL":q.trace?"MEASURED":"CURRENT_QUERY",
       component_return_status:component,
       designated_axis_coverage:q.trace?.designated_axis_coverage || "UNMEASURED",
       leaf_family_coverage:"EXACT_SET_RELATION_ONLY",
@@ -593,21 +639,24 @@
       staticEdit(); state.directionMode="direction"; state.d=[...missing];
       syncInputs(); requestRender();
     };
-    const compare=new URL(location.href);
+    const compare=new URL(location.href), matched=new URL(location.href);
     compare.searchParams.set("family",family==="B"?"C":"B");
+    matched.searchParams.set("family","F");
     const galleryURL=new URL(gallery,location.href);
     for (const [key,value] of [["lengths",q.lengths],["target",q.p],["direction",q.d]]) {
       compare.searchParams.set(key,value.join(","));
+      matched.searchParams.set(key,value.join(","));
       galleryURL.searchParams.set(key,value.join(","));
     }
     $("compare").href=compare.href; $("gallery").href=galleryURL.href;
+    if ($("matched-f")) $("matched-f").href=matched.href;
 
     renderRobot(q,shown,child,sample);
     renderAtlas(q,model,descriptor);
     renderWorkspace(q,classification);
     renderPointing(q,classification,section,shown,requested,missing,child);
 
-    const poseLabels={leaf:"Verified saved child state",demo:"Source FK · "+motion.pose?.activeJoint,
+    const poseLabels={leaf:"Verified saved child state","analytic-roll":"Verified analytical wrist roll",demo:"Source FK · "+motion.pose?.activeJoint,
       requested:"Verified requested pose","heading-reference":"Sampled feasible heading at requested P",
       "target-reference":"Verified pose at a nearby reachable target"};
     fields("arm-read",[
@@ -616,8 +665,11 @@
       ["Displayed P",shown?"("+vec(shown.position)+")":"—"],
       ["FK Δp · Δd",shown?shown.positionError.toExponential(1)+" · "+shown.directionError.toExponential(1):"—"]
     ]);
-    $("child-note").textContent=child?spec.child+" frozen leaf · virtual U at P":
-      spec.parent+" parent · virtual S at a verified fixed tool point";
+    $("child-note").textContent=child?
+      spec.child+(q.trace.analytic?" analytical roll · virtual U at P":" measured frozen leaf · virtual U at P"):
+      axial && requested.positionRank<3?"Rank-deficient position fiber · virtual S at P":
+      shown && shown.kind!=="target-reference"?spec.parent+" parent · virtual S at a verified fixed tool point":
+      spec.parent+" parent · no verified assembly at the requested point";
     fields("child-read",[
       ["Parent and child",spec.parent+" → "+spec.child],
       ["Component",q.trace?.status || "No measured component selected"],
@@ -625,9 +677,14 @@
       ["Frozen section λ",fmtAngle(q.lambda)],
       ["Saved pose",child?"β "+fmtAngle(sample.beta)+" · α "+fmtAngle(sample.alpha):"—"],
       ["Closure residual · σₘᵢₙ",child?sample.residual.toExponential(1)+" · "+sample.sigma.toExponential(2):"—"],
-      ["Observed span",q.trace?fmtAngle(q.trace.section.observed_angle_span_rad):"—"],
+      ["Observed span",q.trace?(axial?q.trace.section.observed_angle_span_rad.toExponential(2)+" rad":
+        fmtAngle(q.trace.section.observed_angle_span_rad)):"—"],
       ["Return and winding",q.trace?.return_residual==null?"No localized return":
-        q.trace.return_residual.toExponential(1)+" · β "+q.trace.winding_beta]
+        q.trace.return_residual.toExponential(1)+" · β "+q.trace.winding_beta],
+      ...(axial?[["Virtual α winding",String(q.trace?.winding_alpha ?? "—")],
+        ["Position / pointing task ranks",q.trace?.source_ranks?
+          q.trace.source_ranks.position_rank+" / "+q.trace.source_ranks.task_rank:
+          requested.positionRank==null?"No lift":requested.positionRank+" / "+requested.taskRank]]:[])
     ]);
     fields("evidence-read",[
       ["Direct classification",classification.kind+" · "+classification.method],
@@ -638,13 +695,14 @@
       ["Designated observable","β determines d on the fixed-λ circle"],
       ["Component identity",q.trace?.component || "Select retained evidence"],
       ["Trace identity",q.trace?.geometry_sha256 || "Select retained evidence"],
-      ["Measured β coverage",q.trace?.designated_axis_coverage || "UNMEASURED"],
+      [q.trace?.analytic?"Analytical β coverage":"Measured β coverage",q.trace?.designated_axis_coverage || "UNMEASURED"],
       ["Measured family coverage",info.reconstruction_status],
       ["Parent output equivalence","Exact frozen-leaf union across all assemblies"],
       ["Workspace method",docs.method]
     ]);
-    $("animation-note").textContent=state.trace?"Playback uses the recorded ray. Geometry, P and λ stay fixed.":
-      motionHelp[motion.mode];
+    $("animation-note").textContent=state.trace?.analytic?
+      "Analytical internal roll at fixed P, λ and β. The virtual α compensates.":
+      state.trace?"Playback uses the recorded ray. Geometry, P and λ stay fixed.":motionHelp[motion.mode];
   }
 
   function arrayInput(selector,key) {
@@ -760,6 +818,10 @@
   $("atlas-planes").onchange=()=>{state.plane.planes=$("atlas-planes").checked;requestRender();};
   $("trace").onchange=()=>chooseTrace($("trace").value);
   $("phase").oninput=()=>{stop();if (state.trace) tracePhase($("phase").valueAsNumber);syncInputs();requestRender();};
+  if ($("analytic-roll")) $("analytic-roll").onclick=()=>{
+    const index=traces.findIndex(t=>t.analytic);
+    if (index>=0) chooseTrace(index);
+  };
   $("play").onclick=play; $("anim-play").onclick=play;
   $("animation").onchange=()=>{
     resetMotion();motion.mode=$("animation").value;
@@ -795,7 +857,7 @@
   }
   const incomingLengths=inputVector("lengths"),incomingTarget=inputVector("target"),
     incomingDirection=inputVector("direction");
-  if (incomingLengths && incomingLengths.slice(0,2).every(x=>x>=.001) && incomingLengths[2]>=0) {
+  if (incomingLengths && incomingLengths[0]>=(extended?0:.001) && incomingLengths[1]>=.001 && incomingLengths[2]>=0) {
     state.lengths=incomingLengths;
   }
   if (incomingTarget) state.p=incomingTarget;
