@@ -45,7 +45,6 @@ from grashof_workspace.spatial_experiments.l5_reconstruction.source_control_h13g
     trace_and_cover_projected_seeds,
 )
 from grashof_workspace.spatial_experiments.parent_level_sets import (
-    PointingLevelSetProblem,
     correct_to_levelset,
     correct_to_local_levelset,
     pointing_scalar,
@@ -240,22 +239,16 @@ def test_corrected_rasterization_preserves_position_and_h() -> None:
     arm = build_positive_control_arm(config.geometry)
     probe = config.probe("P1_DEEP_COMPLETE")
     n = radial_normal(probe.p_star)
-    seed = analytic_seed_configuration(arm.geometry, probe)
-    c = h_value(arm, seed, n)
-    problem = PointingLevelSetProblem(
-        model=arm.model,
-        p_star=probe.p_star,
-        n=n,
-        c=c,
-        problem_id="raster_seed",
+    # Inverse kinematics at the P1 target with world +y pointing gives a
+    # regular interior level set, away from the radial extrema of h.
+    regular_seed = (
+        -0.01260225294931756,
+        -1.1221253371407542,
+        2.0064863271437097,
+        1.5787836849561647,
+        0.009747866932554836,
     )
-    # The analytic home seed is rank-deficient; step along a null direction to a
-    # regular chart before tracing, then rasterize that real fiber.
-    vt = np.linalg.svd(
-        np.asarray(problem.jacobian(np.asarray(seed, dtype=float)), dtype=float),
-        full_matrices=True,
-    )[2]
-    regular_seed = tuple(float(value) for value in np.asarray(seed, dtype=float) + 0.2 * vt[-2])
+    c = h_value(arm, regular_seed, n)
     fiber = continue_source_fiber_h13g(
         arm,
         probe,

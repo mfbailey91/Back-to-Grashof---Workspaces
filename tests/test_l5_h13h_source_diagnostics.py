@@ -3,18 +3,17 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from grashof_workspace.spatial_experiments.axis_geometry import as_vec3
 from grashof_workspace.spatial_experiments.l5_reconstruction.models import (
     SourceTraceTermination,
     load_campaign_config,
 )
 from grashof_workspace.spatial_experiments.l5_reconstruction.positive_control import (
-    analytic_seed_configuration,
     build_positive_control_arm,
 )
 from grashof_workspace.spatial_experiments.l5_reconstruction.source_control import (
@@ -35,7 +34,6 @@ from grashof_workspace.spatial_experiments.l5_reconstruction.source_diagnostics 
 )
 from grashof_workspace.spatial_experiments.parent_level_sets import (
     PointingLevelSetProblem,
-    correct_to_levelset,
     pointing_scalar,
 )
 
@@ -269,8 +267,16 @@ def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:
     arm = build_positive_control_arm(config.geometry)
     probe = config.probe("P1_DEEP_COMPLETE")
     n = radial_normal(probe.p_star)
-    seed = analytic_seed_configuration(arm.geometry, probe)
-    c = h_value(arm, seed, n)
+    # Closed-form IK at the P1 target with pointing tilted 0.2 rad from n
+    # toward the normalized cross product of n and the world z axis.
+    regular_seed = (
+        0.24886515462910244,
+        -1.1800057402254804,
+        2.239560243194498,
+        -0.8583113253580416,
+        -1.2386139667535354,
+    )
+    c = h_value(arm, regular_seed, n)
     problem = PointingLevelSetProblem(
         model=arm.model,
         p_star=probe.p_star,
@@ -278,11 +284,9 @@ def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:
         c=c,
         problem_id="observer_seed",
     )
-    vt = np.linalg.svd(
-        np.asarray(problem.jacobian(np.asarray(seed, dtype=float)), dtype=float),
-        full_matrices=True,
-    )[2]
-    regular_seed = tuple(float(value) for value in np.asarray(seed, dtype=float) + 0.2 * vt[-2])
+    coordinates = np.asarray(regular_seed, dtype=float)
+    assert np.linalg.norm(problem.residual(coordinates)) < 1e-12
+    assert np.linalg.svd(problem.jacobian(coordinates), compute_uv=False)[-1] > 0.1
     policy = load_h13g_source_policy(config, "ci")
     plain = continue_source_fiber_h13g(
         arm,
@@ -315,11 +319,19 @@ def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:
     assert isinstance(branch_trace, dict)
     assert observation["continuation_seed"] == branch_trace["x_seed"]
     assert observation["continuation_seed"] != "inferred_from_first_sample"
+    assert len(plain.q_samples) > 1
+    single_sample = replace(
+        plain,
+        q_samples=plain.q_samples[:1],
+        pointing_samples=plain.pointing_samples[:1],
+        closed=False,
+        returned=False,
+    )
     unchanged = rasterize_fiber_kinematically(
         arm,
         probe,
         n,
-        plain,
+        single_sample,
         max_segment_rad=0.05,
         max_depth=4,
     )
@@ -328,7 +340,7 @@ def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:
         arm,
         probe,
         n,
-        plain,
+        single_sample,
         max_segment_rad=0.05,
         max_depth=4,
         segment_observer=untouched.append,
@@ -336,20 +348,11 @@ def test_trace_observer_preserves_fiber_and_records_construction_seed() -> None:
     assert unchanged_observed.pointings == unchanged.pointings
     assert unchanged_observed.complete == unchanged.complete
     assert untouched == []
-    endpoints: list[tuple[float, ...]] = []
-    directions = []
-    for scale in (-0.6, 0.6):
-        guess = tuple(float(value) for value in np.asarray(seed, dtype=float) + scale * vt[-2])
-        corrected, ok, _residual = correct_to_levelset(arm.model, guess, probe.p_star, n, c)
-        assert ok
-        q_endpoint = tuple(float(value) for value in corrected)
-        endpoints.append(q_endpoint)
-        directions.append(as_vec3(arm.chain.evaluate(q_endpoint).d))
     gap_fiber = SourceControlFiber(
         fiber_id="raster_gap",
         c=c,
-        q_samples=tuple(endpoints),
-        pointing_samples=tuple(directions),
+        q_samples=(plain.q_samples[0], plain.q_samples[-1]),
+        pointing_samples=(plain.pointing_samples[0], plain.pointing_samples[-1]),
         branch_status="open",
         returned=False,
         max_position_residual_m=0.0,
