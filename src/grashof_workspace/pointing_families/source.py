@@ -6,7 +6,7 @@ groups. The returned axes are the instantaneous positive physical R axes.
 """
 
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, cast
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -47,7 +47,7 @@ class Pose:
 
     @property
     def position(self) -> Vector:
-        return self.centers[-1]
+        return cast(Vector, self.centers[-1])
 
     @property
     def direction(self) -> Vector:

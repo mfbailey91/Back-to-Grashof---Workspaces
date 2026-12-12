@@ -1,5 +1,12 @@
 # Pointing Laboratory
 
+## Four architecture controls
+
+The [offline V2 family lab](index.html?lab=v2) includes the original A route
+and the B, C, and D physical chains. See the
+[family guide](FAMILIES.md) for the geometry, child playback, comparison
+controls, and reproduction.
+
 [Offline laboratory](index.html) · [Ten-arm workspace atlas](workspace_atlas/index.html) · [Mesh exports and validation](workspace_atlas/MESH_EXPORTS.md) · [Integration receipt](MESH_ROBOT_RECEIPT.md)
 
 ## Workspace atlas and articulated arm
