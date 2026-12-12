@@ -678,7 +678,12 @@
         +" rad · confirmation run "+trace.run;
     }
     const orbit = ctx("sphere"), face = ctx("faceCircle"), strip = ctx("circleStrip");
-    plotDirectionSphere(orbit.x,orbit.w,orbit.h,cameraBasis(),settings.cam.zoom,lam,d,section,trace?.samples);
+    const basis = cameraBasis();
+    if (preview) {
+      plotV2DirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,a,b,c,p,d,trace?.samples);
+    } else {
+      plotDirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,lam,d,section,trace?.samples);
+    }
     plotFaceCircle(face.x,face.w,face.h,section,beta);
     plotIntervalStrip(strip.x,strip.w,strip.h,section,beta);
     $("progress").value = Math.round((directionMode==="sweep"&&settings.mode==="great"

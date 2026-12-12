@@ -30,3 +30,12 @@
 .preview-target-key .partial { color: #9a4b19; }
 .preview-target-key .unreachable { color: #9a3446; }
 @media print { .pointing-v2 header .original-lab, .preview-controls { display: none; } }
+
+.v2-sphere-key { display: flex; gap: 6px 14px; flex-wrap: wrap; margin: 10px 0; color: #435c68; font-size: 11px; }
+.v2-sphere-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: #148d86; }
+.v2-sphere-key .sphere-blocked::before { background: #bac9ce; }
+.v2-sphere-key .sphere-request::before { box-sizing: border-box; border: 2px solid #294c56; border-radius: 50%; background: white; }
+@media screen and (min-width: 651px) {
+  .pointing-v2 .pointing-pair { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
+  .pointing-v2 .pointing-pair :is(#sphere,#faceCircle) { height: 320px; }
+}

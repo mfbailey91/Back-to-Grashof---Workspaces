@@ -33,10 +33,19 @@ const PointingLabPreview = (() => {
     back.textContent = "Open the original lab";
     document.querySelector("header").append(back);
 
-    const pointingPanel = document.getElementById("sphere").closest(".panel");
+    const globe = document.getElementById("sphere");
+    const pointingPanel = globe.closest(".panel");
     pointingPanel.querySelector("h2").textContent = "5 · Requested pointing direction";
     pointingPanel.querySelector(".sub").textContent =
       "Unit-sphere feasibility for the current fixed target. This is the exact all-assembly direction set.";
+    globe.setAttribute("aria-label","Rotatable unit sphere. Teal marks feasible directions. Gray marks infeasible directions.");
+    const sphereKey = document.createElement("div");
+    sphereKey.className = "v2-sphere-key";
+    sphereKey.innerHTML = '<span class="sphere-feasible">Feasible direction</span>'
+      + '<span class="sphere-blocked">Infeasible direction</span>'
+      + '<span class="sphere-request">Requested heading</span>';
+    globe.after(sphereKey);
+    pointingPanel.querySelector("#faceCircle").after(pointingPanel.querySelector(".circle-key"));
 
     const controls = document.createElement("div");
     controls.className = "preview-controls";

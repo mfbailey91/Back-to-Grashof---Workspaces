@@ -115,6 +115,38 @@ async function test() {
     });
 
     await partial();
+    await slide(5);
+    await page.evaluate(() => pointingLab.setCamera("front"));
+    const globe = page.locator("#sphere");
+    const colors = () => globe.evaluate(canvas => {
+      const {width,height} = canvas;
+      const {data} = canvas.getContext("2d").getImageData(0,0,width,height);
+      let teal = 0;
+      let gray = 0;
+      for (let i=0; i<data.length; i+=4) {
+        if (data[i+3]<250) continue;
+        const [r,g,b] = [data[i],data[i+1],data[i+2]];
+        if (g-r>30 && b-r>25) teal++;
+        if (r>125 && r<220 && g-r>=0 && g-r<24 && b>=g) gray++;
+      }
+      return {teal:teal/(width*height),gray:gray/(width*height)};
+    });
+    const partialGlobe = await colors();
+    assert(partialGlobe.teal>.06 && partialGlobe.gray>.03,JSON.stringify(partialGlobe));
+    assert(await page.locator("#faceCircle").isVisible());
+    assert(await page.locator(".v2-sphere-key").isVisible());
+    if (out) {
+      await page.evaluate(() => pointingLab.setCamera("iso"));
+      await globe.locator("xpath=ancestor::section[1]").screenshot({
+        path:path.join(out,"v2-restored-direction-sphere.png"),
+      });
+    }
+    await setRadius(.08);
+    const fullGlobe = await colors();
+    assert(fullGlobe.teal>partialGlobe.teal && fullGlobe.gray<.03,JSON.stringify(fullGlobe));
+    await partial();
+    await page.evaluate(() => pointingLab.setCamera("iso"));
+    await slide(0);
     await setRadius(1.72);
     await page.evaluate(() => pointingLab.setSweep(0,270));
     assert.equal((await shown()).kind,"heading");
@@ -188,7 +220,7 @@ async function test() {
     assert.deepEqual(errors,[]);
     assert(requests.every(url => url.startsWith("file:") || url.startsWith("blob:")));
     if (out) await fs.writeFile(path.join(out,"displayed-poses.json"),JSON.stringify(poses));
-    console.log("V2 passed offline original-view parity, both overlays, radius changes, heading/target preview, requested markers, stable arm readout, 3D target animation, camera and narrow layout.");
+    console.log("V2 passed offline original-view parity, both overlays, radius changes, heading/target preview, requested markers, shaded direction sphere, stable arm readout, 3D target animation, camera and narrow layout.");
   } finally {
     await browser.close();
   }

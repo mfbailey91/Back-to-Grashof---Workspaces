@@ -25,6 +25,10 @@ elevation in a loop around the shoulder. The physical links and the
 requested world heading stay fixed. Use the existing virtual-ground
 animation to vary radius alone.
 
+The direction panel shades the full rotatable sphere, with feasible
+directions in teal and infeasible directions in gray. The face-on
+great-circle section uses the same target and remains beside it.
+
 The preview uses the same analytical classifier, wrist-shell intervals and
 source forward kinematics as the original. Each pose is independently
 assembled, so the preview does not certify a continuous motion path.
