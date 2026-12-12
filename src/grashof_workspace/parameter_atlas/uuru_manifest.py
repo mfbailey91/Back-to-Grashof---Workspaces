@@ -12,22 +12,22 @@ from tempfile import NamedTemporaryFile
 from . import uuru
 
 
-def _json_default(value):
+def _json_default(value: object) -> dict[str, object]:
     if is_dataclass(value) and not isinstance(value, type):
         return asdict(value)
     raise TypeError(f"Cannot serialize {type(value).__name__}")
 
 
-def _encode(value) -> str:
+def _encode(value: object) -> str:
     return json.dumps(value, default=_json_default, sort_keys=True, allow_nan=False)
 
 
-def build(repo: Path) -> tuple[dict, list[dict]]:
+def build(repo: Path) -> tuple[dict[str, object], list[dict[str, object]]]:
     parents = uuru.parent_designs()
     config = uuru.source_config(repo)
     training = [item for item in parents if item.split == "train"]
     pilot_parents = (training[0], training[-1])
-    ledger = []
+    ledger: list[dict[str, object]] = []
     for parent in pilot_parents:
         for slot in range(len(uuru.WITNESSES)):
             case_id = f"{parent.group}-{slot}"
@@ -54,20 +54,21 @@ def build(repo: Path) -> tuple[dict, list[dict]]:
         package / "spatial_experiments/l5_reconstruction/uuru_leaf.py",
         package / "spatial_experiments/l5_reconstruction/positive_control.py",
     ]
+    queries = [
+        {
+            "case_id": f"{parent.group}-{slot}",
+            "parent_group": parent.group,
+            "split": parent.split,
+            "source_q_rad": q,
+            "pilot": f"{parent.group}-{slot}" in pilot_ids,
+        }
+        for parent in parents
+        for slot, q in enumerate(uuru.WITNESSES)
+    ]
     inputs = {
         "schema": "pa_uuru_input_manifest_v1",
         "parents": parents,
-        "queries": [
-            {
-                "case_id": f"{parent.group}-{slot}",
-                "parent_group": parent.group,
-                "split": parent.split,
-                "source_q_rad": q,
-                "pilot": f"{parent.group}-{slot}" in pilot_ids,
-            }
-            for parent in parents
-            for slot, q in enumerate(uuru.WITNESSES)
-        ],
+        "queries": queries,
         "protocol": uuru.PROTOCOL,
         "pilot_witnesses_sha256": sha256(
             "".join(_encode(row) + "\n" for row in ledger).encode()
@@ -87,7 +88,7 @@ def build(repo: Path) -> tuple[dict, list[dict]]:
         "identity": sha256(_encode(inputs).encode()).hexdigest(),
         "inputs": inputs,
         "solve_jobs_attempted": 0,
-        "solve_queries_queued": len(inputs["queries"]),
+        "solve_queries_queued": len(queries),
         "witness_checks_verified": sum(row["status"] == "witness_verified" for row in ledger),
         "witness_checks_rejected": sum(row["status"] == "generation_rejected" for row in ledger),
     }

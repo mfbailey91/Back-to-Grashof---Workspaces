@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
+from typing import TypedDict, cast
 
 from ..spatial_fourbar_solver.behavior import (
+    IntegerStatus,
     _valid_returned_ray,
     build_component_behavior,
     trace_sha256,
@@ -31,7 +34,7 @@ from ..spatial_fourbar_solver.continuation import (
     physical_state_distance,
     refinement_settings,
 )
-from ..spatial_fourbar_solver.models import SpatialFourBarGeometry
+from ..spatial_fourbar_solver.models import DesignatedAxisName, SpatialFourBarGeometry
 from ..spatial_fourbar_solver.pilot_checkpoint import (
     StalePilotCheckpointError,
     _canonical_sha256,
@@ -51,71 +54,173 @@ DIVISORS = (1, 2, 4)
 DIRECTION = 1
 
 
-def _trace_from_json(data: dict) -> SF4ComponentTrace:
+class _SettingsFields(TypedDict, total=False):
+    initial_step: float
+    minimum_step: float
+    maximum_step: float
+    maximum_steps_per_ray: int
+    newton_max_iterations: int
+    maximum_step_reductions: int
+    maximum_tangent_rotation_rad: float
+    augmented_condition_limit: float
+    maximum_correction_to_step_ratio: float
+    easy_steps_before_growth: int
+    growth_factor: float
+    shrink_factor: float
+    singular_value_absolute_threshold: float
+    event_localization_tolerance: float
+    s_chart_transition_abs_cos_pitch_min: float
+    corrector_residual_tolerance: float
+    corrector_gauge_tolerance: float
+    independent_translation_tolerance: float
+    independent_angular_tolerance: float
+    physical_return_tolerance: float
+    return_minimum_arclength: float
+    return_minimum_abs_tangent_dot: float
+    require_section_crossing: bool
+    section_localization_tolerance: float
+
+
+class _SeedFields(TypedDict):
+    status: SeedStatus
+    initial_coordinates: tuple[float, ...]
+    coordinates: tuple[float, ...] | None
+    initial_residual_norm: float
+    final_residual_norm: float
+    iterations: int
+    reason: str | None
+
+
+class _AuditFields(TypedDict):
+    maximum_normalized_translation_error: float
+    maximum_angular_constraint_error: float
+    maximum_quaternion_norm_error: float
+    residual_norm: float
+    revolute_orientation_hemisphere_ok: bool
+
+
+class _PointFields(TypedDict):
+    arclength: float
+    coordinates: tuple[float, ...]
+    lifted_coordinates: tuple[float, ...]
+    tangent: tuple[float, ...]
+    step_size: float
+    newton_iterations: int
+    fast_residual_norm: float
+    smallest_singular_value: float
+    independent_audit: IndependentPointAudit
+
+
+class _RejectionFields(TypedDict):
+    attempted_step_size: float
+    reason: str
+    residual_norm: float
+    correction_norm: float
+    candidate_coordinates: tuple[float, ...] | None
+
+
+class _EventFields(TypedDict):
+    kind: str
+    arclength: float
+    coordinates: Sequence[float]
+    details: Sequence[Sequence[str]]
+
+
+def _trace_from_json(data: Mapping[str, object]) -> SF4ComponentTrace:
     """Read the strict, finite trace format stored in a verified receipt."""
-    seed = dict(data["seed"])
-    seed["status"] = SeedStatus(seed["status"])
-    seed["initial_coordinates"] = tuple(seed["initial_coordinates"])
+    seed = dict(cast(Mapping[str, object], data["seed"]))
+    seed["status"] = SeedStatus(cast(str, seed["status"]))
+    seed["initial_coordinates"] = tuple(cast(Sequence[float], seed["initial_coordinates"]))
     if seed["coordinates"] is not None:
-        seed["coordinates"] = tuple(seed["coordinates"])
+        seed["coordinates"] = tuple(cast(Sequence[float], seed["coordinates"]))
     rays = []
-    for ray in data["rays"]:
+    for ray in cast(Sequence[Mapping[str, object]], data["rays"]):
         points = tuple(
             SF4BranchPoint(
-                **{
-                    **point,
-                    "coordinates": tuple(point["coordinates"]),
-                    "lifted_coordinates": tuple(point["lifted_coordinates"]),
-                    "tangent": tuple(point["tangent"]),
-                    "independent_audit": IndependentPointAudit(**point["independent_audit"]),
-                }
+                **cast(
+                    _PointFields,
+                    {
+                        **point,
+                        "coordinates": tuple(cast(Sequence[float], point["coordinates"])),
+                        "lifted_coordinates": tuple(
+                            cast(Sequence[float], point["lifted_coordinates"])
+                        ),
+                        "tangent": tuple(cast(Sequence[float], point["tangent"])),
+                        "independent_audit": IndependentPointAudit(
+                            **cast(_AuditFields, point["independent_audit"])
+                        ),
+                    },
+                )
             )
-            for point in ray["points"]
+            for point in cast(Sequence[Mapping[str, object]], ray["points"])
         )
         events = tuple(
             ContinuationEvent(
                 EventKind(event["kind"]),
                 event["arclength"],
                 tuple(event["coordinates"]),
-                tuple(tuple(pair) for pair in event["details"]),
+                tuple(cast(tuple[str, str], tuple(pair)) for pair in event["details"]),
             )
-            for event in ray["events"]
+            for event in cast(Sequence[_EventFields], ray["events"])
         )
+        rejections = []
+        for item in cast(Sequence[Mapping[str, object]], ray["rejections"]):
+            candidate = cast(Sequence[float] | None, item["candidate_coordinates"])
+            rejections.append(
+                StepRejection(
+                    **cast(
+                        _RejectionFields,
+                        {
+                            **item,
+                            "candidate_coordinates": None
+                            if candidate is None
+                            else tuple(candidate),
+                        },
+                    )
+                )
+            )
         rays.append(
             SF4RayTrace(
-                ray["direction"],
+                cast(int, ray["direction"]),
                 points,
-                tuple(StepRejection(**item) for item in ray["rejections"]),
+                tuple(rejections),
                 events,
-                TerminationReason(ray["termination"]),
-                ray["returned"],
+                TerminationReason(cast(str, ray["termination"])),
+                cast(bool, ray["returned"]),
             )
         )
     positive, negative = rays
-    tangent = data["seed_tangent"]
+    tangent = cast(Sequence[float] | None, data["seed_tangent"])
     return SF4ComponentTrace(
-        data["problem_id"],
-        data["geometry_sha256"],
-        SeedCorrection(**seed),
+        cast(str, data["problem_id"]),
+        cast(str, data["geometry_sha256"]),
+        SeedCorrection(**cast(_SeedFields, seed)),
         None if tangent is None else tuple(tangent),
         (positive, negative),
-        SF4ContinuationSettings(**data["settings"]),
+        SF4ContinuationSettings(**cast(_SettingsFields, data["settings"])),
     )
 
 
-def _validated_trace(problem, record, row, settings, config_hash):
-    evidence = record.get("evidence", {})
+def _validated_trace(
+    problem: FastLoopProblem,
+    record: Mapping[str, object],
+    row: Mapping[str, object],
+    settings: SF4ContinuationSettings,
+    config_hash: str,
+) -> SF4ComponentTrace:
+    evidence = cast(Mapping[str, object], record.get("evidence", {}))
     if (
         record["status"] != "returned_numerical"
         or evidence.get("case") != row
         or evidence.get("behavior_status") != "numerical_record_verified"
     ):
         raise ValueError(f"Missing verified returned trace ({record['status']})")
-    behavior = evidence["behavior"]
-    trace = _trace_from_json(evidence["trace"])
-    samples = evidence["output_samples"]
+    behavior = cast(Mapping[str, object], evidence["behavior"])
+    trace = _trace_from_json(cast(Mapping[str, object], evidence["trace"]))
+    samples = cast(Sequence[Sequence[Mapping[str, object]]], evidence["output_samples"])
     source = pilot._source_verification(samples, problem.geometry.reference_length)
-    verified = evidence["source_verification"]
+    verified = cast(Mapping[str, object], evidence["source_verification"])
+    capsule = cast(Mapping[str, object], row["geometry"])
     if (
         not verified["passed"]
         or not source["passed"]
@@ -123,7 +228,8 @@ def _validated_trace(problem, record, row, settings, config_hash):
         or ("sample_count" in verified and source["sample_count"] != verified["sample_count"])
         or [len(ray) for ray in samples] != [len(ray.points) for ray in trace.rays]
         or trace.settings != settings
-        or trace.seed.initial_coordinates != tuple(row["geometry"]["standalone_witness"])
+        or trace.seed.initial_coordinates
+        != tuple(cast(Sequence[float], capsule["standalone_witness"]))
         or trace_sha256(trace) != behavior["source_trace_sha256"]
         or behavior["solver_config_sha256"] != config_hash
     ):
@@ -136,7 +242,12 @@ def _validated_trace(problem, record, row, settings, config_hash):
     return trace
 
 
-def _qualify(problem, row, config_hash, traces):
+def _qualify(
+    problem: FastLoopProblem,
+    row: Mapping[str, object],
+    config_hash: str,
+    traces: Sequence[SF4ComponentTrace],
+) -> dict[str, object]:
     base = traces[0]
     distance = []
     for trace in traces:
@@ -161,7 +272,7 @@ def _qualify(problem, row, config_hash, traces):
         problem,
         base,
         solver_config_sha256=config_hash,
-        component_id=row["case_id"] + ":seed",
+        component_id=cast(str, row["case_id"]) + ":seed",
         refinement=refinement,
     )
     check = verify_component_behavior(
@@ -169,30 +280,35 @@ def _qualify(problem, row, config_hash, traces):
         expected_geometry_sha256=problem.geometry.geometry_sha256,
         expected_solver_config_sha256=config_hash,
     )
-    axis = next(axis for axis in behavior.to_json_dict()["axes"] if axis["axis"] == "a")
+    axis = next(axis for axis in behavior.axes if axis.axis is DesignatedAxisName.A)
     issues = []
     if not check.valid:
         issues.append("SF4 behavior record verification failed")
     if any(max(pair.values()) > base.settings.physical_return_tolerance for pair in distance):
         issues.append("Start or end does not match the retained physical seed")
-    if axis["winding"]["status"] != "KNOWN":
-        issues.append(axis["winding"]["reason"])
+    if axis.winding.status is not IntegerStatus.KNOWN:
+        issues.append(axis.winding.reason)
     return {
         "status": "insufficient_evidence" if issues else "qualified_numerical",
-        "signed_winding": None if issues else axis["winding"]["value"],
+        "signed_winding": None if issues else axis.winding.value,
         "issues": issues,
         "distance_from_retained_seed": distance,
-        "sf4_winding": axis["winding"],
-        "sf4_refinement": axis["refinement"],
+        "sf4_winding": axis.winding.to_json_dict(),
+        "sf4_refinement": None if axis.refinement is None else axis.refinement.to_json_dict(),
         "refinement_sha256": behavior.refinement_sha256,
     }
 
 
-def _receipt(path, identity):
+def _receipt(path: Path, identity: Mapping[str, object]) -> dict[str, object]:
     return _load_checkpoint(path, expected_kind=pilot.KIND, expected_identity=identity)[0]
 
 
-def _audit_initial_attempts(repo, rows, archived, charged):
+def _audit_initial_attempts(
+    repo: Path,
+    rows: Sequence[Mapping[str, object]],
+    archived: Mapping[str, object],
+    charged: Sequence[pilot.ChargedAttempt],
+) -> None:
     """Bind all initial slots, including those outside the reference controls."""
     run_digest = _canonical_sha256(archived)
     slots = {row["case_id"]: row for row in rows if row["status"] == "witness_verified"}
@@ -209,13 +325,13 @@ def _audit_initial_attempts(repo, rows, archived, charged):
             raise StalePilotCheckpointError(f"Initial pilot budget and receipt disagree for {slot}")
 
 
-def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
+def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict[str, object]:
     if launch and recorded:
         raise ValueError("Recorded reference audit cannot launch jobs")
     manifest, rows = pilot.load_inputs(repo, repo / INPUTS, verify_live_producer=not recorded)
     archived = pilot.recorded_identity(repo / ARCHIVE, manifest, rows)
     config_path = repo / pilot.CONFIG
-    config_hash = archived["solver_config_sha256"]
+    config_hash = cast(str, archived["solver_config_sha256"])
     if _canonical_sha256(archived) != ARCHIVED_RUN or (
         not recorded and pilot._file_sha(config_path) != config_hash
     ):
@@ -233,22 +349,29 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
         row = controls[case_id]
         aid = pilot._attempt_identity(archived, row, 1)
         path = ARCHIVE / case_id / "1/receipt.json"
-        record = _receipt(repo / path, aid)
+        initial_record = _receipt(repo / path, aid)
+        evidence = cast(Mapping[str, object], initial_record["evidence"])
         if settings is None:
-            settings = SF4ContinuationSettings(**record["evidence"]["trace"]["settings"])
-        geometry = SpatialFourBarGeometry.from_json_dict(row["geometry"]["standalone"]["geometry"])
+            stored_trace = cast(Mapping[str, object], evidence["trace"])
+            settings = SF4ContinuationSettings(**cast(_SettingsFields, stored_trace["settings"]))
+        capsule = cast(Mapping[str, object], row["geometry"])
+        standalone = cast(Mapping[str, object], capsule["standalone"])
+        geometry = SpatialFourBarGeometry.from_json_dict(
+            cast(Mapping[str, object], standalone["geometry"])
+        )
         problem = FastLoopProblem(geometry)
-        base = _validated_trace(problem, record, row, settings, config_hash)
-        axis = next(a for a in record["evidence"]["behavior"]["axes"] if a["axis"] == "a")
-        if (
-            axis["winding"]["status"] != "UNKNOWN"
-            or axis["winding"]["candidate_value"] != candidate
-        ):
+        base = _validated_trace(problem, initial_record, row, settings, config_hash)
+        behavior = cast(Mapping[str, object], evidence["behavior"])
+        axis = next(
+            a for a in cast(Sequence[Mapping[str, object]], behavior["axes"]) if a["axis"] == "a"
+        )
+        winding = cast(Mapping[str, object], axis["winding"])
+        if winding["status"] != "UNKNOWN" or winding["candidate_value"] != candidate:
             raise StalePilotCheckpointError(f"Base winding evidence changed for {case_id}")
         problems[case_id], bases[case_id] = problem, base
         initial[case_id] = {**aid, "receipt": str(path), "sha256": pilot._file_sha(repo / path)}
 
-    jobs = [
+    jobs: list[dict[str, object]] = [
         {**controls[case_id], "refinement_divisor": divisor}
         for case_id in CONTROLS
         for divisor in DIVISORS[1:]
@@ -268,7 +391,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
         "observable": "signed winding of axis A (beta increment)",
     }
     if recorded:
-        identity = _load_json_object(run_path)["identity"]
+        identity = cast(dict[str, object], _load_json_object(run_path)["identity"])
         _receipt(run_path, identity)
         if any(identity.get(key) != value for key, value in bindings.items()):
             raise StalePilotCheckpointError("Frozen inputs do not match the recorded reference run")
@@ -278,9 +401,12 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
     parent = repo / pilot.PARENT
     budget_path = parent / "budget.json"
     budget_identity = {"schema": pilot.SCHEMA, "caps": pilot.CAPS}
-    planned = {(row["case_id"], row["refinement_divisor"] // 2 + 1): row for row in jobs}
+    planned = {
+        (cast(str, row["case_id"]), cast(int, row["refinement_divisor"]) // 2 + 1): row
+        for row in jobs
+    }
     traces = {case_id: [base] for case_id, base in bases.items()}
-    reports = {case_id: [] for case_id in CONTROLS}
+    reports: dict[str, list[dict[str, object]]] = {case_id: [] for case_id in CONTROLS}
     lock_path = parent / "worker.lock"
     # A portable recorded export may omit the lock file. Never create it for an audit.
     with (
@@ -291,7 +417,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
         if lock is not None:
             fcntl.flock(lock, (fcntl.LOCK_EX if launch else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         ledger = _receipt(budget_path, budget_identity)
-        charged = ledger["jobs"]
+        charged = cast(list[pilot.ChargedAttempt], ledger["jobs"])
         if recorded:
             _audit_initial_attempts(repo, rows, archived, charged)
         prior = {}
@@ -308,21 +434,21 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
                 "status": "returned_numerical",
             }:
                 raise StalePilotCheckpointError(f"Retained job identity changed for {case_id}")
-            for job in existing[1:]:
-                key = case_id, job["attempt"]
-                row = planned.get(key)
+            for charged_job in existing[1:]:
+                key = case_id, charged_job["attempt"]
+                planned_row = planned.get(key)
                 if (
                     key in prior
-                    or row is None
-                    or job
+                    or planned_row is None
+                    or charged_job
                     != {
-                        **pilot._attempt_identity(identity, row, key[1]),
+                        **pilot._attempt_identity(identity, planned_row, key[1]),
                         "kind": "shared",
-                        "status": job["status"],
+                        "status": charged_job["status"],
                     }
                 ):
                     raise StalePilotCheckpointError(f"Unexpected charged refinement for {case_id}")
-                prior[key] = job
+                prior[key] = charged_job
         if sum(job["run"] == run_digest for job in charged) != len(prior):
             raise StalePilotCheckpointError("Reference budget contains an unscheduled charge")
         missing = len(planned) - len(prior)
@@ -337,7 +463,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
             if not pilot._memory_limit_kib():
                 raise ValueError("Cannot establish the sampled RSS limit before launch")
             pilot._load_or_create(run_path, identity, {})
-        records = {}
+        records: dict[tuple[str, int], dict[str, object]] = {}
         for key, row in planned.items():
             case_id, index = key
             path = destination / case_id / str(index) / "receipt.json"
@@ -345,15 +471,15 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
             if path.exists():
                 if job is None:
                     raise StalePilotCheckpointError(f"Uncharged refinement receipt at {path}")
-                record = _receipt(path, pilot._attempt_identity(identity, row, index))
-                if job["status"] not in ("started", record["status"]):
+                stored_record = _receipt(path, pilot._attempt_identity(identity, row, index))
+                if job["status"] not in ("started", stored_record["status"]):
                     raise StalePilotCheckpointError(f"Budget and receipt disagree at {path}")
-                records[key] = record
+                records[key] = stored_record
             elif job is not None and job["status"] != "started":
                 raise StalePilotCheckpointError(f"Completed refinement receipt missing at {path}")
         stop = False
         for (case_id, index), row in planned.items():
-            divisor = row["refinement_divisor"]
+            divisor = cast(int, row["refinement_divisor"])
             aid = pilot._attempt_identity(identity, row, index)
             directory = destination / case_id / str(index)
             path = directory / "receipt.json"
@@ -367,6 +493,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
                     budget_path, kind=pilot.KIND, identity=budget_identity, payload=ledger
                 )
                 try:
+                    assert lock is not None
                     record = pilot._case_job(repo, row, directory, lock.fileno())
                 except KeyboardInterrupt:
                     record = {"status": "interrupted"}
@@ -390,12 +517,12 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
             if record is None:
                 record = {"status": "started"}
             if launch and job["status"] != record["status"]:
-                job["status"] = record["status"]
+                job["status"] = cast(str, record["status"])
                 _write_checkpoint(
                     budget_path, kind=pilot.KIND, identity=budget_identity, payload=ledger
                 )
             details = {key: value for key, value in record.items() if key != "evidence"}
-            sample_evidence = record.get("evidence", {})
+            sample_evidence = cast(Mapping[str, object], record.get("evidence", {}))
             details.update(
                 divisor=divisor,
                 receipt=str(path.relative_to(repo)),
@@ -404,6 +531,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
                 source_verification=sample_evidence.get("source_verification"),
             )
             try:
+                assert settings is not None
                 trace = _validated_trace(
                     problems[case_id],
                     record,
@@ -418,14 +546,15 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
                 details["trace_gate"] = "passed"
             reports[case_id].append(details)
 
-    result = {
+    outcomes: dict[str, dict[str, object]] = {}
+    result: dict[str, object] = {
         "identity": identity,
         "run_sha256": run_digest,
         "refinement_jobs_charged": sum(job["run"] == run_digest for job in charged),
         "provenance": "mechanism_explorer_only",
         "source_component_identity": "UNRESOLVED_SOURCE_COMPONENT",
         "accepted_for_reconstruction": False,
-        "controls": {},
+        "controls": outcomes,
     }
     for case_id, attempts in reports.items():
         outcome = (
@@ -437,7 +566,7 @@ def run(repo: Path, *, launch: bool, recorded: bool = False) -> dict:
                 "issues": ["The schedule lacks three matching verified returned traces"],
             }
         )
-        result["controls"][case_id] = {**outcome, "refinements": attempts}
+        outcomes[case_id] = {**outcome, "refinements": attempts}
     if launch:
         pilot.write_summary(destination, result)
     return result

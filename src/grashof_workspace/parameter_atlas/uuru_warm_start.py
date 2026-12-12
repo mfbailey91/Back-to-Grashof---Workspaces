@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from time import monotonic
+from typing import NotRequired, TypedDict, cast
 
 import numpy as np
+from numpy.typing import NDArray
 
 from ..spatial_experiments.implicit_manifold import wrapped_delta
 from ..spatial_experiments.l5_behavior_atlas.models import MechanismGeometryRecord
@@ -29,7 +32,7 @@ from ..spatial_fourbar_solver.source_uuru import (
     adapt_source_uuru_problem,
     lift_fixed_lambda_coordinates,
 )
-from .uuru import WitnessQuery, distance, features
+from .uuru import Split, WitnessQuery, distance, features
 from .uuru_pilot import SOURCE_TOLERANCE, _audit_witness
 
 _STANDALONE_CONVENTIONS = (
@@ -46,6 +49,31 @@ _STANDALONE_CONVENTIONS = (
 )
 
 
+class _QueryArguments(TypedDict):
+    parent_group: str
+    split: Split
+    query_slot: int
+    chart_id: str
+    chart_sequence: str
+    target_m: tuple[float, ...]
+    lambda_rad: float
+    source_coordinates: tuple[float, ...]
+    tool_direction_local: tuple[float, ...]
+    source_pointing_world: tuple[float, ...]
+    component_identity: NotRequired[str]
+    contract: NotRequired[str]
+    protocol: NotRequired[str]
+
+
+def _witness_query(query: Mapping[str, object]) -> WitnessQuery:
+    # Capsules carry lists for vector fields. Preserve the constructor's
+    # field names and defaults when lifting those fields to tuples.
+    values = {
+        key: tuple(value) if isinstance(value, list) else value for key, value in query.items()
+    }
+    return WitnessQuery(**cast(_QueryArguments, values))
+
+
 @dataclass(frozen=True, slots=True)
 class Case:
     case_id: str
@@ -56,27 +84,25 @@ class Case:
     coordinate_map: str
 
     @classmethod
-    def from_capsule(cls, case_id: str, capsule: dict) -> Case:
-        standalone = capsule["standalone"]
-        geometry = SpatialFourBarGeometry.from_json_dict(standalone["geometry"])
+    def from_capsule(cls, case_id: str, capsule: Mapping[str, object]) -> Case:
+        standalone = cast(Mapping[str, object], capsule["standalone"])
+        geometry = SpatialFourBarGeometry.from_json_dict(
+            cast(Mapping[str, object], standalone["geometry"])
+        )
         record = MechanismGeometryRecord.from_payload(
             geometry_schema_id=UURU_GEOMETRY_SCHEMA_ID, payload=capsule["source"]
         )
-        query = capsule["query"]
+        query = cast(WitnessQuery | dict[str, object], capsule["query"])
         if isinstance(query, dict):
-            query = WitnessQuery(
-                **{
-                    key: tuple(value) if isinstance(value, list) else value
-                    for key, value in query.items()
-                }
-            )
+            query = _witness_query(query)
         if (
             geometry.geometry_sha256 != standalone["geometry_sha256"]
             or record.geometry_sha256 != standalone["source_geometry_sha256"]
-            or query.source_coordinates != tuple(standalone["source_coordinates"])
+            or query.source_coordinates
+            != tuple(cast(Sequence[float], standalone["source_coordinates"]))
         ):
             raise ValueError("Source geometry, standalone geometry or witness identity changed")
-        witness = tuple(capsule["standalone_witness"])
+        witness = tuple(cast(Sequence[float], capsule["standalone_witness"]))
         if len(witness) != 7 or not all(math.isfinite(value) for value in witness):
             raise ValueError("A planted witness requires seven finite coordinates")
         case = cls(
@@ -85,7 +111,7 @@ class Case:
             query,
             reconstruct_uuru_problem(record),
             witness,
-            standalone["coordinate_map"],
+            cast(str, standalone["coordinate_map"]),
         )
         _admit_anchor(case, SF4ContinuationSettings(), serialized=standalone)
         return case
@@ -108,7 +134,9 @@ class Proposal:
     remaining_seconds: float
 
 
-def _nearest(target, donors, maximum_distance):
+def _nearest(
+    target: Case, donors: Sequence[Donor], maximum_distance: float
+) -> tuple[float, str, Donor] | None:
     target_features = features(target.geometry, target.query)
     candidates = []
     for donor in donors:
@@ -129,7 +157,9 @@ def _nearest(target, donors, maximum_distance):
     return min(candidates, key=lambda item: item[:2], default=None)
 
 
-def _transfer(donor, target, seam_tolerance):
+def _transfer(
+    donor: Donor, target: Case, seam_tolerance: float
+) -> NDArray[np.float64]:
     coordinates = np.asarray(donor.coordinates)
     if coordinates.shape != (7,) or not np.all(np.isfinite(coordinates)):
         raise ValueError("Donor coordinates must contain seven finite angles")
@@ -144,7 +174,9 @@ def _transfer(donor, target, seam_tolerance):
     return lift_fixed_lambda_coordinates(target.witness, source_offset)
 
 
-def _source_passes(target, coordinates):
+def _source_passes(
+    target: Case, coordinates: Sequence[float] | NDArray[np.floating]
+) -> bool:
     source, query = target.source, target.query
     local = source.independent_chain.R0_array.T @ source.independent_chain.d0_array
     if (
@@ -199,7 +231,14 @@ def _corresponds_to_source(
     return True
 
 
-def _admit_anchor(target, settings, *, fast=None, independent=None, serialized=None):
+def _admit_anchor(
+    target: Case,
+    settings: SF4ContinuationSettings,
+    *,
+    fast: FastLoopProblem | None = None,
+    independent: IndependentBodyProblem | None = None,
+    serialized: Mapping[str, object] | None = None,
+) -> tuple[FastLoopProblem, IndependentBodyProblem]:
     if target.coordinate_map != FIXED_LAMBDA_MAP or target.witness != (0.0,) * 7:
         raise ValueError("Fixed-lambda capsule must retain its nominated zero anchor")
     fast = fast or FastLoopProblem(target.geometry)
@@ -240,7 +279,7 @@ def propose(
     selected = None
     attempts = 0
 
-    def outcome(disposition):
+    def outcome(disposition: str) -> Proposal:
         remaining = max(0.0, deadline - monotonic())
         return Proposal(
             target.witness if remaining else None,
@@ -267,9 +306,11 @@ def propose(
     corrected = correct_arbitrary_seed(fast, independent, guess, settings)
     if corrected.status is not SeedStatus.ACCEPTED:
         return outcome("correction_rejected")
-    if not _source_passes(target, corrected.coordinates):
+    # Accepted corrections always carry a coordinate vector.
+    coordinates = cast(tuple[float, ...], corrected.coordinates)
+    if not _source_passes(target, coordinates):
         return outcome("source_verification_failed")
-    if physical_state_distance(fast, target.witness, corrected.coordinates).maximum > (
+    if physical_state_distance(fast, target.witness, coordinates).maximum > (
         settings.physical_return_tolerance
     ):
         return outcome("unresolved_component_correspondence")

@@ -15,9 +15,11 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from collections.abc import Mapping, MutableMapping, Sequence
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
+from typing import TYPE_CHECKING, Protocol, TypedDict, cast
 
 from ..spatial_fourbar_solver.pilot_checkpoint import (
     StalePilotCheckpointError,
@@ -28,6 +30,20 @@ from ..spatial_fourbar_solver.pilot_checkpoint import (
     write_deterministic_report,
 )
 
+if TYPE_CHECKING:
+    from ..spatial_experiments.l5_reconstruction.uuru_leaf import ClosedUURULeafProblem
+    from ..spatial_fourbar_solver.constraints import (
+        Array,
+        FastLoopProblem,
+        IndependentBodyProblem,
+        IndependentErrorReport,
+    )
+    from ..spatial_fourbar_solver.continuation import (
+        SeedCorrection,
+        SF4ComponentTrace,
+        SF4ContinuationSettings,
+    )
+
 SCHEMA = "pa_uuru_development_pilot_v1"
 CONFIG = Path("configs/sf4/solver_v1.json")
 PARENT = Path("outputs/parameter_atlas/pa-uuru-pilot-budget")
@@ -36,26 +52,55 @@ KIND = "pa-uuru-pilot"
 MODULE = "grashof_workspace.parameter_atlas.uuru_pilot"
 
 
+class AttemptIdentity(TypedDict):
+    run: str
+    slot: str
+    input: str
+    attempt: int
+
+
+class ChargedAttempt(AttemptIdentity):
+    kind: str
+    status: str
+
+
+class WitnessAdmission(TypedDict):
+    passed: bool
+    fast_residual_norm: float | None
+
+
+class PilotRunner(Protocol):
+    def __call__(
+        self, repo: Path, row: Mapping[str, object], attempt_dir: Path, lock_fd: int, /
+    ) -> dict[str, object]: ...
+
+
 def load_inputs(
     repo: Path, directory: Path, *, verify_live_producer: bool = True
-) -> tuple[dict, list[dict]]:
+) -> tuple[dict[str, object], list[dict[str, object]]]:
     manifest = _load_json_object(directory / "input_manifest.json")
-    frozen = manifest["inputs"]
+    frozen = cast(Mapping[str, object], manifest["inputs"])
     manifest_digest = hashlib.sha256(
         json.dumps(frozen, sort_keys=True, allow_nan=False).encode()
     ).hexdigest()
     if manifest["identity"] != manifest_digest:
         raise StalePilotCheckpointError("Input manifest identity mismatch")
     if verify_live_producer:
-        for name, digest in frozen["source_hashes"].items():
+        for name, digest in cast(Mapping[str, str], frozen["source_hashes"]).items():
             path = (repo / name).resolve()
             if not path.is_relative_to(repo) or _file_sha(path) != digest:
                 raise StalePilotCheckpointError(f"Input producer changed: {name}")
     witnesses_path = directory / "pilot_witnesses.ndjson"
     if _file_sha(witnesses_path) != frozen["pilot_witnesses_sha256"]:
         raise StalePilotCheckpointError("Pilot witness ledger differs from the frozen manifest")
-    rows = [json.loads(line) for line in witnesses_path.read_text().splitlines()]
-    queries = {item["case_id"]: item for item in frozen["queries"] if item["pilot"]}
+    rows: list[dict[str, object]] = [
+        json.loads(line) for line in witnesses_path.read_text().splitlines()
+    ]
+    queries = {
+        item["case_id"]: item
+        for item in cast(list[dict[str, object]], frozen["queries"])
+        if item["pilot"]
+    }
     if not 1 <= len(rows) <= CAPS["slots"] or {row["case_id"] for row in rows} != set(queries):
         raise ValueError(
             "Pilot witness ledger must contain the exact frozen development allocation"
@@ -63,12 +108,13 @@ def load_inputs(
     if len(queries) != len(rows) or any(item["split"] != "train" for item in queries.values()):
         raise ValueError("Pilot allocation requires unique training cases")
     for row in rows:
-        case_id = row["case_id"]
+        case_id = cast(str, row["case_id"])
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", case_id):
             raise ValueError(f"Invalid pilot case ID: {case_id}")
         planned = queries[case_id]
         if row["status"] == "witness_verified":
-            query = row["geometry"]["query"]
+            capsule = cast(Mapping[str, object], row["geometry"])
+            query = cast(Mapping[str, object], capsule["query"])
             if (
                 query["parent_group"] != planned["parent_group"]
                 or query["split"] != "train"
@@ -84,7 +130,9 @@ def _file_sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run_identity(repo: Path, manifest: dict, rows: list[dict]) -> dict:
+def run_identity(
+    repo: Path, manifest: Mapping[str, object], rows: Sequence[Mapping[str, object]]
+) -> dict[str, object]:
     package = repo / "src/grashof_workspace"
     roots = [
         package / part
@@ -134,8 +182,13 @@ def _memory_limit_kib() -> int | None:
 
 
 def _case_job(
-    repo: Path, row: dict, attempt_dir: Path, lock_fd: int, *, worker_command=None
-) -> dict:
+    repo: Path,
+    row: Mapping[str, object],
+    attempt_dir: Path,
+    lock_fd: int,
+    *,
+    worker_command: tuple[str, ...] | None = None,
+) -> dict[str, object]:
     start = time.monotonic()
     deadline = start + CAPS["seconds"]
     memory = _memory_limit_kib()
@@ -259,17 +312,21 @@ def _case_job(
     }
 
 
-def _load_or_create(path: Path, identity: dict, payload: dict) -> dict:
+def _load_or_create(
+    path: Path, identity: Mapping[str, object], payload: dict[str, object]
+) -> dict[str, object]:
     if path.exists():
         return _load_checkpoint(path, expected_kind=KIND, expected_identity=identity)[0]
     _write_checkpoint(path, kind=KIND, identity=identity, payload=payload)
     return payload
 
 
-def _attempt_identity(identity: dict, row: dict, index: int) -> dict:
+def _attempt_identity(
+    identity: Mapping[str, object], row: Mapping[str, object], index: int
+) -> AttemptIdentity:
     return {
         "run": _canonical_sha256(identity),
-        "slot": row["case_id"],
+        "slot": cast(str, row["case_id"]),
         "input": _canonical_sha256(row),
         "attempt": index,
     }
@@ -279,14 +336,14 @@ def execute(
     repo: Path,
     run_dir: Path,
     parent_dir: Path,
-    manifest: dict,
-    rows: list[dict],
-    identity: dict,
+    manifest: Mapping[str, object],
+    rows: Sequence[Mapping[str, object]],
+    identity: Mapping[str, object],
     *,
     limit: int,
     retry_interrupted: bool,
-    runner=_case_job,
-) -> dict:
+    runner: PilotRunner = _case_job,
+) -> dict[str, object]:
     """Charge before launch; checksum each immutable result; serialize all workers."""
     if not 0 <= limit <= CAPS["slots"]:
         raise ValueError("Per-invocation limit must be between zero and eight")
@@ -301,12 +358,12 @@ def execute(
         run_digest = _canonical_sha256(identity)
         layout = {row["case_id"]: row for row in rows}
         started = 0
-        jobs = budget["jobs"]
+        jobs = cast(list[ChargedAttempt], budget["jobs"])
         for job in jobs:
             if job["run"] != run_digest or job["status"] != "started":
                 continue
             row = layout[job["slot"]]
-            attempt = run_dir / row["case_id"] / str(job["attempt"])
+            attempt = run_dir / cast(str, row["case_id"]) / str(job["attempt"])
             receipt = attempt / "receipt.json"
             aid = _attempt_identity(identity, row, job["attempt"])
             if not receipt.exists():
@@ -319,9 +376,8 @@ def execute(
                         "reason": "Charged attempt has no completed receipt",
                     },
                 )
-            job["status"] = _load_checkpoint(receipt, expected_kind=KIND, expected_identity=aid)[0][
-                "status"
-            ]
+            stored, _ = _load_checkpoint(receipt, expected_kind=KIND, expected_identity=aid)
+            job["status"] = cast(str, stored["status"])
         _write_checkpoint(path, kind=KIND, identity=budget_identity, payload=budget)
         summarize(run_dir, rows, identity, budget)
         for row in rows:
@@ -329,7 +385,7 @@ def execute(
                 break
             if row["status"] != "witness_verified":
                 continue
-            slot = row["case_id"]
+            slot = cast(str, row["case_id"])
             previous = [item for item in jobs if item["slot"] == slot]
             current = [item for item in previous if item["run"] == run_digest]
             if current and current[-1]["status"] != "interrupted":
@@ -358,7 +414,7 @@ def execute(
             except KeyboardInterrupt:
                 result = {"status": "interrupted"}
             _write_checkpoint(attempt / "receipt.json", kind=KIND, identity=aid, payload=result)
-            job["status"] = result["status"]
+            job["status"] = cast(str, result["status"])
             _write_checkpoint(path, kind=KIND, identity=budget_identity, payload=budget)
             print(f"{slot} attempt {index}: {result['status']}", flush=True)
             if result["status"] == "interrupted":
@@ -366,12 +422,17 @@ def execute(
         return budget
 
 
-def summarize(run_dir: Path, rows: list[dict], identity: dict, budget: dict) -> dict:
+def summarize(
+    run_dir: Path,
+    rows: Sequence[Mapping[str, object]],
+    identity: Mapping[str, object],
+    budget: Mapping[str, object],
+) -> dict[str, object]:
     run_digest = _canonical_sha256(identity)
-    jobs = budget["jobs"]
+    jobs = cast(list[ChargedAttempt], budget["jobs"])
     slots = []
     for row in rows:
-        slot_id = row["case_id"]
+        slot_id = cast(str, row["case_id"])
         attempts = []
         for job in jobs:
             if job["slot"] != slot_id or job["run"] != run_digest:
@@ -388,7 +449,7 @@ def summarize(run_dir: Path, rows: list[dict], identity: dict, budget: dict) -> 
             )
             if job["status"] != "started" and record["status"] != job["status"]:
                 raise StalePilotCheckpointError(f"Budget ledger and receipt disagree: {slot_id}")
-            evidence = record.get("evidence", {})
+            evidence = cast(Mapping[str, object], record.get("evidence", {}))
             attempts.append(
                 {
                     "attempt": job["attempt"],
@@ -433,19 +494,28 @@ SOURCE_RESIDUALS = {
 }
 
 
-def _source_verification(rays: list[list[dict]], reference_length: float) -> dict:
+def _source_verification(
+    rays: Sequence[Sequence[Mapping[str, object]]], reference_length: float
+) -> dict[str, object]:
     samples = [sample for ray in rays for sample in ray]
-    maxima = {}
+    maxima: dict[str, float | None] = {}
     for maximum, residual in SOURCE_RESIDUALS.items():
-        values = [sample[residual] for sample in samples]
+        values = [cast(float | None, sample[residual]) for sample in samples]
         maxima[maximum] = (
-            max(values) if values and all(value is not None for value in values) else None
+            max(cast(list[float], values))
+            if values and all(value is not None for value in values)
+            else None
         )
+    position = maxima["max_position_m"]
+    orientation = maxima["max_orientation_rad"]
+    pointing = maxima["max_pointing_norm"]
     passed = (
-        all(value is not None for value in maxima.values())
-        and maxima["max_position_m"] / reference_length <= SOURCE_TOLERANCE
-        and maxima["max_orientation_rad"] <= SOURCE_TOLERANCE
-        and maxima["max_pointing_norm"] <= SOURCE_TOLERANCE
+        position is not None
+        and orientation is not None
+        and pointing is not None
+        and position / reference_length <= SOURCE_TOLERANCE
+        and orientation <= SOURCE_TOLERANCE
+        and pointing <= SOURCE_TOLERANCE
     )
     return {
         "status": "not_evaluated" if not samples else "passed" if passed else "failed",
@@ -455,7 +525,7 @@ def _source_verification(rays: list[list[dict]], reference_length: float) -> dic
     }
 
 
-def _trace_status(trace, source_verification: dict) -> str:
+def _trace_status(trace: SF4ComponentTrace, source_verification: Mapping[str, object]) -> str:
     from ..spatial_fourbar_solver.continuation import SeedStatus
 
     if trace.seed.status is SeedStatus.PHYSICAL_SINGULAR:
@@ -473,7 +543,12 @@ def _trace_status(trace, source_verification: dict) -> str:
     return "verified_witness_only"
 
 
-def _audit_witness(fast, independent, seed, settings):
+def _audit_witness(
+    fast: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    seed: Array,
+    settings: SF4ContinuationSettings,
+) -> tuple[WitnessAdmission, IndependentErrorReport]:
     import numpy as np
 
     fast_residual = float(np.linalg.norm(fast.residual(seed)))
@@ -493,7 +568,12 @@ def _audit_witness(fast, independent, seed, settings):
 
 
 def _worker(
-    input_path: Path, output: Path, *, row=None, config_bytes=None, observed_producer=None
+    input_path: Path,
+    output: Path,
+    *,
+    row: Mapping[str, object] | None = None,
+    config_bytes: bytes | None = None,
+    observed_producer: Mapping[str, object] | None = None,
 ) -> None:
     """One attempt: witness admission, trace and independent source-output check."""
     signal.alarm(CAPS["seconds"])
@@ -513,9 +593,11 @@ def _worker(
     from ..spatial_fourbar_solver.source_uuru import FIXED_LAMBDA_MAP
 
     row = _load_json_object(input_path) if row is None else row
-    capsule = row["geometry"]
-    standalone = capsule["standalone"]
-    geometry = SpatialFourBarGeometry.from_json_dict(standalone["geometry"])
+    capsule = cast(Mapping[str, object], row["geometry"])
+    standalone = cast(Mapping[str, object], capsule["standalone"])
+    geometry = SpatialFourBarGeometry.from_json_dict(
+        cast(Mapping[str, object], standalone["geometry"])
+    )
     if (
         geometry.geometry_sha256 != standalone["geometry_sha256"]
         or standalone.get("coordinate_map") != FIXED_LAMBDA_MAP
@@ -529,22 +611,22 @@ def _worker(
         raise ValueError("Pilot accepts only unrestricted 2*pi-periodic coordinates")
     source_geometry = MechanismGeometryRecord.from_payload(
         geometry_schema_id=UURU_GEOMETRY_SCHEMA_ID,
-        payload=capsule["source"],
+        payload=cast(Mapping[str, object], capsule["source"]),
     )
     if source_geometry.geometry_sha256 != standalone["source_geometry_sha256"]:
         raise ValueError("Source geometry identity mismatch")
     source = reconstruct_uuru_problem(source_geometry)
-    query = capsule["query"]
+    query = cast(Mapping[str, object], capsule["query"])
     if query["source_coordinates"] != standalone["source_coordinates"]:
         raise ValueError("Source query and planted coordinates disagree")
     if (
         query["chart_id"] != source.chart.chart_id
         or query["chart_sequence"] != source.chart.sequence
         or query["lambda_rad"] != source.lambda_fixed
-        or tuple(query["target_m"]) != source.p_star
+        or tuple(cast(Sequence[float], query["target_m"])) != source.p_star
     ):
         raise ValueError("Source query and geometry disagree")
-    local = np.asarray(query["tool_direction_local"])
+    local = np.asarray(cast(Sequence[float], query["tool_direction_local"]))
     expected_local = source.independent_chain.R0_array.T @ source.independent_chain.d0_array
     if np.linalg.norm(local - expected_local) > 1e-10:
         raise ValueError("Tool-local output map does not match source geometry")
@@ -559,7 +641,7 @@ def _worker(
         raise ValueError("Pilot refinements use only h, h/2, and h/4")
     if divisor != 1:
         settings = refinement_settings(settings, divisor)
-    seed = np.asarray(capsule["standalone_witness"])
+    seed = np.asarray(cast(Sequence[float], capsule["standalone_witness"]))
     result = _trace_evidence(
         row,
         seed,
@@ -573,8 +655,17 @@ def _worker(
 
 
 def _trace_evidence(
-    row, seed, fast, independent, source, settings, config_hash, *, correction=None, timings=None
-):
+    row: Mapping[str, object],
+    seed: Array,
+    fast: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    source: ClosedUURULeafProblem,
+    settings: SF4ContinuationSettings,
+    config_hash: str,
+    *,
+    correction: SeedCorrection | None = None,
+    timings: MutableMapping[str, float] | None = None,
+) -> dict[str, object]:
     """Audit and trace the exact admitted seed and recheck every sampled output."""
     import numpy as np
 
@@ -586,8 +677,9 @@ def _trace_evidence(
     from ..spatial_fourbar_solver.source_uuru import lift_fixed_lambda_coordinates
 
     geometry = fast.geometry
-    query = row["geometry"]["query"]
-    local = np.asarray(query["tool_direction_local"])
+    capsule = cast(Mapping[str, object], row["geometry"])
+    query = cast(Mapping[str, object], capsule["query"])
+    local = np.asarray(cast(Sequence[float], query["tool_direction_local"]))
     admission, seed_audit = _audit_witness(fast, independent, seed, settings)
     if not admission["passed"]:
         return {
@@ -608,10 +700,10 @@ def _trace_evidence(
     start = time.monotonic()
     sample_rays = []
     for ray in trace.rays:
-        samples = []
+        samples: list[dict[str, object]] = []
         for point in ray.points:
             lifted = lift_fixed_lambda_coordinates(
-                query["source_coordinates"], point.lifted_coordinates
+                cast(Sequence[float], query["source_coordinates"]), point.lifted_coordinates
             )
             world = source.independent_chain.evaluate(source.physical_q(lifted))
             orientation = source.virtual_R(lifted)
@@ -642,13 +734,13 @@ def _trace_evidence(
     status = _trace_status(trace, source_verification)
     behavior = None
     behavior_status = "unavailable"
-    trace_payload = asdict(trace)
+    trace_payload: object = asdict(trace)
     try:
         json.dumps(trace_payload, allow_nan=False)
     except ValueError:
         # SF4 uses infinity for a rejection whose residual was never evaluated.
         # Keep the exact categorical diagnostic while writing strict JSON.
-        def encode_diagnostic(item):
+        def encode_diagnostic(item: object) -> object:
             if isinstance(item, float) and not math.isfinite(item):
                 return {"diagnostic_nonfinite": str(item)}
             if isinstance(item, dict):
@@ -664,8 +756,12 @@ def _trace_evidence(
         and behavior_status == "unavailable"
         and all(points)
     ):
-        args = {"solver_config_sha256": config_hash, "component_id": row["case_id"] + ":seed"}
-        behavior = build_component_behavior(fast, trace, **args)
+        behavior = build_component_behavior(
+            fast,
+            trace,
+            solver_config_sha256=config_hash,
+            component_id=cast(str, row["case_id"]) + ":seed",
+        )
         verification = verify_component_behavior(
             behavior,
             expected_geometry_sha256=geometry.geometry_sha256,
@@ -693,17 +789,19 @@ def _trace_evidence(
     }
 
 
-def write_summary(run_dir: Path, report: dict) -> Path:
+def write_summary(run_dir: Path, report: Mapping[str, object]) -> Path:
     """Keep a separate immutable snapshot for each ledger state."""
     destination = run_dir / "summaries" / (_canonical_sha256(report) + ".json")
     write_deterministic_report(destination, report)
     return destination
 
 
-def recorded_identity(run_dir: Path, manifest: dict, rows: list[dict]) -> dict:
+def recorded_identity(
+    run_dir: Path, manifest: Mapping[str, object], rows: Sequence[Mapping[str, object]]
+) -> dict[str, object]:
     """Audit an older producer's evidence without making it executable."""
     checkpoint = run_dir / "run.json"
-    identity = _load_json_object(checkpoint)["identity"]
+    identity = cast(dict[str, object], _load_json_object(checkpoint)["identity"])
     _load_checkpoint(checkpoint, expected_kind=KIND, expected_identity=identity)
     if (
         identity["schema"] != SCHEMA

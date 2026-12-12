@@ -415,7 +415,12 @@ def trace_component(
     return _trace_corrected_component(problem, independent, correction, policy)
 
 
-def _trace_corrected_component(problem, independent, correction, policy):
+def _trace_corrected_component(
+    problem: FastLoopProblem,
+    independent: IndependentBodyProblem,
+    correction: SeedCorrection,
+    policy: SF4ContinuationSettings,
+) -> SF4ComponentTrace:
     """Trace a seed already corrected and independently checked on this target."""
     if correction.status is not SeedStatus.ACCEPTED or correction.coordinates is None:
         empty = SF4RayTrace(1, (), (), (), TerminationReason.INVALID_SEED, False)

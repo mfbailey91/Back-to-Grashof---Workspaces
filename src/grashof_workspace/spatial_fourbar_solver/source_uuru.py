@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -43,8 +44,8 @@ FIXED_LAMBDA_MAP = "fixed_lambda_extrinsic_zyz_v2"
 
 
 def lift_fixed_lambda_coordinates(
-    source_witness: Sequence[float], standalone: Sequence[float]
-) -> Array:
+    source_witness: Sequence[float] | Array, standalone: Sequence[float] | Array
+) -> NDArray[np.float64]:
     """Lift incremental directed SF4 coordinates to the frozen source chart."""
     witness = np.asarray(source_witness, dtype=float)
     q = np.asarray(standalone, dtype=float)
@@ -54,7 +55,8 @@ def lift_fixed_lambda_coordinates(
         or not (np.all(np.isfinite(witness)) and np.all(np.isfinite(q)))
     ):
         raise ValueError("Coordinate lift requires two finite seven-coordinate vectors")
-    return witness + np.array((q[1], q[0], -q[6], -q[5], -q[4], -q[3], -q[2]))
+    offset = np.array((q[1], q[0], -q[6], -q[5], -q[4], -q[3], -q[2]))
+    return cast(NDArray[np.float64], witness + offset)
 
 
 @dataclass(frozen=True, slots=True)

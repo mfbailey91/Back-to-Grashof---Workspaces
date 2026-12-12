@@ -9,8 +9,10 @@ import gzip
 import json
 import math
 import sys
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Protocol, TextIO, TypedDict, cast
 
 from ..spatial_fourbar_solver.pilot_checkpoint import (
     StalePilotCheckpointError,
@@ -24,25 +26,100 @@ from . import uuru_frozen_worker as frozen
 from . import uuru_pa04 as experiment
 from . import uuru_pilot as pilot
 from . import uuru_warm_start as warm
+from .uuru import distance, features
 
 ROOT = Path("outputs/parameter_atlas/pa04-20261210")
 DESTINATION = ROOT / "run"
 KIND = "pa-uuru-pa04"
 CAPS = {"jobs": 4, "seconds": 120, "workers": 1, "automatic_retries": 0}
-AUTHORITY_ID = {"allocation": experiment.ALLOCATION, "caps": CAPS}
 CONFIG_SHA = "ee6cbc1bad905619e01bb47a84590f4585cc932450a7b7717f9ff57edbeec4ab"
 
 
-def _checkpoint(path, identity):
+class _AuthorityIdentity(TypedDict):
+    allocation: str
+    caps: dict[str, int]
+
+
+AUTHORITY_ID: _AuthorityIdentity = {"allocation": experiment.ALLOCATION, "caps": CAPS}
+
+
+class _RunIdentity(_AuthorityIdentity):
+    historical_jobs: int
+    confirmation_run: str
+    protocol_sha256: str
+    producer: Mapping[str, object]
+    frozen_worker: Mapping[str, object]
+
+
+class _RunState(TypedDict):
+    destination: str
+    run: str
+    jobs: dict[str, str]
+
+
+class _ScoringRecord(TypedDict):
+    signed_a_winding: int
+    h4_receipt_sha256: str
+
+
+class _ReciprocalProtocol(TypedDict):
+    schedule: list[experiment.PA04Input]
+    scoring_only: Mapping[str, _ScoringRecord]
+    distance: float
+    index: Mapping[str, object]
+    selection: str
+    winding: str
+
+
+class _FinalEvidence(TypedDict, total=False):
+    status: str
+    behavior_status: str
+    witness_admission: Mapping[str, object]
+    source_verification: Mapping[str, object]
+
+
+class _ControlStatus(TypedDict):
+    status: str
+    signed_winding: int
+
+
+class _ConfirmationStatus(TypedDict):
+    allocation_sha256: str
+    historical_jobs: int
+    charged_jobs: int
+    cumulative_jobs: int
+    controls: Mapping[str, _ControlStatus]
+
+
+class _ConfirmationAuditJob(TypedDict):
+    case_id: str
+    divisor: int
+    receipt_sha256: str
+
+
+class _Runner(Protocol):
+    def __call__(
+        self,
+        repo: Path,
+        row: experiment.PA04Input,
+        directory: Path,
+        lock: int,
+        *,
+        expected: Mapping[str, object],
+        producer: Path,
+    ) -> dict[str, object]: ...
+
+
+def _checkpoint(path: Path, identity: Mapping[str, object]) -> dict[str, object]:
     return _load_checkpoint(path, expected_kind=KIND, expected_identity=identity)[0]
 
 
-def _authority(repo):
+def _authority(repo: Path) -> Path:
     return confirmation._authority(repo).parent / experiment.ALLOCATION
 
 
 @contextmanager
-def _locked(repo, destination):
+def _locked(repo: Path, destination: Path) -> Iterator[tuple[Path, TextIO]]:
     if destination.resolve() != (repo / DESTINATION).resolve():
         raise ValueError("Execution requires the canonical PA-04 destination")
     authority = _authority(repo)
@@ -52,9 +129,9 @@ def _locked(repo, destination):
         yield authority / "authorization.json", lock
 
 
-def _check_historical(repo):
+def _check_historical(repo: Path) -> _ConfirmationStatus:
     """Audit protected inputs and recorded confirmations without launching workers."""
-    status = confirmation.status(repo, repo / confirmation.DESTINATION)
+    status = cast(_ConfirmationStatus, confirmation.status(repo, repo / confirmation.DESTINATION))
     if (
         status["allocation_sha256"] != experiment.CONFIRMATION_RUN
         or status["historical_jobs"] != 12
@@ -65,25 +142,29 @@ def _check_historical(repo):
     return status
 
 
-def _inputs(repo, status):
+def _inputs(repo: Path, status: _ConfirmationStatus) -> _ReciprocalProtocol:
     source = repo / confirmation.DESTINATION
     parent = confirmation._version(source, experiment.CONFIRMATION_RUN)
-    confirmed = _load_json_object(parent / "manifest.json")["identity"]
-    schedule = confirmation._checkpoint(parent / "manifest.json", confirmed)["schedule"]
+    confirmed = cast(Mapping[str, object], _load_json_object(parent / "manifest.json")["identity"])
+    schedule = cast(
+        Sequence[experiment._TraceInput],
+        confirmation._checkpoint(parent / "manifest.json", confirmed)["schedule"],
+    )
     prior_audit = _load_json_object(
         repo / "outputs/parameter_atlas/pa-confirmation-20261210/confirmation-audit.json"
     )
     if prior_audit["producer_run_sha256"] != experiment.CONFIRMATION_RUN:
         raise StalePilotCheckpointError("The signed confirmation audit belongs to another producer")
-    expected = {
-        (item["case_id"], item["divisor"]): item["receipt_sha256"] for item in prior_audit["jobs"]
-    }
-    packets, cases, scoring = {}, {}, {}
+    jobs = cast(Sequence[_ConfirmationAuditJob], prior_audit["jobs"])
+    expected = {(item["case_id"], item["divisor"]): item["receipt_sha256"] for item in jobs}
+    packets: dict[str, experiment.DonorPacket] = {}
+    cases: dict[str, warm.Case] = {}
+    scoring: dict[str, _ScoringRecord] = {}
     for slot, (expected_index, expected_h4) in experiment.CONTROL_POINTS.items():
         control = status["controls"][slot]
         if control["status"] != "qualified_numerical":
             raise ValueError("Both reciprocal controls must have qualified numerical references")
-        receipts = []
+        receipts: list[experiment.DonorMember] = []
         for divisor in (1, 2, 4):
             raw = (source / slot / str(divisor) / "receipt.json").read_bytes()
             digest = frozen._sha(raw)
@@ -98,7 +179,9 @@ def _inputs(repo, status):
             )
         if digest != expected_h4:
             raise StalePilotCheckpointError("The prescribed donor receipt changed")
-        points = json.loads(raw)["payload"]["evidence"]["trace"]["rays"][0]["points"]
+        envelope = cast(experiment._DonorEnvelope, json.loads(raw))
+        evidence = cast(experiment._DonorEvidence, envelope["payload"]["evidence"])
+        points = evidence["trace"]["rays"][0]["points"]
         index = experiment.selected_point(points)
         if index != expected_index:
             raise StalePilotCheckpointError("The prescribed donor sample changed")
@@ -118,18 +201,18 @@ def _inputs(repo, status):
     first, second = cases.values()
     if first.query.parent_group == second.query.parent_group:
         raise ValueError("Development donors must be parent-disjoint from their targets")
-    metric = warm.distance(
-        warm.features(first.geometry, first.query), warm.features(second.geometry, second.query)
+    metric = distance(
+        features(first.geometry, first.query), features(second.geometry, second.query)
     )
     if metric is None or not (
         0 <= metric <= experiment.MAX_DISTANCE
         and math.isclose(metric, 0.08921920318538133, abs_tol=1e-12, rel_tol=0)
     ):
         raise ValueError("The reciprocal donor no longer passes the frozen distance gate")
-    rows = []
+    rows: list[experiment.PA04Input] = []
     for slot, method in experiment.SCHEDULE:
         capsule = next(r["geometry"] for r in schedule if r["case_id"] == slot)
-        row = {
+        row: experiment.PA04Input = {
             "case_id": slot,
             "geometry": capsule,
             "method": method,
@@ -150,7 +233,7 @@ def _inputs(repo, status):
     }
 
 
-def freeze(repo, destination):
+def freeze(repo: Path, destination: Path) -> _RunIdentity:
     with _locked(repo, destination) as (authority, _lock):
         manifest_path = destination / "manifest.json"
         if (
@@ -159,9 +242,9 @@ def freeze(repo, destination):
             or (destination / "authorization.json").exists()
         ):
             if authority.exists() and manifest_path.exists():
-                identity, _, state = _load_run(repo, destination, live=True)
-                if state["destination"] == str(destination.resolve()):
-                    return identity
+                stored_identity, _, stored_state = _load_run(repo, destination, live=True)
+                if stored_state["destination"] == str(destination.resolve()):
+                    return stored_identity
             raise StalePilotCheckpointError(
                 "An existing PA-04 authorization requires audit, not a new allocation"
             )
@@ -178,7 +261,7 @@ def freeze(repo, destination):
             or producer != pilot.run_identity(repo, {"identity": experiment.CONFIRMATION_RUN}, rows)
         ):
             raise StalePilotCheckpointError("Producer or unchanged solver config failed capture")
-        identity = {
+        identity: _RunIdentity = {
             **AUTHORITY_ID,
             "historical_jobs": 18,
             "confirmation_run": experiment.CONFIRMATION_RUN,
@@ -189,7 +272,7 @@ def freeze(repo, destination):
         frozen.preserve(destination / "producer" / frozen.CONFIG, config)
         frozen.preserve(destination / "producer" / frozen.SOURCE, source)
         _write_checkpoint(manifest_path, kind=KIND, identity=identity, payload=protocol)
-        state = {
+        state: _RunState = {
             "destination": str(destination.resolve()),
             "run": _canonical_sha256(identity),
             "jobs": {},
@@ -198,15 +281,17 @@ def freeze(repo, destination):
         return identity
 
 
-def _save_state(authority, destination, state):
+def _save_state(authority: Path, destination: Path, state: _RunState) -> None:
     for path in (authority, destination / "authorization.json"):
         _write_checkpoint(path, kind=KIND, identity=AUTHORITY_ID, payload=state)
 
 
-def _load_run(repo, destination, *, live):
+def _load_run(
+    repo: Path, destination: Path, *, live: bool
+) -> tuple[_RunIdentity, _ReciprocalProtocol, _RunState]:
     manifest = destination / "manifest.json"
-    identity = _load_json_object(manifest)["identity"]
-    protocol = _checkpoint(manifest, identity)
+    identity = cast(_RunIdentity, _load_json_object(manifest)["identity"])
+    protocol = cast(_ReciprocalProtocol, _checkpoint(manifest, identity))
     rows = protocol["schedule"]
     stage = destination / "producer"
     if (
@@ -221,7 +306,7 @@ def _load_run(repo, destination, *, live):
         raise StalePilotCheckpointError("Frozen PA-04 protocol or producer bytes changed")
     authority = _authority(repo) / "authorization.json"
     if live:
-        state = _checkpoint(authority, AUTHORITY_ID)
+        state = cast(_RunState, _checkpoint(authority, AUTHORITY_ID))
         if (
             state["destination"] != str(destination.resolve())
             or frozen.identity(frozen.source_bytes(repo)) != identity["frozen_worker"]
@@ -232,9 +317,9 @@ def _load_run(repo, destination, *, live):
                 "This checkout or live producer does not own the frozen authorization"
             )
     else:
-        state = _checkpoint(destination / "authorization.json", AUTHORITY_ID)
+        state = cast(_RunState, _checkpoint(destination / "authorization.json", AUTHORITY_ID))
         if authority.exists():
-            actual = _checkpoint(authority, AUTHORITY_ID)
+            actual = cast(_RunState, _checkpoint(authority, AUTHORITY_ID))
             if actual["destination"] == str(destination.resolve()):
                 state = actual
     if state["run"] != _canonical_sha256(identity) or not state["jobs"].keys() <= {
@@ -247,8 +332,10 @@ def _load_run(repo, destination, *, live):
     return identity, protocol, state
 
 
-def _read_attempts(identity, rows, state, destination):
-    attempts = {}
+def _read_attempts(
+    identity: _RunIdentity, rows: Sequence[experiment.PA04Input], state: _RunState, destination: Path
+) -> dict[str, dict[str, object]]:
+    attempts: dict[str, dict[str, object]] = {}
     for number, row in enumerate(rows, start=1):
         key = str(number)
         path = destination / key / "receipt.json"
@@ -270,7 +357,8 @@ def _read_attempts(identity, rows, state, destination):
                 raise StalePilotCheckpointError(
                     "PA-04 receipt disagrees with charge or producer observation"
                 )
-            for name, digest in record.get("artifacts", {}).items():
+            artifacts = cast(Mapping[str, str], record.get("artifacts", {}))
+            for name, digest in artifacts.items():
                 if pilot._file_sha(path.with_name(name)) != digest:
                     raise StalePilotCheckpointError(f"PA-04 attempt artifact changed: {name}")
             attempts[key] = record
@@ -279,18 +367,25 @@ def _read_attempts(identity, rows, state, destination):
     return attempts
 
 
-def _report(identity, protocol, state, attempts):
+def _report(
+    identity: _RunIdentity,
+    protocol: _ReciprocalProtocol,
+    state: _RunState,
+    attempts: Mapping[str, dict[str, object]],
+) -> dict[str, object]:
     scoring = protocol["scoring_only"]
-    rows = []
+    rows: list[dict[str, object]] = []
     completed_count = 0
     for number, row in enumerate(protocol["schedule"], start=1):
         key = str(number)
         record = attempts.get(key, {"status": state["jobs"].get(key, "queued")})
-        evidence = record.get("evidence", {})
-        progress = record.get("worker_progress", {}).get("outcome", {})
-        outcome = evidence.get("outcome") or progress
-        final = evidence.get("final_evidence") or {}
-        result = (evidence.get("outcome") or {}).get("result", {})
+        evidence = cast(Mapping[str, object], record.get("evidence", {}))
+        worker_progress = cast(Mapping[str, object], record.get("worker_progress", {}))
+        progress = cast(Mapping[str, object], worker_progress.get("outcome", {}))
+        evidence_outcome = cast(Mapping[str, object], evidence.get("outcome") or {})
+        outcome = evidence_outcome or progress
+        final = cast(_FinalEvidence, evidence.get("final_evidence") or {})
+        result = cast(Mapping[str, object], evidence_outcome.get("result", {}))
         completed = (
             record["status"]
             == evidence.get("status")
@@ -353,13 +448,23 @@ def _report(identity, protocol, state, attempts):
     }
 
 
-def _dispatch(repo, row, directory, lock, *, expected, producer):
+def _dispatch(
+    repo: Path,
+    row: experiment.PA04Input,
+    directory: Path,
+    lock: int,
+    *,
+    expected: Mapping[str, object],
+    producer: Path,
+) -> dict[str, object]:
     return pilot._case_job(
         repo, row, directory, lock, worker_command=frozen.command(producer, expected)
     )
 
 
-def execute(repo, destination, *, launch, runner=None):
+def execute(
+    repo: Path, destination: Path, *, launch: bool, runner: _Runner | None = None
+) -> dict[str, object]:
     if not launch:
         identity, protocol, state = _load_run(repo, destination, live=False)
         return _report(
@@ -384,7 +489,7 @@ def execute(repo, destination, *, launch, runner=None):
             expected = frozen.expected(identity, aid["input"])
             if key in jobs:
                 if key not in attempts:
-                    lost = {
+                    lost: dict[str, object] = {
                         "status": "interrupted",
                         "reason": "lost charged PA-04 worker",
                         "expected_producer": expected,
@@ -392,7 +497,7 @@ def execute(repo, destination, *, launch, runner=None):
                     _write_checkpoint(path, kind=KIND, identity=aid, payload=lost)
                     attempts[key] = lost
                 if jobs[key] != attempts[key]["status"]:
-                    jobs[key] = attempts[key]["status"]
+                    jobs[key] = cast(str, attempts[key]["status"])
                     _save_state(authority, destination, state)
                 continue
             producer = destination / "producer"
@@ -425,7 +530,7 @@ def execute(repo, destination, *, launch, runner=None):
                 record["worker_progress"] = _load_json_object(directory / "worker-progress.json")
             _write_checkpoint(path, kind=KIND, identity=aid, payload=record)
             attempts[key] = record
-            jobs[key] = record["status"]
+            jobs[key] = cast(str, record["status"])
             _save_state(authority, destination, state)
             print(
                 f"PA-04 slot {key}, {row['method']}: {record['status']}",
@@ -443,7 +548,7 @@ def execute(repo, destination, *, launch, runner=None):
         return report
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("freeze", "run", "status"))
     args = parser.parse_args()
