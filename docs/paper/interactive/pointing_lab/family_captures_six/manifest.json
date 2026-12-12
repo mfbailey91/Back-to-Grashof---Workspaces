@@ -8,9 +8,9 @@
     "v2_preview.css": "f8b07d7ff4b51221066cc235922347f3d595447fc9d0d872ad0b6191325522c3",
     "families.css": "2fc26c9533e4aaf2c9d17b881447ef8f966b93a13332a36cd93324028ac9fcb5",
     "families_lab.js": "4497b96815c7456bf473b574ae996995a839f03c645274f8aed47ca93a7d2997",
-    "families_panels.js": "ae8a1559ff28daf11ca9caf4b3198559dcac0defffe3e956dc73d9d33bc1a8d4",
+    "families_panels.js": "85d7bc22f62a2b2293ebccb4be4411077438405ac2375105940b90f794d0f105",
     "families_draw.js": "92792fdb239b36943feef28e052b2d4e740a72199d2d224dd8aa45b970ccb94b",
-    "families_atlas.js": "ebcdde2acd1a88c489c91e7db3633cb4452fc605d649b22644396da83c400437",
+    "families_atlas.js": "746fba834e3d5c604d689af5b56f23887aceed6d27334aeb7cd44238dc915fba",
     "families_robot.js": "4d36c0557e88c6bf136bca460665c11f16fed65c612a6ae6e41dbe7c477983d7",
     "families_workspace.js": "919675ddc6553443995d994fb68cfcfafa5e12e11589e924f7dee1090f4604e4",
     "families_source.js": "2dcfe2d39e111307ffebe70f9c5f47ab9e8f118f8d6641b2bf7b287677c6d4ec",
@@ -172,7 +172,7 @@
       "pages": 1,
       "widthPt": 792.0,
       "heightPt": 612.0,
-      "sha256": "8164c4c353bcd769f5808ff1b9e2277a77775400830a44bfb0b3a03cbb7756da"
+      "sha256": "632c2b5903c5e121731dd549b19f1710cba8bf32a857f19777e318c4e52d594d"
     },
     "G-plane-comparison.gif": {
       "family": "G",
@@ -195,7 +195,7 @@
       "pages": 1,
       "widthPt": 792.0,
       "heightPt": 612.0,
-      "sha256": "01bc25875a4442bc7d15960d87cc323e52df548d6e5cac5563d441f7784e3a8c"
+      "sha256": "ebc5e6f1ea6c16c7272774d3f72aa83a2dfc575a72de4a0e24fa66e9eb44f8ca"
     }
   }
 }
