@@ -4,8 +4,9 @@
 
 The [offline V2 family lab](index.html?lab=v2) includes the original A route
 and the B, C, and D physical chains. See the
-[family guide](FAMILIES.md) for the geometry, child playback, comparison
-controls, and reproduction.
+[family guide](FAMILIES.md) and the
+[implementation and review index](FAMILY_IMPLEMENTATION_INDEX.md) for the
+geometry, controls, offline assets, and evidence.
 
 [Offline laboratory](index.html) · [Ten-arm workspace atlas](workspace_atlas/index.html) · [Mesh exports and validation](workspace_atlas/MESH_EXPORTS.md) · [Integration receipt](MESH_ROBOT_RECEIPT.md)
 

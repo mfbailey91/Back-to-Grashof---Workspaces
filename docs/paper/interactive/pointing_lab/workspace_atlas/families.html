@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointing workspace atlas · Family examples</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="families_gallery.css">
+</head>
+<body>
+<main class="family-gallery">
+  <nav aria-label="Workspace atlas family">
+    <a href="index.html">A · U–R–U</a>
+    <a data-family="B" href="families.html?family=B">B · R–U–U</a>
+    <a data-family="C" href="families.html?family=C">C · U–U–R</a>
+    <a data-family="D" href="families.html?family=D">D · S–R–R</a>
+    <a id="open-current" href="../v2.html">Back to lab</a>
+  </nav>
+  <header class="heading">
+    <h1>Pointing workspace atlas</h1>
+    <p id="family-summary"></p>
+  </header>
+  <div class="toolbar family-tools">
+    <label>Example <select id="example"></select></label>
+    <label>View <select id="route">
+      <option value="analytical">Analytical workspace / bounds</option>
+      <option value="sampled">Cartesian sampled mesh</option>
+      <option value="section">Meridional section</option>
+    </select></label>
+    <label><input type="checkbox" id="cutaway" checked> Quarter cutaway</label>
+    <label><input type="checkbox" id="wire"> Mesh lines</label>
+    <label><input type="checkbox" id="robot" checked> Five-R hardware</label>
+    <label><input type="checkbox" id="link-cameras" checked> Link cameras</label>
+    <button type="button" data-gallery-camera="home">Reset 3D</button>
+    <button type="button" data-gallery-camera="front">Front</button>
+    <button type="button" data-gallery-camera="side">Side</button>
+    <button type="button" data-gallery-camera="top">Top</button>
+    <label>Zoom <input type="range" id="zoom" min=".55" max="2.2" step="any" value="1"></label>
+    <button id="show-case" type="button">Show example</button>
+    <label>Export group <select id="group">
+      <option value="combined">Combined workspace</option>
+      <option value="reachable">Reachable</option>
+      <option value="full_pointing">Full pointing / bounds</option>
+    </select></label>
+    <button id="download" type="button">Download OBJ</button>
+    <button id="materials" type="button">Download MTL</button>
+    <button id="provenance" type="button">Download provenance</button>
+    <button id="print-plates" type="button">Print plates</button>
+    <a id="pdf-plates" href="family_plates/B-comparison.pdf">Comparison PDF</a>
+    <a id="png-plate-1" href="family_plates/B-plate-1.png">Plate 1 PNG</a>
+    <a id="png-plate-2" href="family_plates/B-plate-2.png">Plate 2 PNG</a>
+    <a id="png-sections" href="family_plates/B-cross-sections.png">Sections PNG</a>
+    <a href="#section-plate">Sections</a>
+  </div>
+  <p id="route-status" class="method-note" aria-live="polite"></p>
+  <div id="family-plates"></div>
+  <section id="section-plate" class="section-plate">
+    <h2>Physical workspace sections</h2>
+    <p>Vertical central meridians through the tool target. Gray shows reachable positions, teal shows full pointing or the certified subset, and purple shows unresolved coverage.</p>
+    <div id="family-sections" class="sections"></div>
+  </section>
+  <footer><a href="FAMILY_MESHES.md">Methods, controls and reproduction</a></footer>
+</main>
+<script src="../families_source.js"></script>
+<script src="../families_robot.js"></script>
+<script src="../families_bd.js"></script>
+<script src="../families_c.js"></script>
+<script src="../families_c_map.js"></script>
+<script src="../live_workspace_mesh.js"></script>
+<script src="mesh_view.js"></script>
+<script src="sampled_view.js"></script>
+<script src="../families_workspace.js"></script>
+<script src="families_gallery.js"></script>
+</body>
+</html>

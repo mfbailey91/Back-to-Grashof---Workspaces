@@ -2,6 +2,8 @@
 
 Open [the V2 Pointing Lab](index.html?lab=v2) from the checkout. Use the family
 switcher to compare physical chains. The lab uses local assets and runs offline.
+The [implementation index](FAMILY_IMPLEMENTATION_INDEX.md) covers both the
+original implementation and the pane-by-pane parity update.
 
 | Family | Physical order | Parent → frozen child | Ideal pointing workspace | Nominated measured child evidence |
 | --- | --- | --- | --- | --- |
@@ -30,26 +32,36 @@ great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES
 
 ## Read the views
 
-- **Pointing sphere and fixed-λ section.** The selected heading is evaluated
-  directly, and its arm is drawn after checking its pose. The direct shading
-  ordinarily samples 36 × 18 sphere facets and 144 arc bins. The independent
-  whole-sphere toggle uses a proven full/unreachable query class when
-  available. Purple points come from saved child configurations. A circular
-  trace at one λ does not decide coverage over other λ.
-- **Physical workspace.** B and C use vertical meridional sections and
-  a revolved 3D display. The 3D view cuts away the front and overlays the
-  gray reach envelope, teal full region, and any purple unresolved region.
-  B and D rendering uses sample locations on a grid. C's default geometry
-  loads certified closed cells and refined subcells, and custom geometries
-  show samples of the applicable bounds. Purple marks unresolved classification.
-  The target's readout comes from a separate point query.
-- **Normalized mechanism space.** The scale is `s = a + b + c + ||P||`.
-  A and D use `(a,b,c,ρ)/s`. B and C use `(a,b,c,r,z)/s`, with
-  `r = hypot(Px,Py)` and signed height `z`. Their displayed sections fix
-  the physical ratio a:b:c. Multiplying by s recovers the dimensional
-  descriptor. The axis signature and center ordering distinguish the family.
-  The measured child additionally retains λ, fixed target, body and joint
-  frames, the designated output axis, and a geometry hash.
+- **Physical arm and decomposition stages.** The articulated 5R facsimile and
+  five-axis skeleton show the same verified state. Select a physical joint
+  group, show axes through the housings, change housing scale, or enable
+  transparent reachable and full-pointing overlays. Four synchronized
+  stages show the actual compound joints and virtual closure.
+- **Pointing sphere and fixed-λ section.** B and D have continuous section
+  intervals under their finite quartic and radial-shell rules. Ill-conditioned
+  B boundaries use guarded angular cells. C has exact coplanar and
+  whole-sphere cases, and displays conservative arc bounds and unresolved
+  cells on generic planes. Shade samples, requested β, equality contacts,
+  and saved child points are distinct layers. Purple replay points come
+  from saved component states.
+- **Physical workspace.** The central meridian, analytical or bounded cutaway,
+  and Cartesian sampled mesh share the same orbit camera. Choose a region,
+  show mesh lines, or export an OBJ, MTL and provenance. C's cached
+  closed-cell map and analytical bounds retain uncertainty. The target
+  readout is a separate direct point query.
+- **Normalized mechanism space.** The four-radius glyph and square bipyramid
+  show ordered `(a,b,c,ρ)/s`, with `s = a + b + c + ||P||`. The extra
+  signed inclination of B and C is held fixed on the horizontal and
+  along-arm sections. Their full descriptor is `(a,b,c,r,z)/s`, where
+  `r = hypot(Px,Py)` and `z` is signed height. A and D are radial. The
+  measured child additionally retains λ, the fixed target, frames, the
+  designated output axis, and its archived geometry hash.
+- **Presentation and motion.** Use the shared dashboard and slides, camera
+  presets, and capture or print controls. The animations cover direction,
+  virtual-ground radius, 3D target motion, morphing lengths, the guided
+  sequence, isolated physical joints and saved pseudo-arclength samples.
+  Change an example arm with the target held fixed, or open the offline
+  gallery for the complete example query and printable plates.
 - **Boundaries.** Contact, directional feasibility, and whole-sphere
   classification have separate readouts. The predicates are closed-set
   statements. Geometric solvers use the documented floating tolerances
