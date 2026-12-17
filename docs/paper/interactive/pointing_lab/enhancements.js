@@ -3,6 +3,9 @@
 (function(){
   const palettes={base:'#53687a', a:'#8261b3', b:'#14848d', c:'#d08345', v:'#d2a43a', positive:'#087e7c', other:'#886bb0', partial:'#cf8453', non:'#96a5b2'};
   const settings={view:'dashboard',slide:0,mode:'great',playing:false,phase:0,speed:1,focus:'all',cam:{az:-55,el:26,zoom:1},showAxes:false,housingScale:1,planes:false,sliceMode:'horizontal',sliceFollow:true,sliceHeight:0};
+  let linkedUruRequest=null;
+  try { if(new URLSearchParams(location.search).has("uru02b"))linkedUruRequest=UruRequest.fromSearch(location.search); }
+  catch { linkedUruRequest=null; }
   const scenes=[
     ['Physical 5R arm','The assembled robot-like shell and the simple five-axis joint/link model show the same configuration.'],
     ['Individual decompositions','R₁–R₅, their U–R–U grouping, virtual Sᵥ closure, and an illustrative single-coordinate slice.'],
@@ -59,10 +62,11 @@
   $('atlas').after(azlegend);
   $('atlas').closest('.panel').querySelector('.sub').textContent='Colored behavior sectors, with an interactive gold cutting plane and its exact 2D cross-section below.';
   const visualWorkspace = LabWorkspaceView.init(
-    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render(),
+    () => ({lengths:[state.a,state.b,state.c],target:point(),direction:pointing()}), () => render(),
     preview ? (g,position) => {
       const query = atlas(state.a,state.b,state.c,norm(point()));
-      preview.mark(g,position,preview.coverage(query));
+      const sphereStatus=PointingMath.directionCoverage(state.a,state.b,state.c,point()).status;
+      preview.mark(g,position,preview.coverage(query,sphereStatus));
     } : undefined);
   const showplanes=make('label',{class:'check'},'<input id="planes" type="checkbox"> Show change-point planes in atlas');
   $('atlaslegend').after(showplanes);
@@ -108,8 +112,8 @@
   const views={iso:[-55,26],front:[0,0],side:[-90,0],top:[-55,90]};
   function setCamera(preset){[settings.cam.az,settings.cam.el]=views[preset];document.querySelectorAll('[data-camera]').forEach(b=>b.classList.toggle('selected',b.dataset.camera===preset));render()}
   document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));
-  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';canvas.addEventListener('pointerdown',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
-  ['arm','armSkeleton','atlas','sphere','workspace','decomp-axes','decomp-groups','decomp-closure','decomp-slice'].forEach(id=>attachOrbit($(id)));
+  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';const workspacePane=()=>canvas.id==='workspace'||canvas.id==='workspaceIdeal';canvas.addEventListener('pointerdown',e=>{if(workspacePane()&&!visualWorkspace.is3d())return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(workspacePane()&&!visualWorkspace.is3d())return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
+  ['arm','armSkeleton','atlas','sphere','workspaceIdeal','workspace','decomp-axes','decomp-groups','decomp-closure','decomp-slice'].forEach(id=>attachOrbit($(id)));
   // 3D orthographic orbit projection, independent of the analytical geometry.
   const cameraBasis=()=>{const a=angle(settings.cam.az),e=angle(settings.cam.el);const right=[-Math.sin(a),Math.cos(a),0],up=[-Math.sin(e)*Math.cos(a),-Math.sin(e)*Math.sin(a),Math.cos(e)],toward=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)];return {right,up,toward}}
   const view=(xyz,w,h,scale,origin=[0,0,0])=>{const b=cameraBasis(),p=sub(xyz,origin);return [w*.5+scale*dot(p,b.right),h*.535-scale*dot(p,b.up),dot(p,b.toward)]};
@@ -288,6 +292,7 @@
     else if(outline.length===1)circle(g,P(outline[0]),4,'#b27d43');
   }
   function drawSection(g,w,h,s,query,a,b,c){
+    const sphereStatus=PointingMath.directionCoverage(a,b,c,point()).status;
     let boundary=planeEdgePolygon(octaVertices,octaEdges,s),zones=sliceRegions(s),current=contrast(query);
     let coords=[...boundary,...(s.kind==='armline'?[s.start,s.end]:[])].map(p=>sectionUV(p,s));
     if(!coords.length)coords=[[0,0]];
@@ -331,13 +336,13 @@
     }
     if(s.kind==='horizontal'&&Math.abs(secSigned(current,s))>1e-8){
       let ghost=[current[0],current[1],s.height];let p=Q(ghost);
-      if (preview) preview.mark(g,p,preview.coverage(query));
+      if (preview) preview.mark(g,p,preview.coverage(query,sphereStatus));
       else {
         circle(g,p,5,'#fff');g.strokeStyle='#aa6c3e';g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],5,0,TWO);g.stroke();
       }
       text(g,'query projected (off plane)',13,h-18,'#9c633f',10);
     }else{let p=Q(current);
-      if (preview) preview.mark(g,p,preview.coverage(query));
+      if (preview) preview.mark(g,p,preview.coverage(query,sphereStatus));
       else {circle(g,p,6.5,'#203849');circle(g,p,3,'white');}
       text(g,preview?'request':'active',Math.min(w-46,p[0]+9),Math.max(17,p[1]-11),'#243e4f',10);
     }
@@ -361,7 +366,8 @@
     const params={A:[1,0,0],B:[0,1,0],C:[0,0,1]};for(let [label,axis] of Object.entries(params)){stroke3D(g,P,[0,0,0],mul(axis,label==='C'?1.13:.64),'#8297a0',1.1,[3,4]);chip(g,label,...P(mul(axis,label==='C'?1.18:.69)))}
     let max=a+b+c+1.5,ns=160;let prev=null;for(let i=0;i<=ns;i++){let r=max*i/ns,pt=atlas(a,b,c,r);let pp=P(contrast(pt));if(prev){line(g,prev[0],pp,prev[1]&&pt.full&&pt.assembly?'#116f79':'#ad6346',3.4)}prev=[pp,pt.full&&pt.assembly]}
     const pt=P(contrast(query));
-    if (preview) preview.mark(g,pt,preview.coverage(query));
+    if (preview) preview.mark(g,pt,preview.coverage(query,
+      PointingMath.directionCoverage(a,b,c,point()).status));
     else {circle(g,pt,7,'#263844');circle(g,pt,3,'#fff');}
     chip(g,preview?'request (a,b,c,ρ)':'active (a,b,c,ρ)',pt[0]+10,pt[1]-13);
     chip(g,'8 mechanism-behavior sectors',13,h-15,'#59717c');
@@ -390,14 +396,16 @@
     }
     for (const k of Object.keys(limits)) {
       const n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';
-      $('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;
+      const displayed=!units&&n!==0&&Math.abs(n)<1e-4?n.toExponential(2)
+        : Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString();
+      $('v_'+k).textContent=displayed+units;
     }
     if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000);
     preview?.update([a,b,c],p,d,s,query);
   };
   // Requested sweep angles and measured replay samples are separate state.
   let directionMode = "direction";
-  const sweep = { lambda: 0, beta: 0, turn: 0 };
+  const sweep = { lambda: 0, beta: 0, turn: 0, lambdaUncertaintyRad: 0 };
   let trace = null, traceIndex = 0, preReplay = null;
   let baseline = null, clock = null, frame = null, demoEntry = null;
   const traces = window.PointingReplay || [];
@@ -420,6 +428,13 @@
 
   const degrees = a => a*180/PI;
   const angularText = value => Number(value.toFixed(2)) + "°";
+  const lambdaInput = () => {
+    const value=angle(sweep.lambda),radius=sweep.lambdaUncertaintyRad;
+    return radius>0
+      ? PointingMath.derived(value,value-radius,value+radius,"linked derived plane angle")
+      : value;
+  };
+  const sweepDirection = beta => PointingMath.direction(lambdaInput(),angle(beta));
   const formatSet = set => [
     ...set.intervals.map(([a,b]) => "[" + angularText(degrees(a)) + ", " + angularText(degrees(b)) + "]"),
     ...set.singletons.map(a => "{" + angularText(degrees(a)) + "}"),
@@ -432,8 +447,9 @@
     state.phi = degrees(phi);
   }
 
+  const workspaceExamples=[{id:"W",name:"Work 02 control",lengths_decimal:[1,1,.25]},...PointingCases];
   const examples = $("workspaceExample");
-  for (const item of PointingCases) examples.append(make("option",{
+  for (const item of workspaceExamples) examples.append(make("option",{
     value:item.id,text:item.id+" · "+item.name,
   }));
 
@@ -445,7 +461,7 @@
   }
 
   function setExample(id,{target,direction}={}) {
-    const item = PointingCases.find(entry => entry.id===id);
+    const item = workspaceExamples.find(entry => entry.id===id);
     if (!item) return;
     setPlaying(false);
     restoreReplay();
@@ -469,10 +485,49 @@
       const values = pieces.map(Number);
       return values.every(Number.isFinite) && Number.isFinite(norm(values)) ? values : undefined;
     };
-    const d = vector("direction");
+    const d = linkedUruRequest?.direction || vector("direction");
+    const target = linkedUruRequest?.target || vector("target");
+    if(linkedUruRequest){
+      const exact=workspaceExamples.find(item=>item.lengths_decimal.every(
+        (value,index)=>Number(value)===linkedUruRequest.lengths[index]));
+      if(exact)setExample(exact.id,{target,direction:d});
+      [state.a,state.b,state.c]=linkedUruRequest.lengths;
+      setTarget(target);
+      directionMode="direction";
+      displayedDirection(d);
+      baseline=null;
+      return;
+    }
     setExample(query.get("example"),{
-      target:vector("target"),direction:d && norm(d)>0 ? unit(d) : undefined,
+      target,direction:d && norm(d)>0 ? unit(d) : undefined,
     });
+    const linkedLengths = vector("lengths");
+    if (linkedLengths && linkedLengths[0]>0 && linkedLengths[1]>0 && linkedLengths[2]>=0) {
+      [state.a,state.b,state.c] = linkedLengths;
+    }
+    if (target) setTarget(target);
+    if (d && norm(d)>0) {
+      directionMode = "direction";
+      displayedDirection(unit(d));
+    }
+    if (query.get("mode") === "sweep") {
+      const lambda = Number(query.get("lambda"));
+      const beta = Number(query.get("beta"));
+      if (Number.isFinite(lambda) && Number.isFinite(beta)) {
+        directionMode = "sweep";
+        sweep.lambda = clamp(lambda,0,360);
+        sweep.beta = clamp(beta,0,360);
+        sweep.turn = 0;
+        const uncertainty=Number(query.get("lambdaUncertaintyRad"));
+        sweep.lambdaUncertaintyRad=Number.isFinite(uncertainty)&&uncertainty>0
+          ? uncertainty:0;
+        settings.mode = "great";
+        settings.phase = sweep.beta/360;
+        $("animMode").value = "great";
+        displayedDirection(sweepDirection(sweep.beta));
+      }
+    }
+    baseline = null;
   }
 
   examples.onchange = () => setExample(examples.value);
@@ -487,7 +542,8 @@
     $("beta").value = sweep.beta;
     $("lambda").disabled = !!trace || !!demoEntry;
     $("beta").disabled = !!demoEntry || directionMode !== "sweep";
-    $("lambdaValue").textContent = angularText(sweep.lambda);
+    $("lambdaValue").textContent = angularText(sweep.lambda)
+      +(sweep.lambdaUncertaintyRad>0?" ± "+sweep.lambdaUncertaintyRad.toExponential(1)+" rad":"");
     $("betaValue").textContent = trace ? "saved phase" : angularText(sweep.beta);
     $("sweepPhase").textContent = trace
       ? "Read-only samples. Scrub or step through the saved ray."
@@ -497,12 +553,13 @@
     $("directionMode").value = directionMode;
     $("tracePicker").hidden = !trace;
     examples.disabled = Boolean(trace || demoEntry);
-    const current = PointingCases.find(item => item.lengths_decimal.every(
+    const current = workspaceExamples.find(item => item.lengths_decimal.every(
       (length,i) => Number(length)===[state.a,state.b,state.c][i]));
     examples.value = current?.id || "";
-    const query = new URLSearchParams({target:point().join(","),direction:pointing().join(",")});
-    if (current) query.set("example",current.id);
-    $("workspaceGallery").href = "workspace_atlas/index.html?"+query;
+    const request=visualWorkspace.request();
+    const search=UruRequest.toSearch(request);
+    $("workspaceGallery").href = "workspace_atlas/index.html"+search;
+    $("uruCompare").href=$("uruProfile").href="uru.html"+search;
   }
 
   function restoreReplay() {
@@ -533,11 +590,12 @@
   }
 
   function enterSweep(d) {
+    sweep.lambdaUncertaintyRad=0;
     const h = Math.hypot(d[0],d[1]);
     if (h <= PointingMath.EPS) {
       sweep.beta = d[2]<0?180:(sweep.beta===360?360:0);
     } else {
-      const e = PointingMath.direction(angle(sweep.lambda),PI/2);
+      const e = PointingMath.direction(lambdaInput(),PI/2);
       const displacement = Math.abs(d[0]*e[1]-d[1]*e[0]);
       if (displacement <= 1e-12) {
         sweep.beta = (degrees(Math.atan2(dot(d,e),d[2]))+360)%360;
@@ -547,7 +605,7 @@
       }
     }
     directionMode = "sweep";
-    displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
+    displayedDirection(sweepDirection(sweep.beta));
   }
 
   function selectMode(mode) {
@@ -582,7 +640,8 @@
     $("animMode").value = "great";
     sweep.lambda = clamp(lambda,0,360);
     sweep.beta = clamp(beta,0,360);
-    displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
+    sweep.lambdaUncertaintyRad=0;
+    displayedDirection(sweepDirection(sweep.beta));
     settings.phase = sweep.beta/360;
     render();
   }
@@ -605,6 +664,7 @@
     state.az = degrees(Math.atan2(record.target[1],record.target[0]));
     state.el = degrees(Math.atan2(record.target[2],Math.hypot(record.target[0],record.target[1])));
     sweep.lambda = degrees(record.lambda);
+    sweep.lambdaUncertaintyRad=0;
     traceIndex = 0;
     settings.phase = 0;
     applyReplay();
@@ -639,9 +699,10 @@
       +" articulates in isolation. The target follows the tool.";
     else if (settings.mode !== "story") $("v2story").textContent = animationDescriptions[settings.mode];
     const {a,b,c} = state, p = point(), d = pointing();
-    const lam = angle(sweep.lambda);
-    const section = PointingMath.circleCoverage(a,b,c,p,lam);
-    const format = number => Number(number.toFixed(4));
+    const lam = angle(sweep.lambda),lamDecision=lambdaInput();
+    const section = PointingMath.circleCoverage(a,b,c,p,lamDecision);
+    const format = number => number!==0&&Math.abs(number)<1e-4
+      ? number.toExponential(2) : String(Number(number.toFixed(4)));
     $("pointingQuery").textContent = "(a, b, c) = ("+[a,b,c].map(format).join(", ")
       +")   ·   p = ("+p.map(format).join(", ")+")   ·   ρ = "+format(norm(p));
     let beta = null;
@@ -650,20 +711,35 @@
       beta = ((value%TWO)+TWO)%TWO;
     } else if (directionMode === "sweep") beta = angle(sweep.beta);
     else {
-      const e = PointingMath.direction(lam,PI/2);
+      const e = PointingMath.direction(lamDecision,PI/2);
       if (Math.abs(d[0]*e[1]-d[1]*e[0])<1e-12) beta = (Math.atan2(dot(d,e),d[2])+TWO)%TWO;
     }
-    const sphere = PointingMath.radialCoverage(a,b,c,p);
+    const sphereSet = PointingMath.directionCoverage(a,b,c,p);
+    const sphere = sphereSet.status;
     const request = shell(a,b,c,p,d);
+    const requestText = request.decision === "yes" ? "feasible"
+      : request.decision === "unknown" ? "unresolved inequality" : "infeasible";
+    const sphereArea = sphere === "unknown"
+      ? "sphere area unresolved · guard interval "+sphereSet.fractionInterval
+        .map(value=>(100*value).toFixed(1)+"%").join("–")
+      : (100*sphereSet.fraction).toFixed(1)+"% sphere area";
     $("circleCoverage").textContent = section.status === "partial" && section.measure === 0
-      ? "Partial · contact only" : section.status[0].toUpperCase()+section.status.slice(1);
+      ? "Partial · contact only" : section.status === "unknown" ? "Unresolved"
+        : section.status[0].toUpperCase()+section.status.slice(1);
+    const circleFraction = section.status==="unknown"
+      ? "bounded fraction "+section.fractionInterval.map(value=>(100*value).toFixed(1)+"%").join("–")
+      : (100*section.fraction).toFixed(1)+"%";
     $("circleArc").textContent = angularText(degrees(section.measure))+" of 360° · "
-      + (100*section.fraction).toFixed(1)+"%";
+      +circleFraction+(section.status==="unknown"?" · classification unresolved":"");
     $("sphereCoverage").textContent = sphere[0].toUpperCase()+sphere.slice(1);
-    $("requestCoverage").textContent = (trace ? "Saved direction " : "Selected direction ")
-      + (request.feasible ? "feasible" : "infeasible")+(request.contact&&request.feasible?" · shell contact":"");
-    $("circleIntervals").textContent = "Closed feasible intervals  "+formatSet(section)
-      +(section.constantContact?" · the whole section is a shell contact":"");
+    $("requestCoverage").textContent = sphereArea+" · "
+      +(trace ? "saved direction " : "selected direction ")
+      +requestText+(request.referenceContact&&request.decision==="yes"?" · shell contact":"");
+    $("circleIntervals").textContent = (section.status==="unknown"
+      ? "Nominal drawing intervals (not a certificate)  ":"Closed feasible intervals  ")+formatSet(section)
+      +(section.constantContact?(section.status==="unknown"
+        ? " · the unresolved enclosure includes a whole-section contact"
+        : " · the whole section is a shell contact"):"");
     const anglesReadout = beta===null
       ? "Current direction lies outside the selected plane."
       : "Plane λ "+angularText(sweep.lambda)+" · circle β "+angularText(degrees(beta))+".";
@@ -688,7 +764,10 @@
     plotIntervalStrip(strip.x,strip.w,strip.h,section,beta);
     $("progress").value = Math.round((directionMode==="sweep"&&settings.mode==="great"
       ? sweep.beta/360 : settings.phase)*1000);
-    $("arm").dataset.assembled = String(ik(a,b,c,p,d).valid);
+    const displayedAssembly=ik(a,b,c,p,d);
+    $("arm").dataset.assembled=String(displayedAssembly.valid);
+    $("arm").dataset.decision=displayedAssembly.decision;
+    $("arm").dataset.verified=String(displayedAssembly.valid&&displayedAssembly.decision==="yes");
   }
 
   function initial() {
@@ -744,7 +823,7 @@
     if (mode === "great") {
       directionMode = "sweep";
       sweep.beta = 360*t;
-      displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
+      displayedDirection(sweepDirection(sweep.beta));
       if (story) $("v2story").textContent = animationDescriptions.great;
     } else if (mode === "targetOrbit") {
       animateTargetOrbit(b,t);
@@ -837,8 +916,9 @@
   $("lambda").oninput = e=>{
     setPlaying(false);
     sweep.lambda=+e.target.value;
+    sweep.lambdaUncertaintyRad=0;
     if (settings.mode==="targetOrbit") baseline=null;
-    if(directionMode==="sweep") displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
+    if(directionMode==="sweep") displayedDirection(sweepDirection(sweep.beta));
     render();
   };
   $("beta").oninput=e=>setSweep(sweep.lambda,+e.target.value);
@@ -880,12 +960,15 @@
   refreshSlide();linkedExample();render();
   window.pointingLab={getState:()=>({...state}),getView:()=>({...settings}),setView,goToSlide:i=>{settings.slide=clamp(i,0,scenes.length-1);refreshSlide()},setCamera,setAnimationMode,play:()=>setPlaying(true),pause:()=>setPlaying(false),scrub,
     selectMode, setSweep, loadReplay, setExample,
-    getPointing:()=>({mode:directionMode,lambda:sweep.lambda,beta:sweep.beta,turn:sweep.turn,
-      direction:pointing(),target:point(),pose:ik(state.a,state.b,state.c,point(),pointing()),
-      sphere:PointingMath.radialCoverage(state.a,state.b,state.c,point()),
-      circle:PointingMath.circleCoverage(state.a,state.b,state.c,point(),angle(sweep.lambda)),
-      replay:trace?{id:trace.case_id,index:traceIndex,a:trace.samples[traceIndex].axis_a,winding:trace.winding}:null,
-      atlas:atlas(state.a,state.b,state.c,norm(point())),workspace:intervalSet(state.a,state.b,state.c)}),
+    getPointing:()=>{const target=point(),direction=pointing();
+      const sphereSet=PointingMath.directionCoverage(state.a,state.b,state.c,target);
+      return {mode:directionMode,lambda:sweep.lambda,beta:sweep.beta,turn:sweep.turn,
+        lambdaUncertaintyRad:sweep.lambdaUncertaintyRad,
+        direction,target,pose:ik(state.a,state.b,state.c,target,direction),
+        sphere:sphereSet.status,sphereSet,
+        circle:PointingMath.circleCoverage(state.a,state.b,state.c,target,lambdaInput()),
+        replay:trace?{id:trace.case_id,index:traceIndex,a:trace.samples[traceIndex].axis_a,winding:trace.winding}:null,
+        atlas:atlas(state.a,state.b,state.c,norm(target)),workspace:intervalSet(state.a,state.b,state.c)};},
     setSectionMode:m=>{if(!['horizontal','armline'].includes(m))throw new Error('unknown section orientation');settings.sliceMode=m;$('sliceMode').value=m;updateSliceUI();render()},
     setSectionHeight:z=>{settings.sliceHeight=clamp(z,-1,1);settings.sliceFollow=false;$('sliceFollow').checked=false;updateSliceUI();render()},
     setSectionFollow:on=>{settings.sliceFollow=!!on;$('sliceFollow').checked=!!on;updateSliceUI();render()},

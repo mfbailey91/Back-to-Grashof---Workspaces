@@ -1,0 +1,46 @@
+.family-gallery nav {display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.family-gallery nav [aria-current] {font-weight:700;text-decoration-thickness:2px}
+.family-gallery .family-tools {display:flex;gap:.55rem 1rem;align-items:center;flex-wrap:wrap;padding:.75rem}
+.family-gallery .family-tools label {display:flex;align-items:center;gap:.35rem}
+.family-gallery .family-tools button,.family-gallery .family-tools select {font:inherit}
+.family-gallery .family-tools button {cursor:pointer}
+.family-gallery .plate {margin:1.3rem 0}
+.family-gallery .plate h2 {margin:.4rem 0}
+.family-gallery .case-row {padding:.65rem 0 .45rem}
+.family-gallery .case-head {align-items:start}
+.family-gallery .case-head span {text-align:right}
+.family-gallery .view-grid figure,.family-gallery .sections figure {min-width:0}
+.family-gallery .view-grid canvas,.family-gallery .sections canvas {max-width:100%;height:auto;display:block;margin:auto}
+.family-gallery .view-grid figcaption {font-size:.82rem}
+.family-gallery .query label {display:flex;gap:.45rem;align-items:center}
+.family-gallery .sections figure h3 {font-size:.9rem}
+.family-gallery [data-pose] {min-height:2em}
+.family-gallery .orbit {touch-action:none}
+@media (max-width:650px) {
+  .family-gallery .case-head span {text-align:left}
+  .family-gallery .family-tools {font-size:.77rem}
+  .family-gallery .query {align-items:start;flex-direction:column;gap:.35rem}
+}
+@media print {
+  .family-gallery nav,.family-gallery .family-tools,.family-gallery footer,
+  .family-gallery .case-row .query {display:none}
+  .family-gallery .plate {break-after:page}
+  .family-gallery .plate:last-child {break-after:auto}
+  .family-gallery .case-row,.family-gallery .sections figure {break-inside:avoid}
+  .family-gallery .view-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+  .family-gallery .view-grid canvas {width:100%;max-height:92px;object-fit:contain}
+  .family-gallery .case-row {padding:.24rem 0}
+  .family-gallery .section-plate {break-before:page}
+}
+
+.family-gallery .pose-caption {font-size:.82em}
+@media screen {
+  body.plate-export .family-gallery :is(nav,.heading,.family-tools) {display:none}
+  body.plate-export .family-gallery .plate-heading h2 {display:block;font-size:28px}
+}
+@media print {
+  .family-gallery .heading {display:none}
+  .family-gallery .plate {margin:0;padding:0}
+  .family-gallery .plate-heading h2 {display:block;font-size:22pt}
+  .family-gallery .sections figure {display:flex}
+}

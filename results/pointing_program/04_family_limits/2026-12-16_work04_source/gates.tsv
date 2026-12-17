@@ -1,0 +1,7 @@
+gate	status	detail
+work04_1_limited_b	PASS	pitch slab, base arc, and regular eight-branch inverse
+work04_2_limited_c	PASS	same-root hinge filter and named singular strata
+independent_fk	PASS	every exported YES checked by production and fixed-pin POE
+work04_3_pointing_lab	SKIP	no profile-aware cache/UI integration in source release
+work04_4_dfg_comparisons	SKIP	distinct comparison campaign not run
+physical_motion	SKIP	measured returns NOT_RUN

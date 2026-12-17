@@ -19,6 +19,83 @@ Existing H13I, L5 and other scientific gates apply.
 
 ---
 
+## Pointing Lab research program · 15 December 2026
+
+The [eight-part program](pointing_program/README.md) extends the analytical and
+experimental work on the six-family Pointing Lab at `c48dfd9`. It preserves the
+distinction between exact set membership, measured components and reconstruction
+of a parent. The [Codex guide](pointing_program/CODEX.md) orders the following work.
+
+1. Record the URU derivation, parameter maps, numerical methods and replay.
+2. Introduce joint limits in physical source coordinates, starting with yaw and elbow.
+3. Resolve RUU boundary events and bound UUR pointing by target inclination.
+4. Transfer joint limits after each matching ideal reference is verified.
+5. Extract the planar motions and test designated Grashof behavior.
+6. Compare transported direction sets with the sweep of distal dexterous positions.
+7. Reproduce URU without grouping axes, then separate the shoulder axes.
+8. Retain roll and test offset terminal axes through a moving 5R query.
+
+The analytical controls in 02, 03 and 05 can proceed after 01. Work on 06–08
+starts with the isolated comparisons described in the program. H13H remains a
+documented stop. H13I is conditional, L5 is `parent_incomplete`, and L6 remains
+`scaffold_only`. The R3–R6 requirements below still govern numerical reconstruction.
+
+**December 16 corrective checkpoint.** Review-driven corrections for 01A–05
+now pass all 25 independent diagnostic groups and 389 focused source tests. The
+[fresh corrective bundle](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/manifest.json)
+is the current implementation reference; the earlier release directories are
+preserved as historical evidence. Corrective browser replay remains blocked,
+so no replacement visual-inspection pass is recorded. The next scientific
+gates remain certified 02.4 sphere patches, the 03.4 positive-offset C cap
+cover, reviewed profile-aware Lab integration, and a separately authorized 05
+yoke/offset continuation. These are not bypassed by the passing pointwise or
+planar controls.
+
+**December 16 Work 02B checkpoint.** The restricted Family-A atlas now has
+direct position reconstruction, a verified locked-wrist shell, and an exact
+five-stop full-pointing exclusion. The
+[review-corrected 02B release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_review_corrections_final/manifest.json)
+preserves the ideal atlas, all ten frozen arms and W, and supersedes the
+[historical V2 release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_v2_lab_release/manifest.json)
+without rewriting it. Solver V2 resolves the signed-yaw, literal-lock,
+long-tool, nested-coverage and authored-provenance controls. Of the review's
+158,385 screened-in former unknown nodes, production records 22,349
+constructive `YES`, 135,938 distance `NO` and 98 guarded refinement
+`UNKNOWN`; these are node decisions, not whole-cell coverage.
+
+The thin-shell physical control now passes its vertex and centroid audit, but
+all limited meshes remain blocked from quantitative promotion. Arm 02 is the
+smallest residue, with four unknown nodes, a 0.0068127862 envelope gap, two
+centroids over budget and 62 of 512 diagnostic centroids classified direct
+`NO`. The next mesh gate is outward-rounded resolution of those wrist boxes
+plus shifted/refined whole-cell reconstruction and all-vertex/all-centroid
+containment. This remains a restricted 02.4 advance, not completion of the
+general adaptive sphere-patch gate: arbitrary continuous wrist boxes, other
+profiles, certified direction-patch coverage, collision and global topology
+remain open. Work 02.5 physical motion remains separately `NOT_RUN`.
+
+**December 17 Work 02C checkpoint.** The
+[Work 02C authoritative release](../results/pointing_program/02c_uru/2026-12-17_work02c_release_authoritative/manifest.json)
+is now the implementation reference; all 02B releases and earlier 02C packaging
+candidates remain historical and unchanged. Solver V3 closes the 98-node five-stop position residue: the
+158,385-row replay is 22,349 `YES`, 136,036 proved `NO` and zero `UNKNOWN`, and
+the 608,463-position grid has no open nodes. Central XY/XZ/YZ sections likewise
+have zero position-open nodes. Two seeds recover 8,000/8,000 forward positives.
+
+Coverage remains deliberately incomplete. The mixed challenge retains 601
+`UNKNOWN` cases, and the project direction solver retains 288 `UNKNOWN`
+headings even though an independent construction finds witnesses for all 56,564
+challenged headings at 928 `FULL` targets. The next analytical gate is a
+branch-complete angular/contact treatment for those cases, not conversion of a
+finite direction set into a sphere certificate.
+
+The refined exporter also exposes rather than hides its next gate: 1,858 of
+734,164 serialized limited-reach triangle centers are direct exclusions. Mesh
+volume, cavity and topology claims remain `BLOCKED`. Resume with arms 09 and 04,
+arm 06 as the clean control, signed-yaw-preserving extraction, yaw-crease cell
+splits, local neighbor refinement, shifted 52/76 comparisons and independent
+interior samples. Work 02.5 physical motion remains `NOT_RUN`.
+
 ## R0 — Canonicalize the project contract
 
 **Question:** Can a new reader find one thesis, one status ledger, one ladder, and one roadmap?

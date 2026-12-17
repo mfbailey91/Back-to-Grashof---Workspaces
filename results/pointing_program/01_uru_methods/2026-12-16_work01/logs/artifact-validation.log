@@ -1,0 +1,5 @@
+Manifest and JSON parse: passed
+Typed record parse: passed
+commands.sh syntax: passed
+Receipt control-character check: passed
+Evidence text trailing-whitespace check: passed

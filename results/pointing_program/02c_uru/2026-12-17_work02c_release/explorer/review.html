@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU 02C · Refined boundary atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163143;background:#f5f6f3;font:15px/1.45 system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:24px}
+nav,header,.bar,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{padding-bottom:16px;border-bottom:1px solid #bbcbd0}
+a{color:#066956;font-weight:600;text-underline-offset:4px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;line-height:1.1;margin:23px 0 10px}
+small,nav b{font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.12em}p{margin:6px 0 14px}.sub{color:#48616c}
+select,button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #adbec1;background:white;color:inherit;padding:8px 12px}button:hover,button:focus{border-color:#066956}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+article{background:#fff;border-radius:10px;border:1px solid #d6dedf;padding:14px}canvas{width:100%;height:clamp(285px,36vw,455px);display:block;touch-action:none;cursor:grab}
+h2{margin:0;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;padding:14px 0;border-block:1px solid #cbd5d6}
+.stats span{padding:0 12px;border-left:1px solid #cbd5d6}.stats span:first-child{border:0;padding:0}.stats strong{display:block;font:600 23px/1.2 system-ui;font-variant-numeric:tabular-nums}
+.fail{color:#ae3027}#probe{font-size:14px;overflow-wrap:anywhere}#note{margin-top:12px}label{cursor:pointer}input{accent-color:#0b695d}
+[hidden]{display:none!important} @media(max-width:680px){main{padding:12px}section{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:12px}.stats span{padding:0;border:0}}
+</style></head><body><main>
+<nav><b>Pointing laboratory &nbsp; / &nbsp; URU &nbsp; / &nbsp; 02C</b><div class="links"><a href="uru.html">Edit joint stops</a><a href="index.html?lab=v2">Articulated Lab</a><a href="mesh-data/centroids.csv" download>All flagged centers ↓</a></div></nav>
+<header><h1>Refined boundary atlas</h1><select id="arm" aria-label="Select arm"></select></header>
+<p class="sub" id="subtitle">Loading the exported surfaces…</p>
+<div class="stats" aria-live="polite" id="stats"></div>
+<div class="bar"><div class="links"><label><input id="cut" type="checkbox" checked> Cutaway</label><label><input id="dots" type="checkbox" checked> Flagged centers</label><button id="reset">Reset view</button></div><small>Drag either mesh to rotate both</small></div>
+<section><article><h2>Ideal reach</h2><canvas id="ideal" aria-label="Unrestricted reachable workspace"></canvas></article>
+<article><h2>Five-stop reach · refined OBJ</h2><canvas id="real" aria-label="Exported joint-limited workspace"></canvas></article></section>
+<article><div class="bar"><b id="where"></b><div id="browse" class="links"><button id="prev">← Previous</button><button id="next">Next →</button><a id="go" href="uru.html">Inspect in section ↗</a></div></div>
+<p id="probe"></p><p class="sub">Red marks show triangle centers excluded by the position solver. Amber marks remain undecided. Marks include the far side and the cutaway. The selected center is ringed. The section link tests its exact coordinates in the fast interactive preview.</p></article>
+<p id="note" class="sub">These static meshes estimate reach. A feasible point may admit only some directions. The five-stop profile excludes full pointing throughout. Neither a successful center test nor a closed surface establishes continuous containment.</p>
+<script src="pointing_math.js"></script><script src="uru_surface.js"></script><script src="uru_inverse.js"></script><script src="uru_position.js"></script><script src="uru_model.js"></script><script src="uru_request.js"></script><script src="uru_view.js"></script><script src="mesh-data/summary.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US");
+let row,limited,ideal,issues=[],i=0,cam,drag=null;
+const reset=()=>{cam={azimuth:-2.72,elevation:.36,zoom:1};}; reset();
+for(const a of atlasRows)$("arm").add(new Option(a.id+" · "+a.name,a.id));
+function loadMesh(data){
+  if(data.id!==$("arm").value)return;
+  row=atlasRows.find(a=>a.id===data.id);i=0;issues=data.issues;
+  ideal=UruModel.build(row.lengths,UruModel.profiles.free,52,126);
+  limited={meta:ideal.meta,reachable:data.mesh,full_pointing:{faces:[],vertices:[]}};
+  $("subtitle").textContent="Links "+row.lengths.join(" / ")+"   ·   52 divisions   ·   Joint stops in degrees   "+row.limits.map(([a,b])=>"["+a+", "+b+"]").join("  ");
+  const entries=[["Open grid points",row.positions.unknown],["Triangles tested",row.triangles],["Excluded centers",row.audit.no],["Open centers",row.audit.unknown]];
+  $("stats").innerHTML=entries.map(([k,v],j)=>'<span><small>'+k+'</small><strong class="'+(j>1&&v?"fail":"")+'">'+fmt(v)+'</strong></span>').join("");
+  show();
+}
+function show(){
+  const q=issues[i];$("browse").hidden=!q;
+  $("where").textContent=q?"Flag "+(i+1)+" of "+issues.length+"   ·   OBJ face "+fmt(q.face)+"   ·   "+q.decision:"All sampled face centers passed";
+  $("probe").textContent=q?"("+q.p.map(t=>Number(t.toPrecision(9))).join(", ")+")   ·   "+q.reason+".":"This check covers triangle centers only.";
+  if(q)$("go").href="uru.html"+UruRequest.toSearch(UruRequest.create({geometry_id:row.id,lengths:row.lengths,target:q.p,target_provenance:"derived-section",direction:[1,0,0],profile:"five",limits:row.limits,resolution:52,direction_count:126,evidence_id:"02c-face-"+row.id+"-"+q.face}));
+  draw();
+}
+function draw(){
+  if(!limited)return;
+  const ratio=Math.min(1.5,window.devicePixelRatio||1),extent=ideal.meta.extent;
+  for(const id of ["ideal","real"]){
+    const c=$(id),w=c.width=Math.max(1,Math.round(c.clientWidth*ratio)),h=c.height=Math.max(1,Math.round(c.clientHeight*ratio)),g=c.getContext("2d");
+    UruView.render(g,w,h,id==="ideal"?ideal:limited,cam,{mode:"reachable",cutaway:$("cut").checked,extent,pixelRatio:ratio});
+    if(id!=="real"||!$("dots").checked)continue;
+    const ca=Math.cos(cam.azimuth),sa=Math.sin(cam.azimuth),ce=Math.cos(cam.elevation),se=Math.sin(cam.elevation),scale=Math.min(w,h)*.46/extent;
+    for(const [j,q] of issues.entries()){
+      const [x,y,z]=q.p,u=w/2+scale*(-sa*x+ca*y),v=h/2+scale*(se*(ca*x+sa*y)-ce*z);
+      g.fillStyle=q.decision==="NO"?"#ce3027":"#de9000";g.beginPath();g.arc(u,v,2.6*ratio,0,Math.PI*2);g.fill();
+      if(j===i){g.beginPath();g.arc(u,v,8*ratio,0,Math.PI*2);g.lineWidth=4*ratio;g.strokeStyle="white";g.stroke();g.lineWidth=2*ratio;g.strokeStyle="#142b3b";g.stroke();}
+    }
+  }
+}
+function change(){
+  const script=document.createElement("script");script.src="mesh-data/"+$("arm").value+".js";
+  script.onerror=()=>{$("subtitle").textContent="Unzip the complete Lab archive before opening review.html.";};
+  document.body.append(script);
+}
+$("arm").onchange=change;$("arm").value="09";change();
+$("next").onclick=()=>{i=(i+1)%issues.length;show();};$("prev").onclick=()=>{i=(i+issues.length-1)%issues.length;show();};
+$("cut").onchange=$("dots").onchange=draw;$("reset").onclick=()=>{reset();draw();};
+for(const c of [$("ideal"),$("real")]){
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cam.azimuth,cam.elevation];};
+ c.onpointermove=e=>{if(!drag)return;cam.azimuth=drag[2]-.01*(e.clientX-drag[0]);cam.elevation=Math.max(-1.565,Math.min(1.565,drag[3]+.01*(e.clientY-drag[1])));draw();};
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=null;};
+}
+window.addEventListener("resize",draw);
+</script></main></body></html>

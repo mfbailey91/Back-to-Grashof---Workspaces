@@ -1,7 +1,7 @@
 # Current Scientific Status
 
 **Status:** ACTIVE ledger (snapshot, not a plan)
-**Last updated:** 2026-11-24 (H13H remains a documented stop; corrected diagnostic software was exercised into review-corrected H13H-2/3/4 receipts under separate paths; historical H13H-0…6 receipts remain authoritative for the stop; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
+**Last updated:** 2026-12-16 (H13H remains a documented stop; corrected diagnostic software was exercised into review-corrected H13H-2/3/4 receipts under separate paths; historical H13H-0…6 receipts remain authoritative for the stop; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
 
 This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP.md).
 
@@ -31,6 +31,84 @@ isolated directions in the nominated fixed-azimuth section. The measured
 children support local control evidence. See the
 [offline lab and implementation index](paper/interactive/pointing_lab/FAMILY_IMPLEMENTATION_INDEX.md)
 and [six-family review](../results/pointing_families_six/REVIEW.md).
+
+## Pointing research releases 01A–05
+
+The December 16 source program remains separate from the stopped L5
+reconstruction campaign and from historical six-family evidence. The
+[review-corrected 01A–05 bundle](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/manifest.json)
+is the current implementation reference. Its independent diagnostic moved from
+2/25 on the recorded old behavior to 25/25 after correction, and its focused
+source suite passed 389 tests. The pre-review release directories remain intact
+as historical evidence; they are not the corrected reference solvers. The
+current component manifests are [01A hardening](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work01a/manifest.json),
+[02 physical limits](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work02/manifest.json),
+[03 B/C exact sections](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work03/manifest.json),
+[04 B/C limits](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work04/manifest.json),
+and [05 planar embeddings](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work05/manifest.json).
+
+- Work 02.1–02.3 pass. Certified adaptive sphere bounds (02.4) and the
+  separate physical-motion study (02.5) remain unimplemented/`NOT_RUN`.
+- Work 03 has exact Python and DOM-free browser source for the two B rings,
+  plus C zero-tool, axial and pointwise equatorial sections. The generic
+  positive-offset C cap cover, Lab integration and reconstruction remain
+  skipped.
+- Work 04.1–04.2 pass for limited B/C source queries. Profile-aware Lab work
+  and D/F/G comparisons remain separate.
+- Work 05 source records, oriented frames, A/B/C lifts and counterexamples
+  pass while preserving all six legacy leaf identities. The parameter-plot
+  UI and yoke/offset continuation are `NOT_RUN`; the universal length-only
+  criterion remains open.
+
+**Work 02C restricted URU reconstruction.** The
+[Work 02C authoritative release](../results/pointing_program/02c_uru/2026-12-17_work02c_release_authoritative/manifest.json)
+is the current implementation reference. The
+[review-corrected 02B release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_review_corrections_final/manifest.json)
+and its earlier V2 release remain intact as historical review evidence. The
+earlier 02C packaging candidates likewise remain separate historical evidence. Solver
+V3 keeps direct position independent of direction sampling and adds the complete
+integer half-angle partition required for the retained five-stop cases. Across
+the 608,463 screened grid positions it records 472,427 constructive `YES`,
+136,036 proved `NO` and zero open nodes. The historical 158,385-row replay is
+22,349 `YES`, 136,036 `NO`, zero `UNKNOWN` and zero disagreements. These are
+point decisions, not whole-cell or volume claims.
+
+The three central sections contain 288,596 `PARTIAL` and 194,632 `NONE`
+samples with zero position-open nodes. Two independently seeded positive runs
+recover all 8,000 forward-generated configurations. An independent
+circular-intersection challenge reconstructs all 56,564 headings at 928 points
+labeled `FULL`; the separate project direction solver still returns `UNKNOWN`
+for 288 of those headings. The mixed 5,973-case challenge deliberately retains
+601 `UNKNOWN` classifications. Neither finite challenge is a complete-sphere
+certificate.
+
+The exact reviewed five-stop missing-direction result remains profile-specific:
+it proves an empty **full-pointing** workspace, not empty reach. The locked
+$q_5=0$ W shell and the offset-pitch and polar-hole counterexamples remain
+separate exact controls. Solver V3 also covers edited and turn-shifted limits,
+locked-pitch contacts and authored decimal boundaries while declining an
+exclusion whenever its complete partition cannot be established.
+
+The fresh export reproduces 59 OBJ files, but full-precision replay finds 1,858
+of 734,164 limited-reach triangle centers outside the allowed workspace. The
+smallest nonzero arm defect is arm 10 with 11 excluded centers; arm 06 is the
+zero-defect control. Limited mesh volumes, cavities and boundary topology remain
+`BLOCKED`. Resumption requires signed-yaw-preserving extraction, splitting cells
+at the yaw crease, local neighbor refinement, shifted 52/76-grid comparisons and
+independent interior samples. No sampled direction set, node grid or mesh is
+promoted to a global certificate. Work 02.5 physical motion remains `NOT_RUN`.
+
+The dedicated Solver-V3 offline-browser gate passes the arm 09 refined-atlas
+handoff through the exact `NO` section and articulated two-pane Lab, downloads
+all 1,858 flagged centers, and confirms arm 06 as the zero-defect control. Its
+four screenshots record zero network requests and zero console errors.
+
+Each release separates analytical references, measured returns and new
+numerical estimates. None promotes a sampled grid, local trace or planar
+restriction to a global spatial certificate. The historical corrective 01A–05
+browser replay and replacement screenshot remain `BLOCKED`; the new 02C
+interface instead has its own passing offline-browser evidence and does not
+rewrite that earlier gate.
 
 ## Machine-readable rung labels
 

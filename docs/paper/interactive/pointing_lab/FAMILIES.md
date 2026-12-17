@@ -7,7 +7,7 @@ original implementation, the pane-by-pane A–D parity update and the F/G extens
 
 | Family | Physical order | Parent → frozen child | Ideal pointing workspace | Nominated measured child evidence |
 | --- | --- | --- | --- | --- |
-| [A](index.html?lab=v2&family=A) | Shoulder U / elbow R / wrist U | SURU → UURU | Existing exact radial set and ordered square bipyramid | Existing saved controls and dispositions |
+| [A](index.html?lab=v2&family=A) | Shoulder U / elbow R / wrist U | SURU → UURU | Existing exact radial set and ordered square bipyramid; [worked (8/9)-sphere example](index.html?lab=v2&lengths=1%2C0.8%2C0.3&target=0.3%2C0%2C0&mode=sweep&lambda=0&beta=90) | Existing saved controls and dispositions |
 | [B](index.html?lab=v2&family=B) | Offset base R / shoulder U / wrist U | SRUU → URUU | Exact meridional sphere extremum rule | Returned full-control ray pair, open partial-control ray pair |
 | [C](index.html?lab=v2&family=C) | Shoulder U / elbow U / terminal R | SUUR → UUUR | Exact implicit definition, certified cells and unresolved cells | Returned full-control ray pair, open partial-control ray pair |
 | [D](index.html?lab=v2&family=D) | Shoulder S / elbow R / wrist R | SSRR → USRR | Exact radial set equal to A for the same lengths | Returned full-control ray pair, open partial-control ray pair |
@@ -30,7 +30,9 @@ set is the whole sphere. At regular parent points the position Jacobian has
 rank three and the fixed-position parent has two local degrees of freedom.
 Freezing world ZYZ λ gives a one-DOF closure wherever the child closure
 Jacobian has rank six. Its designated β determines the direction on one
-great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES_LEAVES.md).
+great circle. See the [URU methods record](../../../pointing_program/01_URU_METHODS.md)
+and its [01A hardening receipt](../../../../results/pointing_program/01a_uru_hardening/2026-12-16_work01a/RECEIPT.md)
+and the [parent and child proof](../../../theory/POINTING_FAMILIES_LEAVES.md).
 
 ## Read the views
 

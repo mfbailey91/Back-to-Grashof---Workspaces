@@ -1,0 +1,48 @@
+{
+  "schema": "pointing_program_01a_release_manifest_v1",
+  "run_id": "2026-12-16_work01a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "branch": "codex/pointing-program-01",
+  "run_manifest": "manifest.json",
+  "receipt": "RECEIPT.md",
+  "case_table": "CASE_TABLE.md",
+  "gate_table": "gates.tsv",
+  "commands": "reproducible-commands.log",
+  "checksums": "RELEASE_SHA256SUMS",
+  "primary_run": {
+    "archive_mode": "present",
+    "pass": 41,
+    "fail": 0,
+    "blocked": 0,
+    "skip": 0
+  },
+  "independent_run": {
+    "archive_mode": "absent",
+    "destination": "/private/tmp/Pointing Work 01A absent run",
+    "pass": 35,
+    "fail": 0,
+    "blocked": 0,
+    "skip": 1,
+    "skip_reason": "Archive regeneration explicitly disabled; analytical controls and tracked playback remained enabled.",
+    "sha256sums_sha256": "467a19865b1313119e170b4edcbed2d02ef47a0186ce2f1c5ec3f393d27bc3a4"
+  },
+  "baseline": {
+    "snapshot": "/private/tmp/pointing-work01a-baseline-20261216T0900Z",
+    "old_behavior_log": "logs/baseline-old-behavior.log",
+    "old_behavior_log_sha256": "f9ae51f70f12d6ecf9e60bfc7a9698e3bf8ce936c9edc50cb027d3055dbcc32e",
+    "work01_artifact_count_verified": 38
+  },
+  "artifact_sets": {
+    "reference": "data/uru-hardening-v2.json#/reference_calculations",
+    "measured": "data/uru-hardening-v2.json#/measured_returns",
+    "numerical": "data/uru-hardening-v2.json#/new_numerical_estimates"
+  },
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false,
+    "rewrite_historical_evidence": false
+  },
+  "global_certificate_claimed": false,
+  "smallest_unresolved_case": "Derived plane angle in [-1e-16,1e-16] at the outer singleton for (a,b,c)=(1,.5,.5), p=(2,0,0); UNKNOWN between NONE and PARTIAL."
+}

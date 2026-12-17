@@ -3,7 +3,7 @@
 
 const plotV2DirectionSphere = (() => {
   const size = 192;
-  const feasible = [20,141,134], blocked = [212,222,224];
+  const feasible = [20,141,134], blocked = [212,222,224], uncertain = [173,154,69];
   const rings = Array.from({length:5},(_,i) => {
     const latitude = (i-2)*Math.PI/6;
     const radius = Math.cos(latitude), z = Math.sin(latitude);
@@ -40,13 +40,15 @@ const plotV2DirectionSphere = (() => {
     const key = [a,b,c,rho].join(',');
     if (key!==polarKey) {
       // Rotational symmetry about the target ray makes the half great circle
-      // through that ray equivalent to every meridian on the unit sphere.
+      // through that ray equivalent to every meridian on the unit sphere. The
+      // circle decision is used only for this physical meridian query.
       const section = PointingMath.circleCoverage(a,b,c,[0,0,rho],0);
       const bands = [];
       for (const [low,high] of section.intervals) {
         if (low<=Math.PI) bands.push([Math.cos(Math.min(high,Math.PI)),Math.cos(low)]);
       }
-      polar = {bands,poles:section.singletons.filter(beta => beta<=Math.PI)};
+      polar = {bands,poles:section.singletons.filter(beta => beta<=Math.PI),
+        unknown:section.status==="unknown"};
       polarKey = key;
     }
 
@@ -55,8 +57,8 @@ const plotV2DirectionSphere = (() => {
       const {data} = image;
       for (const {i,x,y,z,shade} of pixels) {
         const cosine = x*axis[0]+y*axis[1]+z*axis[2];
-        const color = polar.bands.some(([low,high]) => low<=cosine && cosine<=high)
-          ? feasible : blocked;
+        const color = polar.unknown ? uncertain
+          : polar.bands.some(([low,high]) => low<=cosine && cosine<=high) ? feasible : blocked;
         data[i] = shade*color[0];
         data[i+1] = shade*color[1];
         data[i+2] = shade*color[2];
@@ -131,7 +133,8 @@ const plotV2DirectionSphere = (() => {
       g.fillRect(x-.7,y-.7,1.4,1.4);
     }
     const marker = project(d);
-    const color = PointingMath.shell(a,b,c,p,d).feasible ? '#062c39' : '#b14d33';
+    const decision = PointingMath.shell(a,b,c,p,d).decision;
+    const color = decision==='yes' ? '#062c39' : decision==='unknown' ? '#756516' : '#b14d33';
     circle(g,marker,6.5,'#fff');
     circle(g,marker,5.2,color);
     circle(g,marker,dot(d,basis.toward)>=0 ? 1.7 : 3,'#fff');

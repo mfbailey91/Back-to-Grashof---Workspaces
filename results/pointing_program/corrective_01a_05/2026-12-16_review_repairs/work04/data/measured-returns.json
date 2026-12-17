@@ -1,0 +1,7 @@
+{
+  "category": "measured_returns",
+  "claim_boundary": "No trace, component, contact-event, or path claim is made.",
+  "reason": "No physical continuation or D/F/G comparison campaign was run.",
+  "returns": [],
+  "status": "NOT_RUN"
+}

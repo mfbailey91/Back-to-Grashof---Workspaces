@@ -1,0 +1,7 @@
+gate	status	detail
+work02_1_profile_semantics	PASS	profile round-trip and named domains exported
+work02_2_two_stop_controls	PASS	ten analytical controls reproduced
+work02_3_regular_inverse	PASS	alternate wrist and generated states admitted; singular ledger retained
+record_validation	PASS	strict typed JSON round-trip
+work02_4_adaptive_bounds	SKIP	not implemented; no sampled global certificate
+work02_5_physical_motion	SKIP	separate gated study; measured returns NOT_RUN

@@ -1,0 +1,4 @@
+PYTHONPATH=src python -B scripts/run_pointing_work04.py <fresh-output>
+PYTHONPATH=src python -B -m pytest -p no:cacheprovider -o addopts= -q tests/test_pointing_limits.py tests/test_pointing_families_b_atlas.py tests/test_pointing_families_c_sections.py tests/test_pointing_limits_b.py tests/test_pointing_limits_c.py tests/test_pointing_families_source.py tests/test_pointing_work04_exporter.py
+python -B -m ruff check --no-cache src/grashof_workspace/pointing_families/limited_b.py src/grashof_workspace/pointing_families/limited_c.py scripts/run_pointing_work04.py
+MYPY_CACHE_DIR=<outside-repository> python -B -m mypy --strict src/grashof_workspace/pointing_families/limits.py src/grashof_workspace/pointing_families/b_atlas.py src/grashof_workspace/pointing_families/limited_b.py src/grashof_workspace/pointing_families/limited_c.py scripts/run_pointing_work04.py

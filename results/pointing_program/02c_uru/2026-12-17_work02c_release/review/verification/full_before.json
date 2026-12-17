@@ -1,0 +1,917 @@
+{
+  "seed": 740304402,
+  "method": "Pointwise challenge of FULL labels via independently reconstructed circular intersections, rotation FK and project IK. Contact-only exclusions near radial equalities require provenance review.",
+  "all": {
+    "targets": 5973,
+    "classification": {
+      "FULL": 304,
+      "PARTIAL": 830,
+      "UNKNOWN": 4291,
+      "NONE": 548
+    },
+    "directions": 18524,
+    "independent": {
+      "YES": 18424,
+      "EDGE": 0,
+      "SINGULAR": 0,
+      "NO": 100,
+      "NUMERIC": 0
+    },
+    "library": {
+      "YES": 18292,
+      "NO": 100,
+      "UNKNOWN": 132
+    },
+    "worstError": 1.3456132706977187e-15,
+    "failures": 100,
+    "radial": 608,
+    "contacts": 316
+  },
+  "reports": {
+    "symmetric": {
+      "targets": 4169,
+      "classification": {
+        "FULL": 207,
+        "PARTIAL": 228,
+        "UNKNOWN": 3691,
+        "NONE": 43
+      },
+      "directions": 12611,
+      "independent": {
+        "YES": 12611,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 12496,
+        "NO": 0,
+        "UNKNOWN": 115
+      },
+      "worstError": 9.298002757656216e-16,
+      "failures": 0,
+      "radial": 414,
+      "contacts": 267
+    },
+    "halfYaw": {
+      "targets": 164,
+      "classification": {
+        "FULL": 0,
+        "PARTIAL": 0,
+        "UNKNOWN": 149,
+        "NONE": 15
+      },
+      "directions": 0,
+      "independent": {
+        "YES": 0,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 0,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 0,
+      "failures": 0,
+      "radial": 0,
+      "contacts": 0
+    },
+    "halfYawShift": {
+      "targets": 164,
+      "classification": {
+        "FULL": 0,
+        "PARTIAL": 0,
+        "UNKNOWN": 151,
+        "NONE": 13
+      },
+      "directions": 0,
+      "independent": {
+        "YES": 0,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 0,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 0,
+      "failures": 0,
+      "radial": 0,
+      "contacts": 0
+    },
+    "shiftedPitch": {
+      "targets": 164,
+      "classification": {
+        "FULL": 75,
+        "PARTIAL": 82,
+        "UNKNOWN": 0,
+        "NONE": 7
+      },
+      "directions": 4571,
+      "independent": {
+        "YES": 4571,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 4554,
+        "NO": 0,
+        "UNKNOWN": 17
+      },
+      "worstError": 1.1346421011783131e-15,
+      "failures": 0,
+      "radial": 150,
+      "contacts": 49
+    },
+    "offsetPitch": {
+      "targets": 164,
+      "classification": {
+        "FULL": 3,
+        "PARTIAL": 90,
+        "UNKNOWN": 0,
+        "NONE": 71
+      },
+      "directions": 183,
+      "independent": {
+        "YES": 95,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 88,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 95,
+        "NO": 88,
+        "UNKNOWN": 0
+      },
+      "worstError": 5.815852873680766e-16,
+      "failures": 88,
+      "radial": 6,
+      "contacts": 0
+    },
+    "offsetPitch2": {
+      "targets": 164,
+      "classification": {
+        "FULL": 2,
+        "PARTIAL": 94,
+        "UNKNOWN": 0,
+        "NONE": 68
+      },
+      "directions": 122,
+      "independent": {
+        "YES": 110,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 12,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 110,
+        "NO": 12,
+        "UNKNOWN": 0
+      },
+      "worstError": 7.108895957933346e-16,
+      "failures": 12,
+      "radial": 4,
+      "contacts": 0
+    },
+    "bothPoles": {
+      "targets": 164,
+      "classification": {
+        "FULL": 8,
+        "PARTIAL": 95,
+        "UNKNOWN": 0,
+        "NONE": 61
+      },
+      "directions": 488,
+      "independent": {
+        "YES": 488,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 488,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 1.3297535223456003e-15,
+      "failures": 0,
+      "radial": 16,
+      "contacts": 0
+    },
+    "quarter": {
+      "targets": 164,
+      "classification": {
+        "FULL": 0,
+        "PARTIAL": 0,
+        "UNKNOWN": 149,
+        "NONE": 15
+      },
+      "directions": 0,
+      "independent": {
+        "YES": 0,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 0,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 0,
+      "failures": 0,
+      "radial": 0,
+      "contacts": 0
+    },
+    "singlePole": {
+      "targets": 164,
+      "classification": {
+        "FULL": 0,
+        "PARTIAL": 0,
+        "UNKNOWN": 150,
+        "NONE": 14
+      },
+      "directions": 0,
+      "independent": {
+        "YES": 0,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 0,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 0,
+      "failures": 0,
+      "radial": 0,
+      "contacts": 0
+    },
+    "sector": {
+      "targets": 164,
+      "classification": {
+        "FULL": 8,
+        "PARTIAL": 94,
+        "UNKNOWN": 0,
+        "NONE": 62
+      },
+      "directions": 488,
+      "independent": {
+        "YES": 488,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 488,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 1.3456132706977187e-15,
+      "failures": 0,
+      "radial": 16,
+      "contacts": 0
+    },
+    "narrow": {
+      "targets": 164,
+      "classification": {
+        "FULL": 1,
+        "PARTIAL": 54,
+        "UNKNOWN": 0,
+        "NONE": 109
+      },
+      "directions": 61,
+      "independent": {
+        "YES": 61,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 61,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 5.706818403115869e-16,
+      "failures": 0,
+      "radial": 2,
+      "contacts": 0
+    },
+    "five": {
+      "targets": 164,
+      "classification": {
+        "FULL": 0,
+        "PARTIAL": 93,
+        "UNKNOWN": 1,
+        "NONE": 70
+      },
+      "directions": 0,
+      "independent": {
+        "YES": 0,
+        "EDGE": 0,
+        "SINGULAR": 0,
+        "NO": 0,
+        "NUMERIC": 0
+      },
+      "library": {
+        "YES": 0,
+        "NO": 0,
+        "UNKNOWN": 0
+      },
+      "worstError": 0,
+      "failures": 0,
+      "radial": 0,
+      "contacts": 0
+    }
+  },
+  "failures": [
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        1,
+        0,
+        0
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0,
+        0,
+        1
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.8581154336273976,
+        -0.043888561764854124,
+        0.5115776546299458
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.9986946401140144,
+        -0.051078525894343335,
+        0
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.8648949289620941,
+        -0.044235301012362595,
+        0.49999999999999994
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.4993473200570073,
+        -0.025539262947171675,
+        0.8660254037844386
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        6.115240971706228e-17,
+        -3.127657662083638e-18,
+        1
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        -0.499347320057007,
+        0.025539262947171657,
+        0.8660254037844387
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.934789247427919,
+        0.349401952535399,
+        -0.06393229588866234
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        -0.0880363206984243,
+        0.4100264411345353,
+        0.9078149171546102
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.9534555343325004,
+        0.30026281764857293,
+        0.02765473537147045
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.36562547666907336,
+        0.9304508993232532,
+        0.02406521886587143
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        -0.2537335141840715,
+        0.5834814389311443,
+        0.7714717844501138
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.5731889557352527,
+        0.8194136306046262,
+        0.003965224139392376
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    },
+    {
+      "key": "offsetPitch",
+      "l": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.7921038914804753,
+        -0.040512382370828166,
+        0.47222393998193307
+      ],
+      "d": [
+        0.23979218798416652,
+        0.46632337499489324,
+        0.8514941083267331
+      ],
+      "s": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "cls": "FULL",
+      "independent": "NO",
+      "solver": "NO",
+      "reason": "Every regular inverse branch violates a physical stop"
+    }
+  ],
+  "cautions": []
+}

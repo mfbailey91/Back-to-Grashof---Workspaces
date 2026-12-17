@@ -1,0 +1,5 @@
+resolution,reference_full_volume,established_reach_volume,full_pointing_volume,full_relative_error,raw_cartesian_reach_volume,position_status,unresolved
+32,0.1014020640457165,0.10068824580827185,0.10068824580827185,0.007039484296126671,0.0006486379967605688,ESTABLISHED_LOWER_BOUND,"partial-only reach boundary was thinner than the Cartesian grid"
+52,0.1014020640457165,0.10113299692289368,0.10113299692289368,0.0026534679087154667,0.0009468147677144773,ESTABLISHED_LOWER_BOUND,"partial-only reach boundary was thinner than the Cartesian grid"
+76,0.1014020640457165,0.101276533536247,0.101276533536247,0.0012379482671369716,0.0024258231006545916,ESTABLISHED_LOWER_BOUND,"partial-only reach boundary was thinner than the Cartesian grid"
+100,0.1014020640457165,0.10132941491445564,0.10132941491445564,0.0007164462769525475,0.0052562791150605965,ESTABLISHED_LOWER_BOUND,"partial-only reach boundary was thinner than the Cartesian grid"

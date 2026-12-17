@@ -1,0 +1,62 @@
+{
+  "initialSeed": 120616554,
+  "results": {
+    "five": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 1.0011725064625218e-14
+    },
+    "fiveChild": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 1.0126221511455554e-14
+    },
+    "equalPitch": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 8.884037018932215e-15
+    },
+    "q5Zero": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 2.766661520853722e-15
+    },
+    "locked": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 2.5795232205591276e-15
+    },
+    "random": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 5.184637514839884e-14
+    },
+    "shifted": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 4.762326219937489e-15
+    },
+    "shiftedWrist": {
+      "YES": 500,
+      "UNKNOWN": 0,
+      "NO": 0,
+      "invalid": 0,
+      "maxError": 7.222060510229165e-14
+    }
+  },
+  "controls": []
+}

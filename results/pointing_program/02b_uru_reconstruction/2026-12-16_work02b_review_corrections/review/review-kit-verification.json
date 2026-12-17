@@ -1,0 +1,25 @@
+{
+  "acceptance_policy": "Counts are recorded comparisons, not production acceptance thresholds; refinement-only exclusions remain UNKNOWN without outward-rounded interval bounds.",
+  "checksums_verified": 25,
+  "production_status": {
+    "excluded_distance": "NO",
+    "excluded_refinement": "UNKNOWN",
+    "recovered_yes": "YES",
+    "remaining_unknown": 98
+  },
+  "reference_totals": {
+    "boxes_examined": 3332,
+    "direction_witness_subset": 9244,
+    "excluded_distance": 135938,
+    "excluded_refinement": 98,
+    "max_depth": 25,
+    "max_position_error": 1.820901148403467e-15,
+    "min_distance_gap": 5.292677767165799e-06,
+    "prior_unknown": 158385,
+    "prior_yes": 450078,
+    "recovered_yes": 22349,
+    "unknown": 0
+  },
+  "scope": "numerical review of 02B five-stop selected grid nodes only",
+  "sha256sums_sha256": "63b9fde1f93e96eebb611e322dea0386d257284a3e8d07cbbaa44c99afaeb70f"
+}

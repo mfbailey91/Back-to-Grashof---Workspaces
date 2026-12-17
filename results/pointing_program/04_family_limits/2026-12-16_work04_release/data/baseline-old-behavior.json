@@ -1,0 +1,11 @@
+{
+  "claim_boundary": "API absence is a baseline discriminator, not a physical exclusion.",
+  "distinguishing_tests": [
+    "tests/test_pointing_limits_b.py::test_pitch_slab_recovers_ten_equality_and_twelve_degree_controls",
+    "tests/test_pointing_limits_c.py::test_same_root_filter_exposes_the_g_h_coupling_counterexample"
+  ],
+  "limited_b_api_present": false,
+  "limited_c_api_present": false,
+  "old_behavior": "reviewed tree had ideal B/C predicates but no physical-limit APIs",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a"
+}

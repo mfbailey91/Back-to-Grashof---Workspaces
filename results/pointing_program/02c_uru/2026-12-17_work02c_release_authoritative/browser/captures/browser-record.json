@@ -1,0 +1,55 @@
+{
+  "schema": "uru_02c_offline_browser_v1",
+  "model_version": "uru-02c-position-v3",
+  "request_solver_version": "uru-02c-direct-position-v3",
+  "checks": {
+    "review": {
+      "default_arm": "09",
+      "open_grid_points": 0,
+      "triangles": 67356,
+      "excluded_centers": 381,
+      "downloaded_centers": 1858,
+      "exact_target": [
+        -0.0242578125,
+        -1.507716346153846,
+        -0.5747235576923077
+      ]
+    },
+    "section_handoff": {
+      "geometry_id": "09",
+      "decision": "NO",
+      "solver_version": "uru-02c-direct-position-v3",
+      "evidence_id": "02c-face-09-25587"
+    },
+    "articulated_lab": {
+      "robot": true,
+      "workspace_panes": 2,
+      "only_limited_route_selected": true,
+      "ideal_translucent_pixels": 50705,
+      "limited_translucent_pixels": 43548,
+      "exact_round_trip": true
+    },
+    "clean_control": {
+      "arm": "06",
+      "triangles": 64260,
+      "excluded_centers": 0
+    },
+    "offline": {
+      "console_errors": 0,
+      "network_requests": 0,
+      "download": "centroids.csv"
+    }
+  },
+  "screenshots": [
+    "uru-02c-arm09-refined-review.png",
+    "uru-02c-arm09-section.png",
+    "uru-02c-arm09-articulated-lab.png",
+    "uru-02c-arm06-clean-control.png"
+  ],
+  "screenshots_sha256": {
+    "uru-02c-arm09-refined-review.png": "c3c43b20d6907d93f317317d8561c10914e83a80a2d48c234ef188d29dca3b32",
+    "uru-02c-arm09-section.png": "864e73d9afa642e45ea3fdfc3024a11f08759caeb2c183e19e3692c123bd1c8b",
+    "uru-02c-arm09-articulated-lab.png": "310e770f2bb1c42a9cf2e483c5c05731bc29a0263ca381c43e0e1037bf83e20c",
+    "uru-02c-arm06-clean-control.png": "1cbd921d311744b44966e29fc9b147894a0ce9148492c39df6a23d5485acf53e"
+  }
+}

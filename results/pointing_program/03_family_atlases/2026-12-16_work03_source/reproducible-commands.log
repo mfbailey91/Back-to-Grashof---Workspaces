@@ -1,0 +1,6 @@
+node docs/paper/interactive/pointing_lab/check_work03_baseline.cjs
+node docs/paper/interactive/pointing_lab/check_families_b_atlas_exact.cjs
+PYTHONPATH=src python -B scripts/run_pointing_work03.py <fresh-output>
+PYTHONPATH=src python -B -m pytest -p no:cacheprovider -o addopts= -q tests/test_pointing_families_b_atlas.py tests/test_pointing_families_c_sections.py tests/test_pointing_families_source.py tests/test_pointing_work03_exporter.py
+python -B -m ruff check --no-cache src/grashof_workspace/pointing_families/b_atlas.py src/grashof_workspace/pointing_families/c_sections.py scripts/run_pointing_work03.py
+MYPY_CACHE_DIR=<outside-repository> python -B -m mypy --strict src/grashof_workspace/pointing_families/b_atlas.py src/grashof_workspace/pointing_families/c_sections.py scripts/run_pointing_work03.py

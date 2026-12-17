@@ -1,0 +1,43 @@
+check_uru_02b
+PASS Work 02B shared position, boundary, proof and thin-shell controls.
+check_uru_02b_request
+PASS Work 02C request round-trip, pending exports and Lab/atlas route identities.
+check_uru_02b_review
+PASS Work 02B review decisions, nested coverage and evidence accumulation.
+check_uru_02c_decisions
+PASS shifted lifts, offset pitch, radial gaps and five-stop decisions
+check_uru_02c_mesh
+PASS corrective mesh layers, thin physical containment, and promotion blockers.
+check_uru_02c_ui
+PASS Work 02C section counts, open-position selection, plane change, mesh ledger and solver identity.
+check_uru_hardening
+PASS C1 selected circle
+PASS C2 selected circle
+PASS C3 selected circle
+PASS outer contact below
+PASS outer contact at
+PASS outer contact above
+PASS inner contact below
+PASS inner contact at
+PASS inner contact above
+PASS false full selected circle
+PASS decimal opening and physical branches
+PASS exact scales and cardinal rotations
+PASS closed seam and lambda plus pi phase reversal
+PASS derived Cartesian rotation preserves radius
+PASS copied direction retains decision provenance
+PASS periodic closed arc admits both seam spellings
+PASS exact area enclosure and zero-measure singleton
+PASS zero, positive-limit, subnormal, and unresolved branches
+PASS bounded generic trig does not become exact or full
+Work 01A exact shell probes passed.
+check_uru_limits
+PASS 10 frozen arms, boundary requests, closed meshes, alternate wrist, scaling, nested sampling and refinement.
+{
+  fkRoundTrips: 4000,
+  residual: 4.577566798522238e-15,
+  tests: 175500,
+  hits: 36969
+}
+check_uru_methods
+URU methods regression passed: 8/9 sphere, both planes, contacts, branches, scale, zero limits, T2/T5.

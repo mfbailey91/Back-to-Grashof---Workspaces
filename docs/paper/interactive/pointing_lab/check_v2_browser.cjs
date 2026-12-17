@@ -57,7 +57,8 @@ async function test() {
     assert.equal(nearestHeading.kind,"heading");
     assert.deepEqual(nearestHeading.target,original.target);
     assert.notDeepEqual(nearestHeading.direction,original.direction);
-    assert.match(await page.locator(".preview-result").innerText(),/limited pointing.*Closest feasible heading/s);
+    assert.match(await page.locator(".preview-result").innerText(),
+      /limited pointing.*(Closest feasible|Feasible reference) heading/s);
     assert.equal(await page.locator("#atlasread").getAttribute("data-coverage"),"partial");
     assert.equal(await page.locator("#workread").getAttribute("data-coverage"),"partial");
     await record("v2-same-position-nearest-heading");

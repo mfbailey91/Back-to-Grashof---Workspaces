@@ -1,0 +1,24 @@
+gate	status	detail
+corrective_review_kit	PASS	25 immutable payload checksums verified before use
+corrective_review_controls	PASS	fresh lock, case, signed-yaw, coverage and authored-provenance controls passed
+corrective_review_ledger	PASS	current production decisions compared over every supplied selected-grid record; counts are records, not thresholds
+corrective_independent_fk	PASS	supplied numerical ledger reran through the independent source-FK and relaxed-distance verifier
+position_refinement_residue	UNKNOWN	98 selected nodes require outward-rounded interval bounds
+section0_baseline	PASS	old behavior reproduced byte-for-byte from kit probes
+shared_request_contract	PASS	custom geometry and 52/54 settings round-trip without fallback
+direct_position_solver	PASS	locked shell and deterministic wrist-pair controls
+five_stop_full_exclusion	PASS	empty full-pointing set only; reach remains separate
+ten_arms_plus_W	PASS	fresh OBJ/CSV records exported for eleven geometries
+reviewed_overlay_baseline	PASS	403 pre-sprint targeted tests reran in the current tree
+current_python_suite	PASS	434 tests executed by this isolated release build
+mesh_integrity	PASS	finite nondegenerate triangles and closed opposing edges
+limited_mesh_quantitative_promotion	BLOCKED	confirmed/possible sampled envelopes are visual diagnostics; shifted/refined convergence and continuous-cell coverage are absent
+ideal_containment	PASS	limited full subset reach subset ideal controls passed
+thin_shell	PASS	highest-resolution fixture within declared one-percent target
+single_file_explorer	PASS	reopened self-contained UTF-8 HTML
+v2_robot_explorer	PASS	primary review entry retains robot, Play animation, mobile layout and paired translucent workspace panes
+offline_zip	PASS	deterministic sorted ZIP reopened with CRC and the V2 shell as its primary entry point
+offline_browser	PASS	offline Chrome suites exercised standalone/integrated routes, the V2 robot shell, Play animation, 390 px layout, all cards, downloads, and four captures
+general_five_joint_certificate	UNKNOWN	continuous unresolved wrist boxes remain explicit
+sampled_grid_global_certificate	BLOCKED	no sampled grid or local trace is promoted to a global certificate
+physical_motion	NOT_RUN	Work 02.5 remains separate; no measured return claim

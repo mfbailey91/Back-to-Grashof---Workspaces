@@ -1,0 +1,4311 @@
+{
+  "measured_returns": {
+    "category": "measured_returns",
+    "claim_boundary": "No trace, return, connected-component, limit-event, or path-reachability claim is made.",
+    "reason": "Work 02.5 physical-motion continuation is a separate, gated study.",
+    "returns": [],
+    "status": "NOT_RUN"
+  },
+  "metadata": {
+    "excluded_steps": [
+      "02.4",
+      "02.5"
+    ],
+    "history_actions": {
+      "commit": false,
+      "merge": false,
+      "push": false
+    },
+    "implemented_steps": [
+      "02.1",
+      "02.2",
+      "02.3"
+    ],
+    "physical_model": {
+      "architecture": "URU",
+      "axes": [
+        "z",
+        "y",
+        "y",
+        "z",
+        "y"
+      ],
+      "collision_model": "omitted",
+      "family": "A",
+      "units": {
+        "angle": "rad",
+        "length": "common"
+      }
+    },
+    "profiles": [
+      {
+        "digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+        "id": "family-a-free",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "family-a-free",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "id": "worked-two-stop",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -0.2617993877991494,
+                    "lower_inclusive": true,
+                    "upper": 0.2617993877991494,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 1.3962634015954636,
+                    "lower_inclusive": true,
+                    "upper": 2.443460952792061,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "worked-two-stop",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "09f851e8d557a1fe4f3069ca1cf6f981ce5b091ba4f31c6980c2165dd4761cac",
+        "id": "narrow-yaw",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -0.24434609527920614,
+                    "lower_inclusive": true,
+                    "upper": 0.24434609527920614,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 1.3962634015954636,
+                    "lower_inclusive": true,
+                    "upper": 2.443460952792061,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "narrow-yaw",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "5f98cacc60cab83e4e74d279ddc013ce7db22d924fae24cdcc55103fcd2632da",
+        "id": "lifted-seam",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 6.021385919380437,
+                    "lower_inclusive": true,
+                    "upper": 6.544984694978735,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 1.3962634015954636,
+                    "lower_inclusive": true,
+                    "upper": 2.443460952792061,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "lifted-seam",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "0f8795fbcd4bde623903c0c7003f33ebab3c6b75a074395ac0c6947d85102e3d",
+        "id": "outer-contact",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "inclusive": true,
+                "kind": "locked",
+                "value": 0.0
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "inclusive": true,
+                "kind": "locked",
+                "value": 0.0
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "outer-contact",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "a825515587882fb999b9bd44500e4028341ca9edb5e7054da13dbd9c7529bb45",
+        "id": "inner-contact",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "inclusive": true,
+                "kind": "locked",
+                "value": 0.0
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "inclusive": true,
+                "kind": "locked",
+                "value": 3.141592653589793
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "inner-contact",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "e9abd37785443474c4c1a7c35cfc6aaff27a6fa7c99b11dfe557515738abd0df",
+        "id": "alternate-wrist",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "kind": "unrestricted"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 2.9670597283903604,
+                    "lower_inclusive": true,
+                    "upper": 3.3161255787892263,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -2.2689280275926285,
+                    "lower_inclusive": true,
+                    "upper": -1.9198621771937625,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "alternate-wrist",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "6fc6753ea481f57e1e897a5180bbafedbe8dfcb82a4c5c83175ba138db8e7cba",
+        "id": "generated-1",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 0.16,
+                    "lower_inclusive": true,
+                    "upper": 0.24000000000000002,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -0.74,
+                    "lower_inclusive": true,
+                    "upper": -0.6599999999999999,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 1.06,
+                    "lower_inclusive": true,
+                    "upper": 1.1400000000000001,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 0.36000000000000004,
+                    "lower_inclusive": true,
+                    "upper": 0.44,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -0.8400000000000001,
+                    "lower_inclusive": true,
+                    "upper": -0.76,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "generated-1",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      },
+      {
+        "digest": "3fb027042fab0b1bffa02d5924474e0eb49bc41926eee0fe82f2afbbab40e5dd",
+        "id": "generated-2",
+        "payload": {
+          "family": "A",
+          "joints": [
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -0.9400000000000001,
+                    "lower_inclusive": true,
+                    "upper": -0.86,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q1",
+              "order": 1,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 0.31,
+                    "lower_inclusive": true,
+                    "upper": 0.38999999999999996,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q2",
+              "order": 2,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": -1.29,
+                    "lower_inclusive": true,
+                    "upper": -1.21,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q3",
+              "order": 3,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 0.96,
+                    "lower_inclusive": true,
+                    "upper": 1.04,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q4",
+              "order": 4,
+              "unit": "rad"
+            },
+            {
+              "calibration_sign": 1,
+              "calibration_zero": 0.0,
+              "domain": {
+                "components": [
+                  {
+                    "lower": 0.51,
+                    "lower_inclusive": true,
+                    "upper": 0.5900000000000001,
+                    "upper_inclusive": true
+                  }
+                ],
+                "kind": "closed_lifted_interval_union"
+              },
+              "name": "q5",
+              "order": 5,
+              "unit": "rad"
+            }
+          ],
+          "model_revision": "pointing_families_source_v1",
+          "name": "generated-2",
+          "schema": "pointing_physical_limit_profile_v1"
+        }
+      }
+    ],
+    "queries": [
+      {
+        "id": "query-worked-plus-x",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "profile_id": "worked-two-stop",
+        "target": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-worked-minus-x",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "profile_id": "worked-two-stop",
+        "target": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-worked-plus-y",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "profile_id": "worked-two-stop",
+        "target": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-narrow-plus-x",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "09f851e8d557a1fe4f3069ca1cf6f981ce5b091ba4f31c6980c2165dd4761cac",
+        "profile_id": "narrow-yaw",
+        "target": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-seam-plus-x",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "5f98cacc60cab83e4e74d279ddc013ce7db22d924fae24cdcc55103fcd2632da",
+        "profile_id": "lifted-seam",
+        "target": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-worked-scale-001",
+        "kind": "sphere",
+        "lengths": [
+          0.01,
+          0.01,
+          0.0025
+        ],
+        "profile_digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "profile_id": "worked-two-stop",
+        "target": [
+          0.01,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-worked-scale-100",
+        "kind": "sphere",
+        "lengths": [
+          100.0,
+          100.0,
+          25.0
+        ],
+        "profile_digest": "fa4b9672aed020637e159b682a95759a6625a1d1fa409a425814f14728f3905c",
+        "profile_id": "worked-two-stop",
+        "target": [
+          100.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-free-opening",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          0.8,
+          0.3
+        ],
+        "profile_digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+        "profile_id": "family-a-free",
+        "target": [
+          0.3,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-outer-contact",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "profile_digest": "0f8795fbcd4bde623903c0c7003f33ebab3c6b75a074395ac0c6947d85102e3d",
+        "profile_id": "outer-contact",
+        "target": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "query-inner-contact",
+        "kind": "sphere",
+        "lengths": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "profile_digest": "a825515587882fb999b9bd44500e4028341ca9edb5e7054da13dbd9c7529bb45",
+        "profile_id": "inner-contact",
+        "target": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "id": "query-alternate-wrist",
+        "kind": "direction",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "e9abd37785443474c4c1a7c35cfc6aaff27a6fa7c99b11dfe557515738abd0df",
+        "profile_id": "alternate-wrist",
+        "target": [
+          1.25,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "direction": [
+          0.7991538916672103,
+          0.43882502516961513,
+          0.4108353133775621
+        ],
+        "id": "query-generated-1",
+        "kind": "direction",
+        "lengths": [
+          1.1,
+          0.8,
+          0.3
+        ],
+        "profile_digest": "6fc6753ea481f57e1e897a5180bbafedbe8dfcb82a4c5c83175ba138db8e7cba",
+        "profile_id": "generated-1",
+        "target": [
+          1.7864629361891018,
+          0.4451825186536784,
+          0.5203553761278082
+        ]
+      },
+      {
+        "direction": [
+          0.9944311852325242,
+          -0.09908151599698505,
+          0.035909205293019796
+        ],
+        "id": "query-generated-2",
+        "kind": "direction",
+        "lengths": [
+          1.1,
+          0.8,
+          0.3
+        ],
+        "profile_digest": "3fb027042fab0b1bffa02d5924474e0eb49bc41926eee0fe82f2afbbab40e5dd",
+        "profile_id": "generated-2",
+        "target": [
+          1.2497643041426483,
+          -1.2286830237078088,
+          0.26024670108889614
+        ]
+      },
+      {
+        "direction": [
+          -0.3635395450685475,
+          0.30589900786772295,
+          0.879923176281257
+        ],
+        "id": "query-vertical-wrist",
+        "kind": "direction",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+        "profile_id": "family-a-free",
+        "target": [
+          -0.09088488626713676,
+          0.07647475196693077,
+          2.2199807940703145
+        ]
+      },
+      {
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "id": "query-zero-wrist",
+        "kind": "direction",
+        "lengths": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "profile_digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+        "profile_id": "family-a-free",
+        "target": [
+          0.25,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+    "scope": "Work 02.1 immutable limit semantics, 02.2 exact two-stop theorem, and 02.3 regular all-branch point inverse."
+  },
+  "new_numerical_estimates": {
+    "cases": [
+      {
+        "id": "alternate-wrist",
+        "method": "regular-all-branch-inverse",
+        "payload": {
+          "branches": [
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                0.0,
+                -1.0471975511965976,
+                2.0943951023931957,
+                0.0,
+                -1.047197551196598
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 0.0,
+                    "source_angle": 0.0,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -1.0471975511965976,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -1.0471975511965976,
+                    "source_angle": -1.0471975511965976,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 2.0943951023931957,
+                    "source_angle": 2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.047197551196598,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": true,
+              "branch_id": "yaw+1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": 4.3605044689143274e-16,
+              "elbow_sign": 1,
+              "frame": [
+                1.0000000000000002,
+                -6.123233995736762e-17,
+                3.1420721790211765e-16,
+                -6.123233995736759e-17,
+                -1.0,
+                -1.0605752387249074e-16,
+                3.702523277458905e-16,
+                1.0605752387249072e-16,
+                -1.0
+              ],
+              "geometric_angles": [
+                0.0,
+                -1.0471975511965976,
+                2.0943951023931957,
+                3.141592653589793,
+                4.188790204786391
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 0.0,
+                    "source_angle": 0.0,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -1.0471975511965976,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -1.0471975511965976,
+                    "source_angle": -1.0471975511965976,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 2.0943951023931957,
+                    "source_angle": 2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 4.188790204786391,
+                  "joint_name": "q5",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": -1,
+                      "last_turn": -1
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -2.094395102393195,
+                    "source_angle": -2.094395102393195,
+                    "turns": -1
+                  }
+                }
+              ],
+              "physical_angles": [
+                0.0,
+                -1.0471975511965976,
+                2.0943951023931957,
+                3.141592653589793,
+                -2.094395102393195
+              ],
+              "position_residual": 2.5749487147861956e-16,
+              "rejection_reasons": [],
+              "source_angles": [
+                0.0,
+                -1.0471975511965976,
+                2.0943951023931957,
+                3.141592653589793,
+                -2.094395102393195
+              ],
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                0.0,
+                1.0471975511965976,
+                -2.0943951023931957,
+                0.0,
+                1.047197551196598
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 0.0,
+                    "source_angle": 0.0,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 1.0471975511965976,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 1.0471975511965976,
+                    "source_angle": 1.0471975511965976,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.047197551196598,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                0.0,
+                1.0471975511965976,
+                -2.0943951023931957,
+                3.141592653589793,
+                2.094395102393195
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.0,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 0.0,
+                    "source_angle": 0.0,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 1.0471975511965976,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 1.0471975511965976,
+                    "source_angle": 1.0471975511965976,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.094395102393195,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                3.141592653589793,
+                -4.1887902047863905,
+                2.0943951023931957,
+                -2.4492935982947094e-16,
+                -1.0471975511965985
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -4.1887902047863905,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -4.1887902047863905,
+                    "source_angle": -4.1887902047863905,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 2.0943951023931957,
+                    "source_angle": 2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.4492935982947094e-16,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.0471975511965985,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": true,
+              "branch_id": "yaw-1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": 1.7842109816064192e-16,
+              "elbow_sign": 1,
+              "frame": [
+                1.0,
+                -1.6081226496766331e-16,
+                -7.437084071668707e-17,
+                1.6081226496766334e-16,
+                1.0,
+                4.906500611492037e-16,
+                7.7288444833749e-17,
+                -4.906500611492037e-16,
+                1.0
+              ],
+              "geometric_angles": [
+                3.141592653589793,
+                -4.1887902047863905,
+                2.0943951023931957,
+                3.1415926535897927,
+                4.188790204786391
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -4.1887902047863905,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -4.1887902047863905,
+                    "source_angle": -4.1887902047863905,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 2.0943951023931957,
+                    "source_angle": 2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 3.1415926535897927,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 3.1415926535897927,
+                    "source_angle": 3.1415926535897927,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 4.188790204786391,
+                  "joint_name": "q5",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": -1,
+                      "last_turn": -1
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -2.094395102393195,
+                    "source_angle": -2.094395102393195,
+                    "turns": -1
+                  }
+                }
+              ],
+              "physical_angles": [
+                3.141592653589793,
+                -4.1887902047863905,
+                2.0943951023931957,
+                3.1415926535897927,
+                -2.094395102393195
+              ],
+              "position_residual": 7.252038376389838e-16,
+              "rejection_reasons": [],
+              "source_angles": [
+                3.141592653589793,
+                -4.1887902047863905,
+                2.0943951023931957,
+                3.1415926535897927,
+                -2.094395102393195
+              ],
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                3.141592653589793,
+                -2.0943951023931957,
+                -2.0943951023931957,
+                -2.4492935982947084e-16,
+                1.047197551196598
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.4492935982947084e-16,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.047197551196598,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                3.141592653589793,
+                -2.0943951023931957,
+                -2.0943951023931957,
+                3.1415926535897927,
+                2.094395102393195
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.141592653589793,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": 3.141592653589793,
+                    "source_angle": 3.141592653589793,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -2.0943951023931957,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": null,
+                      "first_turn": null,
+                      "last_turn": null
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": null,
+                    "physical_angle": -2.0943951023931957,
+                    "source_angle": -2.0943951023931957,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 3.1415926535897927,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 3.1415926535897927,
+                    "source_angle": 3.1415926535897927,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.094395102393195,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            }
+          ],
+          "decision": "YES",
+          "degeneracies": [],
+          "exclusion": null,
+          "exhaustive": true,
+          "ideal_decision": "YES",
+          "method": "regular-all-branch-inverse",
+          "profile_digest": "e9abd37785443474c4c1a7c35cfc6aaff27a6fa7c99b11dfe557515738abd0df",
+          "witness": {
+            "accepted": true,
+            "branch_id": "yaw+1-elbow+1-wrist-1",
+            "contact": null,
+            "direction_residual": 4.3605044689143274e-16,
+            "elbow_sign": 1,
+            "frame": [
+              1.0000000000000002,
+              -6.123233995736762e-17,
+              3.1420721790211765e-16,
+              -6.123233995736759e-17,
+              -1.0,
+              -1.0605752387249074e-16,
+              3.702523277458905e-16,
+              1.0605752387249072e-16,
+              -1.0
+            ],
+            "geometric_angles": [
+              0.0,
+              -1.0471975511965976,
+              2.0943951023931957,
+              3.141592653589793,
+              4.188790204786391
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.0,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.0,
+                  "source_angle": 0.0,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -1.0471975511965976,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -1.0471975511965976,
+                  "source_angle": -1.0471975511965976,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.0943951023931957,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.0943951023931957,
+                  "source_angle": 2.0943951023931957,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.141592653589793,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 3.141592653589793,
+                  "source_angle": 3.141592653589793,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 4.188790204786391,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": -1,
+                    "last_turn": -1
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -2.094395102393195,
+                  "source_angle": -2.094395102393195,
+                  "turns": -1
+                }
+              }
+            ],
+            "physical_angles": [
+              0.0,
+              -1.0471975511965976,
+              2.0943951023931957,
+              3.141592653589793,
+              -2.094395102393195
+            ],
+            "position_residual": 2.5749487147861956e-16,
+            "rejection_reasons": [],
+            "source_angles": [
+              0.0,
+              -1.0471975511965976,
+              2.0943951023931957,
+              3.141592653589793,
+              -2.094395102393195
+            ],
+            "wrist_sheet": -1,
+            "yaw_sheet": 1
+          }
+        },
+        "query_id": "query-alternate-wrist",
+        "status": "YES",
+        "support": {
+          "kind": "constructive_witness",
+          "source_angles": [
+            0.0,
+            -1.0471975511965976,
+            2.0943951023931957,
+            3.141592653589793,
+            -2.094395102393195
+          ]
+        }
+      },
+      {
+        "id": "generated-1",
+        "method": "regular-all-branch-inverse",
+        "payload": {
+          "branches": [
+            {
+              "accepted": true,
+              "branch_id": "yaw+1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": 1.1102230246251565e-16,
+              "elbow_sign": 1,
+              "frame": [
+                0.7991538916672102,
+                -0.53451493585072,
+                -0.2750397076526471,
+                0.438825025169615,
+                0.8314427691150754,
+                -0.3407866179461015,
+                0.41083531337756196,
+                0.1516466453264174,
+                0.8990092548151016
+              ],
+              "geometric_angles": [
+                0.19999999999999998,
+                -0.6999999999999998,
+                1.1,
+                0.39999999999999997,
+                -0.8
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.19999999999999998,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.19999999999999998,
+                    "source_angle": 0.19999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.6999999999999998,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.6999999999999998,
+                    "source_angle": -0.6999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 1.1,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 1.1,
+                    "source_angle": 1.1,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.39999999999999997,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.39999999999999997,
+                    "source_angle": 0.39999999999999997,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.8,
+                  "joint_name": "q5",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.8,
+                    "source_angle": -0.8,
+                    "turns": 0
+                  }
+                }
+              ],
+              "physical_angles": [
+                0.19999999999999998,
+                -0.6999999999999998,
+                1.1,
+                0.39999999999999997,
+                -0.8
+              ],
+              "position_residual": 2.482534153247273e-16,
+              "rejection_reasons": [],
+              "source_angles": [
+                0.19999999999999998,
+                -0.6999999999999998,
+                1.1,
+                0.39999999999999997,
+                -0.8
+              ],
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                0.19999999999999998,
+                -0.6999999999999998,
+                1.1,
+                3.541592653589793,
+                3.941592653589793
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.19999999999999998,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.19999999999999998,
+                    "source_angle": 0.19999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.6999999999999998,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.6999999999999998,
+                    "source_angle": -0.6999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 1.1,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 1.1,
+                    "source_angle": 1.1,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 3.541592653589793,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 3.941592653589793,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                0.19999999999999998,
+                0.20698925613196337,
+                -1.1,
+                0.3036616698973683,
+                0.43387644197487424
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.19999999999999998,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.19999999999999998,
+                    "source_angle": 0.19999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.20698925613196337,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.1,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 0.3036616698973683,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 0.43387644197487424,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                0.19999999999999998,
+                0.20698925613196337,
+                -1.1,
+                3.4452543234871613,
+                2.707716211614919
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 0.19999999999999998,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.19999999999999998,
+                    "source_angle": 0.19999999999999998,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.20698925613196337,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.1,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 3.4452543234871613,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.707716211614919,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                3.3415926535897933,
+                -3.3485819097217564,
+                1.1,
+                -0.3036616698973683,
+                -0.43387644197487457
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.3415926535897933,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -3.3485819097217564,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.1,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 1.1,
+                    "source_angle": 1.1,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.3036616698973683,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -0.43387644197487457,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                3.3415926535897933,
+                -3.3485819097217564,
+                1.1,
+                2.837930983692425,
+                3.5754690955646677
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.3415926535897933,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -3.3485819097217564,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.1,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 1.1,
+                    "source_angle": 1.1,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.837930983692425,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 3.5754690955646677,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                3.3415926535897933,
+                -2.4415926535897934,
+                -1.1,
+                -0.39999999999999997,
+                0.8
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.3415926535897933,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -2.4415926535897934,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.1,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -0.39999999999999997,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 0.8,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                3.3415926535897933,
+                -2.4415926535897934,
+                -1.1,
+                2.741592653589793,
+                2.3415926535897933
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 3.3415926535897933,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -2.4415926535897934,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.1,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.741592653589793,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.3415926535897933,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            }
+          ],
+          "decision": "YES",
+          "degeneracies": [],
+          "exclusion": null,
+          "exhaustive": true,
+          "ideal_decision": "YES",
+          "method": "regular-all-branch-inverse",
+          "profile_digest": "6fc6753ea481f57e1e897a5180bbafedbe8dfcb82a4c5c83175ba138db8e7cba",
+          "witness": {
+            "accepted": true,
+            "branch_id": "yaw+1-elbow+1-wrist+1",
+            "contact": null,
+            "direction_residual": 1.1102230246251565e-16,
+            "elbow_sign": 1,
+            "frame": [
+              0.7991538916672102,
+              -0.53451493585072,
+              -0.2750397076526471,
+              0.438825025169615,
+              0.8314427691150754,
+              -0.3407866179461015,
+              0.41083531337756196,
+              0.1516466453264174,
+              0.8990092548151016
+            ],
+            "geometric_angles": [
+              0.19999999999999998,
+              -0.6999999999999998,
+              1.1,
+              0.39999999999999997,
+              -0.8
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.19999999999999998,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.19999999999999998,
+                  "source_angle": 0.19999999999999998,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.6999999999999998,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.6999999999999998,
+                  "source_angle": -0.6999999999999998,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 1.1,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 1.1,
+                  "source_angle": 1.1,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.39999999999999997,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.39999999999999997,
+                  "source_angle": 0.39999999999999997,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.8,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.8,
+                  "source_angle": -0.8,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              0.19999999999999998,
+              -0.6999999999999998,
+              1.1,
+              0.39999999999999997,
+              -0.8
+            ],
+            "position_residual": 2.482534153247273e-16,
+            "rejection_reasons": [],
+            "source_angles": [
+              0.19999999999999998,
+              -0.6999999999999998,
+              1.1,
+              0.39999999999999997,
+              -0.8
+            ],
+            "wrist_sheet": 1,
+            "yaw_sheet": 1
+          }
+        },
+        "query_id": "query-generated-1",
+        "status": "YES",
+        "support": {
+          "kind": "constructive_witness",
+          "source_angles": [
+            0.19999999999999998,
+            -0.6999999999999998,
+            1.1,
+            0.39999999999999997,
+            -0.8
+          ]
+        }
+      },
+      {
+        "id": "generated-2",
+        "method": "regular-all-branch-inverse",
+        "payload": {
+          "branches": [
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                -0.9000000000000001,
+                -0.6731407859908569,
+                1.2500000000000002,
+                0.9048813335664064,
+                -0.42197456172708436
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": -0.9000000000000001,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.9000000000000001,
+                    "source_angle": -0.9000000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.6731407859908569,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 0.9048813335664064,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -0.42197456172708436,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                -0.9000000000000001,
+                -0.6731407859908569,
+                1.2500000000000002,
+                4.046473987156199,
+                3.5635672153168776
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": -0.9000000000000001,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.9000000000000001,
+                    "source_angle": -0.9000000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.6731407859908569,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 4.046473987156199,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 3.5635672153168776,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": true,
+              "branch_id": "yaw+1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": 1.528132866464668e-16,
+              "elbow_sign": -1,
+              "frame": [
+                0.9944311852325242,
+                0.09808982830224947,
+                0.03853574211913232,
+                -0.09908151599698505,
+                0.745589561711217,
+                0.6589985270507169,
+                0.03590920529301991,
+                -0.6591468660707647,
+                0.7511564004415547
+              ],
+              "geometric_angles": [
+                -0.9000000000000001,
+                0.3500000000000001,
+                -1.2500000000000002,
+                1.0,
+                0.55
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": -0.9000000000000001,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.9000000000000001,
+                    "source_angle": -0.9000000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.3500000000000001,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.3500000000000001,
+                    "source_angle": 0.3500000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -1.2500000000000002,
+                    "source_angle": -1.2500000000000002,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 1.0,
+                  "joint_name": "q4",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 1.0,
+                    "source_angle": 1.0,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.55,
+                  "joint_name": "q5",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.55,
+                    "source_angle": 0.55,
+                    "turns": 0
+                  }
+                }
+              ],
+              "physical_angles": [
+                -0.9000000000000001,
+                0.3500000000000001,
+                -1.2500000000000002,
+                1.0,
+                0.55
+              ],
+              "position_residual": 1.1102230246251565e-16,
+              "rejection_reasons": [],
+              "source_angles": [
+                -0.9000000000000001,
+                0.3500000000000001,
+                -1.2500000000000002,
+                1.0,
+                0.55
+              ],
+              "wrist_sheet": 1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw+1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                -0.9000000000000001,
+                0.3500000000000001,
+                -1.2500000000000002,
+                4.141592653589793,
+                2.5915926535897933
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": -0.9000000000000001,
+                  "joint_name": "q1",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -0.9000000000000001,
+                    "source_angle": -0.9000000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 0.3500000000000001,
+                  "joint_name": "q2",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": 0.3500000000000001,
+                    "source_angle": 0.3500000000000001,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -1.2500000000000002,
+                    "source_angle": -1.2500000000000002,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 4.141592653589793,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.5915926535897933,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": 1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow+1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                2.2415926535897928,
+                -3.491592653589793,
+                1.2500000000000002,
+                -1.0000000000000007,
+                -0.5500000000000002
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 2.2415926535897928,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -3.491592653589793,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.0000000000000007,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -0.5500000000000002,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow+1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": 1,
+              "frame": null,
+              "geometric_angles": [
+                2.2415926535897928,
+                -3.491592653589793,
+                1.2500000000000002,
+                2.1415926535897922,
+                3.6915926535897934
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 2.2415926535897928,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -3.491592653589793,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.1415926535897922,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 3.6915926535897934,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q3: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist+1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                2.2415926535897928,
+                -2.468451867598936,
+                -1.2500000000000002,
+                -0.9048813335664069,
+                0.42197456172708425
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 2.2415926535897928,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -2.468451867598936,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -1.2500000000000002,
+                    "source_angle": -1.2500000000000002,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": -0.9048813335664069,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 0.42197456172708425,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": 1,
+              "yaw_sheet": -1
+            },
+            {
+              "accepted": false,
+              "branch_id": "yaw-1-elbow-1-wrist-1",
+              "contact": null,
+              "direction_residual": null,
+              "elbow_sign": -1,
+              "frame": null,
+              "geometric_angles": [
+                2.2415926535897928,
+                -2.468451867598936,
+                -1.2500000000000002,
+                2.236711320023386,
+                2.719618091862709
+              ],
+              "lifts": [
+                {
+                  "geometric_angle": 2.2415926535897928,
+                  "joint_name": "q1",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -2.468451867598936,
+                  "joint_name": "q2",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": -1.2500000000000002,
+                  "joint_name": "q3",
+                  "ranges": [
+                    {
+                      "component_index": 0,
+                      "first_turn": 0,
+                      "last_turn": 0
+                    }
+                  ],
+                  "selected": {
+                    "active_lower": false,
+                    "active_upper": false,
+                    "component_index": 0,
+                    "physical_angle": -1.2500000000000002,
+                    "source_angle": -1.2500000000000002,
+                    "turns": 0
+                  }
+                },
+                {
+                  "geometric_angle": 2.236711320023386,
+                  "joint_name": "q4",
+                  "ranges": [],
+                  "selected": null
+                },
+                {
+                  "geometric_angle": 2.719618091862709,
+                  "joint_name": "q5",
+                  "ranges": [],
+                  "selected": null
+                }
+              ],
+              "physical_angles": null,
+              "position_residual": null,
+              "rejection_reasons": [
+                "q1: no admitted physical lift",
+                "q2: no admitted physical lift",
+                "q4: no admitted physical lift",
+                "q5: no admitted physical lift"
+              ],
+              "source_angles": null,
+              "wrist_sheet": -1,
+              "yaw_sheet": -1
+            }
+          ],
+          "decision": "YES",
+          "degeneracies": [],
+          "exclusion": null,
+          "exhaustive": true,
+          "ideal_decision": "YES",
+          "method": "regular-all-branch-inverse",
+          "profile_digest": "3fb027042fab0b1bffa02d5924474e0eb49bc41926eee0fe82f2afbbab40e5dd",
+          "witness": {
+            "accepted": true,
+            "branch_id": "yaw+1-elbow-1-wrist+1",
+            "contact": null,
+            "direction_residual": 1.528132866464668e-16,
+            "elbow_sign": -1,
+            "frame": [
+              0.9944311852325242,
+              0.09808982830224947,
+              0.03853574211913232,
+              -0.09908151599698505,
+              0.745589561711217,
+              0.6589985270507169,
+              0.03590920529301991,
+              -0.6591468660707647,
+              0.7511564004415547
+            ],
+            "geometric_angles": [
+              -0.9000000000000001,
+              0.3500000000000001,
+              -1.2500000000000002,
+              1.0,
+              0.55
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.9000000000000001,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.9000000000000001,
+                  "source_angle": -0.9000000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.3500000000000001,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.3500000000000001,
+                  "source_angle": 0.3500000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -1.2500000000000002,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -1.2500000000000002,
+                  "source_angle": -1.2500000000000002,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 1.0,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 1.0,
+                  "source_angle": 1.0,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.55,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.55,
+                  "source_angle": 0.55,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.9000000000000001,
+              0.3500000000000001,
+              -1.2500000000000002,
+              1.0,
+              0.55
+            ],
+            "position_residual": 1.1102230246251565e-16,
+            "rejection_reasons": [],
+            "source_angles": [
+              -0.9000000000000001,
+              0.3500000000000001,
+              -1.2500000000000002,
+              1.0,
+              0.55
+            ],
+            "wrist_sheet": 1,
+            "yaw_sheet": 1
+          }
+        },
+        "query_id": "query-generated-2",
+        "status": "YES",
+        "support": {
+          "kind": "constructive_witness",
+          "source_angles": [
+            -0.9000000000000001,
+            0.3500000000000001,
+            -1.2500000000000002,
+            1.0,
+            0.55
+          ]
+        }
+      },
+      {
+        "id": "vertical-wrist",
+        "method": "singular-ledger",
+        "payload": {
+          "branches": [],
+          "decision": "UNKNOWN",
+          "degeneracies": [
+            {
+              "dimension": 1,
+              "disposition": "UNKNOWN",
+              "required_evidence": "complete allowed-yaw arc intersection including wrist chart changes",
+              "stratum": "vertical-wrist-free-yaw"
+            }
+          ],
+          "exclusion": null,
+          "exhaustive": false,
+          "ideal_decision": "YES",
+          "method": "singular-ledger",
+          "profile_digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+          "witness": null
+        },
+        "query_id": "query-vertical-wrist",
+        "status": "UNKNOWN",
+        "support": {
+          "kind": "unresolved",
+          "required_evidence": [
+            "complete allowed-yaw arc intersection including wrist chart changes"
+          ]
+        }
+      },
+      {
+        "id": "zero-wrist",
+        "method": "singular-ledger",
+        "payload": {
+          "branches": [],
+          "decision": "UNKNOWN",
+          "degeneracies": [
+            {
+              "dimension": 2,
+              "disposition": "UNKNOWN",
+              "required_evidence": "joint shoulder-pair and wrist-domain coverage with an admitted odd-pi elbow",
+              "stratum": "wrist-center-at-shoulder"
+            }
+          ],
+          "exclusion": null,
+          "exhaustive": false,
+          "ideal_decision": "YES",
+          "method": "singular-ledger",
+          "profile_digest": "42c840ecaf86663de5cf5d1f3fb07c3166cdfd4219e36aa8b1e9665d149eb9a8",
+          "witness": null
+        },
+        "query_id": "query-zero-wrist",
+        "status": "UNKNOWN",
+        "support": {
+          "kind": "unresolved",
+          "required_evidence": [
+            "joint shoulder-pair and wrist-domain coverage with an admitted odd-pi elbow"
+          ]
+        }
+      }
+    ],
+    "category": "new_numerical_estimates",
+    "claim_boundary": "Regular branch witnesses and FK residuals are pointwise; singular UNKNOWNs and all of Work 02.4 remain unresolved."
+  },
+  "reference_calculations": {
+    "cases": [
+      {
+        "id": "worked-plus-x",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.2526802551420788,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 6.030505052037507
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 1.5320888862379562,
+              "low": 0.6840402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 1.25,
+            "low": 0.75
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779915,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.8797932657906435
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-worked-plus-x",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "worked-minus-x",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 3.3942729087318715,
+                "low": 2.8889123984477143
+              }
+            ],
+            "center": 3.141592653589793,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 1.5320888862379562,
+              "low": 0.6840402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 1.25,
+            "low": 0.75
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779915,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.8797932657906435
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-worked-minus-x",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "worked-plus-y",
+        "method": "all nonvertical wrist bearings miss the yaw sectors",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 1.8234765819369754,
+                "low": 1.318116071652818
+              }
+            ],
+            "center": 1.5707963267948966,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": false,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "NONE",
+          "method": "all nonvertical wrist bearings miss the yaw sectors",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 1.5320888862379562,
+              "low": 0.6840402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 1.25,
+            "low": 0.75
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779915,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.8797932657906435
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-worked-plus-y",
+        "status": "NONE",
+        "support": {
+          "inequality": "all nonvertical wrist bearings miss the yaw sectors",
+          "kind": "global_exclusion"
+        }
+      },
+      {
+        "id": "narrow-plus-x",
+        "method": "one FK-verified direction and one analytically excluded direction",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.2526802551420788,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 6.030505052037507
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": false,
+          "excluded_direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feasible_direction": [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          "kind": "PARTIAL",
+          "method": "one FK-verified direction and one analytically excluded direction",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 1.5320888862379562,
+              "low": 0.6840402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 1.25,
+            "low": 0.75
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.24434609527920603,
+              "low": 0.0
+            },
+            {
+              "high": 3.385938748868999,
+              "low": 2.897246558310587
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.03883921190038
+            }
+          ]
+        },
+        "query_id": "query-narrow-plus-x",
+        "status": "PARTIAL",
+        "support": {
+          "exclusion_direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "inclusion_direction": [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          "kind": "inclusion_and_exclusion"
+        }
+      },
+      {
+        "id": "seam-plus-x",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.2526802551420788,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 6.030505052037507
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 1.5320888862379562,
+              "low": 0.6840402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 1.25,
+            "low": 0.75
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779914913,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.879793265790644
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-seam-plus-x",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "worked-scale-001",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.2526802551420788,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 6.030505052037507
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 0.015320888862379563,
+              "low": 0.006840402866513376
+            }
+          ],
+          "radial_requirement": {
+            "high": 0.0125,
+            "low": 0.0075
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779915,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.8797932657906435
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-worked-scale-001",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "worked-scale-100",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.2526802551420788,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 6.030505052037507
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.25268025514207865,
+            "kind": "arc"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 153.20888862379564,
+              "low": 68.40402866513375
+            }
+          ],
+          "radial_requirement": {
+            "high": 125.0,
+            "low": 75.0
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.26179938779915,
+              "low": 0.0
+            },
+            {
+              "high": 3.4033920413889422,
+              "low": 2.8797932657906435
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.021385919380437
+            }
+          ]
+        },
+        "query_id": "query-worked-scale-100",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "free-opening",
+        "method": "one FK-verified direction and one analytically excluded direction",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 1.5707963267948966,
+                "low": 0.0
+              },
+              {
+                "high": 6.283185307179586,
+                "low": 4.71238898038469
+              }
+            ],
+            "center": 0.0,
+            "half_width": 1.5707963267948966,
+            "kind": "semicircle"
+          },
+          "bearings_contained": true,
+          "excluded_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "feasible_direction": [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          "kind": "PARTIAL",
+          "method": "one FK-verified direction and one analytically excluded direction",
+          "radial_contained": false,
+          "radial_intervals": [
+            {
+              "high": 1.8,
+              "low": 0.19999999999999996
+            }
+          ],
+          "radial_requirement": {
+            "high": 0.6,
+            "low": 0.0
+          },
+          "yaw_arcs": [
+            {
+              "high": 6.283185307179586,
+              "low": 0.0
+            }
+          ]
+        },
+        "query_id": "query-free-opening",
+        "status": "PARTIAL",
+        "support": {
+          "exclusion_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "inclusion_direction": [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          "kind": "inclusion_and_exclusion"
+        }
+      },
+      {
+        "id": "outer-contact",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [
+              {
+                "high": 0.0,
+                "low": 0.0
+              }
+            ],
+            "center": 0.0,
+            "half_width": 0.0,
+            "kind": "singleton"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 2.0,
+              "low": 2.0
+            }
+          ],
+          "radial_requirement": {
+            "high": 2.0,
+            "low": 2.0
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.0,
+              "low": 0.0
+            },
+            {
+              "high": 3.141592653589793,
+              "low": 3.141592653589793
+            }
+          ]
+        },
+        "query_id": "query-outer-contact",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      },
+      {
+        "id": "inner-contact",
+        "method": "radial interval and bearing disk are contained",
+        "payload": {
+          "bearing_requirement": {
+            "arcs": [],
+            "center": null,
+            "half_width": null,
+            "kind": "empty"
+          },
+          "bearings_contained": true,
+          "excluded_direction": null,
+          "feasible_direction": null,
+          "kind": "FULL",
+          "method": "radial interval and bearing disk are contained",
+          "radial_contained": true,
+          "radial_intervals": [
+            {
+              "high": 0.0,
+              "low": 0.0
+            }
+          ],
+          "radial_requirement": {
+            "high": 0.0,
+            "low": 0.0
+          },
+          "yaw_arcs": [
+            {
+              "high": 0.0,
+              "low": 0.0
+            },
+            {
+              "high": 3.141592653589793,
+              "low": 3.141592653589793
+            }
+          ]
+        },
+        "query_id": "query-inner-contact",
+        "status": "FULL",
+        "support": {
+          "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+          "kind": "containment"
+        }
+      }
+    ],
+    "category": "reference_calculations",
+    "claim_boundary": "The whole-sphere decisions are exact only for the stated two-stop Family A theorem."
+  },
+  "schema": "pointing_program_02_uru_limits_v1"
+}

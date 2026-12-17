@@ -1,0 +1,35 @@
+{
+  "acceptance_policy": "Counts are recorded comparisons, not production acceptance thresholds; refinement-only exclusions remain UNKNOWN without outward-rounded interval bounds.",
+  "counts_match_supplied_reference": true,
+  "global_certificate_claimed": false,
+  "independent_fk_verification": {
+    "max_FK_error": 1.7235296186091125e-15,
+    "max_distance_disagreement": 8.340550472496489e-15,
+    "minimum_rejection_margin": 5.292677767276821e-06
+  },
+  "production_decision_counts": {
+    "NO": 135938,
+    "UNKNOWN": 98,
+    "YES": 22349
+  },
+  "production_disagreements": 0,
+  "production_interpretation": {
+    "excluded_distance": "NO",
+    "excluded_refinement": "UNKNOWN",
+    "recovered_yes": "YES",
+    "remaining_unknown": 98
+  },
+  "recorded_counts": {
+    "excluded_distance": 135938,
+    "excluded_refinement": 98,
+    "recovered_yes": 22349,
+    "unknown": 0
+  },
+  "scope": "supplied selected grid nodes only; not a continuous or global certificate",
+  "supplied_reference_counts": {
+    "excluded_distance": 135938,
+    "excluded_refinement": 98,
+    "recovered_yes": 22349,
+    "unknown": 0
+  }
+}

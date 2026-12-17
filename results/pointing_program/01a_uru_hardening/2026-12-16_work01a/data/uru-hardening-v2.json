@@ -1,0 +1,972 @@
+{
+  "schema": "pointing_program_01a_uru_hardening_v2",
+  "metadata": {
+    "physical_model": {
+      "family": "A",
+      "architecture": "URU",
+      "centers": [
+        {
+          "id": "shoulder",
+          "role": "universal center"
+        },
+        {
+          "id": "elbow",
+          "role": "revolute center"
+        },
+        {
+          "id": "wrist",
+          "role": "universal center"
+        },
+        {
+          "id": "tool",
+          "role": "tool point"
+        }
+      ],
+      "axes": [
+        {
+          "id": "q1",
+          "center_role": "shoulder",
+          "axis_home": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "q2",
+          "center_role": "shoulder",
+          "axis_home": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "q3",
+          "center_role": "elbow",
+          "axis_home": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "q4",
+          "center_role": "wrist",
+          "axis_home": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "q5",
+          "center_role": "wrist",
+          "axis_home": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "frame": {
+        "id": "world",
+        "handedness": "right",
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "units": {
+        "length": "common",
+        "angle": "rad"
+      },
+      "ordered_links": [
+        {
+          "id": "a",
+          "from_center": "shoulder",
+          "to_center": "elbow"
+        },
+        {
+          "id": "b",
+          "from_center": "elbow",
+          "to_center": "wrist"
+        },
+        {
+          "id": "c",
+          "from_center": "wrist",
+          "to_center": "tool"
+        }
+      ],
+      "ideal_joint_domain": {
+        "kind": "unlimited_revolute",
+        "period_rad": 6.283185307179586
+      },
+      "collision_assumptions": "Rigid links; collisions are not modeled."
+    },
+    "geometry_digest": "8d817f37e964074b7cec3de4352f629d40f2303c4d5c5f9d667f2961270fa559",
+    "profiles": [
+      {
+        "id": "c1-profile",
+        "geometry_digest": "8d817f37e964074b7cec3de4352f629d40f2303c4d5c5f9d667f2961270fa559",
+        "link_lengths": [
+          1,
+          0.25,
+          1
+        ],
+        "target": [
+          0,
+          0.75,
+          0
+        ],
+        "digest": "e0f371337d408992fa63f64b97bd566b88c32ba6e7a0792a4ee4789d3c8b713a"
+      },
+      {
+        "id": "opening-profile",
+        "geometry_digest": "8d817f37e964074b7cec3de4352f629d40f2303c4d5c5f9d667f2961270fa559",
+        "link_lengths": [
+          1,
+          0.8,
+          0.3
+        ],
+        "target": [
+          0.3,
+          0,
+          0
+        ],
+        "digest": "bfeb67365b5131e7828827806b4bba549b5c6c8ec77ab998bef5a6c07b20ab31"
+      },
+      {
+        "id": "t2-profile",
+        "geometry_digest": "8d817f37e964074b7cec3de4352f629d40f2303c4d5c5f9d667f2961270fa559",
+        "link_lengths": [
+          1,
+          0.68,
+          0.1665
+        ],
+        "target": [
+          1.3673864677076053,
+          0.6519833126831223,
+          0.11333473449729314
+        ],
+        "digest": "b99b72d7db68c4e3d64ecdc51617fcab21fd9f04937e37d70c8e73faa501e856"
+      },
+      {
+        "id": "t5-profile",
+        "geometry_digest": "8d817f37e964074b7cec3de4352f629d40f2303c4d5c5f9d667f2961270fa559",
+        "link_lengths": [
+          1,
+          0.98,
+          0.201
+        ],
+        "target": [
+          1.609861203123875,
+          0.7698046396411578,
+          -0.07646409361033313
+        ],
+        "digest": "59697788836c72d5841d6d366b1098a39da962e566b6fb3d13a57a0a24346915"
+      }
+    ],
+    "sections": [
+      {
+        "id": "c1-section-0",
+        "profile_id": "c1-profile",
+        "profile_digest": "e0f371337d408992fa63f64b97bd566b88c32ba6e7a0792a4ee4789d3c8b713a",
+        "plane_id": "lambda-0",
+        "lambda_rad": 0,
+        "digest": "8214aebaecae294f4db06014a89707df7e3b8f7fc2a20c140ffa243ae32ac5da"
+      },
+      {
+        "id": "opening-section-0",
+        "profile_id": "opening-profile",
+        "profile_digest": "bfeb67365b5131e7828827806b4bba549b5c6c8ec77ab998bef5a6c07b20ab31",
+        "plane_id": "lambda-0",
+        "lambda_rad": 0,
+        "digest": "6d7a6709bdf0a06721587f8bc7b3384761c80f2e3455ab8ad3251b0f93020810"
+      },
+      {
+        "id": "opening-section-pi-over-2",
+        "profile_id": "opening-profile",
+        "profile_digest": "bfeb67365b5131e7828827806b4bba549b5c6c8ec77ab998bef5a6c07b20ab31",
+        "plane_id": "lambda-pi-over-2",
+        "lambda_rad": 1.5707963267948966,
+        "digest": "c0e621fbd807943f15ec71e87bcf3c70f320257c6727fe66f1726297a81ef813"
+      },
+      {
+        "id": "t2-saved-section",
+        "profile_id": "t2-profile",
+        "profile_digest": "b99b72d7db68c4e3d64ecdc51617fcab21fd9f04937e37d70c8e73faa501e856",
+        "plane_id": "lambda-saved-t2",
+        "lambda_rad": 0.8343065114048661,
+        "digest": "1b64286f19e8fc1d23ccb38abae51deb946e983987c44b554ed16357b27d1b0a"
+      },
+      {
+        "id": "t5-saved-section",
+        "profile_id": "t5-profile",
+        "profile_digest": "59697788836c72d5841d6d366b1098a39da962e566b6fb3d13a57a0a24346915",
+        "plane_id": "lambda-saved-t5",
+        "lambda_rad": 0.8343065114048661,
+        "digest": "9c103a7a084a9b0f7b91fc7b2efa7c342e7f6b8fe03545fab2e036d7955d05af"
+      }
+    ],
+    "experiments": [
+      {
+        "id": "c1-request-plus-x",
+        "profile_id": "c1-profile",
+        "profile_digest": "e0f371337d408992fa63f64b97bd566b88c32ba6e7a0792a4ee4789d3c8b713a",
+        "section_id": "c1-section-0",
+        "section_digest": "8214aebaecae294f4db06014a89707df7e3b8f7fc2a20c140ffa243ae32ac5da",
+        "plane_id": "lambda-0",
+        "target": [
+          0,
+          0.75,
+          0
+        ],
+        "requested_direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "opening-request-plus-x",
+        "profile_id": "opening-profile",
+        "profile_digest": "bfeb67365b5131e7828827806b4bba549b5c6c8ec77ab998bef5a6c07b20ab31",
+        "section_id": "opening-section-0",
+        "section_digest": "6d7a6709bdf0a06721587f8bc7b3384761c80f2e3455ab8ad3251b0f93020810",
+        "plane_id": "lambda-0",
+        "target": [
+          0.3,
+          0,
+          0
+        ],
+        "requested_direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "opening-request-plus-y",
+        "profile_id": "opening-profile",
+        "profile_digest": "bfeb67365b5131e7828827806b4bba549b5c6c8ec77ab998bef5a6c07b20ab31",
+        "section_id": "opening-section-pi-over-2",
+        "section_digest": "c0e621fbd807943f15ec71e87bcf3c70f320257c6727fe66f1726297a81ef813",
+        "plane_id": "lambda-pi-over-2",
+        "target": [
+          0.3,
+          0,
+          0
+        ],
+        "requested_direction": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "question": "Which ideal URU directions and selected phases are feasible?",
+    "scope": "Unrestricted Family A shell decisions, preserved T2/T5 rays, and finite physical lifts.",
+    "provenance": {
+      "producer_commit": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+      "producer_files": [
+        {
+          "path": "docs/paper/interactive/pointing_lab/export_uru_hardening_record.cjs",
+          "sha256": "76869910c7018de098d3f8e56897adf981087393ce3e7825ba4dac1ee3271adc"
+        },
+        {
+          "path": "docs/paper/interactive/pointing_lab/pointing_math.js",
+          "sha256": "09ed1960ae76564bfba0de8fda11f87ebd48d584a23840c94fce5cc2752cfbc9"
+        },
+        {
+          "path": "docs/assets/parameter_space_bridge/planar_spatial_bridge.json",
+          "sha256": "8497944f72676fd3c18ad93e6c3fc5df7708a97dffed8b184d6b8eedffad4773"
+        }
+      ]
+    }
+  },
+  "reference_calculations": {
+    "category": "reference_calculations",
+    "decisions": [
+      {
+        "id": "reference-c1-sphere",
+        "query_kind": "sphere",
+        "query_id": "c1-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "c1-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "c1-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/0"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "c1-profile",
+            "inequality": "The exact closed condition is 0 <= d_y <= 2/3; +x is included and -y excluded."
+          }
+        }
+      },
+      {
+        "id": "reference-opening-sphere",
+        "query_kind": "sphere",
+        "query_id": "opening-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.8888888888888888,
+          0.8888888888888888
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "opening-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "opening-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/1"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "opening-profile",
+            "inequality": "The exact closed condition is d_x <= 7/9; +y is included and +x excluded."
+          }
+        }
+      },
+      {
+        "id": "reference-t2-sphere",
+        "query_kind": "sphere",
+        "query_id": "t2-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0,
+          1
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "t2-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "t2-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/2"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "t2-profile",
+            "inequality": "The tracked outer-shell sphere margin changes sign; the saved section witness is included."
+          }
+        }
+      },
+      {
+        "id": "reference-t5-sphere",
+        "query_kind": "sphere",
+        "query_id": "t5-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0,
+          1
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "t5-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "t5-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/3"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "t5-profile",
+            "inequality": "The tracked outer-shell sphere margin changes sign; the saved section witness is included."
+          }
+        }
+      },
+      {
+        "id": "reference-c1-section",
+        "query_kind": "section",
+        "query_id": "c1-section-0",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "c1-section-0",
+          "inequality": "Every selected phase has wrist radius exactly a+b=1.25."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "reference-opening-section-0",
+        "query_kind": "section",
+        "query_id": "opening-section-0",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.7836531040612146,
+          0.7836531040612146
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "opening-section-inclusion",
+            "query_kind": "section",
+            "query_id": "opening-section-0",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/4"
+            }
+          },
+          "exclusion": {
+            "query_kind": "section",
+            "query_id": "opening-section-0",
+            "inequality": "The exact selected set is sin(beta) <= 7/9; +z is included and +x excluded."
+          }
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 0.8911225078866529,
+            "start_inclusive": true,
+            "end_inclusive": true
+          },
+          {
+            "start_rad": 2.25047014570314,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "reference-opening-section-90",
+        "query_kind": "section",
+        "query_id": "opening-section-pi-over-2",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "opening-section-pi-over-2",
+          "inequality": "The selected plane has d_x=0 throughout and lies inside the wrist shell."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "reference-t2-section",
+        "query_kind": "section",
+        "query_id": "t2-saved-section",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "t2-saved-section",
+          "inequality": "The tracked analytical section margins contain the full attainable scalar interval."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "reference-t5-section",
+        "query_kind": "section",
+        "query_id": "t5-saved-section",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "t5-saved-section",
+          "inequality": "The tracked analytical section margins contain the full attainable scalar interval."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "reference-c1-direction-plus-x",
+        "query_kind": "direction",
+        "query_id": "c1-request-plus-x",
+        "status": "YES",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "constructive_lift",
+          "witness": {
+            "id": "c1-direction-plus-x",
+            "query_kind": "direction",
+            "query_id": "c1-request-plus-x",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/5"
+            }
+          }
+        }
+      },
+      {
+        "id": "reference-opening-direction-plus-x",
+        "query_kind": "direction",
+        "query_id": "opening-request-plus-x",
+        "status": "NO",
+        "fraction_bounds": [
+          0,
+          0
+        ],
+        "support": {
+          "kind": "global_exclusion",
+          "exclusion": {
+            "query_kind": "direction",
+            "query_id": "opening-request-plus-x",
+            "inequality": "For +x the wrist lies inside the exact inner shell radius."
+          }
+        }
+      },
+      {
+        "id": "reference-opening-direction-plus-y",
+        "query_kind": "direction",
+        "query_id": "opening-request-plus-y",
+        "status": "YES",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "constructive_lift",
+          "witness": {
+            "id": "opening-direction-plus-y",
+            "query_kind": "direction",
+            "query_id": "opening-request-plus-y",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/6"
+            }
+          }
+        }
+      }
+    ],
+    "derivation": "Closed shell inequalities with exact C1 and opening fractions; T2/T5 statuses use their tracked analytical margins."
+  },
+  "measured_returns": {
+    "category": "measured_returns",
+    "source": {
+      "path": "uru-hardening-measured.json",
+      "sha256": "16a7ca0d5c58441a06f72e6ce56dfca27bc4304c8cc2b8606773c4dc32b85060"
+    },
+    "receipts": [
+      {
+        "id": "receipt-t2",
+        "sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285"
+      },
+      {
+        "id": "receipt-t5",
+        "sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f"
+      }
+    ],
+    "rays": [
+      {
+        "id": "ray-t2-positive-h4",
+        "section_id": "t2-saved-section",
+        "receipt_id": "receipt-t2",
+        "receipt_sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285",
+        "sample_count": 585,
+        "scope": "One saved positive returned h/4 ray; no component-coverage inference."
+      },
+      {
+        "id": "ray-t5-positive-h4",
+        "section_id": "t5-saved-section",
+        "receipt_id": "receipt-t5",
+        "receipt_sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f",
+        "sample_count": 579,
+        "scope": "One saved positive returned h/4 ray; no component-coverage inference."
+      }
+    ],
+    "measured_scope": "The original T2/T5 saved positive h/4 returned rays only.",
+    "claim_boundary": "A sampled trace or returned ray is not a global certificate."
+  },
+  "new_numerical_estimates": {
+    "category": "new_numerical_estimates",
+    "decisions": [
+      {
+        "id": "numerical-c1-sphere",
+        "query_kind": "sphere",
+        "query_id": "c1-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.33333333333333326,
+          0.33333333333333337
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "c1-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "c1-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/0"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "c1-profile",
+            "inequality": "The exact closed condition is 0 <= d_y <= 2/3; +x is included and -y excluded."
+          }
+        }
+      },
+      {
+        "id": "numerical-opening-sphere",
+        "query_kind": "sphere",
+        "query_id": "opening-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.8888888888888887,
+          0.888888888888889
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "opening-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "opening-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/1"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "opening-profile",
+            "inequality": "The exact closed condition is d_x <= 7/9; +y is included and +x excluded."
+          }
+        }
+      },
+      {
+        "id": "numerical-t2-sphere",
+        "query_kind": "sphere",
+        "query_id": "t2-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.9813623026106937,
+          0.9813623026106939
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "t2-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "t2-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/2"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "t2-profile",
+            "inequality": "The tracked outer-shell sphere margin changes sign; the saved section witness is included."
+          }
+        }
+      },
+      {
+        "id": "numerical-t5-sphere",
+        "query_kind": "sphere",
+        "query_id": "t5-profile",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.9804276472875532,
+          0.9804276472875534
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "t5-sphere-inclusion",
+            "query_kind": "sphere",
+            "query_id": "t5-profile",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/3"
+            }
+          },
+          "exclusion": {
+            "query_kind": "sphere",
+            "query_id": "t5-profile",
+            "inequality": "The tracked outer-shell sphere margin changes sign; the saved section witness is included."
+          }
+        }
+      },
+      {
+        "id": "numerical-c1-section",
+        "query_kind": "section",
+        "query_id": "c1-section-0",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "c1-section-0",
+          "inequality": "Every selected phase has wrist radius exactly a+b=1.25."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "numerical-opening-section-0",
+        "query_kind": "section",
+        "query_id": "opening-section-0",
+        "status": "PARTIAL",
+        "fraction_bounds": [
+          0.7836531040612146,
+          0.7836531040612146
+        ],
+        "support": {
+          "kind": "inclusion_and_exclusion",
+          "inclusion": {
+            "id": "opening-section-inclusion",
+            "query_kind": "section",
+            "query_id": "opening-section-0",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/4"
+            }
+          },
+          "exclusion": {
+            "query_kind": "section",
+            "query_id": "opening-section-0",
+            "inequality": "The exact selected set is sin(beta) <= 7/9; +z is included and +x excluded."
+          }
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 0.8911225078866529,
+            "start_inclusive": true,
+            "end_inclusive": true
+          },
+          {
+            "start_rad": 2.25047014570314,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "numerical-opening-section-90",
+        "query_kind": "section",
+        "query_id": "opening-section-pi-over-2",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "opening-section-pi-over-2",
+          "inequality": "The selected plane has d_x=0 throughout and lies inside the wrist shell."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "numerical-t2-section",
+        "query_kind": "section",
+        "query_id": "t2-saved-section",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "t2-saved-section",
+          "inequality": "The tracked analytical section margins contain the full attainable scalar interval."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "numerical-t5-section",
+        "query_kind": "section",
+        "query_id": "t5-saved-section",
+        "status": "FULL",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "containment",
+          "query_kind": "section",
+          "query_id": "t5-saved-section",
+          "inequality": "The tracked analytical section margins contain the full attainable scalar interval."
+        },
+        "intervals": [
+          {
+            "start_rad": 0,
+            "end_rad": 6.283185307179586,
+            "start_inclusive": true,
+            "end_inclusive": true
+          }
+        ]
+      },
+      {
+        "id": "numerical-c1-direction-plus-x",
+        "query_kind": "direction",
+        "query_id": "c1-request-plus-x",
+        "status": "YES",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "constructive_lift",
+          "witness": {
+            "id": "c1-direction-plus-x",
+            "query_kind": "direction",
+            "query_id": "c1-request-plus-x",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/5"
+            }
+          }
+        }
+      },
+      {
+        "id": "numerical-opening-direction-plus-x",
+        "query_kind": "direction",
+        "query_id": "opening-request-plus-x",
+        "status": "NO",
+        "fraction_bounds": [
+          0,
+          0
+        ],
+        "support": {
+          "kind": "global_exclusion",
+          "exclusion": {
+            "query_kind": "direction",
+            "query_id": "opening-request-plus-x",
+            "inequality": "For +x the wrist lies inside the exact inner shell radius."
+          }
+        }
+      },
+      {
+        "id": "numerical-opening-direction-plus-y",
+        "query_kind": "direction",
+        "query_id": "opening-request-plus-y",
+        "status": "YES",
+        "fraction_bounds": [
+          1,
+          1
+        ],
+        "support": {
+          "kind": "constructive_lift",
+          "witness": {
+            "id": "opening-direction-plus-y",
+            "query_kind": "direction",
+            "query_id": "opening-request-plus-y",
+            "artifact_ref": {
+              "artifact_id": "poses",
+              "pointer": "/poses/6"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "poses",
+        "path": "uru-hardening-poses.json",
+        "sha256": "283f4991e07dc98b836465379c00da68a6b3bdf15e01bee82823d9e146dd7466",
+        "schema": "pointing_pose_set_v1"
+      }
+    ],
+    "claim_boundary": "Floating-point fractions and FK residuals verify only these finite queries."
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "arm02_shift_and_refinement_study": {
+    "changes": [
+      {
+        "from": 0,
+        "relative_change": 3.7603703984832376e-05,
+        "to": 1,
+        "volume_change": 0.0021123814839540955
+      },
+      {
+        "from": 2,
+        "relative_change": 0.0001418730943078442,
+        "to": 3,
+        "volume_change": 0.007977639221778077
+      },
+      {
+        "from": 0,
+        "relative_change": 0.000996650569613139,
+        "to": 2,
+        "volume_change": 0.05598667115538092
+      },
+      {
+        "from": 1,
+        "relative_change": 0.001101019955407921,
+        "to": 3,
+        "volume_change": 0.0618519288932049
+      },
+      {
+        "from": 0,
+        "relative_change": -3.7208016434450026e-05,
+        "to": 4,
+        "volume_change": -0.0020901538051276702
+      },
+      {
+        "from": 2,
+        "relative_change": 2.28682977377719e-05,
+        "to": 5,
+        "volume_change": 0.0012859029392302546
+      },
+      {
+        "from": 4,
+        "relative_change": 0.0010567889965096772,
+        "to": 5,
+        "volume_change": 0.05936272789973884
+      }
+    ],
+    "chord_passes": 4,
+    "control": "Direct status of 512 regularly spaced triangle centers. All centers also audited in refined mesh.",
+    "iterations": 7,
+    "lengths": [
+      1.6,
+      1.2,
+      0.2
+    ],
+    "report": [
+      {
+        "baseline": {
+          "centroidFailure": 1135,
+          "centroidOverBudget": 2,
+          "maxViolation": 0.006500616141694171,
+          "overBudgetAcrossYawCrease": 0,
+          "sample": {
+            "NO": 62,
+            "UNKNOWN": 0,
+            "YES": 450
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 65812,
+            "near_zero_components": 0,
+            "opposed_edges": 98718,
+            "positive_components": 1,
+            "vertices": 32908
+          },
+          "vertexFailure": 742,
+          "vertexOverBudget": 11,
+          "volume": 55.94952828045314
+        },
+        "n": 52,
+        "offset_xyz": [
+          0,
+          0,
+          0
+        ],
+        "refined": {
+          "centroidFailure": 6,
+          "centroidOverBudget": 0,
+          "maxViolation": 0.0023303921064291577,
+          "overBudgetAcrossYawCrease": 0,
+          "refinement": {
+            "centroid_audit": {
+              "no": 14,
+              "unknown": 0,
+              "yes": 65798
+            },
+            "chord_passes": 4,
+            "evaluations": 310008,
+            "guard_probes": 999,
+            "iterations": 7,
+            "max_inset": 0.02423986369066119,
+            "max_transition_width": 0.0016159909127107504,
+            "mode": "confirmed",
+            "moved_vertices": 1955,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 9,
+            "unknown_probes": 13,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 0,
+            "UNKNOWN": 0,
+            "YES": 512
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 65812,
+            "near_zero_components": 0,
+            "opposed_edges": 98718,
+            "positive_components": 1,
+            "vertices": 32908
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.17482482061167
+        },
+        "shift_in_grid_steps": [
+          0,
+          0,
+          0
+        ],
+        "step": 0.11942307692307691,
+        "unknownNodes": 0
+      },
+      {
+        "baseline": {
+          "centroidFailure": 1820,
+          "centroidOverBudget": 608,
+          "maxViolation": 0.050042700879979196,
+          "overBudgetAcrossYawCrease": 382,
+          "sample": {
+            "NO": 68,
+            "UNKNOWN": 0,
+            "YES": 444
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 65520,
+            "near_zero_components": 0,
+            "opposed_edges": 98280,
+            "positive_components": 1,
+            "vertices": 32762
+          },
+          "vertexFailure": 958,
+          "vertexOverBudget": 169,
+          "volume": 55.87446413729938
+        },
+        "n": 52,
+        "offset_xyz": [
+          0.059711538461538455,
+          0.059711538461538455,
+          0.059711538461538455
+        ],
+        "refined": {
+          "centroidFailure": 255,
+          "centroidOverBudget": 241,
+          "maxViolation": 0.021395297868432417,
+          "overBudgetAcrossYawCrease": 241,
+          "refinement": {
+            "centroid_audit": {
+              "no": 263,
+              "unknown": 0,
+              "yes": 65257
+            },
+            "chord_passes": 4,
+            "evaluations": 312420,
+            "guard_probes": 196,
+            "iterations": 7,
+            "max_inset": 0.024239863690661195,
+            "max_transition_width": 0.0016159909127107504,
+            "mode": "confirmed",
+            "moved_vertices": 2249,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 5,
+            "unknown_probes": 8,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 1,
+            "UNKNOWN": 0,
+            "YES": 511
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 65520,
+            "near_zero_components": 0,
+            "opposed_edges": 98280,
+            "positive_components": 1,
+            "vertices": 32762
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.17693720209562
+        },
+        "shift_in_grid_steps": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "step": 0.11942307692307691,
+        "unknownNodes": 0
+      },
+      {
+        "baseline": {
+          "centroidFailure": 2106,
+          "centroidOverBudget": 0,
+          "maxViolation": 0.003140722190587919,
+          "overBudgetAcrossYawCrease": 0,
+          "sample": {
+            "NO": 58,
+            "UNKNOWN": 0,
+            "YES": 454
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 141776,
+            "near_zero_components": 0,
+            "opposed_edges": 212664,
+            "positive_components": 1,
+            "vertices": 70890
+          },
+          "vertexFailure": 1411,
+          "vertexOverBudget": 0,
+          "volume": 56.021442505132605
+        },
+        "n": 76,
+        "offset_xyz": [
+          0,
+          0,
+          0
+        ],
+        "refined": {
+          "centroidFailure": 0,
+          "centroidOverBudget": 0,
+          "maxViolation": 0,
+          "overBudgetAcrossYawCrease": 0,
+          "refinement": {
+            "centroid_audit": {
+              "no": 13,
+              "unknown": 0,
+              "yes": 141763
+            },
+            "chord_passes": 4,
+            "evaluations": 660270,
+            "guard_probes": 317,
+            "iterations": 7,
+            "max_inset": 0.01658516989361029,
+            "max_transition_width": 0.0011056779929073562,
+            "mode": "confirmed",
+            "moved_vertices": 3900,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 4,
+            "unknown_probes": 13,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 0,
+            "UNKNOWN": 0,
+            "YES": 512
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 141776,
+            "near_zero_components": 0,
+            "opposed_edges": 212664,
+            "positive_components": 1,
+            "vertices": 70890
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.23081149176705
+        },
+        "shift_in_grid_steps": [
+          0,
+          0,
+          0
+        ],
+        "step": 0.08171052631578946,
+        "unknownNodes": 0
+      },
+      {
+        "baseline": {
+          "centroidFailure": 3332,
+          "centroidOverBudget": 652,
+          "maxViolation": 0.034846928663174626,
+          "overBudgetAcrossYawCrease": 408,
+          "sample": {
+            "NO": 67,
+            "UNKNOWN": 0,
+            "YES": 445
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 140112,
+            "near_zero_components": 0,
+            "opposed_edges": 210168,
+            "positive_components": 1,
+            "vertices": 70058
+          },
+          "vertexFailure": 1920,
+          "vertexOverBudget": 212,
+          "volume": 56.06152683263482
+        },
+        "n": 76,
+        "offset_xyz": [
+          0.04085526315789473,
+          0.04085526315789473,
+          0.04085526315789473
+        ],
+        "refined": {
+          "centroidFailure": 404,
+          "centroidOverBudget": 312,
+          "maxViolation": 0.02029134832311072,
+          "overBudgetAcrossYawCrease": 312,
+          "refinement": {
+            "centroid_audit": {
+              "no": 417,
+              "unknown": 0,
+              "yes": 139695
+            },
+            "chord_passes": 4,
+            "evaluations": 661569,
+            "guard_probes": 731,
+            "iterations": 7,
+            "max_inset": 0.01658516989361029,
+            "max_transition_width": 0.001105677992907357,
+            "mode": "confirmed",
+            "moved_vertices": 4206,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 14,
+            "unknown_probes": 25,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 1,
+            "UNKNOWN": 0,
+            "YES": 511
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 140112,
+            "near_zero_components": 0,
+            "opposed_edges": 210168,
+            "positive_components": 1,
+            "vertices": 70058
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.23878913098883
+        },
+        "shift_in_grid_steps": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "step": 0.08171052631578946,
+        "unknownNodes": 0
+      },
+      {
+        "baseline": {
+          "centroidFailure": 1134,
+          "centroidOverBudget": 8,
+          "maxViolation": 0.0071761067302297254,
+          "overBudgetAcrossYawCrease": 0,
+          "sample": {
+            "NO": 64,
+            "UNKNOWN": 0,
+            "YES": 448
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 66312,
+            "near_zero_components": 0,
+            "opposed_edges": 99468,
+            "positive_components": 1,
+            "vertices": 33158
+          },
+          "vertexFailure": 724,
+          "vertexOverBudget": 2,
+          "volume": 55.88982705841462
+        },
+        "n": 52,
+        "offset_xyz": [
+          0,
+          0.059711538461538455,
+          0.059711538461538455
+        ],
+        "refined": {
+          "centroidFailure": 2,
+          "centroidOverBudget": 0,
+          "maxViolation": 0.002740691827581687,
+          "overBudgetAcrossYawCrease": 0,
+          "refinement": {
+            "centroid_audit": {
+              "no": 14,
+              "unknown": 0,
+              "yes": 66298
+            },
+            "chord_passes": 4,
+            "evaluations": 311535,
+            "guard_probes": 72,
+            "iterations": 7,
+            "max_inset": 0.024239863690661192,
+            "max_transition_width": 0.0016159909127107504,
+            "mode": "confirmed",
+            "moved_vertices": 1967,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 5,
+            "unknown_probes": 8,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 0,
+            "UNKNOWN": 0,
+            "YES": 512
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 66312,
+            "near_zero_components": 0,
+            "opposed_edges": 99468,
+            "positive_components": 1,
+            "vertices": 33158
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.17273466680654
+        },
+        "shift_in_grid_steps": [
+          0,
+          0.5,
+          0.5
+        ],
+        "step": 0.11942307692307691,
+        "unknownNodes": 0
+      },
+      {
+        "baseline": {
+          "centroidFailure": 2207,
+          "centroidOverBudget": 0,
+          "maxViolation": 0.0031771988890064717,
+          "overBudgetAcrossYawCrease": 0,
+          "sample": {
+            "NO": 65,
+            "UNKNOWN": 0,
+            "YES": 447
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 141084,
+            "near_zero_components": 0,
+            "opposed_edges": 211626,
+            "positive_components": 1,
+            "vertices": 70544
+          },
+          "vertexFailure": 1487,
+          "vertexOverBudget": 0,
+          "volume": 56.07485021185722
+        },
+        "n": 76,
+        "offset_xyz": [
+          0,
+          0.04085526315789473,
+          0.04085526315789473
+        ],
+        "refined": {
+          "centroidFailure": 0,
+          "centroidOverBudget": 0,
+          "maxViolation": 0,
+          "overBudgetAcrossYawCrease": 0,
+          "refinement": {
+            "centroid_audit": {
+              "no": 29,
+              "unknown": 0,
+              "yes": 141055
+            },
+            "chord_passes": 4,
+            "evaluations": 657794,
+            "guard_probes": 371,
+            "iterations": 7,
+            "max_inset": 0.016585169893610287,
+            "max_transition_width": 0.001105677992907357,
+            "mode": "confirmed",
+            "moved_vertices": 3755,
+            "scope": "Sampled edge transitions only. Continuous containment unresolved.",
+            "unknown_edges": 5,
+            "unknown_probes": 23,
+            "unverified_guard_vertices": 0
+          },
+          "sample": {
+            "NO": 0,
+            "UNKNOWN": 0,
+            "YES": 512
+          },
+          "topology": {
+            "cavities": 0,
+            "faces": 141084,
+            "near_zero_components": 0,
+            "opposed_edges": 211626,
+            "positive_components": 1,
+            "vertices": 70544
+          },
+          "vertexFailure": 0,
+          "vertexOverBudget": 0,
+          "volume": 56.23209739470628
+        },
+        "shift_in_grid_steps": [
+          0,
+          0.5,
+          0.5
+        ],
+        "step": 0.08171052631578946,
+        "unknownNodes": 0
+      }
+    ],
+    "scope": "Arm 02 sampled geometry. Continuous containment unresolved.",
+    "stops_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ]
+  },
+  "continuous_cell_containment_established": false,
+  "excluded_triangle_centers": 1858,
+  "limited_mesh_quantitative_promotion": "BLOCKED",
+  "mesh_interpretation": "visual diagnostic only",
+  "sampled_grid_global_certificate": "BLOCKED",
+  "schema": "uru_02c_new_numerical_estimates_v1"
+}

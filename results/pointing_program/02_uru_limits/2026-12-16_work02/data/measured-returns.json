@@ -1,0 +1,7 @@
+{
+  "category": "measured_returns",
+  "claim_boundary": "No trace, return, connected-component, limit-event, or path-reachability claim is made.",
+  "reason": "Work 02.5 physical-motion continuation is a separate, gated study.",
+  "returns": [],
+  "status": "NOT_RUN"
+}

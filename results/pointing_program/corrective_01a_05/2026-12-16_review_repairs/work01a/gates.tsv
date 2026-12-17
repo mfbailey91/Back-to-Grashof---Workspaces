@@ -1,0 +1,6 @@
+gate	status	detail
+review_diagnostic	PASS	25 of 25 independent groups
+exact_source_math	PASS	corrected contacts, seams, area and copied provenance
+artifact_query_binding	PASS	physical query binding plus production FK replay
+offline_browser_corrective	BLOCKED	The approved browser surface rejected local file control; corrective Playwright replay and screenshot inspection were not run
+physical_motion	NOT_RUN	no new measured return campaign

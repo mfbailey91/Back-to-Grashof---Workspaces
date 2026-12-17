@@ -1,0 +1,35 @@
+{
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "baseline_discriminator": "data/baseline-discriminator.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "05.1",
+    "05.2",
+    "05.5-source-exit-controls"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_05_planar_source_release_v1",
+  "skipped_steps": {
+    "05.3": "parameter-plot UI not implemented",
+    "05.4": "yoke/offset reconstruction and continuation not run"
+  },
+  "source_sha256": {
+    "docs/pointing_program/verify_controls.py": "eec844657d5e4c1f0a7a1057b83de32bc68818032de00d27c8758548f1d67d78",
+    "scripts/run_pointing_work05.py": "839bb99273060a9cfbc87cb5f8880aabe012d5cefefdb7644cb6e0f1b1e4a216",
+    "src/grashof_workspace/pointing_families/leaves.py": "9345deef9564c6941e9cde00d59d6f625fc0d6e069fbbd6e192ff542f2b6cbd9",
+    "src/grashof_workspace/pointing_families/planar_slice.py": "105314f2d6b97cdf7d2c71fe448e49f81de9ed6935daaa8a0a1eea9d2e0ba31d",
+    "src/grashof_workspace/pointing_families/section_frame.py": "2fb18bc1fbd467f8bda671a99f1061076f2f35262f0100142605d94ac66fff3a"
+  },
+  "universal_length_only_rule_claimed": false
+}

@@ -1,0 +1,855 @@
+{
+  "architecture": "unrestricted shoulder-U / elbow-R / wrist-U 5R; axes z,y,y,z,y; all-assembly pointing existence; no collisions",
+  "units": "Common arbitrary length units; Cartesian coordinates at shoulder origin",
+  "axes": "z,y,y,z,y in the zero configuration; terminal pointing +x at home",
+  "query": "Production FK at joint angles [132,-36,64,-22,-18] degrees",
+  "interval_method": "Production PointingMath atlas-line/plane intersection in eta",
+  "mesh_method": "Icosphere subdivided 4 times at each boundary",
+  "closed_membership": "NPZ uint8, C-order x/y/z, bit 0 reachable, bit 1 full pointing",
+  "sampled_method": "Lewiner marching cubes at 0.5 on positive-volume membership",
+  "cases": [
+    {
+      "id": "01",
+      "name": "Balanced proximal pair",
+      "lengths": [
+        1.2,
+        1.2,
+        0.6
+      ],
+      "lengths_decimal": [
+        "1.2",
+        "1.2",
+        "0.6"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          1.8
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 1.8,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 24.429024474314232,
+      "full_pointing_fraction": 0.21600000000000003,
+      "pose": {
+        "E": [
+          -0.6496056384008755,
+          0.7214601517116196,
+          0.7053423027509678
+        ],
+        "W": [
+          -1.3585743482322212,
+          1.5088496734726187,
+          0.14197642740789884
+        ],
+        "P": [
+          -1.5705474729087485,
+          2.0637338055753887,
+          0.05729470355071008
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "name": "Short terminal link",
+      "lengths": [
+        1.6,
+        1.2,
+        0.2
+      ],
+      "lengths_decimal": [
+        "1.6",
+        "1.2",
+        "0.2"
+      ],
+      "reachable": [
+        [
+          0.2,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0.6,
+          2.6
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.2,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 2.6,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.6,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.06382520759426,
+      "full_pointing_volume": 72.71739795509174,
+      "full_pointing_fraction": 0.6431535269709543,
+      "pose": {
+        "E": [
+          -0.8661408512011675,
+          0.9619468689488263,
+          0.940456403667957
+        ],
+        "W": [
+          -1.5751095610325132,
+          1.7493363907098254,
+          0.3770905283248881
+        ],
+        "P": [
+          -1.6457672692580223,
+          1.9342977680774154,
+          0.34886328703915853
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "name": "Central island + shell",
+      "lengths": [
+        1.4,
+        1.1,
+        0.5
+      ],
+      "lengths_decimal": [
+        "1.4",
+        "1.1",
+        "0.5"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.8,
+          2
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 0.2,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 2,
+            "radius": 2,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 2,
+            "radius": 0.8,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 31.399171375078783,
+      "full_pointing_fraction": 0.2776296296296296,
+      "pose": {
+        "E": [
+          -0.7578732448010214,
+          0.8417035103302227,
+          0.8228993532094624
+        ],
+        "W": [
+          -1.4077612288130883,
+          1.5634772386111386,
+          0.3064806341449825
+        ],
+        "P": [
+          -1.584405499376861,
+          2.0258806820301136,
+          0.23591253093065853
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "name": "Longer terminal link",
+      "lengths": [
+        1.2,
+        0.8,
+        1.0
+      ],
+      "lengths_decimal": [
+        "1.2",
+        "0.8",
+        "1.0"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          0.6
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 0.6,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 0.9047786842338602,
+      "full_pointing_fraction": 0.007999999999999998,
+      "pose": {
+        "E": [
+          -0.6496056384008755,
+          0.7214601517116196,
+          0.7053423027509678
+        ],
+        "W": [
+          -1.122251444955106,
+          1.2463864995522858,
+          0.3297650525222551
+        ],
+        "P": [
+          -1.4755399860826515,
+          2.1711933863902355,
+          0.18862884609360714
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "name": "Narrow internal gap",
+      "lengths": [
+        1.1,
+        1.0,
+        0.9
+      ],
+      "lengths_decimal": [
+        "1.1",
+        "1.0",
+        "0.9"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 0.8,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 2,
+            "radius": 1.2,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 2,
+            "radius": 1,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 5.194099853935123,
+      "full_pointing_fraction": 0.04592592592592592,
+      "pose": {
+        "E": [
+          -0.5954718352008026,
+          0.661338472402318,
+          0.6465637775217205
+        ],
+        "W": [
+          -1.1862790933935907,
+          1.3174964072031505,
+          0.17709221473582965
+        ],
+        "P": [
+          -1.5042387804083817,
+          2.1498226053573055,
+          0.05006962895004649
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "name": "Unequal proximal pair",
+      "lengths": [
+        1.9,
+        0.9,
+        0.2
+      ],
+      "lengths_decimal": [
+        "1.9",
+        "0.9",
+        "0.2"
+      ],
+      "reachable": [
+        [
+          0.8,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          1.2,
+          2.6
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.8,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 2.6,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 1.2,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 110.95267494438191,
+      "full_pointing_volume": 66.38394716545471,
+      "full_pointing_fraction": 0.5983086680761099,
+      "pose": {
+        "E": [
+          -1.028542260801386,
+          1.142311906876731,
+          1.1167919793556988
+        ],
+        "W": [
+          -1.5602687931748953,
+          1.7328540481974803,
+          0.6942675728483971
+        ],
+        "P": [
+          -1.6309265014004044,
+          1.9178154255650703,
+          0.6660403315626675
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "name": "Competing limits",
+      "lengths": [
+        1.6,
+        0.6,
+        0.8
+      ],
+      "lengths_decimal": [
+        "1.6",
+        "0.6",
+        "0.8"
+      ],
+      "reachable": [
+        [
+          0.2,
+          3
+        ]
+      ],
+      "full_pointing": [],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.2,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": []
+      },
+      "reachable_volume": 113.06382520759426,
+      "full_pointing_volume": 0,
+      "full_pointing_fraction": 0.0,
+      "pose": {
+        "E": [
+          -0.8661408512011675,
+          0.9619468689488263,
+          0.940456403667957
+        ],
+        "W": [
+          -1.2206252061168403,
+          1.355641629829326,
+          0.6587734659964226
+        ],
+        "P": [
+          -1.5032560390188767,
+          2.095487139299686,
+          0.5458645008535042
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "name": "Terminal-dominated",
+      "lengths": [
+        0.9,
+        0.7,
+        1.4
+      ],
+      "lengths_decimal": [
+        "0.9",
+        "0.7",
+        "1.4"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          0.2
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 0.2,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 0.03351032163829113,
+      "full_pointing_fraction": 0.00029629629629629635,
+      "pose": {
+        "E": [
+          -0.48720422880065667,
+          0.5410951137837148,
+          0.5290067270632258
+        ],
+        "W": [
+          -0.9007693095356084,
+          1.0004056681442977,
+          0.20037663311310228
+        ],
+        "P": [
+          -1.395373267114172,
+          2.2951353097174274,
+          0.002785944112995181
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "name": "Exact equality control",
+      "lengths": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "lengths_decimal": [
+        "1.5",
+        "0.75",
+        "0.75"
+      ],
+      "reachable": [
+        [
+          0,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0,
+          0
+        ],
+        [
+          1.5,
+          1.5
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 0,
+            "kind": "point",
+            "dimension": 0
+          },
+          {
+            "index": 2,
+            "radius": 1.5,
+            "kind": "isolated_sphere",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09733552923254,
+      "full_pointing_volume": 0.0,
+      "full_pointing_fraction": 0.0,
+      "pose": {
+        "E": [
+          -0.8120070480010944,
+          0.9018251896395245,
+          0.8816778784387097
+        ],
+        "W": [
+          -1.2551124916456855,
+          1.393943640740149,
+          0.5295742063492916
+        ],
+        "P": [
+          -1.5200788974913446,
+          2.0875488058686114,
+          0.4237220515278057
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "name": "Very short terminal link",
+      "lengths": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "lengths_decimal": [
+        "1.55",
+        "1.4",
+        "0.05"
+      ],
+      "reachable": [
+        [
+          0.1,
+          3
+        ]
+      ],
+      "full_pointing": [
+        [
+          0.2,
+          2.9
+        ]
+      ],
+      "components": {
+        "reachable": [
+          {
+            "index": 1,
+            "radius": 3,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.1,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ],
+        "full_pointing": [
+          {
+            "index": 1,
+            "radius": 2.9,
+            "kind": "outer",
+            "dimension": 2
+          },
+          {
+            "index": 1,
+            "radius": 0.2,
+            "kind": "cavity",
+            "dimension": 2
+          }
+        ]
+      },
+      "reachable_volume": 113.09314673902776,
+      "full_pointing_volume": 102.12689398289699,
+      "full_pointing_fraction": 0.9030334456831735,
+      "pose": {
+        "E": [
+          -0.8390739496011309,
+          0.9318860292941754,
+          0.9110671410533334
+        ],
+        "W": [
+          -1.6662041110710342,
+          1.8505071380153413,
+          0.2538069531530863
+        ],
+        "P": [
+          -1.6838685381274114,
+          1.8967474823572388,
+          0.24675014283165392
+        ],
+        "d": [
+          -0.35328854112754554,
+          0.9248068868379499,
+          -0.14113620642864794
+        ],
+        "joint_angles": [
+          2.303834612632515,
+          -0.6283185307179586,
+          1.117010721276371,
+          -0.3839724354387525,
+          -0.3141592653589793
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "axis_samples": 81,
+    "extent": 3.2,
+    "step": 0.08,
+    "grid_points": 531441,
+    "origin_xyz": [
+      -3.2,
+      -3.2,
+      -3.2
+    ]
+  }
+}

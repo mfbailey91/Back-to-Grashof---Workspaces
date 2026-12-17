@@ -1,0 +1,4594 @@
+{
+  "cases": [
+    {
+      "family": "B",
+      "id": "b-free-eight-branch",
+      "independent_fk": [
+        {
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "residuals": {
+            "independent_direction": 2.0014830212433605e-16,
+            "independent_position": 4.965068306494546e-16,
+            "production_direction": 2.482534153247273e-16,
+            "production_independent_direction": 1.6653345369377348e-16,
+            "production_independent_position": 4.002966042486721e-16,
+            "production_position": 3.3306690738754696e-16
+          }
+        },
+        {
+          "branch_id": "base+1-shoulder+1-wrist-1",
+          "residuals": {
+            "independent_direction": 2.7194799110210365e-16,
+            "independent_position": 8.308148362110449e-16,
+            "production_direction": 3.188872858294072e-16,
+            "production_independent_direction": 5.551115123125783e-17,
+            "production_independent_position": 9.42055475210265e-16,
+            "production_position": 3.1401849173675503e-16
+          }
+        },
+        {
+          "branch_id": "base+1-shoulder-1-wrist+1",
+          "residuals": {
+            "independent_direction": 1.5700924586837752e-16,
+            "independent_position": 4.002966042486721e-16,
+            "production_direction": 1.1102230246251565e-16,
+            "production_independent_direction": 1.1102230246251565e-16,
+            "production_independent_position": 3.8459253727671276e-16,
+            "production_position": 5.087681048627601e-16
+          }
+        },
+        {
+          "branch_id": "base+1-shoulder-1-wrist-1",
+          "residuals": {
+            "independent_direction": 4.47545209131181e-16,
+            "independent_position": 4.440892098500626e-16,
+            "production_direction": 2.7755575615628914e-16,
+            "production_independent_direction": 1.9229626863835638e-16,
+            "production_independent_position": 5.087681048627601e-16,
+            "production_position": 5.087681048627601e-16
+          }
+        },
+        {
+          "branch_id": "base-1-shoulder+1-wrist+1",
+          "residuals": {
+            "independent_direction": 1.5700924586837752e-16,
+            "independent_position": 3.1401849173675503e-16,
+            "production_direction": 1.6653345369377348e-16,
+            "production_independent_direction": 2.5438405243138006e-16,
+            "production_independent_position": 3.1401849173675503e-16,
+            "production_position": 0.0
+          }
+        },
+        {
+          "branch_id": "base-1-shoulder+1-wrist-1",
+          "residuals": {
+            "independent_direction": 5.3533015581491455e-16,
+            "independent_position": 2.220446049250313e-16,
+            "production_direction": 2.220446049250313e-16,
+            "production_independent_direction": 4.611102534756203e-16,
+            "production_independent_position": 3.1401849173675503e-16,
+            "production_position": 2.220446049250313e-16
+          }
+        },
+        {
+          "branch_id": "base-1-shoulder-1-wrist+1",
+          "residuals": {
+            "independent_direction": 5.551115123125783e-17,
+            "independent_position": 3.3306690738754696e-16,
+            "production_direction": 1.6653345369377348e-16,
+            "production_independent_direction": 1.1102230246251565e-16,
+            "production_independent_position": 2.482534153247273e-16,
+            "production_position": 4.965068306494546e-16
+          }
+        },
+        {
+          "branch_id": "base-1-shoulder-1-wrist-1",
+          "residuals": {
+            "independent_direction": 2.0014830212433605e-16,
+            "independent_position": 5.438959822042073e-16,
+            "production_direction": 2.2887833992611187e-16,
+            "production_independent_direction": 1.1102230246251565e-16,
+            "production_independent_position": 3.3306690738754696e-16,
+            "production_position": 5.087681048627601e-16
+          }
+        }
+      ],
+      "lengths": [
+        0.7,
+        1.1,
+        0.25
+      ],
+      "profile_digest": "30f27dfa4b9850c6258b3e7e9cb89e7b95fc39b8343ca2102a6edd2500b5e1b8",
+      "profile_id": "b-free",
+      "requested_direction": [
+        -0.36296809306414507,
+        -0.6146855830229689,
+        -0.7002969351932727
+      ],
+      "result": {
+        "base_ranges": [
+          {
+            "component_index": null,
+            "maximizing_angles": [
+              2.639215250011982
+            ],
+            "minimizing_angles": [
+              -0.5023774035778111
+            ],
+            "squared": {
+              "lower": 1.1730445610264502,
+              "upper": 4.97038078036659
+            }
+          }
+        ],
+        "branches": [
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": 2.482534153247273e-16,
+            "geometric_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              -0.8449611734106733,
+              0.34687644040455207
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.30475480715562225,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.30475480715562225,
+                  "source_angle": -0.30475480715562225,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.40000000000000024,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.40000000000000024,
+                  "source_angle": -0.40000000000000024,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.9000000000000001,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.9000000000000001,
+                  "source_angle": 0.9000000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.8449611734106733,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.8449611734106733,
+                  "source_angle": -0.8449611734106733,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.34687644040455207,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.34687644040455207,
+                  "source_angle": 0.34687644040455207,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              -0.8449611734106733,
+              0.34687644040455207
+            ],
+            "position_residual": 3.3306690738754696e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              -0.8449611734106733,
+              0.34687644040455207
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": 3.188872858294072e-16,
+            "geometric_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              2.2966314801791197,
+              2.794716213185241
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.30475480715562225,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.30475480715562225,
+                  "source_angle": -0.30475480715562225,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.40000000000000024,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.40000000000000024,
+                  "source_angle": -0.40000000000000024,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.9000000000000001,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.9000000000000001,
+                  "source_angle": 0.9000000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.2966314801791197,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.2966314801791197,
+                  "source_angle": 2.2966314801791197,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.794716213185241,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.794716213185241,
+                  "source_angle": 2.794716213185241,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              2.2966314801791197,
+              2.794716213185241
+            ],
+            "position_residual": 3.1401849173675503e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              -0.30475480715562225,
+              -0.40000000000000024,
+              0.9000000000000001,
+              2.2966314801791197,
+              2.794716213185241
+            ],
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": 1.1102230246251565e-16,
+            "geometric_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              0.844961173410673,
+              -0.3468764404045515
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.30475480715562225,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.30475480715562225,
+                  "source_angle": -0.30475480715562225,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.7415926535897928,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.7415926535897928,
+                  "source_angle": 2.7415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.2415926535897928,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.2415926535897928,
+                  "source_angle": 2.2415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.844961173410673,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.844961173410673,
+                  "source_angle": 0.844961173410673,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.3468764404045515,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.3468764404045515,
+                  "source_angle": -0.3468764404045515,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              0.844961173410673,
+              -0.3468764404045515
+            ],
+            "position_residual": 5.087681048627601e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": -1,
+            "source_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              0.844961173410673,
+              -0.3468764404045515
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": 2.7755575615628914e-16,
+            "geometric_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              3.986553827000466,
+              3.4884690939943446
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.30475480715562225,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.30475480715562225,
+                  "source_angle": -0.30475480715562225,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.7415926535897928,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.7415926535897928,
+                  "source_angle": 2.7415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.2415926535897928,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.2415926535897928,
+                  "source_angle": 2.2415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.986553827000466,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 3.986553827000466,
+                  "source_angle": 3.986553827000466,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.4884690939943446,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 3.4884690939943446,
+                  "source_angle": 3.4884690939943446,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              3.986553827000466,
+              3.4884690939943446
+            ],
+            "position_residual": 5.087681048627601e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": -1,
+            "source_angles": [
+              -0.30475480715562225,
+              2.7415926535897928,
+              2.2415926535897928,
+              3.986553827000466,
+              3.4884690939943446
+            ],
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": true,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": 1.6653345369377348e-16,
+            "geometric_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              -1.0,
+              0.6
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.7,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.7,
+                  "source_angle": -0.7,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.4,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.4,
+                  "source_angle": 0.4,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.9000000000000001,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.9000000000000001,
+                  "source_angle": 0.9000000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -1.0,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -1.0,
+                  "source_angle": -1.0,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.6,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.6,
+                  "source_angle": 0.6,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              -1.0,
+              0.6
+            ],
+            "position_residual": 0.0,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              -1.0,
+              0.6
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": true,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": 2.220446049250313e-16,
+            "geometric_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              2.141592653589793,
+              2.541592653589793
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.7,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.7,
+                  "source_angle": -0.7,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.4,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.4,
+                  "source_angle": 0.4,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.9000000000000001,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.9000000000000001,
+                  "source_angle": 0.9000000000000001,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.141592653589793,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.141592653589793,
+                  "source_angle": 2.141592653589793,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.541592653589793,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.541592653589793,
+                  "source_angle": 2.541592653589793,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              2.141592653589793,
+              2.541592653589793
+            ],
+            "position_residual": 2.220446049250313e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              -0.7,
+              0.4,
+              0.9000000000000001,
+              2.141592653589793,
+              2.541592653589793
+            ],
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": true,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": 1.6653345369377348e-16,
+            "geometric_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              0.9999999999999997,
+              -0.5999999999999996
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.7,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.7,
+                  "source_angle": -0.7,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.541592653589793,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 3.541592653589793,
+                  "source_angle": 3.541592653589793,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.2415926535897928,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.2415926535897928,
+                  "source_angle": 2.2415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.9999999999999997,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 0.9999999999999997,
+                  "source_angle": 0.9999999999999997,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.5999999999999996,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.5999999999999996,
+                  "source_angle": -0.5999999999999996,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              0.9999999999999997,
+              -0.5999999999999996
+            ],
+            "position_residual": 4.965068306494546e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": -1,
+            "source_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              0.9999999999999997,
+              -0.5999999999999996
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": true,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": 2.2887833992611187e-16,
+            "geometric_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              4.141592653589793,
+              3.7415926535897928
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.7,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": -0.7,
+                  "source_angle": -0.7,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.541592653589793,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 3.541592653589793,
+                  "source_angle": 3.541592653589793,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.2415926535897928,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 2.2415926535897928,
+                  "source_angle": 2.2415926535897928,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 4.141592653589793,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 4.141592653589793,
+                  "source_angle": 4.141592653589793,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.7415926535897928,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": null,
+                    "first_turn": null,
+                    "last_turn": null
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": null,
+                  "physical_angle": 3.7415926535897928,
+                  "source_angle": 3.7415926535897928,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              4.141592653589793,
+              3.7415926535897928
+            ],
+            "position_residual": 5.087681048627601e-16,
+            "rejection_reasons": [],
+            "shoulder_sheet": -1,
+            "source_angles": [
+              -0.7,
+              3.541592653589793,
+              2.2415926535897928,
+              4.141592653589793,
+              3.7415926535897928
+            ],
+            "wrist_sheet": -1
+          }
+        ],
+        "decision": "YES",
+        "degeneracies": [],
+        "exclusion": null,
+        "exhaustive": true,
+        "ideal_decision": "YES",
+        "method": "verified-source-fk-witness",
+        "profile_digest": "30f27dfa4b9850c6258b3e7e9cb89e7b95fc39b8343ca2102a6edd2500b5e1b8",
+        "witness": {
+          "accepted": true,
+          "base_sheet": 1,
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "contacts": [],
+          "direction_residual": 2.482534153247273e-16,
+          "geometric_angles": [
+            -0.30475480715562225,
+            -0.40000000000000024,
+            0.9000000000000001,
+            -0.8449611734106733,
+            0.34687644040455207
+          ],
+          "lifts": [
+            {
+              "geometric_angle": -0.30475480715562225,
+              "joint_name": "q1",
+              "ranges": [
+                {
+                  "component_index": null,
+                  "first_turn": null,
+                  "last_turn": null
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": null,
+                "physical_angle": -0.30475480715562225,
+                "source_angle": -0.30475480715562225,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.40000000000000024,
+              "joint_name": "q2",
+              "ranges": [
+                {
+                  "component_index": null,
+                  "first_turn": null,
+                  "last_turn": null
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": null,
+                "physical_angle": -0.40000000000000024,
+                "source_angle": -0.40000000000000024,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.9000000000000001,
+              "joint_name": "q3",
+              "ranges": [
+                {
+                  "component_index": null,
+                  "first_turn": null,
+                  "last_turn": null
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": null,
+                "physical_angle": 0.9000000000000001,
+                "source_angle": 0.9000000000000001,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.8449611734106733,
+              "joint_name": "q4",
+              "ranges": [
+                {
+                  "component_index": null,
+                  "first_turn": null,
+                  "last_turn": null
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": null,
+                "physical_angle": -0.8449611734106733,
+                "source_angle": -0.8449611734106733,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.34687644040455207,
+              "joint_name": "q5",
+              "ranges": [
+                {
+                  "component_index": null,
+                  "first_turn": null,
+                  "last_turn": null
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": null,
+                "physical_angle": 0.34687644040455207,
+                "source_angle": 0.34687644040455207,
+                "turns": 0
+              }
+            }
+          ],
+          "physical_angles": [
+            -0.30475480715562225,
+            -0.40000000000000024,
+            0.9000000000000001,
+            -0.8449611734106733,
+            0.34687644040455207
+          ],
+          "position_residual": 3.3306690738754696e-16,
+          "rejection_reasons": [],
+          "shoulder_sheet": 1,
+          "source_angles": [
+            -0.30475480715562225,
+            -0.40000000000000024,
+            0.9000000000000001,
+            -0.8449611734106733,
+            0.34687644040455207
+          ],
+          "wrist_sheet": 1
+        }
+      },
+      "status": "YES",
+      "target": [
+        1.0978788609955992,
+        -0.8066919137368309,
+        -1.0367338343885502
+      ]
+    },
+    {
+      "family": "B",
+      "id": "b-restricted-base-counterexample",
+      "independent_fk": [],
+      "lengths": [
+        1.0,
+        0.8,
+        0.3
+      ],
+      "profile_digest": "e7b1d99fcbeced6a4cb0480e04cb8e8a24bb0b4105b247c145cd28825bfb7de5",
+      "profile_id": "b-wrong-base-arc",
+      "requested_direction": [
+        0.21674466237150153,
+        0.650943688474687,
+        -0.727525989754616
+      ],
+      "result": {
+        "base_ranges": [
+          {
+            "component_index": 0,
+            "maximizing_angles": [
+              0.0
+            ],
+            "minimizing_angles": [
+              0.0
+            ],
+            "squared": {
+              "lower": 4.411635757162086,
+              "upper": 4.411635757162086
+            }
+          }
+        ],
+        "branches": [],
+        "decision": "NO",
+        "degeneracies": [],
+        "exclusion": "b^2 lies outside every connected allowed base-arc image",
+        "exhaustive": true,
+        "ideal_decision": "YES",
+        "method": "exact-base-arc-exclusion",
+        "profile_digest": "e7b1d99fcbeced6a4cb0480e04cb8e8a24bb0b4105b247c145cd28825bfb7de5",
+        "witness": null
+      },
+      "status": "NO",
+      "target": [
+        -0.08427623987137343,
+        1.9318013465406254,
+        -0.4925760428907459
+      ]
+    },
+    {
+      "family": "B",
+      "id": "b-calibrated-scale-0.01",
+      "independent_fk": [
+        {
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "residuals": {
+            "independent_direction": 1.3597399555105182e-16,
+            "independent_position": 2.742838647325548e-18,
+            "production_direction": 1.5700924586837752e-16,
+            "production_independent_direction": 2.830524433501838e-16,
+            "production_independent_position": 3.1273172206927508e-18,
+            "production_position": 1.939479807224432e-18
+          }
+        }
+      ],
+      "lengths": [
+        0.012,
+        0.0075,
+        0.0034999999999999996
+      ],
+      "profile_digest": "e3f778cba456f2b0617375029643578d9d2adbd18fa0f6a823986600b6292e47",
+      "profile_id": "b-calibrated-lifted-seam",
+      "requested_direction": [
+        0.8692355684221453,
+        -0.3741042111989917,
+        0.3232268023432003
+      ],
+      "result": {
+        "base_ranges": [
+          {
+            "component_index": 0,
+            "maximizing_angles": [
+              0.06490658503988644
+            ],
+            "minimizing_angles": [
+              0.004906585039885947
+            ],
+            "squared": {
+              "lower": 5.3559991145452936e-05,
+              "upper": 5.9301444488160735e-05
+            }
+          }
+        ],
+        "branches": [
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": 1.5700924586837752e-16,
+            "geometric_angles": [
+              0.03490658503988611,
+              -0.6999999999999988,
+              0.6000000000000003,
+              0.3999999999999993,
+              -0.9000000000000004
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.03490658503988611,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.2482787221397,
+                  "source_angle": 0.03490658503988611,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.6999999999999988,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.7999999999999988,
+                  "source_angle": -0.6999999999999988,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.6000000000000003,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.10000000000000031,
+                  "source_angle": 0.6000000000000003,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.3999999999999993,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.09999999999999931,
+                  "source_angle": 0.3999999999999993,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.9000000000000004,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 1.6000000000000003,
+                  "source_angle": -0.9000000000000004,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              6.2482787221397,
+              -0.7999999999999988,
+              -0.10000000000000031,
+              0.09999999999999931,
+              1.6000000000000003
+            ],
+            "position_residual": 1.939479807224432e-18,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              0.03490658503988611,
+              -0.6999999999999988,
+              0.6000000000000003,
+              0.3999999999999993,
+              -0.9000000000000004
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.03490658503988611,
+              -0.6999999999999988,
+              0.6000000000000003,
+              3.5415926535897926,
+              4.0415926535897935
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.03490658503988611,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.2482787221397,
+                  "source_angle": 0.03490658503988611,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.6999999999999988,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.7999999999999988,
+                  "source_angle": -0.6999999999999988,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.6000000000000003,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.10000000000000031,
+                  "source_angle": 0.6000000000000003,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.5415926535897926,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 4.0415926535897935,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.03490658503988611,
+              2.4415926535897943,
+              2.5415926535897926,
+              -0.39999999999999947,
+              0.9000000000000008
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.03490658503988611,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.2482787221397,
+                  "source_angle": 0.03490658503988611,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.4415926535897943,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897926,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": -0.39999999999999947,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.9000000000000008,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.03490658503988611,
+              2.4415926535897943,
+              2.5415926535897926,
+              2.7415926535897936,
+              2.2415926535897923
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.03490658503988611,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.2482787221397,
+                  "source_angle": 0.03490658503988611,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.4415926535897943,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897926,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.7415926535897936,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.2415926535897923,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316287,
+              0.6999999999999984,
+              0.6000000000000002,
+              -0.9433867826640954,
+              -0.7538364737598523
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316287,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.6999999999999984,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.6000000000000002,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.1000000000000002,
+                  "source_angle": 0.6000000000000002,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.9433867826640954,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": -0.7538364737598523,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316287,
+              0.6999999999999984,
+              0.6000000000000002,
+              2.1982058709256975,
+              3.8954291273496455
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316287,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.6999999999999984,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.6000000000000002,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.1000000000000002,
+                  "source_angle": 0.6000000000000002,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.1982058709256975,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.8954291273496455,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316287,
+              3.8415926535897915,
+              2.541592653589793,
+              0.9433867826640955,
+              0.7538364737598523
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316287,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.8415926535897915,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.541592653589793,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.9433867826640955,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.7538364737598523,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316287,
+              3.8415926535897915,
+              2.541592653589793,
+              4.084979436253889,
+              2.3877561798299407
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316287,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.8415926535897915,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.541592653589793,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 4.084979436253889,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.3877561798299407,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          }
+        ],
+        "decision": "YES",
+        "degeneracies": [],
+        "exclusion": null,
+        "exhaustive": true,
+        "ideal_decision": "YES",
+        "method": "verified-source-fk-witness",
+        "profile_digest": "e3f778cba456f2b0617375029643578d9d2adbd18fa0f6a823986600b6292e47",
+        "witness": {
+          "accepted": true,
+          "base_sheet": 1,
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "contacts": [],
+          "direction_residual": 1.5700924586837752e-16,
+          "geometric_angles": [
+            0.03490658503988611,
+            -0.6999999999999988,
+            0.6000000000000003,
+            0.3999999999999993,
+            -0.9000000000000004
+          ],
+          "lifts": [
+            {
+              "geometric_angle": 0.03490658503988611,
+              "joint_name": "q1",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 6.2482787221397,
+                "source_angle": 0.03490658503988611,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.6999999999999988,
+              "joint_name": "q2",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": -0.7999999999999988,
+                "source_angle": -0.6999999999999988,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.6000000000000003,
+              "joint_name": "q3",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": -0.10000000000000031,
+                "source_angle": 0.6000000000000003,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.3999999999999993,
+              "joint_name": "q4",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 0.09999999999999931,
+                "source_angle": 0.3999999999999993,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.9000000000000004,
+              "joint_name": "q5",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 1.6000000000000003,
+                "source_angle": -0.9000000000000004,
+                "turns": 0
+              }
+            }
+          ],
+          "physical_angles": [
+            6.2482787221397,
+            -0.7999999999999988,
+            -0.10000000000000031,
+            0.09999999999999931,
+            1.6000000000000003
+          ],
+          "position_residual": 1.939479807224432e-18,
+          "rejection_reasons": [],
+          "shoulder_sheet": 1,
+          "source_angles": [
+            0.03490658503988611,
+            -0.6999999999999988,
+            0.6000000000000003,
+            0.3999999999999993,
+            -0.9000000000000004
+          ],
+          "wrist_sheet": 1
+        }
+      },
+      "status": "YES",
+      "target": [
+        0.0199056859495821,
+        -0.004710632379613913,
+        -0.0031035247422615646
+      ]
+    },
+    {
+      "family": "B",
+      "id": "b-calibrated-scale-100",
+      "independent_fk": [
+        {
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "residuals": {
+            "independent_direction": 2.2887833992611187e-16,
+            "independent_position": 3.6230712748823524e-14,
+            "production_direction": 1.5700924586837752e-16,
+            "production_independent_direction": 3.554447978966673e-16,
+            "production_independent_position": 3.552713678800501e-14,
+            "production_position": 3.256115871121665e-14
+          }
+        }
+      ],
+      "lengths": [
+        120.0,
+        75.0,
+        35.0
+      ],
+      "profile_digest": "e3f778cba456f2b0617375029643578d9d2adbd18fa0f6a823986600b6292e47",
+      "profile_id": "b-calibrated-lifted-seam",
+      "requested_direction": [
+        0.8692355684221453,
+        -0.3741042111989917,
+        0.3232268023432003
+      ],
+      "result": {
+        "base_ranges": [
+          {
+            "component_index": 0,
+            "maximizing_angles": [
+              0.06490658503988644
+            ],
+            "minimizing_angles": [
+              0.004906585039885947
+            ],
+            "squared": {
+              "lower": 5355.999114545288,
+              "upper": 5930.1444488160705
+            }
+          }
+        ],
+        "branches": [
+          {
+            "accepted": true,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": 1.5700924586837752e-16,
+            "geometric_angles": [
+              0.034906585039887084,
+              -0.7000000000000011,
+              0.5999999999999999,
+              0.40000000000000097,
+              -0.8999999999999997
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.034906585039887084,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.248278722139699,
+                  "source_angle": 0.034906585039887084,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.7000000000000011,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.800000000000001,
+                  "source_angle": -0.7000000000000011,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.5999999999999999,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.09999999999999987,
+                  "source_angle": 0.5999999999999999,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.40000000000000097,
+                "joint_name": "q4",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 0.10000000000000098,
+                  "source_angle": 0.40000000000000097,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.8999999999999997,
+                "joint_name": "q5",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 1.5999999999999996,
+                  "source_angle": -0.8999999999999997,
+                  "turns": 0
+                }
+              }
+            ],
+            "physical_angles": [
+              6.248278722139699,
+              -0.800000000000001,
+              -0.09999999999999987,
+              0.10000000000000098,
+              1.5999999999999996
+            ],
+            "position_residual": 3.256115871121665e-14,
+            "rejection_reasons": [],
+            "shoulder_sheet": 1,
+            "source_angles": [
+              0.034906585039887084,
+              -0.7000000000000011,
+              0.5999999999999999,
+              0.40000000000000097,
+              -0.8999999999999997
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.034906585039887084,
+              -0.7000000000000011,
+              0.5999999999999999,
+              3.541592653589794,
+              4.041592653589793
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.034906585039887084,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.248278722139699,
+                  "source_angle": 0.034906585039887084,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.7000000000000011,
+                "joint_name": "q2",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.800000000000001,
+                  "source_angle": -0.7000000000000011,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 0.5999999999999999,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.09999999999999987,
+                  "source_angle": 0.5999999999999999,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 3.541592653589794,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 4.041592653589793,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.034906585039887084,
+              2.441592653589792,
+              2.5415926535897935,
+              -0.4000000000000009,
+              0.8999999999999996
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.034906585039887084,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.248278722139699,
+                  "source_angle": 0.034906585039887084,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.441592653589792,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897935,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": -0.4000000000000009,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.8999999999999996,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": 1,
+            "branch_id": "base+1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              0.034906585039887084,
+              2.441592653589792,
+              2.5415926535897935,
+              2.7415926535897923,
+              2.2415926535897936
+            ],
+            "lifts": [
+              {
+                "geometric_angle": 0.034906585039887084,
+                "joint_name": "q1",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": 6.248278722139699,
+                  "source_angle": 0.034906585039887084,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.441592653589792,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897935,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.7415926535897923,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.2415926535897936,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316296,
+              0.700000000000001,
+              0.5999999999999999,
+              -0.943386782664097,
+              -0.7538364737598514
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316296,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.700000000000001,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.5999999999999999,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.09999999999999987,
+                  "source_angle": 0.5999999999999999,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": -0.943386782664097,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": -0.7538364737598514,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder+1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316296,
+              0.700000000000001,
+              0.5999999999999999,
+              2.198205870925696,
+              3.8954291273496446
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316296,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.700000000000001,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.5999999999999999,
+                "joint_name": "q3",
+                "ranges": [
+                  {
+                    "component_index": 0,
+                    "first_turn": 0,
+                    "last_turn": 0
+                  }
+                ],
+                "selected": {
+                  "active_lower": false,
+                  "active_upper": false,
+                  "component_index": 0,
+                  "physical_angle": -0.09999999999999987,
+                  "source_angle": 0.5999999999999999,
+                  "turns": 0
+                }
+              },
+              {
+                "geometric_angle": 2.198205870925696,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.8954291273496446,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": 1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist+1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316296,
+              3.841592653589794,
+              2.5415926535897935,
+              0.9433867826640971,
+              0.7538364737598512
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316296,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.841592653589794,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897935,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.9433867826640971,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 0.7538364737598512,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": 1
+          },
+          {
+            "accepted": false,
+            "base_sheet": -1,
+            "branch_id": "base-1-shoulder-1-wrist-1",
+            "contacts": [],
+            "direction_residual": null,
+            "geometric_angles": [
+              -0.4329576170316296,
+              3.841592653589794,
+              2.5415926535897935,
+              4.0849794362538905,
+              2.387756179829942
+            ],
+            "lifts": [
+              {
+                "geometric_angle": -0.4329576170316296,
+                "joint_name": "q1",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 3.841592653589794,
+                "joint_name": "q2",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.5415926535897935,
+                "joint_name": "q3",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 4.0849794362538905,
+                "joint_name": "q4",
+                "ranges": [],
+                "selected": null
+              },
+              {
+                "geometric_angle": 2.387756179829942,
+                "joint_name": "q5",
+                "ranges": [],
+                "selected": null
+              }
+            ],
+            "physical_angles": null,
+            "position_residual": null,
+            "rejection_reasons": [
+              "q1: no admitted physical lift",
+              "q2: no admitted physical lift",
+              "q3: no admitted physical lift",
+              "q4: no admitted physical lift",
+              "q5: no admitted physical lift"
+            ],
+            "shoulder_sheet": -1,
+            "source_angles": null,
+            "wrist_sheet": -1
+          }
+        ],
+        "decision": "YES",
+        "degeneracies": [],
+        "exclusion": null,
+        "exhaustive": true,
+        "ideal_decision": "YES",
+        "method": "verified-source-fk-witness",
+        "profile_digest": "e3f778cba456f2b0617375029643578d9d2adbd18fa0f6a823986600b6292e47",
+        "witness": {
+          "accepted": true,
+          "base_sheet": 1,
+          "branch_id": "base+1-shoulder+1-wrist+1",
+          "contacts": [],
+          "direction_residual": 1.5700924586837752e-16,
+          "geometric_angles": [
+            0.034906585039887084,
+            -0.7000000000000011,
+            0.5999999999999999,
+            0.40000000000000097,
+            -0.8999999999999997
+          ],
+          "lifts": [
+            {
+              "geometric_angle": 0.034906585039887084,
+              "joint_name": "q1",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 6.248278722139699,
+                "source_angle": 0.034906585039887084,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.7000000000000011,
+              "joint_name": "q2",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": -0.800000000000001,
+                "source_angle": -0.7000000000000011,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.5999999999999999,
+              "joint_name": "q3",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": -0.09999999999999987,
+                "source_angle": 0.5999999999999999,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": 0.40000000000000097,
+              "joint_name": "q4",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 0.10000000000000098,
+                "source_angle": 0.40000000000000097,
+                "turns": 0
+              }
+            },
+            {
+              "geometric_angle": -0.8999999999999997,
+              "joint_name": "q5",
+              "ranges": [
+                {
+                  "component_index": 0,
+                  "first_turn": 0,
+                  "last_turn": 0
+                }
+              ],
+              "selected": {
+                "active_lower": false,
+                "active_upper": false,
+                "component_index": 0,
+                "physical_angle": 1.5999999999999996,
+                "source_angle": -0.8999999999999997,
+                "turns": 0
+              }
+            }
+          ],
+          "physical_angles": [
+            6.248278722139699,
+            -0.800000000000001,
+            -0.09999999999999987,
+            0.10000000000000098,
+            1.5999999999999996
+          ],
+          "position_residual": 3.256115871121665e-14,
+          "rejection_reasons": [],
+          "shoulder_sheet": 1,
+          "source_angles": [
+            0.034906585039887084,
+            -0.7000000000000011,
+            0.5999999999999999,
+            0.40000000000000097,
+            -0.8999999999999997
+          ],
+          "wrist_sheet": 1
+        }
+      },
+      "status": "YES",
+      "target": [
+        199.056859495821,
+        -47.10632379613913,
+        -31.035247422615647
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-positive-dimensional-negative-sign",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 2.3327184174947735e-16,
+            "independent_position": 3.5610876026298336e-16,
+            "production_direction": 1.2116240521171978e-16,
+            "production_independent_direction": 3.340618018130382e-16,
+            "production_independent_position": 4.657651211633371e-16,
+            "production_position": 1.3200817122353525e-16
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 5.187837595285511e-16,
+            "independent_position": 6.325414359931773e-16,
+            "production_direction": 1.7743390503460956e-16,
+            "production_independent_direction": 3.543594677358681e-16,
+            "production_independent_position": 7.250075313484181e-16,
+            "production_position": 5.39784758471151e-16
+          }
+        }
+      ],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "08adf11c4e1a2754b201096cc2db884a99a09660ad88a89399f336c43062b1e6",
+      "profile_id": "c-negative-hinge",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.2116240521171978e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 1.3200817122353525e-16,
+            "q5_turns": 0,
+            "source_q": [
+              -1.5707963267948966,
+              0.5235987755982989,
+              -5.302876193624534e-17,
+              2.0943951023931953,
+              -1.0471975511965976
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.7743390503460956e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 5.39784758471151e-16,
+            "q5_turns": 0,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              3.141592653589793,
+              -1.047197551196598,
+              -1.0471975511965976
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 1.0
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-positive-dimensional-positive-sign",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 1.267886079296281e-16,
+            "independent_position": 2.7923923012294152e-16,
+            "production_direction": 1.7743390503460954e-16,
+            "production_independent_direction": 5.551115123125783e-17,
+            "production_independent_position": 1.942890293094024e-16,
+            "production_position": 8.871695251730477e-17
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 4.0309440435429344e-16,
+            "independent_position": 6.060386290031875e-16,
+            "production_direction": 4.2488182978471246e-17,
+            "production_independent_direction": 3.8459253727671276e-16,
+            "production_independent_position": 5.503658306549201e-16,
+            "production_position": 3.262373109202012e-16
+          }
+        }
+      ],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "92e58083ca65438fbc4dc1c0224089a9febbdab41635e089f98cfcd7c19c3b4b",
+      "profile_id": "c-positive-hinge",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.7743390503460954e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 1.0471975511965979,
+            "position_residual": 8.871695251730477e-17,
+            "q5_turns": 0,
+            "source_q": [
+              -1.5707963267948966,
+              0.5235987755982989,
+              3.141592653589793,
+              1.0471975511965979,
+              1.0471975511965979
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 4.2488182978471246e-17,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 1.0471975511965979,
+            "position_residual": 3.262373109202012e-16,
+            "q5_turns": 0,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              -5.3028761936245333e-17,
+              -2.0943951023931953,
+              1.0471975511965979
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 1.0
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-axis-outer-contact-exclusion",
+      "independent_fk": [],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "08adf11c4e1a2754b201096cc2db884a99a09660ad88a89399f336c43062b1e6",
+      "profile_id": "c-negative-hinge",
+      "requested_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "result": {
+        "candidates": [],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "NO",
+        "hinge_coefficients": [
+          -1.0,
+          -0.0,
+          -0.0
+        ],
+        "method": "singleton hinge cosine excluded by the physical q5 domain",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": -1.0,
+            "multiplicity": "singleton",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 2.0
+      },
+      "status": "NO",
+      "target": [
+        0.0,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-same-root-coupling-counterexample",
+      "independent_fk": [],
+      "lengths": [
+        3.0,
+        4.0,
+        1.0
+      ],
+      "profile_digest": "a6681d3276dfbcfa6130b5f62fc91b46efd086c4e6a108f6396ca31e779c2cc4",
+      "profile_id": "c-coupled-no",
+      "requested_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "result": {
+        "candidates": [],
+        "compatibility_coefficients": [
+          1.6,
+          -0.0,
+          0.0,
+          1.6,
+          0.0
+        ],
+        "decision": "NO",
+        "hinge_coefficients": [
+          0.0,
+          0.6000000000000001,
+          -0.0
+        ],
+        "method": "complete repeated compatibility roots exclude the hinge cosine",
+        "roots": [
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": -4.470348321414894e-09,
+            "multiplicity": "repeated",
+            "parameter": -1.5707963342454772
+          },
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 3.67394039744206e-17,
+            "multiplicity": "repeated",
+            "parameter": -1.5707963267948966
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": 4.4703483948937015e-09,
+            "multiplicity": "repeated",
+            "parameter": -1.570796319344316
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": 4.4703483948937015e-09,
+            "multiplicity": "repeated",
+            "parameter": 1.570796319344316
+          },
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 3.67394039744206e-17,
+            "multiplicity": "repeated",
+            "parameter": 1.5707963267948966
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": -4.470348321414894e-09,
+            "multiplicity": "repeated",
+            "parameter": 1.5707963342454772
+          }
+        ],
+        "triangle_interval": [
+          1.0,
+          7.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 5.0
+      },
+      "status": "NO",
+      "target": [
+        5.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-same-root-coupling-admitted",
+      "independent_fk": [
+        {
+          "parameter": -1.5707963267948966,
+          "residuals": {
+            "independent_direction": 1.8497380472709017e-16,
+            "independent_position": 5.329070518200752e-16,
+            "production_direction": 3.6388124527683834e-17,
+            "production_independent_direction": 1.8914741877457972e-16,
+            "production_independent_position": 1.0124081954040993e-15,
+            "production_position": 5.06155613641035e-16
+          }
+        },
+        {
+          "parameter": -1.5707963267948966,
+          "residuals": {
+            "independent_direction": 2.0975273605911492e-16,
+            "independent_position": 1.3644455783656555e-15,
+            "production_direction": 1.3124631546788046e-16,
+            "production_independent_direction": 1.2678860792962808e-16,
+            "production_independent_position": 1.5105918177948985e-15,
+            "production_position": 6.6254324531825e-16
+          }
+        },
+        {
+          "parameter": 1.5707963267948966,
+          "residuals": {
+            "independent_direction": 2.7878935199450534e-16,
+            "independent_position": 5.329070518200752e-16,
+            "production_direction": 1.2811728072884927e-16,
+            "production_independent_direction": 1.6081226496766364e-16,
+            "production_independent_position": 1.1795141999351812e-16,
+            "production_position": 5.054196157173668e-16
+          }
+        },
+        {
+          "parameter": 1.5707963267948966,
+          "residuals": {
+            "independent_direction": 1.7796139648869482e-16,
+            "independent_position": 3.552713678800498e-16,
+            "production_direction": 1.2351608180615814e-17,
+            "production_independent_direction": 1.8914741877457972e-16,
+            "production_independent_position": 5.436691348603588e-16,
+            "production_position": 8.989405027404086e-16
+          }
+        }
+      ],
+      "lengths": [
+        3.0,
+        4.0,
+        1.0
+      ],
+      "profile_digest": "b720a68fc97ab8ddd69241268f7a7ea7cadc83962ac5c2977dbcc3df1849e93a",
+      "profile_id": "c-coupled-yes",
+      "requested_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": null,
+            "direction_residual": 3.6388124527683834e-17,
+            "hinge_cosine": 3.67394039744206e-17,
+            "parameter": -1.5707963267948966,
+            "physical_q5": 1.5707963267948966,
+            "position_residual": 5.06155613641035e-16,
+            "q5_turns": 1,
+            "source_q": [
+              -8.164311994315689e-17,
+              -0.9272952180016123,
+              -1.5707963267948966,
+              1.5707963267948968,
+              1.5707963267948966
+            ]
+          },
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": null,
+            "direction_residual": 1.3124631546788046e-16,
+            "hinge_cosine": 3.67394039744206e-17,
+            "parameter": -1.5707963267948966,
+            "physical_q5": 1.5707963267948966,
+            "position_residual": 6.6254324531825e-16,
+            "q5_turns": 0,
+            "source_q": [
+              3.141592653589793,
+              4.068887871591405,
+              -1.5707963267948968,
+              -1.5707963267948966,
+              1.5707963267948966
+            ]
+          },
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": null,
+            "direction_residual": 1.2811728072884927e-16,
+            "hinge_cosine": 3.67394039744206e-17,
+            "parameter": 1.5707963267948966,
+            "physical_q5": 1.5707963267948966,
+            "position_residual": 5.054196157173668e-16,
+            "q5_turns": 0,
+            "source_q": [
+              -8.164311994315689e-17,
+              0.9272952180016123,
+              1.5707963267948966,
+              -1.5707963267948966,
+              1.5707963267948966
+            ]
+          },
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": null,
+            "direction_residual": 1.2351608180615814e-17,
+            "hinge_cosine": 3.67394039744206e-17,
+            "parameter": 1.5707963267948966,
+            "physical_q5": 1.5707963267948966,
+            "position_residual": 8.989405027404086e-16,
+            "q5_turns": 1,
+            "source_q": [
+              3.141592653589793,
+              2.214297435588181,
+              1.5707963267948966,
+              1.5707963267948968,
+              1.5707963267948966
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          1.6,
+          -0.0,
+          0.0,
+          1.6,
+          0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.0,
+          0.6000000000000001,
+          -0.0
+        ],
+        "method": "coupled compatibility roots filtered by the same-root hinge values",
+        "roots": [
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": -4.470348321414894e-09,
+            "multiplicity": "repeated",
+            "parameter": -1.5707963342454772
+          },
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 3.67394039744206e-17,
+            "multiplicity": "repeated",
+            "parameter": -1.5707963267948966
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": 4.4703483948937015e-09,
+            "multiplicity": "repeated",
+            "parameter": -1.570796319344316
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": 4.4703483948937015e-09,
+            "multiplicity": "repeated",
+            "parameter": 1.570796319344316
+          },
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 3.67394039744206e-17,
+            "multiplicity": "repeated",
+            "parameter": 1.5707963267948966
+          },
+          {
+            "compatibility": 2.220446049250313e-16,
+            "hinge_cosine": -4.470348321414894e-09,
+            "multiplicity": "repeated",
+            "parameter": 1.5707963342454772
+          }
+        ],
+        "triangle_interval": [
+          1.0,
+          7.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 5.0
+      },
+      "status": "YES",
+      "target": [
+        5.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-lifted-seam-contact",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 2.238869839977265e-16,
+            "independent_position": 4.85125732184562e-16,
+            "production_direction": 1.2116240521171978e-16,
+            "production_independent_direction": 3.343927755028955e-16,
+            "production_independent_position": 5.509973130125824e-16,
+            "production_position": 1.3200817122353525e-16
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 6.041902968713713e-16,
+            "independent_position": 7.309153707528109e-16,
+            "production_direction": 1.7743390503460956e-16,
+            "production_independent_direction": 4.505452592036327e-16,
+            "production_independent_position": 6.146611974153275e-16,
+            "production_position": 5.39784758471151e-16
+          }
+        }
+      ],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "1e97f4cb14dd307f3108f146696e172b8ea367bcdea43daeb2617672dda71e50",
+      "profile_id": "c-lifted-seam",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.2116240521171978e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 5.235987755982989,
+            "position_residual": 1.3200817122353525e-16,
+            "q5_turns": 1,
+            "source_q": [
+              -1.5707963267948966,
+              0.5235987755982989,
+              -5.302876193624534e-17,
+              2.0943951023931953,
+              5.235987755982989
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.7743390503460956e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 5.235987755982989,
+            "position_residual": 5.39784758471151e-16,
+            "q5_turns": 1,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              3.141592653589793,
+              -1.047197551196598,
+              5.235987755982989
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 1.0
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-calibrated-sign",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 2.3327184174947735e-16,
+            "independent_position": 3.5610876026298336e-16,
+            "production_direction": 1.2116240521171978e-16,
+            "production_independent_direction": 3.340618018130382e-16,
+            "production_independent_position": 4.657651211633371e-16,
+            "production_position": 1.3200817122353525e-16
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 5.187837595285511e-16,
+            "independent_position": 6.325414359931773e-16,
+            "production_direction": 1.7743390503460956e-16,
+            "production_independent_direction": 3.543594677358681e-16,
+            "production_independent_position": 7.250075313484181e-16,
+            "production_position": 5.39784758471151e-16
+          }
+        }
+      ],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "a7c0565d1833b66ea4f3196363f155226c9d5c40f8c66e6e14718b779f6a6ee5",
+      "profile_id": "c-calibrated-sign",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.2116240521171978e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 1.0471975511965976,
+            "position_residual": 1.3200817122353525e-16,
+            "q5_turns": 0,
+            "source_q": [
+              -1.5707963267948966,
+              0.5235987755982989,
+              -5.302876193624534e-17,
+              2.0943951023931953,
+              -1.0471975511965976
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": "g identically zero",
+            "direction_residual": 1.7743390503460956e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": 1.0471975511965976,
+            "position_residual": 5.39784758471151e-16,
+            "q5_turns": 0,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              3.141592653589793,
+              -1.047197551196598,
+              -1.0471975511965976
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 1.0
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-near-zero-unknown",
+      "independent_fk": [],
+      "lengths": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "profile_digest": "a6780c83ea63b130801ea0a7ff0381efdfb6b30faf06724a164263cd3630b9e1",
+      "profile_id": "c-near-zero-unknown",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [],
+        "compatibility_coefficients": [
+          0.0,
+          -4.330127018922193e-17,
+          0.0,
+          -0.0,
+          -3.7499999999999994e-33
+        ],
+        "decision": "UNKNOWN",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -8.660254037844386e-17
+        ],
+        "method": "near-zero coefficients are not an identity proof",
+        "roots": [
+          {
+            "compatibility": -2.6514380968122668e-33,
+            "hinge_cosine": 0.5000000000000001,
+            "multiplicity": "ordinary",
+            "parameter": -1.5707963267948966
+          },
+          {
+            "compatibility": -2.6514380968122675e-33,
+            "hinge_cosine": 0.4999999999999999,
+            "multiplicity": "ordinary",
+            "parameter": 1.5707963267948966
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": "validated root enclosures for every compatibility branch",
+        "wrist_radius": 1.0
+      },
+      "status": "UNKNOWN",
+      "target": [
+        1e-16,
+        0.0,
+        -1.5
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-free-zero-tool-limit",
+      "independent_fk": [
+        {
+          "parameter": -2.1862760354652835,
+          "residuals": {
+            "independent_direction": 2.2177885591619093e-16,
+            "independent_position": 5.040003728623776e-16,
+            "production_direction": 4.706614900200563e-16,
+            "production_independent_direction": 2.604494637141287e-16,
+            "production_independent_position": 5.59733810839151e-16,
+            "production_position": 1.2412670766236366e-16
+          }
+        },
+        {
+          "parameter": -2.1862760354652835,
+          "residuals": {
+            "independent_direction": 3.808231798201345e-16,
+            "independent_position": 9.083490188085033e-17,
+            "production_direction": 2.295096413105486e-16,
+            "production_independent_direction": 3.3725256240996695e-16,
+            "production_independent_position": 5.554784624485474e-16,
+            "production_position": 5.661048867003676e-16
+          }
+        },
+        {
+          "parameter": -2.1862760354652835,
+          "residuals": {
+            "independent_direction": 2.9171221656854963e-16,
+            "independent_position": 7.016580637244879e-16,
+            "production_direction": 2.601613600184938e-16,
+            "production_independent_direction": 7.61155050222617e-17,
+            "production_independent_position": 5.077908035719921e-16,
+            "production_position": 4.996003610813204e-16
+          }
+        },
+        {
+          "parameter": -2.1862760354652835,
+          "residuals": {
+            "independent_direction": 1.3431903435380336e-16,
+            "independent_position": 4.738229244057918e-16,
+            "production_direction": 1.878020370189642e-16,
+            "production_independent_direction": 1.8989282705146638e-16,
+            "production_independent_position": 2.292039765078194e-16,
+            "production_position": 5.438959822042073e-16
+          }
+        },
+        {
+          "parameter": -0.9553166181245094,
+          "residuals": {
+            "independent_direction": 2.5690126192378366e-16,
+            "independent_position": 4.969322756642742e-16,
+            "production_direction": 3.9522962886714957e-16,
+            "production_independent_direction": 3.4706567048212785e-16,
+            "production_independent_position": 3.667760843045475e-16,
+            "production_position": 4.871083751574258e-16
+          }
+        },
+        {
+          "parameter": -0.9553166181245094,
+          "residuals": {
+            "independent_direction": 3.0272544671992397e-16,
+            "independent_position": 4.997496264653431e-16,
+            "production_direction": 1.9989154251398623e-16,
+            "production_independent_direction": 3.333544135261606e-16,
+            "production_independent_position": 3.564825309648475e-16,
+            "production_position": 4.965068306494546e-16
+          }
+        },
+        {
+          "parameter": -0.9553166181245094,
+          "residuals": {
+            "independent_direction": 1.980205904795087e-16,
+            "independent_position": 2.2950984776219925e-16,
+            "production_direction": 2.8437277453199956e-16,
+            "production_independent_direction": 3.7276527621338345e-16,
+            "production_independent_position": 2.3612763101942866e-16,
+            "production_position": 5.551115123125783e-17
+          }
+        },
+        {
+          "parameter": -0.9553166181245094,
+          "residuals": {
+            "independent_direction": 3.068821471641891e-16,
+            "independent_position": 4.943330624416762e-16,
+            "production_direction": 4.44646053269997e-16,
+            "production_independent_direction": 4.071173869430936e-16,
+            "production_independent_position": 5.342971975475939e-16,
+            "production_position": 5.117875266520903e-16
+          }
+        },
+        {
+          "parameter": 0.9553166181245094,
+          "residuals": {
+            "independent_direction": 1.980205904795087e-16,
+            "independent_position": 2.2950984776219925e-16,
+            "production_direction": 2.8437277453199956e-16,
+            "production_independent_direction": 3.7276527621338345e-16,
+            "production_independent_position": 2.3612763101942866e-16,
+            "production_position": 5.551115123125783e-17
+          }
+        },
+        {
+          "parameter": 0.9553166181245094,
+          "residuals": {
+            "independent_direction": 3.167829395674678e-16,
+            "independent_position": 6.743536456626575e-17,
+            "production_direction": 1.0587159033715851e-16,
+            "production_independent_direction": 2.1701903724280598e-16,
+            "production_independent_position": 1.298979601004707e-16,
+            "production_position": 1.1102230246251565e-16
+          }
+        },
+        {
+          "parameter": 0.9553166181245094,
+          "residuals": {
+            "independent_direction": 2.5690126192378366e-16,
+            "independent_position": 4.969322756642742e-16,
+            "production_direction": 3.9522962886714957e-16,
+            "production_independent_direction": 3.4706567048212785e-16,
+            "production_independent_position": 3.667760843045475e-16,
+            "production_position": 4.871083751574258e-16
+          }
+        },
+        {
+          "parameter": 0.9553166181245094,
+          "residuals": {
+            "independent_direction": 2.975163202753196e-16,
+            "independent_position": 2.2950984776219925e-16,
+            "production_direction": 1.93942639644118e-17,
+            "production_independent_direction": 3.104852155934444e-16,
+            "production_independent_position": 4.0896916892185154e-16,
+            "production_position": 2.2887833992611187e-16
+          }
+        },
+        {
+          "parameter": 2.1862760354652835,
+          "residuals": {
+            "independent_direction": 2.9171221656854963e-16,
+            "independent_position": 7.016580637244879e-16,
+            "production_direction": 2.601613600184938e-16,
+            "production_independent_direction": 7.61155050222617e-17,
+            "production_independent_position": 5.077908035719921e-16,
+            "production_position": 4.996003610813204e-16
+          }
+        },
+        {
+          "parameter": 2.1862760354652835,
+          "residuals": {
+            "independent_direction": 3.6242002783827714e-16,
+            "independent_position": 7.182300349901659e-16,
+            "production_direction": 2.9777917977884815e-16,
+            "production_independent_direction": 1.7808935656504385e-16,
+            "production_independent_position": 2.399057856243091e-16,
+            "production_position": 7.447602459741819e-16
+          }
+        },
+        {
+          "parameter": 2.1862760354652835,
+          "residuals": {
+            "independent_direction": 2.2177885591619093e-16,
+            "independent_position": 5.040003728623776e-16,
+            "production_direction": 4.706614900200563e-16,
+            "production_independent_direction": 2.604494637141287e-16,
+            "production_independent_position": 5.59733810839151e-16,
+            "production_position": 1.2412670766236366e-16
+          }
+        },
+        {
+          "parameter": 2.1862760354652835,
+          "residuals": {
+            "independent_direction": 6.355999847776548e-16,
+            "independent_position": 8.17358615733524e-16,
+            "production_direction": 4.538136308047763e-16,
+            "production_independent_direction": 4.482178565029622e-16,
+            "production_independent_position": 7.140449157782563e-16,
+            "production_position": 6.206335383118183e-16
+          }
+        }
+      ],
+      "lengths": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "profile_digest": "13810c2e9e4f82f4fabc17cf759e6d69ab39dcfbdc6fa59100a618f6de17dfdf",
+      "profile_id": "c-free-zero-tool",
+      "requested_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 4.706614900200563e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": -2.1862760354652835,
+            "physical_q5": 2.0943951023931953,
+            "position_residual": 1.2412670766236366e-16,
+            "q5_turns": 0,
+            "source_q": [
+              0.785398163397448,
+              -0.7853981633974486,
+              -2.186276035465284,
+              0.5235987755982993,
+              2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.295096413105486e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": -2.1862760354652835,
+            "physical_q5": 2.0943951023931953,
+            "position_residual": 5.661048867003676e-16,
+            "q5_turns": 0,
+            "source_q": [
+              3.926990816987241,
+              3.926990816987242,
+              -0.9553166181245096,
+              -2.617993877991494,
+              2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.601613600184938e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": -2.1862760354652835,
+            "physical_q5": -2.0943951023931953,
+            "position_residual": 4.996003610813204e-16,
+            "q5_turns": 0,
+            "source_q": [
+              0.785398163397448,
+              -0.7853981633974486,
+              0.9553166181245095,
+              2.617993877991494,
+              -2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 1.878020370189642e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": -2.1862760354652835,
+            "physical_q5": -2.0943951023931953,
+            "position_residual": 5.438959822042073e-16,
+            "q5_turns": 0,
+            "source_q": [
+              3.926990816987241,
+              3.926990816987242,
+              2.1862760354652835,
+              -0.5235987755982993,
+              -2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 3.9522962886714957e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": -0.9553166181245094,
+            "physical_q5": -5.235987755982988,
+            "position_residual": 4.871083751574258e-16,
+            "q5_turns": 0,
+            "source_q": [
+              -0.7853981633974482,
+              -0.7853981633974484,
+              -0.9553166181245094,
+              2.617993877991494,
+              -5.235987755982988
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 1.9989154251398623e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": -0.9553166181245094,
+            "physical_q5": 1.047197551196598,
+            "position_residual": 4.965068306494546e-16,
+            "q5_turns": 0,
+            "source_q": [
+              2.356194490192345,
+              3.9269908169872414,
+              -2.186276035465284,
+              -0.5235987755982991,
+              1.047197551196598
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.8437277453199956e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": -0.9553166181245094,
+            "physical_q5": -1.0471975511965979,
+            "position_residual": 5.551115123125783e-17,
+            "q5_turns": 0,
+            "source_q": [
+              -0.7853981633974482,
+              -0.7853981633974484,
+              2.186276035465284,
+              0.523598775598299,
+              -1.0471975511965979
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 4.44646053269997e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": -0.9553166181245094,
+            "physical_q5": 5.235987755982988,
+            "position_residual": 5.117875266520903e-16,
+            "q5_turns": 0,
+            "source_q": [
+              2.356194490192345,
+              3.9269908169872414,
+              0.9553166181245092,
+              -2.617993877991494,
+              5.235987755982988
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.8437277453199956e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": 0.9553166181245094,
+            "physical_q5": 1.0471975511965979,
+            "position_residual": 5.551115123125783e-17,
+            "q5_turns": 0,
+            "source_q": [
+              -0.7853981633974482,
+              0.7853981633974484,
+              2.186276035465284,
+              -0.523598775598299,
+              1.0471975511965979
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 1.0587159033715851e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": 0.9553166181245094,
+            "physical_q5": -5.235987755982989,
+            "position_residual": 1.1102230246251565e-16,
+            "q5_turns": 0,
+            "source_q": [
+              2.356194490192345,
+              2.356194490192345,
+              0.9553166181245092,
+              2.6179938779914944,
+              -5.235987755982989
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 3.9522962886714957e-16,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": 0.9553166181245094,
+            "physical_q5": 5.235987755982988,
+            "position_residual": 4.871083751574258e-16,
+            "q5_turns": 0,
+            "source_q": [
+              -0.7853981633974482,
+              0.7853981633974484,
+              -0.9553166181245094,
+              -2.617993877991494,
+              5.235987755982988
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 1.93942639644118e-17,
+            "hinge_cosine": 0.49999999999999983,
+            "parameter": 0.9553166181245094,
+            "physical_q5": -1.0471975511965979,
+            "position_residual": 2.2887833992611187e-16,
+            "q5_turns": 0,
+            "source_q": [
+              2.356194490192345,
+              2.356194490192345,
+              -2.186276035465284,
+              0.5235987755982989,
+              -1.0471975511965979
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.601613600184938e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": 2.1862760354652835,
+            "physical_q5": 2.0943951023931953,
+            "position_residual": 4.996003610813204e-16,
+            "q5_turns": 0,
+            "source_q": [
+              0.785398163397448,
+              0.7853981633974486,
+              0.9553166181245095,
+              -2.617993877991494,
+              2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 2.9777917977884815e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": 2.1862760354652835,
+            "physical_q5": 2.0943951023931953,
+            "position_residual": 7.447602459741819e-16,
+            "q5_turns": 0,
+            "source_q": [
+              3.926990816987241,
+              2.3561944901923444,
+              2.1862760354652835,
+              0.5235987755982991,
+              2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 4.706614900200563e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": 2.1862760354652835,
+            "physical_q5": -2.0943951023931953,
+            "position_residual": 1.2412670766236366e-16,
+            "q5_turns": 0,
+            "source_q": [
+              0.785398163397448,
+              0.7853981633974486,
+              -2.186276035465284,
+              -0.5235987755982993,
+              -2.0943951023931953
+            ]
+          },
+          {
+            "active_lower": false,
+            "active_upper": false,
+            "contact": null,
+            "direction_residual": 4.538136308047763e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "parameter": 2.1862760354652835,
+            "physical_q5": -2.0943951023931953,
+            "position_residual": 6.206335383118183e-16,
+            "q5_turns": 0,
+            "source_q": [
+              3.926990816987241,
+              2.3561944901923444,
+              -0.9553166181245096,
+              2.617993877991494,
+              -2.0943951023931953
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.12500000000000006,
+          -0.0,
+          0.0,
+          0.37499999999999994,
+          0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.0,
+          0.8660254037844386,
+          -0.0
+        ],
+        "method": "coupled compatibility roots filtered by the same-root hinge values",
+        "roots": [
+          {
+            "compatibility": -2.498001805406602e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "multiplicity": "ordinary",
+            "parameter": -2.1862760354652835
+          },
+          {
+            "compatibility": -2.7755575615628914e-17,
+            "hinge_cosine": 0.49999999999999983,
+            "multiplicity": "ordinary",
+            "parameter": -0.9553166181245094
+          },
+          {
+            "compatibility": -2.7755575615628914e-17,
+            "hinge_cosine": 0.49999999999999983,
+            "multiplicity": "ordinary",
+            "parameter": 0.9553166181245094
+          },
+          {
+            "compatibility": -2.498001805406602e-16,
+            "hinge_cosine": -0.49999999999999967,
+            "multiplicity": "ordinary",
+            "parameter": 2.1862760354652835
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          2.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 1.0
+      },
+      "status": "YES",
+      "target": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-scale-0.0001",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 2.393240464020624e-16,
+            "independent_position": 3.4507466778916414e-20,
+            "production_direction": 1.1414448756817412e-16,
+            "production_independent_direction": 2.2353417906481786e-16,
+            "production_independent_position": 3.1355701177577474e-20,
+            "production_position": 5.7072243784087056e-21
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 3.8943654063992806e-16,
+            "independent_position": 5.46421117870979e-20,
+            "production_direction": 1.0175881796977769e-16,
+            "production_independent_direction": 4.310153572356787e-16,
+            "production_independent_position": 1.0954031258166344e-19,
+            "production_position": 5.511939085830201e-20
+          }
+        }
+      ],
+      "lengths": [
+        0.0001,
+        0.0001,
+        5e-05
+      ],
+      "profile_digest": "7636604ca41dd069e749eda691dc46941d446bf13d3b31192e5dc0e6b6a46f3a",
+      "profile_id": "c-scale-contact",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": "g identically zero",
+            "direction_residual": 1.1414448756817412e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 5.7072243784087056e-21,
+            "q5_turns": 0,
+            "source_q": [
+              -1.5707963267948966,
+              0.523598775598299,
+              -5.302876193624534e-17,
+              2.0943951023931953,
+              -1.0471975511965976
+            ]
+          },
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": "g identically zero",
+            "direction_residual": 1.0175881796977769e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 5.511939085830201e-20,
+            "q5_turns": 0,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              3.141592653589793,
+              -1.0471975511965983,
+              -1.0471975511965976
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          0.0002
+        ],
+        "unresolved": null,
+        "wrist_radius": 0.00010000000000000002
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -0.00015000000000000001
+      ]
+    },
+    {
+      "family": "C",
+      "id": "c-scale-10000",
+      "independent_fk": [
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 2.3327184174947735e-16,
+            "independent_position": 4.1430526482899504e-12,
+            "production_direction": 1.2116240521171978e-16,
+            "production_independent_direction": 3.340618018130382e-16,
+            "production_independent_position": 5.40704681207631e-12,
+            "production_position": 2.0265153062134446e-12
+          }
+        },
+        {
+          "parameter": 0.0,
+          "residuals": {
+            "independent_direction": 5.187837595285511e-16,
+            "independent_position": 8.943561185784986e-12,
+            "production_direction": 1.7743390503460956e-16,
+            "production_independent_direction": 3.543594677358681e-16,
+            "production_independent_position": 7.263402553235464e-12,
+            "production_position": 4.512195462688314e-12
+          }
+        }
+      ],
+      "lengths": [
+        10000.0,
+        10000.0,
+        5000.0
+      ],
+      "profile_digest": "7636604ca41dd069e749eda691dc46941d446bf13d3b31192e5dc0e6b6a46f3a",
+      "profile_id": "c-scale-contact",
+      "requested_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "result": {
+        "candidates": [
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": "g identically zero",
+            "direction_residual": 1.2116240521171978e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 2.0265153062134446e-12,
+            "q5_turns": 0,
+            "source_q": [
+              -1.5707963267948966,
+              0.5235987755982989,
+              -5.302876193624534e-17,
+              2.0943951023931953,
+              -1.0471975511965976
+            ]
+          },
+          {
+            "active_lower": true,
+            "active_upper": true,
+            "contact": "g identically zero",
+            "direction_residual": 1.7743390503460956e-16,
+            "hinge_cosine": 0.5,
+            "parameter": 0.0,
+            "physical_q5": -1.0471975511965976,
+            "position_residual": 4.512195462688314e-12,
+            "q5_turns": 0,
+            "source_q": [
+              1.5707963267948966,
+              2.617993877991494,
+              3.141592653589793,
+              -1.047197551196598,
+              -1.0471975511965976
+            ]
+          }
+        ],
+        "compatibility_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "decision": "YES",
+        "hinge_coefficients": [
+          0.5,
+          -0.0,
+          -0.0
+        ],
+        "method": "identically-zero compatibility circle with coupled hinge witness",
+        "roots": [
+          {
+            "compatibility": 0.0,
+            "hinge_cosine": 0.5,
+            "multiplicity": "continuous",
+            "parameter": 0.0
+          }
+        ],
+        "triangle_interval": [
+          0.0,
+          20000.0
+        ],
+        "unresolved": null,
+        "wrist_radius": 10000.0
+      },
+      "status": "YES",
+      "target": [
+        0.0,
+        0.0,
+        -15000.0
+      ]
+    }
+  ],
+  "category": "new_numerical_estimates",
+  "claim_boundary": "Regular B branches and constructive C candidates are pointwise. General C numerical roots remain witness-only; absence of a witness is UNKNOWN."
+}

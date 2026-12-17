@@ -17,6 +17,13 @@
   const headings = ["Physical five-R arm","Reachable workspace","Full-pointing workspace","Combined cutaway"];
   const modes = ["arm",...layers,"combined"];
   const queryParams = new URLSearchParams(window.location.search);
+  let incomingRequest=null;
+  try { if(queryParams.has("uru02b"))incomingRequest=UruRequest.fromSearch(location.search); }
+  catch { incomingRequest=null; }
+  const incomingCase=incomingRequest&&cases.find(item=>item.lengths.every(
+    (value,index)=>Number(value)===incomingRequest.lengths[index]));
+  let preserveCustom=Boolean(incomingRequest&&!incomingCase);
+  const preservedLabel=incomingRequest?.geometry_id==="W"?"linked W control":"linked custom geometry";
   const size = Number(queryParams.get("raster")) === 2 ? 512 : 256;
   const printMode = queryParams.has("print");
   const fmt = value => Number(value.toFixed(8)).toString();
@@ -28,8 +35,8 @@
     const values = (queryParams.get(name) || "").split(",").map(Number);
     return values.length === 3 && values.every(Number.isFinite) ? values : null;
   };
-  const localTarget = printMode ? null : threeVector("target");
-  const localDirection = printMode ? null : threeVector("direction");
+  const localTarget = printMode ? null : incomingRequest?.target || threeVector("target");
+  const localDirection = printMode ? null : incomingRequest?.direction || threeVector("direction");
   const localDirectionNorm = localDirection && Math.hypot(...localDirection);
 
   function element(tag, text, parent, classes) {
@@ -50,14 +57,20 @@
     g.setLineDash([]);
   }
 
+  function routeRequest(state) {
+    if(preserveCustom&&incomingRequest)return incomingRequest;
+    const basis=incomingRequest||{};
+    return UruRequest.create({...basis,geometry_id:state.data.id,lengths:state.data.lengths,
+      target:state.target,direction:state.direction,profile:basis.profile||"free",
+      limits:basis.limits||[null,null,null,null,null],resolution:basis.resolution||52,
+      direction_count:basis.direction_count||54,evidence_id:"atlas-live-request"});
+  }
+  function limitURL(state) {
+    return "../uru.html"+UruRequest.toSearch(routeRequest(state))+"&view=atlas";
+  }
   function link(state) {
-    const params = new URLSearchParams({
-      example: state.data.id,
-      target: state.target.join(","),
-      direction: state.direction.join(","),
-    });
     const url = new URL("../index.html", location.href);
-    url.search = params;
+    url.search = UruRequest.toSearch(routeRequest(state)).slice(1);
     return url;
   }
 
@@ -177,7 +190,10 @@
     const source = reference ? "FK preset" : "Requested target";
     queryLabel.textContent = `ρ ${rho.toFixed(3)} · ${coverage} · ${source}`;
     open.href = link(state);
-    if (active === state) $("open-lab").href = link(state);
+    if (active === state) {
+      $("open-lab").href = link(state);
+      $("open-limits").href=limitURL(state);
+    }
   }
 
   const camera = state => $("linked").checked ? linkedCamera : state.camera;
@@ -188,13 +204,15 @@
     schedule();
   }
 
-  function activate(state) {
+  function activate(state,userAction=true) {
+    if(userAction)preserveCustom=false;
     if (active) active.row.dataset.active = "false";
     active = state;
     state.row.dataset.active = "true";
     selection.value = state.data.id;
     $("zoom").value = camera(state).zoom;
     $("open-lab").href = link(state);
+    $("open-limits").href=limitURL(state);
   }
 
   function startDrawing(canvas) {
@@ -248,9 +266,11 @@
   function render(plate = false) {
     requested = false;
     const showingSampled = !plate && route.value === "sampled";
-    status.textContent = showingSampled
+    const customNotice=preserveCustom
+      ? "The "+preservedLabel+" is preserved but is not substituted with a frozen atlas card. " : "";
+    status.textContent = customNotice+(showingSampled
       ? "Sampled positive-volume boundaries · 0.08-unit grid spacing. Open cuts reveal the actual mesh. For isolated equality sets, choose Atlas-boundary tessellation."
-      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.";
+      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.");
     for (const state of states.values()) {
       const {data,canvases,sectionCanvas,row} = state;
       if (!plate && !visible.has(row)) continue;
@@ -361,6 +381,7 @@
   }
 
   selection.onchange = () => {
+    preserveCustom=false;
     activate(states.get(selection.value));
     active.row.scrollIntoView({block:"start"});
     schedule();
@@ -378,7 +399,11 @@
   [route,$("cutaway"),$("wire"),$("robot")].forEach(control => {control.onchange = schedule;});
   $("download").onclick = exportSelected;
   $("materials").onclick = () => download([WorkspaceGalleryData.material],"workspace.mtl");
-  activate(states.get(queryParams.get("example")) || states.get("03"));
+  const requestedState=incomingCase&&states.get(incomingCase.id)||states.get(queryParams.get("example"));
+  activate(requestedState||states.values().next().value,false);
+  if(preserveCustom){
+    status.textContent="The "+preservedLabel+" is preserved in the request but is not substituted with a frozen atlas card. Open the limited Lab to inspect that exact geometry.";
+  }
   if (localTarget && localDirectionNorm) $("back-lab").href = link(active);
   const observer = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {

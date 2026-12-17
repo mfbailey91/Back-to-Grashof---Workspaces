@@ -92,6 +92,79 @@ def test_descriptor_scaling_role_and_origin(family):
     assert origin.ground_zero and origin.azimuth == 0 and origin.scale == sum(LENGTHS)
 
 
+def test_uru_opening_example_has_both_physical_elbow_lifts_and_rescales():
+    lengths = np.array([1., .8, .3])
+    target = np.array([.3, 0., 0.])
+    direction = np.array([0., 1., 0.])
+    wrist = target - lengths[2] * direction
+    horizontal = np.hypot(wrist[0], wrist[1])
+    q1 = np.arctan2(wrist[1], wrist[0])
+    cosine = (wrist @ wrist - lengths[0]**2 - lengths[1]**2) / (
+        2 * lengths[0] * lengths[1]
+    )
+
+    lifts = []
+    for elbow_sign in (1, -1):
+        q3 = elbow_sign * np.arccos(cosine)
+        q2 = (np.arctan2(-wrist[2], horizontal)
+              - np.arctan2(lengths[1] * np.sin(q3),
+                           lengths[0] + lengths[1] * np.cos(q3)))
+        proximal = (
+            Rotation.from_rotvec(q1 * np.array([0., 0., 1.])).as_matrix()
+            @ Rotation.from_rotvec((q2 + q3) * np.array([0., 1., 0.])).as_matrix()
+        )
+        local = proximal.T @ direction
+        q4 = np.arctan2(local[1], local[0])
+        q5 = np.arctan2(-local[2], np.hypot(local[0], local[1]))
+        q = np.array([q1, q2, q3, q4, q5])
+        pose = fk("A", tuple(lengths), q)
+        independent_position, independent_direction, _ = poe_reference("A", lengths, q)
+        np.testing.assert_allclose(pose.position, target, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.direction, direction, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.position, independent_position, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.direction, independent_direction, atol=5e-15, rtol=0)
+        lifts.append(q)
+
+    assert lifts[0][2] > 0 > lifts[1][2]
+    for scale in (.01, 100.):
+        for q in lifts:
+            scaled = fk("A", tuple(scale * lengths), q)
+            np.testing.assert_allclose(scaled.position, scale * target, atol=5e-13, rtol=0)
+            np.testing.assert_allclose(scaled.direction, direction, atol=5e-15, rtol=0)
+
+    fold_direction = np.array([7 / 9, np.sqrt(32) / 9, 0.])
+    fold_wrist = target - lengths[2] * fold_direction
+    np.testing.assert_allclose(np.linalg.norm(fold_wrist), abs(lengths[0] - lengths[1]),
+                               atol=2e-16, rtol=0)
+    fold_lifts = []
+    for q3 in (np.pi, -np.pi):
+        q1 = np.arctan2(fold_wrist[1], fold_wrist[0])
+        q2 = (np.arctan2(-fold_wrist[2], np.hypot(*fold_wrist[:2]))
+              - np.arctan2(lengths[1] * np.sin(q3),
+                           lengths[0] + lengths[1] * np.cos(q3)))
+        proximal = (
+            Rotation.from_rotvec(q1 * np.array([0., 0., 1.])).as_matrix()
+            @ Rotation.from_rotvec((q2 + q3) * np.array([0., 1., 0.])).as_matrix()
+        )
+        local = proximal.T @ fold_direction
+        q4 = np.arctan2(local[1], local[0])
+        q5 = np.arctan2(-local[2], np.hypot(local[0], local[1]))
+        q = np.array([q1, q2, q3, q4, q5])
+        pose = fk("A", tuple(lengths), q)
+        independent_position, independent_direction, _ = poe_reference("A", lengths, q)
+        np.testing.assert_allclose(pose.position, target, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.direction, fold_direction, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.position, independent_position, atol=5e-15, rtol=0)
+        np.testing.assert_allclose(pose.direction, independent_direction, atol=5e-15, rtol=0)
+        fold_lifts.append(q)
+    assert fold_lifts[0][2] == np.pi and fold_lifts[1][2] == -np.pi
+    for scale in (.01, 100.):
+        for q in fold_lifts:
+            scaled = fk("A", tuple(scale * lengths), q)
+            np.testing.assert_allclose(scaled.position, scale * target, atol=5e-13, rtol=0)
+            np.testing.assert_allclose(scaled.direction, fold_direction, atol=5e-15, rtol=0)
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node is needed for browser source cross-check")
 def test_browser_sources_match_independent_poe():
     source = (

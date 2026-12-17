@@ -1,0 +1,5 @@
+Package patch reverse-check: passed
+docs/ROADMAP.md matches ROADMAP_WITH_PROGRAM.md
+docs/pointing_program files match package byte-for-byte
+fc4a06a0afe55e778441f4aebf415e266f95310e8983b7237ec809e13884146f  /Users/mikebailey/Downloads/Pointing_Codex_Package.zip
+cb935240e60f0783f52699b8189dc55174ec5205275a1d2d7e5c238e4acebb24  /tmp/pointing-codex-package.560Ep5/Pointing_Codex_Package/pointing_program.patch

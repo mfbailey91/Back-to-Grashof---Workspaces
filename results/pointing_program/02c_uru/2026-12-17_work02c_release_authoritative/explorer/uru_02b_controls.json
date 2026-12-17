@@ -1,0 +1,77 @@
+{
+  "schema": "uru_02b_shared_controls_v1",
+  "joint_order": ["q1_shoulder_yaw", "q2_shoulder_pitch", "q3_elbow", "q4_wrist_yaw", "q5_wrist_pitch"],
+  "units": {"length": "common arbitrary units", "angles": "degrees at controls; radians internally"},
+  "profiles": {
+    "sector": [[-45, 45], null, [15, 145], null, null],
+    "worked": [[-15, 15], null, [80, 140], null, null],
+    "five": [[-60, 60], [-135, 120], [15, 145], [-165, 165], [-165, 165]]
+  },
+  "boundary_requests": [
+    {
+      "id": "broad-positive-yaw-contact",
+      "lengths": [1, 1, 0.1],
+      "profile": "sector",
+      "position": [0.0801, 0.0601, 1],
+      "direction": [0.8, 0.6, 0],
+      "expected": "YES"
+    },
+    {
+      "id": "broad-authored-decimal-exclusion",
+      "lengths": [1, 1, 0.1],
+      "profile": "sector",
+      "position": [0.0601, 0.08010000000000002, 1],
+      "direction": [0.6, 0.8, 0],
+      "expected": "NO"
+    }
+  ],
+  "locked_wrist_shell": {
+    "lengths": [1, 1, 0.25],
+    "limits": [null, null, null, null, [0, 0]],
+    "radii": [0.25, 2.25],
+    "volume": 47.647488579445195,
+    "witness_position": [1.25, 0, -1],
+    "witness_q_degrees": [0, 90, -90, 0, 0]
+  },
+  "narrow_classification": [
+    {"position": [1, 0, 0], "expected": "FULL"},
+    {"position": [-1, 0, 0], "expected": "FULL"},
+    {"position": [0, 1, 0], "expected": "NONE"},
+    {"position": [0.45, 0.2, 0], "expected": "PARTIAL"},
+    {"position": [0.35, 0.3, 0], "expected": "NONE"}
+  ],
+  "alternate_wrist": {
+    "lengths": [1, 1, 0.25],
+    "position": [1.25, 0, 0],
+    "direction": [1, 0, 0],
+    "limits": [null, null, null, [170, 190], [-130, -110]],
+    "expected_q_degrees": [0, -60, 120, 180, -120]
+  },
+  "thin_shell": {
+    "lengths": [1, 1, 0.001],
+    "limits": [[-45, 45], null, [45, 46], null, null],
+    "reference_volume": 0.1014020640457165,
+    "resolutions": [32, 52, 76, 100, 128]
+  },
+  "case03_exclusion": {
+    "lengths": [1.4, 1.1, 0.5],
+    "position": [0.5971153846153845, 0, -1.194230769230769],
+    "direction": [0.8375864460328166, 0, 0.5463048099935744]
+  },
+  "query_roundtrip": {
+    "geometry_id": "custom",
+    "lengths": [1.234, 0.876, 0.222],
+    "target": [0, 1, 0],
+    "direction": [1, 0, 0],
+    "target_provenance": "authored-decimal",
+    "direction_provenance": "authored-cardinal",
+    "profile": "worked",
+    "limits": [[-15, 15], null, [80, 140], null, null],
+    "frame": "base_xyz",
+    "units": "common_length_and_degrees",
+    "resolution": 52,
+    "direction_count": 54,
+    "solver_version": "uru-02b-direct-position-v1",
+    "evidence_id": "02b-query-roundtrip-custom"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "alternate_wrist": {
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "expected_q_degrees": [
+      0,
+      -60,
+      120,
+      180,
+      -120
+    ],
+    "lengths": [
+      1,
+      1,
+      0.25
+    ],
+    "limits": [
+      null,
+      null,
+      null,
+      [
+        170,
+        190
+      ],
+      [
+        -130,
+        -110
+      ]
+    ],
+    "position": [
+      1.25,
+      0,
+      0
+    ]
+  },
+  "boundary_requests": [
+    {
+      "direction": [
+        0.8,
+        0.6,
+        0
+      ],
+      "expected": "YES",
+      "id": "broad-positive-yaw-contact",
+      "lengths": [
+        1,
+        1,
+        0.1
+      ],
+      "position": [
+        0.0801,
+        0.0601,
+        1
+      ],
+      "profile": "sector"
+    },
+    {
+      "direction": [
+        0.6,
+        0.8,
+        0
+      ],
+      "expected": "NO",
+      "id": "broad-authored-decimal-exclusion",
+      "lengths": [
+        1,
+        1,
+        0.1
+      ],
+      "position": [
+        0.0601,
+        0.08010000000000002,
+        1
+      ],
+      "profile": "sector"
+    }
+  ],
+  "case03_missing_direction": {
+    "direction": [
+      0.8375864460328166,
+      0,
+      0.5463048099935744
+    ],
+    "lengths": [
+      1.4,
+      1.1,
+      0.5
+    ],
+    "position": [
+      0.5971153846153845,
+      0,
+      -1.194230769230769
+    ]
+  },
+  "category": "constructive_witnesses",
+  "claim_boundary": "Pointwise source and independent FK witnesses do not prove path reachability."
+}

@@ -1,0 +1,21 @@
+Baseline snapshot: /private/tmp/pointing-work01a-baseline-20261216T0900Z
+Recorded: 2026-12-16T09:29:18Z
+HEAD: c48dfd9ef38c2e7bb345f313b107a472b17e2d2a
+Branch: codex/pointing-program-01
+Node: v24.24.0
+Python: 3.14.0
+Import: /Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces/src/grashof_workspace/__init__.py
+
+Snapshot member SHA-256:
+72f35df3a03d29e0756e3405c16c41ae4af203d058bfb3495571f8a44cefeba9  HEAD
+3882763b28c3b2fafabb6bcc73b2dd5f208ea39104de4c18fb483bec8bab3b84  branch
+9285b04a8c57f29471f46e776bd16cb61035673181f0757e7a36e09cd3ae75e6  status.txt
+6748d9d3be4f6287e2a153a1fd8e5dfa599fe02312e50fd67611baa381b51041  tracked-work01.diff
+0f44f0183b0ca48c53439e2c3df68e0080f92239bc646e7e1eb1fbde25bdd5ed  tracked-work01.stat
+e8a904ed263a95d69fde594ed1e72b8e8bd0c365b5cd6db4ba3332a75d85e632  untracked-files.txt
+ce776a05c64f77cab6f6ce6b4fe1700d5cb475ab84bd096a2e935e92d2d1bf3c  environment.txt
+39a1ad1b7678f00ca1542deeea663b938f80acab697c09b5e4eeae048929cb35  work01-receipt-checksums.log
+831e7b60823018b0ad272bcedd7d2542d2086201fcbcd630ce886e453075b1d4  untracked-work01-sources.tar.gz
+
+All 38 paths in the preserved Work 01 SHA256SUMS verified before implementation.
+The snapshot is a reconstructible scoped diff plus the untracked Work 01 sources.

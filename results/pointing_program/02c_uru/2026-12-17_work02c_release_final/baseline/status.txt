@@ -1,0 +1,109 @@
+## research/uru-02b
+ M docs/CURRENT_STATUS.md
+ M docs/README.md
+ M docs/ROADMAP.md
+ M docs/paper/interactive/pointing_lab/FAMILIES.md
+ M docs/paper/interactive/pointing_lab/README.md
+ M docs/paper/interactive/pointing_lab/check_browser.cjs
+ M docs/paper/interactive/pointing_lab/check_v2_browser.cjs
+ M docs/paper/interactive/pointing_lab/check_v2_pose.cjs
+ M docs/paper/interactive/pointing_lab/enhancements.js
+ M docs/paper/interactive/pointing_lab/great_circle_view.js
+ M docs/paper/interactive/pointing_lab/index.html
+ M docs/paper/interactive/pointing_lab/lab_workspace_view.js
+ M docs/paper/interactive/pointing_lab/pointing.css
+ M docs/paper/interactive/pointing_lab/pointing_math.js
+ M docs/paper/interactive/pointing_lab/v2_direction_sphere.js
+ M docs/paper/interactive/pointing_lab/v2_pose.js
+ M docs/paper/interactive/pointing_lab/v2_preview.css
+ M docs/paper/interactive/pointing_lab/v2_preview.js
+ M docs/paper/interactive/pointing_lab/v3_base.js
+ M docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
+ M docs/paper/interactive/pointing_lab/workspace_atlas/index.html
+ M src/grashof_workspace/pointing_families/leaves.py
+ M tests/test_pointing_families_source.py
+?? docs/paper/interactive/pointing_lab/check_families_b_atlas_exact.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02b.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02b_browser.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02b_mesh.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02b_request.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02b_review.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02c_browser.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02c_decisions.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02c_mesh.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02c_surface.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_02c_ui.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_hardening.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_hardening_browser.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_limits.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_methods.cjs
+?? docs/paper/interactive/pointing_lab/check_work03_baseline.cjs
+?? docs/paper/interactive/pointing_lab/export_uru_02b.cjs
+?? docs/paper/interactive/pointing_lab/export_uru_hardening_record.cjs
+?? docs/paper/interactive/pointing_lab/export_uru_limits.cjs
+?? docs/paper/interactive/pointing_lab/families_b_atlas_exact.js
+?? docs/paper/interactive/pointing_lab/review.html
+?? docs/paper/interactive/pointing_lab/uru.css
+?? docs/paper/interactive/pointing_lab/uru.html
+?? docs/paper/interactive/pointing_lab/uru_02b_controls.json
+?? docs/paper/interactive/pointing_lab/uru_inverse.js
+?? docs/paper/interactive/pointing_lab/uru_model.js
+?? docs/paper/interactive/pointing_lab/uru_position.js
+?? docs/paper/interactive/pointing_lab/uru_request.js
+?? docs/paper/interactive/pointing_lab/uru_surface.js
+?? docs/paper/interactive/pointing_lab/uru_ui.js
+?? docs/paper/interactive/pointing_lab/uru_view.js
+?? docs/pointing_program/
+?? results/pointing_program/
+?? scripts/build_pointing_work02c_release.py
+?? scripts/build_uru_02c_review.cjs
+?? scripts/run_pointing_corrective_01a_05.py
+?? scripts/run_pointing_work02.py
+?? scripts/run_pointing_work02b.py
+?? scripts/run_pointing_work03.py
+?? scripts/run_pointing_work04.py
+?? scripts/run_pointing_work05.py
+?? scripts/verify_pointing_work01a.sh
+?? src/grashof_workspace/pointing_families/b_atlas.py
+?? src/grashof_workspace/pointing_families/c_sections.py
+?? src/grashof_workspace/pointing_families/limited_a.py
+?? src/grashof_workspace/pointing_families/limited_a_bounds.py
+?? src/grashof_workspace/pointing_families/limited_a_inverse.py
+?? src/grashof_workspace/pointing_families/limited_a_position.py
+?? src/grashof_workspace/pointing_families/limited_b.py
+?? src/grashof_workspace/pointing_families/limited_c.py
+?? src/grashof_workspace/pointing_families/limits.py
+?? src/grashof_workspace/pointing_families/planar_slice.py
+?? src/grashof_workspace/pointing_families/section_frame.py
+?? src/grashof_workspace/pointing_program/
+?? tests/check_uru_02b_review_ledger.cjs
+?? tests/check_uru_02c_centers.cjs
+?? tests/check_uru_02c_edges.cjs
+?? tests/check_uru_02c_full.cjs
+?? tests/check_uru_02c_ledger.cjs
+?? tests/check_uru_02c_positive.cjs
+?? tests/check_uru_02c_sections.cjs
+?? tests/replay_uru_02c_bounds.py
+?? tests/test_pointing_families_b_atlas.py
+?? tests/test_pointing_families_c_sections.py
+?? tests/test_pointing_limit_records.py
+?? tests/test_pointing_limited_a.py
+?? tests/test_pointing_limited_a_position.py
+?? tests/test_pointing_limits.py
+?? tests/test_pointing_limits_a.py
+?? tests/test_pointing_limits_b.py
+?? tests/test_pointing_limits_c.py
+?? tests/test_pointing_planar_slice.py
+?? tests/test_pointing_program_records.py
+?? tests/test_pointing_uru_hardening.py
+?? tests/test_pointing_work01a_runner.py
+?? tests/test_pointing_work02_exporter.py
+?? tests/test_pointing_work02c_release.py
+?? tests/test_pointing_work03_exporter.py
+?? tests/test_pointing_work04_exporter.py
+?? tests/test_pointing_work05_exporter.py
+?? tests/test_uru_02b_contract.py
+?? tests/test_uru_02b_release_review.py
+?? tests/test_uru_02b_review_corrections.py
+?? tests/test_uru_02c_position.py
+?? tests/test_uru_atlas_contacts.py

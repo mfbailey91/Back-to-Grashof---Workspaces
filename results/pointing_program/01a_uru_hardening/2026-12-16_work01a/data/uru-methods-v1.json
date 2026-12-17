@@ -1,0 +1,205 @@
+{
+  "schema": "pointing_program_01_uru_methods_v1",
+  "reference_calculations": {
+    "opening": {
+      "lengths": [
+        1,
+        0.8,
+        0.3
+      ],
+      "target": [
+        0.3,
+        0,
+        0
+      ],
+      "requested_direction": [
+        1,
+        0,
+        0
+      ],
+      "sphere": {
+        "cosine_interval_exact": [
+          "-1",
+          "7/9"
+        ],
+        "area_fraction_exact": "8/9",
+        "area_steradians_exact": "32*pi/9",
+        "area_fraction": 0.8888888888888888
+      },
+      "planes": [
+        {
+          "lambda_exact": "0",
+          "status": "partial",
+          "arc_exact": "2*pi-2*acos(7/9)"
+        },
+        {
+          "lambda_exact": "pi/2",
+          "status": "full",
+          "arc_exact": "2*pi"
+        }
+      ],
+      "requested_feasible": false,
+      "fallback_shell_contact": true
+    },
+    "outer_boundary_controls": [
+      {
+        "label": "T2",
+        "lengths": [
+          1,
+          0.68,
+          0.1665
+        ],
+        "target": [
+          1.3673864677076053,
+          0.6519833126831223,
+          0.11333473449729314
+        ],
+        "lambda_rad": 0.8343065114048661,
+        "sphere": "PARTIAL",
+        "circle": "FULL",
+        "circle_arc_rad": 6.283185307179586
+      },
+      {
+        "label": "T5",
+        "lengths": [
+          1,
+          0.98,
+          0.201
+        ],
+        "target": [
+          1.609861203123875,
+          0.7698046396411578,
+          -0.07646409361033313
+        ],
+        "lambda_rad": 0.8343065114048661,
+        "sphere": "PARTIAL",
+        "circle": "FULL",
+        "circle_arc_rad": 6.283185307179586
+      }
+    ]
+  },
+  "measured_returns": {
+    "source": "docs/assets/parameter_space_bridge/planar_spatial_bridge.json",
+    "cases": [
+      {
+        "label": "T2",
+        "receipt_sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285",
+        "sample_count": 585,
+        "signed_a_winding": -1,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "reported_comparison": {
+          "fine_refinement_delta_rad": 0,
+          "h4_discrepancy_rad": 0,
+          "status": "agrees"
+        }
+      },
+      {
+        "label": "T5",
+        "receipt_sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f",
+        "sample_count": 579,
+        "signed_a_winding": -1,
+        "saved_h4_span_proxy_rad": 6.283185307179586,
+        "reported_comparison": {
+          "fine_refinement_delta_rad": 0,
+          "h4_discrepancy_rad": 0,
+          "status": "agrees"
+        }
+      }
+    ],
+    "claim_boundary": "Stored returned rays are branch measurements, not global component certificates."
+  },
+  "new_numerical_estimates": {
+    "opening_evaluation": {
+      "sphere": {
+        "decision_status": "partial",
+        "reference_status": "partial",
+        "numerical_status": "partial",
+        "cosine_interval": [
+          -1,
+          0.7777777777777778
+        ],
+        "raw_cosine_bounds": [
+          -17,
+          0.7777777777777778
+        ],
+        "nominal_area_fraction": 0.8888888888888888,
+        "fraction_guard_interval": [
+          0.8888888888888887,
+          0.888888888888889
+        ],
+        "raw_cosine_uncertainty_bound": 0
+      },
+      "planes": [
+        {
+          "lambda_rad": 0,
+          "status": "partial",
+          "arc_rad": 4.923837669363099,
+          "intervals_rad": [
+            [
+              0,
+              0.8911225078866529
+            ],
+            [
+              2.25047014570314,
+              6.283185307179586
+            ]
+          ]
+        },
+        {
+          "lambda_rad": 1.5707963267948966,
+          "status": "full",
+          "arc_rad": 6.283185307179586,
+          "intervals_rad": [
+            [
+              0,
+              6.283185307179586
+            ]
+          ]
+        }
+      ],
+      "fallback_kind": "heading",
+      "fallback_numerical_contact": true
+    },
+    "boundary_conditioning": {
+      "small_positive_offset": {
+        "status": "partial",
+        "nominal_fraction": 0.4999999999999986,
+        "fraction_guard_interval": [
+          0.49999999999999856,
+          0.49999999999999867
+        ]
+      },
+      "near_outside": {
+        "status": "none",
+        "nominal_fraction": 0,
+        "fraction_guard_interval": [
+          0,
+          0
+        ]
+      }
+    },
+    "physical_lifts": [
+      {
+        "id": "uru-opening-elbow-positive",
+        "position_error": 6.087272963323594e-17,
+        "direction_error": 8.326672684688674e-17
+      },
+      {
+        "id": "uru-opening-elbow-negative",
+        "position_error": 6.087272963323594e-17,
+        "direction_error": 8.326672684688674e-17
+      },
+      {
+        "id": "uru-opening-fallback",
+        "position_error": 8.66212396001593e-17,
+        "direction_error": 2.4825341532472766e-16
+      },
+      {
+        "id": "uru-opening-fallback-other-elbow",
+        "position_error": 8.66212396001593e-17,
+        "direction_error": 2.4825341532472766e-16
+      }
+    ],
+    "claim_boundary": "Residuals verify these finite witnesses only."
+  }
+}

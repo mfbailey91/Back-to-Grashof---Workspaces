@@ -1,0 +1,20 @@
+Primary archive-present run
+  completed on 2026-12-16
+  output results/pointing_program/01a_uru_hardening/2026-12-16_work01a
+  41 PASS, 0 FAIL, 0 BLOCKED, 0 SKIP
+
+Fresh archive-absent run
+  completed 2026-12-16T02:16:38-0800
+  output /private/tmp/Pointing Work 01A absent run
+  35 PASS, 0 FAIL, 0 BLOCKED, 1 SKIP
+  archive_regeneration SKIP: explicitly disabled; analytical controls and tracked playback remained enabled
+  SHA256SUMS sha256 467a19865b1313119e170b4edcbed2d02ef47a0186ce2f1c5ec3f393d27bc3a4
+
+Deterministic comparisons
+  diff -qr primary/data absent/data: identical
+  cmp browser/hardening/browser-poses.json: identical
+  cmp browser/core/browser-poses.json: identical
+  cmp browser/families/browser-poses.json: identical
+  cmp browser/families-six/browser-poses.json: identical
+
+Browser screenshots, timestamps, test durations and cache files are run-specific and were not compared as byte-stable scientific data.

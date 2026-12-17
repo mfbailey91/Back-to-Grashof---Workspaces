@@ -1,0 +1,45 @@
+{
+  "baseline_snapshot_sha256": {
+    "baseline/HEAD": "72f35df3a03d29e0756e3405c16c41ae4af203d058bfb3495571f8a44cefeba9",
+    "baseline/branch": "3882763b28c3b2fafabb6bcc73b2dd5f208ea39104de4c18fb483bec8bab3b84",
+    "baseline/status.txt": "81bd97df5d853c9cbc3baf368ffa3d7c4dc613fb2da3991e9d5102a096fed262",
+    "baseline/tracked-through-work01a.diff": "fab2f77bc9fd8f32e4f91e83b553c64c1ca12d37d01e731e81589b890e7ed205",
+    "baseline/tracked-through-work01a.stat": "a34fcd6c0df1001a6f70cdb7c582b513c4f81e4e43d76927137e5028e044c446",
+    "baseline/untracked-files.txt": "29f2a12089292e8ff38fecd7a9b662750ef7b11040f97def8d91d0168165b1f7",
+    "baseline/work01a-release-hash.log": "7dbdadea9d1c07b1f233436c12d3518d9ba251b867b3a67a4ef6afdeef4e81b4"
+  },
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "baseline_discriminator": "data/baseline-discriminator.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "02.1",
+    "02.2",
+    "02.3"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "record": "data/work02-record.json",
+  "record_digest": "b0354fe46603de5662114fc5bfdb54437a1bf3e2ca6e6ae178e3678bd8720e63",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_02_source_release_manifest_v1",
+  "skipped_steps": {
+    "02.4": "adaptive certified sphere bounds are not implemented",
+    "02.5": "physical-motion continuation is a separate gated study"
+  },
+  "source_sha256": {
+    "scripts/run_pointing_work02.py": "730e4f6848e45f7f1b2673e3ef89764c301fbe813ebe608e4f452346b57efd46",
+    "src/grashof_workspace/pointing_families/limited_a.py": "815a6dbc872a1c802d868bab1a3c749bc2ab08e30d5897403e0aacec26a42adc",
+    "src/grashof_workspace/pointing_families/limited_a_inverse.py": "b2cb62eaa42cde7950bf3c4ab5c3787d54263de52369c5bd9882864790eabd17",
+    "src/grashof_workspace/pointing_families/limits.py": "5303bf85ba49627e836b9f6205605943a62852fdadeac568ea0bf8f09a0965ac",
+    "src/grashof_workspace/pointing_program/limit_records.py": "40e44b08b13ed7a68dde72e2bfd6bfd186dd06fb1de3c53f09445f057c13a803"
+  }
+}

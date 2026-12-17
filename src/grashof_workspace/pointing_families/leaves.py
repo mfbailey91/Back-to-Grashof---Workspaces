@@ -27,6 +27,7 @@ from grashof_workspace.spatial_fourbar_solver.registry import (
     definition_for,
 )
 
+from .section_frame import FramedVirtualPose, SectionFrame, framed_virtual_pose
 from .source import ARCHITECTURES, fk
 
 Array = NDArray[np.float64]
@@ -133,6 +134,12 @@ class VirtualPose:
     def direction(self) -> Array:
         return np.asarray(_rz(self.lam) @ _ry(self.beta) @ _Z, dtype=float)
 
+    @property
+    def normal(self) -> Array:
+        """Fixed normal of the legacy world-meridian section."""
+
+        return np.asarray(_rz(self.lam) @ _Y, dtype=float)
+
 
 def virtual_pose(tool_rotation: Array, lam: float | None = None) -> VirtualPose:
     """Lift one SO(3) orientation, optionally on a prescribed meridional leaf."""
@@ -188,6 +195,16 @@ class FixedPositionParent:
             raise ValueError("Source coordinates do not reach this fixed target")
         return virtual_pose(state.rotation, lam)
 
+    def lift_in_frame(
+        self, q: Sequence[float] | Array, frame: SectionFrame
+    ) -> FramedVirtualPose:
+        """Lift source coordinates onto a named oriented section."""
+
+        state = fk(self.family, self.lengths, _angles(q, 5))
+        if np.linalg.norm(state.position - self.target) > self.scale * POSITION_TOLERANCE:
+            raise ValueError("Source coordinates do not reach this fixed target")
+        return framed_virtual_pose(state.rotation, frame)
+
     def position_singular_values(self, q: Sequence[float] | Array) -> Array:
         state = fk(self.family, self.lengths, _angles(q, 5))
         jacobian = np.cross(state.axes, state.position - state.axis_points).T / self.scale
@@ -196,6 +213,14 @@ class FixedPositionParent:
     def freeze(self, q: Sequence[float] | Array, lam: float | None = None) -> FrozenChild:
         source = _angles(q, 5)
         return _freeze(self, source, self.lift(source, lam))
+
+    def freeze_in_frame(
+        self, q: Sequence[float] | Array, frame: SectionFrame
+    ) -> FrozenChild:
+        """Freeze a new child whose geometry identity binds the section frame."""
+
+        source = _angles(q, 5)
+        return _freeze_in_frame(self, source, self.lift_in_frame(source, frame))
 
 
 @dataclass(frozen=True, slots=True)
@@ -212,14 +237,22 @@ class FrozenChild:
     parent: FixedPositionParent
     geometry: SpatialFourBarGeometry
     seed_q: tuple[float, ...]
-    seed_virtual: VirtualPose
+    seed_virtual: VirtualPose | FramedVirtualPose
 
     @property
     def problem(self) -> FastLoopProblem:
         return FastLoopProblem(self.geometry)
 
-    def virtual_coordinates(self, x: Sequence[float] | Array) -> VirtualPose:
+    def virtual_coordinates(
+        self, x: Sequence[float] | Array
+    ) -> VirtualPose | FramedVirtualPose:
         angles = _angles(x, 7)
+        if isinstance(self.seed_virtual, FramedVirtualPose):
+            return FramedVirtualPose(
+                self.seed_virtual.frame,
+                self.seed_virtual.beta - angles[1],
+                self.seed_virtual.alpha - angles[0],
+            )
         return VirtualPose(
             self.seed_virtual.lam,
             self.seed_virtual.beta - angles[1],
@@ -228,7 +261,12 @@ class FrozenChild:
 
     def coordinates_from_source(self, q: Sequence[float] | Array) -> Array:
         source = _angles(q, 5)
-        virtual = self.parent.lift(source, self.seed_virtual.lam)
+        if isinstance(self.seed_virtual, FramedVirtualPose):
+            virtual: VirtualPose | FramedVirtualPose = self.parent.lift_in_frame(
+                source, self.seed_virtual.frame
+            )
+        else:
+            virtual = self.parent.lift(source, self.seed_virtual.lam)
         reference_q = np.asarray(self.seed_q)
         physical = source - reference_q
         if self.parent.family == "D":
@@ -294,12 +332,28 @@ def _freeze(parent: FixedPositionParent, q: Array, virtual: VirtualPose) -> Froz
     return FrozenChild(parent, geometry, tuple(float(value) for value in q), virtual)
 
 
+def _freeze_in_frame(
+    parent: FixedPositionParent, q: Array, virtual: FramedVirtualPose
+) -> FrozenChild:
+    geometry = source_leaf_geometry(
+        parent.family,
+        parent.lengths,
+        parent.target,
+        q,
+        virtual,
+        geometry_id=(
+            f"pl_abcd_{parent.family.lower()}_source_leaf_frame_{virtual.frame.digest}"
+        ),
+    )
+    return FrozenChild(parent, geometry, tuple(float(value) for value in q), virtual)
+
+
 def source_leaf_geometry(
     family: str,
     lengths: Vec3,
     target: Vec3,
     q: Array,
-    virtual: VirtualPose,
+    virtual: VirtualPose | FramedVirtualPose,
     *,
     geometry_id: str,
     spherical_frame: Array | None = None,
@@ -313,7 +367,7 @@ def source_leaf_geometry(
     state = fk(family, lengths, q)
     definition = definition_for(ARCHITECTURES[family].child)
     points = [np.asarray(target)]
-    axes = [np.array((virtual.direction, _rz(virtual.lam) @ _Y))]
+    axes = [np.array((virtual.direction, virtual.normal))]
     architecture = ARCHITECTURES[family]
     for slot in range(len(architecture.groups)):
         indices = [index for index, source_slot in enumerate(architecture.slots) if source_slot == slot]

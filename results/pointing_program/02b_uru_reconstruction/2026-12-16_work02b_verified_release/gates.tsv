@@ -1,0 +1,16 @@
+gate	status	detail
+section0_baseline	PASS	old behavior reproduced byte-for-byte from kit probes
+shared_request_contract	PASS	custom geometry and 52/54 settings round-trip without fallback
+direct_position_solver	PASS	locked shell and deterministic wrist-pair controls
+five_stop_full_exclusion	PASS	empty full-pointing set only; reach remains separate
+ten_arms_plus_W	PASS	fresh OBJ/CSV records exported for eleven geometries
+reviewed_overlay_baseline	PASS	403 pre-sprint targeted tests reran in the current tree
+current_python_suite	PASS	423 tests executed by this isolated release build
+mesh_integrity	PASS	finite nondegenerate triangles and closed opposing edges
+ideal_containment	PASS	limited full subset reach subset ideal controls passed
+thin_shell	PASS	highest-resolution fixture within declared one-percent target
+single_file_explorer	PASS	reopened self-contained UTF-8 HTML
+offline_zip	PASS	deterministic sorted ZIP reopened with CRC and entry-point checks
+offline_browser	PASS	offline Chrome suite exercised standalone/integrated routes, all cards, downloads, and three captures
+general_five_joint_certificate	UNKNOWN	continuous unresolved wrist boxes remain explicit
+physical_motion	NOT_RUN	Work 02.5 remains separate; no measured return claim

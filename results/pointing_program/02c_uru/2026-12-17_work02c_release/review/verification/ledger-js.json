@@ -1,0 +1,118 @@
+{
+  "schema": "uru_02c_production_vs_review_ledger_v1",
+  "scope": "Five-stop position decisions at the supplied prior-unknown grid nodes only",
+  "grid": 52,
+  "rows": 158385,
+  "reference_counts": {
+    "recovered_yes": 22349,
+    "excluded_distance": 135938,
+    "excluded_refinement": 98,
+    "unknown": 0
+  },
+  "production_counts": {
+    "YES": 22349,
+    "NO": 136036,
+    "UNKNOWN": 0
+  },
+  "yes": {
+    "checked": 22349,
+    "absolute_tolerance": 1e-10,
+    "max_fk_error": 1.6050308076832566e-15,
+    "max_independent_error": 1.6050308076832566e-15
+  },
+  "no": {
+    "method": "integer_half_angle_boxes_v1",
+    "checked": 136036,
+    "returned_by_decide": 98,
+    "boxes": 607262,
+    "distance_leaves": 370177,
+    "wrist_leaves": 1472,
+    "max_boxes": 397,
+    "max_depth": 27
+  },
+  "arms": [
+    {
+      "id": "01",
+      "rows": 14066,
+      "YES": 2525,
+      "NO": 11541,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "02",
+      "rows": 15583,
+      "YES": 452,
+      "NO": 15131,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "03",
+      "rows": 15570,
+      "YES": 1876,
+      "NO": 13694,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "04",
+      "rows": 12972,
+      "YES": 3410,
+      "NO": 9562,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "05",
+      "rows": 12935,
+      "YES": 3591,
+      "NO": 9344,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "06",
+      "rows": 16212,
+      "YES": 327,
+      "NO": 15885,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "07",
+      "rows": 16196,
+      "YES": 2780,
+      "NO": 13416,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "08",
+      "rows": 9929,
+      "YES": 3423,
+      "NO": 6506,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "09",
+      "rows": 16035,
+      "YES": 2973,
+      "NO": 13062,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "10",
+      "rows": 14407,
+      "YES": 24,
+      "NO": 14383,
+      "UNKNOWN": 0
+    },
+    {
+      "id": "W",
+      "rows": 14480,
+      "YES": 968,
+      "NO": 13512,
+      "UNKNOWN": 0
+    }
+  ],
+  "disagreements": 0,
+  "global_certificate_claimed": false,
+  "reference_sha256": {
+    "reach.json": "db557fe56c9ac2096231b6d68c8592a9104a354b61fe058fefd3152856f81363",
+    "evidence.jsonl": "934ba8d0a3c730d94c22893a50036af4cdaefd1029830e5fe71a1b3a8a3afc88"
+  }
+}

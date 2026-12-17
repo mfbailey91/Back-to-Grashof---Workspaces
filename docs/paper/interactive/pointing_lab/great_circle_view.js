@@ -1,7 +1,8 @@
 /* The three views share one analytical interval result. Angular samples only draw curves. */
 "use strict";
 
-const arcColors = { feasible: "#006e68", blocked: "#b15b35", contact: "#9a731f", request: "#202b61" };
+const arcColors = { feasible: "#006e68", blocked: "#b15b35", unknown: "#ad9a45",
+  contact: "#9a731f", request: "#202b61" };
 
 function sampledPath(ctx, low, high, project, color, width, dash = []) {
   const steps = Math.max(2, Math.ceil(96 * (high - low) / TWO));
@@ -21,9 +22,12 @@ function sampledPath(ctx, low, high, project, color, width, dash = []) {
 
 function drawSelectedArcs(g, project, set) {
   sampledPath(g, 0, TWO, project, arcColors.blocked, 2, [5, 4]);
+  const selectedColor=set.status==="unknown"?arcColors.unknown:arcColors.feasible;
   for (const [low, high] of set.intervals) {
-    sampledPath(g, low, high, project, arcColors.feasible, 4);
+    sampledPath(g, low, high, project, selectedColor, 4);
   }
+  // Contacts are analytical boundary markers; sampledPath only draws between
+  // the already-classified endpoints and never decides feasibility.
   for (const contact of set.contacts) {
     circle(g, project(contact), 3.4, "#fff");
     circle(g, project(contact), 3.4, arcColors.contact, false);
@@ -98,7 +102,8 @@ function plotFaceCircle(g,w,h,set,beta) {
 function plotIntervalStrip(g,w,h,set,beta) {
   const pad=26, y=h*.40, X=a=>pad+(w-2*pad)*a/TWO;
   line(g,[X(0),y],[X(TWO),y],arcColors.blocked,2,[4,3]);
-  for (const [lo,hi] of set.intervals) line(g,[X(lo),y],[X(hi),y],arcColors.feasible,6);
+  const selectedColor=set.status==="unknown"?arcColors.unknown:arcColors.feasible;
+  for (const [lo,hi] of set.intervals) line(g,[X(lo),y],[X(hi),y],selectedColor,6);
   for (const contact of set.contacts) {
     circle(g,[X(contact),y],3,arcColors.contact);
     if (contact === 0) circle(g,[X(TWO),y],3,arcColors.contact);
