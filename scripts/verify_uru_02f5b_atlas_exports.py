@@ -74,7 +74,7 @@ class Verifier:
         if (identity, selected["proof"]) not in self.receipts:
             raise ValueError("Unknown exact point proof")
         if name is None:
-            if any(obj[k] is not None for k in ("grid_id", "index", "plane", "slice", "layer_proofs")):
+            if any(obj[k] is not None for k in ("grid_id", "index", "plane", "slice", "layer_proofs", "stages")):
                 raise ValueError("Point-only inspection borrowed grid fields")
         else:
             grid = self.grid(name)
@@ -83,7 +83,7 @@ class Verifier:
                 raise ValueError("Exact point attached to a different mechanism or grid")
             index = obj["index"]
             if index is None:
-                if obj["layer_proofs"] is not None:
+                if obj["layer_proofs"] is not None or obj["stages"] is not None:
                     raise ValueError("Off-grid point borrowed a layer proof")
             else:
                 expected = point(grid, index)
@@ -93,8 +93,8 @@ class Verifier:
                 if Fraction(obj["slice"]) != expected[AXES.index(axis)]:
                     raise ValueError("Inspected slice changed")
                 ids = {layer: f"{grid['proof']}/{index}/{layer}" for layer in LAYERS}
-                if ids != obj["layer_proofs"]:
-                    raise ValueError("Inspected layer proof changed")
+                if ids != obj["layer_proofs"] or grid.get("proof_refs", {}).get(str(index)) != obj["stages"]:
+                    raise ValueError("Inspected layer or phase proof changed")
         return obj
 
     @staticmethod

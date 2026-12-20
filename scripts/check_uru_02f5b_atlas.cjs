@@ -247,6 +247,11 @@ async function run(browser,mode,url) {
     if(overlay.published==="PROVED"){
       await page.locator("#profile").selectOption("P047");
       await wait(page,{profile:"P047",grid:"P047-detail"});
+      if(stories.includes("P047-coupled")){
+        await page.locator("#story").selectOption("P047-coupled");
+        await wait(page,{profile:"P047",story:"P047-coupled",finite:"YES"});
+      }
+      await page.locator("[data-plane='xz']").click();
       await page.locator("#overlay").check();await page.locator("#domainNote").filter({hasText:"Verified whole-profile domain"}).waitFor();
       await page.screenshot({path:path.join(folder,"P047-proved-domain.png"),fullPage:true});
       await page.locator("#swap").click();

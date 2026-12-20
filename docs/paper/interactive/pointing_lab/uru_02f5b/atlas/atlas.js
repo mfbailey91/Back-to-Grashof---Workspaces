@@ -337,6 +337,19 @@
       add("Grid and index",grid.id+" · "+index);
       add("Grid registration",grid.grid_id??grid.proof);
       add("Compact layer proofs",M.layers.map(k=>grid.proof+"/"+index+"/"+k));
+      add("Stage grades",["5A "+M.grade(grid.fields.finite_5a[index]),"B4 "+M.grade(grid.fields.finite_b4[index]),
+        "B5 "+M.grade(grid.fields.finite[index])].join(" · "));
+      const stages=grid.proof_refs?.[index];
+      if(stages){
+        add("Checked spatial request",stages.physical_id);
+        for(const [phase,receipt] of [["B4",stages.b4],["B5",stages.b5]]){
+          if(!receipt)continue;
+          add(phase+" method",receipt.method);
+          add(phase+" proof",receipt.proof);
+          if(receipt.reason)add(phase+" reason",receipt.reason);
+        }
+      }
+      if(grid.fields.position_implied?.[index]==="Y")add("Reach implied by proven full pointing","YES");
       const meta=profile().grids?.[grid.window];
       if(meta?.json){const link=node("a","Registered grid data",{href:M.gridPath(meta.json)});$("caseProof").append(link);}
     }
@@ -500,7 +513,7 @@
       JSON.stringify(candidate.input.heading)!==JSON.stringify(request.heading))){
       throw new Error("Inspection does not match an admitted exact point proof.");
     }
-    if(data.grid===null&&["grid_id","index","plane","slice","layer_proofs","anchor"].some(key=>data[key]!==null)){
+    if(data.grid===null&&["grid_id","index","plane","slice","layer_proofs","stages","anchor"].some(key=>data[key]!==null)){
       throw new Error("Point-only inspection includes a foreign section.");
     }
     const match=data.grid&&D.profiles.find(row=>Object.values(row.grids??{}).some(item=>item.id===data.grid));
@@ -523,6 +536,9 @@
         M.layers.some(k=>ids[k]!==data.layer_proofs[k]):data.layer_proofs!==null){
         throw new Error("Inspection links to different layer proofs.");
       }
+      if(JSON.stringify(data.stages??null)!==JSON.stringify(index===null?null:next.proof_refs?.[index]??null)){
+        throw new Error("Inspection links to different phase proofs.");
+      }
     }
     if(version!==token||session!==queryString())return;
     state.profile=owner?.id??null;state.window=windowName||state.window;
@@ -543,7 +559,9 @@
     const record={schema:"uru.02f5b.workspace-inspection.v1",input:raw,physical_id:shown.record?.physical_id??null,current:shown.record,
       grid:valid?grid.id:null,grid_id:valid?grid.grid_id:null,index:valid?shown.index:null,plane:slice?state.plane:null,slice:slice?.coordinate??null,
       profile:profile()?.id??null,anchor:slice?sectionAnchor():null,layer:valid?state.layer:null,
-      grades:shown.fields,reasons:shown.letter,layer_proofs:layerProof,separate_reach:shown.positiveReach??null};
+      grades:shown.fields,reasons:shown.letter,layer_proofs:layerProof,
+      stages:valid&&shown.index!==null?grid.proof_refs?.[shown.index]??null:null,
+      separate_reach:shown.positiveReach??null};
     download((shown.record?.id??(valid?grid.id+"-"+(shown.index??"off-grid"):"exact-tip"))+".inspection.json",JSON.stringify(record,null,2),"application/json");
   }
 
