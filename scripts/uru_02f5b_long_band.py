@@ -12,10 +12,10 @@ from grashof_workspace.pointing_families.uru_02f._predicate_math import Interval
 from grashof_workspace.pointing_families.uru_02f.request import digest, encoded
 from grashof_workspace.pointing_families.uru_02f1.request import physical_input
 from grashof_workspace.pointing_families.uru_02f3.directions import heading, verify_heading
-from grashof_workspace.pointing_families.uru_02f3.rays import sqrt_interval
 from grashof_workspace.pointing_families.uru_02f5a import axial, boundary, independent
 from grashof_workspace.pointing_families.uru_02f5a.geometry import seal
 from grashof_workspace.pointing_families.uru_02f5b import long_band, long_band_verify
+from grashof_workspace.pointing_families.uru_02f5c.geometry import elbow_band, shell
 from uru_02f5a_theorems import readback as readback_parent
 
 
@@ -55,15 +55,15 @@ def get_raw(row, point=(0,0,0)):
     return {"abc":row["abc"],"stops":row["stops"],"p":list(point)}
 
 
-def _radii_175(a,b):
-    M = sqrt_interval(I.point(a*a+b*b-a*b))
-    m = sqrt_interval(I.point(a*a+b*b) + trig(Q(175),True)[0].scale(2*a*b))
-    return M,m
+def radii(raw):
+    a,b,_ = map(Q,raw["abc"])
+    inner, outer = shell(a, b, elbow_band(physical_input(raw)))
+    return outer, inner
 
 
 def audit_outside(raw):
-    a,b,c = map(Q,raw["abc"])
-    outer,inner = _radii_175(a,b)
+    c = Q(raw["abc"][2])
+    outer,inner = radii(raw)
     z = trig(Q(raw["stops"][0][1]),True)[1]
     return {"yaw_unsquared":((outer-I.point(c))*z-I.point(c)).json(),
             "shell_unsquared":(outer-inner-I.point(2*c)).json()}
@@ -71,7 +71,7 @@ def audit_outside(raw):
 
 def near_symbolic_tip(raw):
     a,b,c = map(Q,raw["abc"])
-    outer,_ = _radii_175(a,b)
+    outer,_ = radii(raw)
     # An exact rational interior diagnostic, separate from the symbolic witness.
     return (str(outer.lo - c - (a+b)/2**22),"0","0")
 
@@ -169,13 +169,10 @@ def verify(root, packet, parent_pack):
             raise ValueError(f"altered physical scalar tests for {key}")
         proof = result["profile"]
         if proof is None:
-            # The excluded extension explicitly requires that the proposed yaw test
-            # would pass, and that the actual necessary shell fails.
-            yaw_lo = Q(result["scalar_tests"]["yaw_unsquared"][0])
-            shell_hi = Q(result["scalar_tests"]["shell_unsquared"][1])
-            if not (row["stops"][0]==[-16,16] and yaw_lo>0>shell_hi):
+            if long_band.profile(q) is not None:
                 raise ValueError(f"unsupported omitted classification for {key}")
-            profile_grades[key] = {"rule":"ABSTAINS","independent_shell":"EMPTY"}
+            shell_hi = Q(result["scalar_tests"]["shell_unsquared"][1])
+            profile_grades[key] = {"rule":"ABSTAINS", "independent_shell":"EMPTY" if shell_hi < 0 else "OPEN"}
         else:
             if not long_band_verify.verify_profile(q,proof):
                 raise ValueError(f"long-band profile proof fails for {key}")

@@ -25,6 +25,12 @@ def grades(path,phase,manifest,queue):
     if any(row["grade"] not in ({"YES","NO","OPEN"} if phase=="b4" else {"YES","ABSTAIN"})
            for row in joined.values()):
         raise ValueError(f"{phase}: invalid strict grade")
+    for identity, row in joined.items():
+        carries_proof = row["grade"] != "ABSTAIN"
+        versioned = isinstance(row["proof"], str) and len(row["proof"]) == 64 and all(
+            char in "0123456789abcdef" for char in row["proof"])
+        if carries_proof != versioned or not carries_proof and row["method"] is not None:
+            raise ValueError(f"{phase}: missing or unbound proof at {identity}")
     return record,joined
 
 

@@ -8,7 +8,6 @@ from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as Q
 from functools import partial
 import json
-import math
 from pathlib import Path
 import shutil
 
@@ -20,6 +19,7 @@ from grashof_workspace.pointing_families.uru_02f3.bridge import reopen_point
 from grashof_workspace.pointing_families.uru_02f5b.dispatch import Pointwise
 from grashof_workspace.pointing_families.uru_02f5b.fixed_tip import domain
 from grashof_workspace.pointing_families.uru_02f5b.verify_fixed_tip import verify_domain
+from grashof_workspace.pointing_families.uru_02f5c.geometry import elbow_band, shell
 from uru_02f5b_long_band import verify as replay_long
 from uru_02f5b_spatial import CODE,checked_seal,file_hash,physical,read_json,seal,write
 from verify_uru_02f5b_inputs import SCHEMA as INPUT_SCHEMA,rows
@@ -87,8 +87,9 @@ def domain_overlay(profile):
     if not verify_domain(q,certificate):
         raise ValueError("unverified analytic overlay")
     a,b,c=map(Q,profile["abc"])
+    _,outer=shell(a,b,elbow_band(q))
     return {"scope":"whole-profile-full-pointing","status":"PROVED","proof":certificate["sha256"],
-            "abc":profile["abc"],"stops":profile["stops"],"outer_radius":math.sqrt(float(a*a+b*b-a*b))-float(c),
+            "abc":profile["abc"],"stops":profile["stops"],"outer_radius":float((outer.lo+outer.hi)/2)-float(c),
             "yaw_degrees":13,"finger":str(c),"formula":certificate["regions"],"certificate":certificate}
 
 
