@@ -3,6 +3,7 @@ from fractions import Fraction as Q
 
 from ..uru_02f.request import digest
 from ..uru_02f3.directions import verify_heading
+from ..uru_02f3.rays import parse_ray
 from ..uru_02f5c import verify_disk
 
 
@@ -51,8 +52,12 @@ def verify(origin,target,item,base):
             or item["source_proof"]!=digest(base["proof"]) or item["grade"]!=base["grade"]):
         return False
     if item["kind"]=="ray":
-        x,y,z=map(Q,base["ray"])
-        return (item["grade"]=="NO" and list(map(Q,item["ray"]))==[x,y*signs[0],z*signs[1]]
+        origin_spec,_,_=parse_ray(base["ray"])
+        target_spec,_,_=parse_ray(item["ray"])
+        if "squares" not in origin_spec or "squares" not in target_spec:
+            return False
+        x,y,z=map(Q,origin_spec["squares"])
+        return (item["grade"]=="NO" and list(map(Q,target_spec["squares"]))==[x,y*signs[0],z*signs[1]]
                 and verify_heading(target,item["ray"],item["proof"])
                 and item["proof"]["strict_status"]=="NO")
     if item["kind"]!="disk" or item["grade"]!="YES" or base["kind"]!="disk":

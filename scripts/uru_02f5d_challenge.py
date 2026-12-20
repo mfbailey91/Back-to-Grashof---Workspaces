@@ -200,9 +200,8 @@ def blind(entry):
                  "verified_reach":grades[0],"verified_full":grades[1]}
         method="balanced independent directed geometry"
     else:
-        result=dispatch.Dispatcher("analytical").run(q)
-        if not dispatch.verify(q,result):
-            raise ValueError("fresh automatic grade failed its independent reader")
+        solver=dispatch.Dispatcher("analytical")
+        result=dispatch.admitted(q,solver,solver.run(q))
         science=result.receipt
         grade=science["grade"]
         method=science["method"]

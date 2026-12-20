@@ -66,8 +66,7 @@ def work(data):
         prepared=perf_counter()
         answer=solver.run(q)
         calculated=perf_counter()
-        if not dispatch.verify(q,answer):
-            raise ValueError(f"{route}: exact receipt does not reopen at {q.identity}")
+        answer=dispatch.admitted(q,solver,answer)
         finished=perf_counter()
         measured["parse"].append(prepared-begin)
         measured["solve"].append(calculated-prepared)

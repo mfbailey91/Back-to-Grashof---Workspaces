@@ -81,3 +81,13 @@ def test_w5_signed_lobes_critical_bound_and_outside_wrist():
         assert result["grade"]=="YES" and families.verify(q,result)
     wrong=Request.create((1,1,Q(1,4)),(Q(517,500),0,0),stops=(*stops[:4],(-160,165)))
     assert families.classify(wrong) is None
+
+
+def test_archived_pole_preserves_exact_signed_square_ray():
+    q=Request.create((Q(2,3),Q(4,3),Q(1,5)),(0,0,-Q(91,100)),stops=boundary.STOPS)
+    solver=dispatch.Dispatcher("analytical")
+    result=dispatch.admitted(q,solver,solver.run(q))
+    assert result.receipt["grade"]=="NO"
+    assert result.receipt["method"]=="signed-reflection"
+    assert result.receipt["ray"]["squares"]==["0","-1","0"]
+    assert verify_transport.verify(result.source,q,result.receipt,result.original)

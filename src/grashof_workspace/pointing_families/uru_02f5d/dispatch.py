@@ -95,3 +95,18 @@ def verify(q,answer):
         return (row["grade"]==row["proof"]["strict_status"] and verify_disk.verify(q,row["disk"])
                 and missing.verify(q,row["disk"],row["proof"]))
     return False
+
+
+def admitted(q, solver, candidate):
+    """Reopen the target proof or fall through to independent direct work."""
+    if verify(q,candidate):
+        return candidate
+    if candidate.source is None:
+        raise ValueError(f"uncertified proof at {q.identity}")
+    solver.work["failed_transport_readback"]+=1
+    direct=Dispatcher("direct")
+    replacement=direct.run(q)
+    solver.work.update(direct.work)
+    if not verify(q,replacement):
+        raise ValueError(f"uncertified direct fallback at {q.identity}")
+    return replacement

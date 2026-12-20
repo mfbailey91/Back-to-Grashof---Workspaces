@@ -3,6 +3,7 @@ from fractions import Fraction
 
 from ..uru_02f.request import digest
 from ..uru_02f3.directions import heading
+from ..uru_02f3.rays import SCHEMA as SQUARED_RAY
 from ..uru_02f5c.disk_geometry import geometry
 from .scope import centered
 
@@ -52,8 +53,14 @@ def transport(source,target,evidence):
         ray=evidence.get("ray")
         if evidence["grade"]!="NO" or ray is None:
             return None
-        rx,ry,rz=map(Fraction,ray)
-        new_ray=[str(rx),str(ry*y),str(rz*z)]
+        if isinstance(ray,dict):
+            if ray.get("schema")!=SQUARED_RAY:
+                return None
+            sx,sy,sz=map(Fraction,ray["squares"])
+            new_ray={"schema":SQUARED_RAY,"squares":[str(sx),str(sy*y),str(sz*z)]}
+        else:
+            rx,ry,rz=map(Fraction,ray)
+            new_ray=[str(rx),str(ry*y),str(rz*z)]
         proof=heading(target,new_ray)
         if proof["strict_status"]!="NO":
             return None
