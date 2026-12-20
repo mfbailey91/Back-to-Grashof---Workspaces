@@ -146,7 +146,15 @@ def mutate(stage, candidate, parent, comparator, run, out):
                   if f == "Y" and g == "O" and mask == "?")
     if checked != sum(f == "Y" and g == "O" for f, g in zip(field["free"], field["finite"], strict=True)):
         raise ValueError("published comparison promoted an OPEN point")
-    result["M22"] = {"finite_open_with_free_yes_as_unknown": checked}
+    from verify_uru_02f5b_release import verify_derived_masks
+
+    verify_derived_masks(field, center["id"])
+    selected = next(i for i, (f, g) in enumerate(zip(field["free"], field["finite"], strict=True))
+                    if f == "Y" and g == "O")
+    invalid = {**field, "free_loss": field["free_loss"][:selected] + "L" + field["free_loss"][selected+1:]}
+    result["M22"] = {"finite_open_with_free_yes_as_unknown": checked, "test_index": selected,
+                     "rejected": reject(lambda: verify_derived_masks(invalid, center["id"]),
+                                        "loss mask does not preserve OPEN")}
     write(out / "results.json", result)
 
 

@@ -14,7 +14,7 @@ import zipfile
 
 from PIL import Image
 
-from build_uru_02f5a_atlas import FEATURED, W_STOPS, javascript_bytes, profile_row
+from build_uru_02f5a_atlas import FEATURED, W_STOPS, javascript_bytes, loss, profile_row
 from build_uru_02f5a_lab import GUIDE, WireBank, import_atlas_replay
 from grashof_workspace.pointing_families.uru_02f.request import digest, encoded
 from grashof_workspace.pointing_families.uru_02f5b.dispatch import Pointwise
@@ -53,6 +53,16 @@ def browser_shard(archive, path, expression, expected):
         raise ValueError(f"browser registration differs from verified JSON: {path}")
 
 
+def verify_derived_masks(fields, label):
+    for reference in ("ideal", "free"):
+        expected = "".join(loss(free, finite) for free, finite in
+                           zip(fields[reference], fields["finite"], strict=True))
+        if fields[reference + "_loss"] != expected:
+            raise ValueError(f"loss mask does not preserve OPEN: {label}/{reference}")
+    if fields["position_implied"] != "".join("Y" if value == "Y" else "U" for value in fields["finite"]):
+        raise ValueError(f"pointing-derived position is not justified: {label}")
+
+
 def verify_grid(archive, profile, window, spec, ledger, stories, projection):
     name = profile["id"] + "-" + window
     if (spec["id"], spec["json"], spec["script"]) != (name, f"data/{name}.json", f"data/{name}.js"):
@@ -78,6 +88,7 @@ def verify_grid(archive, profile, window, spec, ledger, stories, projection):
     if (any(len(value) != centers for value in fields.values())
             or grid["stats"]["count"] != {key: Counter(value) for key, value in fields.items()}):
         raise ValueError(f"voxel field lengths or exact counts changed: {name}")
+    verify_derived_masks(fields, name)
     expression = ('window.uru5bAtlasGrids??={}; window.uru5bAtlasGrids['+json.dumps(name)+']=').encode()
     browser_shard(archive, ATLAS + spec["script"], expression, grid)
     if projection is not None:
