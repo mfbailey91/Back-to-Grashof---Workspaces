@@ -5,6 +5,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from itertools import product
 from pathlib import Path
+from shutil import copytree
 import math
 import numpy as np
 
@@ -78,62 +79,97 @@ def audit_sections(path):
     return reports
 
 
+def solve_families(windows, fields):
+    index = {}
+    scopes = []
+    seen = set()
+    for window in windows:
+        q = origin(window)
+        geometry = families.geometry(q)
+        if geometry is None:
+            continue
+        # Registration names attach evidence to destinations after physical classification.
+        codes = certified_bits(window)
+        name = window["id"]
+        index[name] = Counter(codes)
+        write(fields / (name + ".json"), seal({"physical_window": digest(window), "finite": codes,
+                                               "counts": index[name]}))
+        if q.identity in seen:
+            continue
+        seen.add(q.identity)
+        family, _, yaw = geometry
+        if family == "long-forearm":
+            certificate = families.classify(q)
+            kind, authority = "empty", "directed long-forearm cone obstruction"
+        else:
+            certificate = seal(families.w5_domain(yaw))
+            kind = "empty" if certificate["status"] == "EMPTY" else "wedge"
+            authority = "equal-link directed proof of yaw wedge and outer sphere"
+        scopes.append({"physical_id": q.identity, "status": "VERIFIED", "kind": kind,
+                       "authority": authority, "proof": certificate["sha256"], "certificate": certificate})
+    return index, scopes
+
+
 def run(a):
     a.out.mkdir()
-    (a.out/"fields").mkdir()
-    windows=read_json(a.windows)
-    index={}
-    scopes=[]
-    for w in windows:
-        if w["profile"] not in {"P001","W5-13","W5-14","W5-15"}:
+    fields = a.out / "fields"
+    fields.mkdir()
+    registrations, scopes = solve_families(read_json(a.windows), fields)
+    controls = []
+    for item in roster(a.matched, "forward"):
+        q = physical(item["request"])
+        if not boundary.recognized(q) or not q.query.exact_target[0] < 0:
             continue
-        # The profile slug is a roster selector only. Rules use physical inputs.
-        codes=certified_bits(w)
-        write(a.out/"fields"/(w["id"]+".json"),seal({"physical_window":digest(w),"finite":codes,
-                                                   "counts":Counter(codes)}))
-        origin_q=origin(w)
-        index[w["id"]]=Counter(codes)
-        if w["window"]=="detail":
-            if families.geometry(origin_q)[0]=="long-forearm":
-                certificate=families.classify(origin_q)
-                scopes.append({"physical_id":origin_q.identity,"status":"VERIFIED","kind":"empty",
-                               "authority":"directed long-forearm cone obstruction","proof":certificate["sha256"],
-                               "certificate":certificate})
-            else:
-                yaw=w["stops"][0][1]
-                certificate=seal(families.w5_domain(yaw))
-                scopes.append({"physical_id":origin_q.identity,"status":"VERIFIED",
-                               "kind":"empty" if certificate["status"]=="EMPTY" else "wedge",
-                               "authority":"equal-link directed proof of yaw wedge and outer sphere",
-                               "proof":certificate["sha256"],"certificate":certificate})
-    controls=[]
-    for item in roster(a.matched,"forward"):
-        q=physical(item["request"])
-        if not boundary.recognized(q) or not q.query.exact_target[0]<0:
-            continue
-        packet=contact.classify(q)
-        if packet is None or not verify_contact.verify(q,packet):
+        packet = contact.classify(q)
+        if packet is None or not verify_contact.verify(q, packet):
             raise ValueError(f"contact or independent unsquared root failed at {q.identity}")
-        controls.append({"physical_id":q.identity,"request":item["request"],"proof":packet})
-    sections=audit_sections(a.sections)
-    p155=boundary.profile()
-    _,_,_,_,bounds=contact.constants()
-    domain=seal({"schema":"uru.02f5d.p155-continuous.v1","scope":"ordered matched positive/negative sheets",
-                 "profile":p155.identity,"bounds":{k:v.json() for k,v in bounds.items()},
-                 "negative_threshold":"unique planar opposing wrist infimum and closed equality",
-                 "positive":"matched region by independently verified 5C proof",
-                 "certified_brackets":sections})
-    if len(controls)!=739 or len({row["proof"]["proof"]["radius_squared"] for row in controls})!=236:
+        controls.append({"physical_id": q.identity, "request": item["request"], "proof": packet})
+    p155 = boundary.profile()
+    _, _, _, _, bounds = contact.constants()
+    domain = {"schema": "uru.02f5d.p155-continuous.v1", "scope": "ordered matched positive/negative sheets",
+              "profile": p155.identity, "bounds": {k: v.json() for k, v in bounds.items()},
+              "negative_threshold": "unique planar opposing wrist infimum and closed equality"}
+    negatives = seal({"cases": controls})
+    write(a.out / "p155-negative.json", negatives)
+    field_hashes = {name: read_json(fields / (name + ".json"))["sha256"] for name in registrations}
+    write(a.out / "candidate.json", seal({"registrations": registrations, "families": scopes,
+                                          "contact": domain, "negative_proofs": negatives["sha256"],
+                                          "field_hashes": field_hashes}))
+    print("Physical rule streams sealed", list(registrations), len(controls), flush=True)
+
+
+def admit_sections(a):
+    candidate = read_json(a.run / "candidate.json")
+    negatives = read_json(a.run / "p155-negative.json")
+    for packet in (candidate, negatives):
+        if packet != seal({key: value for key, value in packet.items() if key != "sha256"}):
+            raise ValueError("candidate rule stream has an invalid seal")
+    if candidate["negative_proofs"] != negatives["sha256"]:
+        raise ValueError("candidate summary and exact negative proof stream differ")
+    controls = negatives["cases"]
+    radii = {row["proof"]["proof"]["radius_squared"] for row in controls}
+    if len(controls) != 739 or len(radii) != 236:
         raise ValueError("P155 exact signed replay roster differs")
-    scopes.append({"physical_id":p155.identity,"status":"VERIFIED","kind":"p155",
-                   "authority":"verified planar infimum and unsquared bracket","proof":domain["sha256"],
-                   "certificate":domain})
-    write(a.out/"p155-domain.json",domain)
-    write(a.out/"p155-negative.json",seal({"cases":controls}))
-    write(a.out/"rules.json",seal({"rules":scopes}))
-    write(a.out/"summary.json",seal({"registrations":index,"p155_grade":Counter(row["proof"]["grade"] for row in controls),
-                                    "p155_negative":len(controls),"p155_radius_keys":236,"independent_sections":len(sections)}))
-    print("Physical rule streams sealed",list(index),len(controls),len(sections),flush=True)
+    for name, expected in candidate["field_hashes"].items():
+        field = read_json(a.run / "fields" / (name + ".json"))
+        if field != seal({key: value for key, value in field.items() if key != "sha256"}) or field["sha256"] != expected:
+            raise ValueError("candidate field has an invalid seal or changed identity")
+    sections = audit_sections(a.sections)
+    domain = seal({**candidate["contact"], "positive": "matched region by independently verified 5C proof",
+                   "certified_brackets": sections})
+    scopes = [*candidate["families"],
+              {"physical_id": domain["profile"], "status": "VERIFIED", "kind": "p155",
+               "authority": "verified planar infimum and unsquared bracket", "proof": domain["sha256"],
+               "certificate": domain}]
+    a.out.mkdir()
+    copytree(a.run / "fields", a.out / "fields")
+    write(a.out / "p155-domain.json", domain)
+    write(a.out / "p155-negative.json", negatives)
+    write(a.out / "rules.json", seal({"rules": scopes}))
+    write(a.out / "summary.json", seal({"registrations": candidate["registrations"],
+                                        "p155_grade": Counter(row["proof"]["grade"] for row in controls),
+                                        "p155_negative": len(controls), "p155_radius_keys": len(radii),
+                                        "independent_sections": len(sections)}))
 
 
 def compare(a):
@@ -190,13 +226,14 @@ def examples(a):
 def main():
     p=ArgumentParser(description=__doc__)
     sp=p.add_subparsers(dest="op",required=True)
-    for name,args in (("solve",("windows","matched","sections","out")),
+    for name,args in (("solve",("windows","matched","out")),
+                      ("admit-sections",("run","sections","out")),
                       ("compare",("parent","run","out")),("stress",("physical","out"))):
         command=sp.add_parser(name)
         for arg in args:
             command.add_argument("--"+arg,type=Path,required=True)
     a=p.parse_args()
-    {"solve":run,"compare":compare,"stress":examples}[a.op](a)
+    {"solve":run,"admit-sections":admit_sections,"compare":compare,"stress":examples}[a.op](a)
 
 
 if __name__=="__main__":
