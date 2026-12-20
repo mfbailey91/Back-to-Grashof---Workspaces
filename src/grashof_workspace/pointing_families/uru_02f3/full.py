@@ -19,12 +19,16 @@ ORDERED_SCHEMA = "uru.02f5.full-pointing.v1"
 ORDERED_VERSION = "02F5.1"
 SUCCESSOR_SCHEMA = "uru.02f5a.full-pointing.v1"
 SUCCESSOR_VERSION = "02F5A.1"
+SPATIAL_SCHEMA = "uru.02f5b.full-pointing.v1"
+SPATIAL_VERSION = "02F5B.1"
 HISTORICAL_VERSION = "02F3.1"
 HISTORICAL_SCHEMA = "uru.02f3.full-pointing.v1"
 INITIAL_CELLS = 192
 REFINED_CELLS = 384
 REFINEMENT_DEPTH = 5
 LABELS = {
+    "transverse-ray-exclusion": "An exact horizontal tangent is excluded across all inverse branches.",
+    "coupled-shoulder-wrist": "Both shoulders fit and the paired wrists cover every direction.",
     "reversal-obstruction": "The anti-radial direction is excluded by the calibrated wrist stops.",
     "contact-ray-exclusion": "A geometry-derived contact gap contains a verified excluded direction.",
     "ordered-link-geometry": "The independently checked ordered-link construction resolves this tip.",
@@ -62,6 +66,8 @@ def _pack(q, policy, status, method, certificate, ray=None, display=None, *, his
         schema,version = ORDERED_SCHEMA,ORDERED_VERSION
     if method in {"reversal-obstruction","contact-ray-exclusion"}:
         schema,version = SUCCESSOR_SCHEMA,SUCCESSOR_VERSION
+    if method in {"transverse-ray-exclusion","coupled-shoulder-wrist"}:
+        schema,version = SPATIAL_SCHEMA,SPATIAL_VERSION
     if historical:
         schema,version = HISTORICAL_SCHEMA,HISTORICAL_VERSION
         declared = {k:v for k,v in declared.items() if k not in {"use_probes","auto_refine"}}
@@ -173,7 +179,22 @@ def _verify(q, record, *, historical):
         policy = FullPolicy(**record["policy"])
         method, proof = record["method"], record["certificate"]
         ray, display = None,None
-        if method in {"reversal-obstruction","contact-ray-exclusion"}:
+        if method in {"transverse-ray-exclusion","coupled-shoulder-wrist"}:
+            if historical or not policy.use_family or not policy.use_obstructions:
+                return False
+            if method=="transverse-ray-exclusion":
+                from ..uru_02f5b.transverse import verify
+
+                if not policy.use_probes or not verify(q,proof):
+                    return False
+                grade,ray,display="NO",proof["missing_ray"],proof["missing_direction"]
+            else:
+                from ..uru_02f5b.verify_fixed_tip import verify
+
+                if not verify(q,proof):
+                    return False
+                grade="YES"
+        elif method in {"reversal-obstruction","contact-ray-exclusion"}:
             if historical or not policy.use_family or not policy.use_obstructions:
                 return False
             if method=="reversal-obstruction":
