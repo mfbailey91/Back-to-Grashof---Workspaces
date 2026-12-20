@@ -174,9 +174,9 @@ def load_replay(directory, output):
 def admit_boundaries(path):
     """Allow continuous labels only for source-reopened scopes and section receipts."""
     from grashof_workspace.pointing_families.uru_02f.request import Request
-    from grashof_workspace.pointing_families.uru_02f3.directions import verify_heading
     from grashof_workspace.pointing_families.uru_02f5b.verify_fixed_tip import verify_domain as verify_p047
-    from grashof_workspace.pointing_families.uru_02f5c import boundary, independent_p155, verify_disk
+    from grashof_workspace.pointing_families.uru_02f5c import boundary, independent_p155
+    from grashof_workspace.pointing_families.uru_02f5d.boundary_checks import certify_section
 
     data=json_read(path)
     raw_digest(data)
@@ -194,6 +194,7 @@ def admit_boundaries(path):
     radii={"89/100","9/10","91/100","93/100","19/20"}
     require(len(data["sections"])==len(radii) and {row["radius"] for row in data["sections"]}==radii,
             "incomplete fixed-radius section roster")
+    summaries=[]
     for summary in data["sections"]:
         r=Fraction(summary["radius"])
         proof=json_read(path.parent/f"r-{float(r):.2f}.json")
@@ -201,22 +202,11 @@ def admit_boundaries(path):
         require(summary=={key:value for key,value in proof.items()
                          if key not in {"sha256","inside","outside","partition"}},
                 "published fixed-radius row differs from its certificate")
-        if summary["status"]=="OPEN":
-            continue
-        lower,upper=map(Fraction,(proof["lower"],proof["upper"]))
-        require(summary["status"]=="VERIFIED" and lower<=upper and
-                boundary.check_strict_pair(r,*map(Fraction,proof["strict_upper_witness"])).hi==upper,
-                "fixed-radius upper witness or closed threshold changed")
-        boundary.verify_partition(r,lower,proof["partition"])
-        inside=proof["inside"]
-        require(verify_disk.verify(boundary.profile(tuple(map(Fraction,inside["tip"]))),inside["disk"])
-                and inside["disk"]["strict_status"]=="YES","fixed-radius inside disk did not reopen")
-        outside=proof["outside"]
-        if outside is not None:
-            require(verify_heading(boundary.profile(tuple(map(Fraction,outside["tip"]))),outside["ray"],
-                                   outside["verification"]) and outside["verification"]["strict_status"]=="NO",
-                    "fixed-radius outer direction exclusion did not reopen")
-    return data
+        repaired=certify_section(proof)
+        summaries.append({key:value for key,value in repaired.items()
+                          if key not in {"sha256","inside","outside","partition"}})
+    result={**{k:v for k,v in data.items() if k!="sha256"},"sections":summaries,"source_sections":data["sha256"]}
+    return {**result,"sha256":digest(result)}
 
 
 def build(args):
@@ -233,6 +223,15 @@ def build(args):
         require(admission.get("gate") in ("PASS","VERIFIED") and admission.get("projection") in (authority, file_hash(projection/"manifest.json")),
                 "independent readback did not admit this projection")
         require(set(admission["grids"])==WINDOWS, "independent readback omitted grids")
+        require(all((args.reach,args.windows,args.reach_admission)), "independent raw reach admission is required")
+        from project_uru_02f5c import read_discovery, read_reach
+        reach, reach_dir=read_reach(args.reach,args.windows,args.reach_admission)
+        reach_authority=file_hash(args.reach_admission)
+        require(manifest.get("reach_admission")==admission.get("reach_admission")==reach_authority
+                and manifest.get("reach")==reach["sha256"], "publication differs from independent raw reach admission")
+        discovery=read_discovery(args.discovery_admission)
+        require(manifest.get("discovery_admission")==admission.get("discovery_admission")==discovery,
+                "publication differs from deterministic discovery admission")
     if args.catalogue:
         inherited=json_read(args.catalogue)
         raw_digest(inherited)
@@ -252,6 +251,10 @@ def build(args):
         if not args.fixture:
             require({fingerprint, file_hash(source)} & seal_for(admission["grids"][name]),
                     f"{name}: grid mismatch from independent admission")
+            direct=json_read(reach_dir/"data"/f"{name}.json")
+            require(raw["fields"]["position_direct"]==direct["position_direct"]
+                    and raw["reach_proof_view"]==direct["sha256"],
+                    f"{name}: reach layer differs from independent raw reach admission")
         packet, size=adapt(source,raw,args.fixture)
         for ref in packet["proof_refs"].values():
             ident=ref.get("physical_id")
@@ -342,7 +345,7 @@ def main():
         cmd=subs.add_parser(operation)
         for k in ("projection","output"):
             cmd.add_argument("--"+k,type=Path,required=True)
-        for k in ("admission","catalogue","boundary","inspections","archive","retrospective","point-replay"):
+        for k in ("admission","catalogue","boundary","inspections","archive","retrospective","point-replay","reach","windows","reach-admission","discovery-admission"):
             cmd.add_argument("--"+k,type=Path)
         cmd.add_argument("--run",required=True)
         cmd.add_argument("--fixture",action="store_true")

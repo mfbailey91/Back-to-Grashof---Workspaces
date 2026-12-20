@@ -125,11 +125,14 @@ def section(r):
                     break
             if outside:
                 break
-    return {"radius":str(r),"status":"VERIFIED","lower":str(lower),"upper":str(upper),
+    from grashof_workspace.pointing_families.uru_02f5d.boundary_checks import certify_section
+
+    proof = {"radius":str(r),"status":"VERIFIED","lower":str(lower),"upper":str(upper),
             "width":float(upper-lower),"yaw_maximum_height":max_height.json(),
             "strict_upper_witness":[str(A),str(B)],"partition":tree,
             "inside":{"tip":list(map(str,inside)),"disk":inside_packet,"readback":inside_ok},
-            "outside":outside, "active":"opposing wrist yaw or pole form and shoulder in lifted interval"}
+            "outside":outside, "active":None}
+    return certify_section(proof)
 
 
 def controls():

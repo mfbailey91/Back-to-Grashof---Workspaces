@@ -51,7 +51,7 @@ def run(a):
     manifest=read_json(a.original/"manifest.json")
     manifest["grids"][GRID]["proof"]=packet["proof"]
     write(changed/"manifest.json",seal({k:v for k,v in manifest.items() if k!="sha256"}))
-    args={k:getattr(a,k) for k in ("windows","registry","matched","disk","missing","reach","baseline","chain")}
+    args={k:getattr(a,k) for k in ("windows","registry","matched","disk","missing","reach","baseline","chain","reach_admission","discovery_admission")}
     authentic=verify_against(Namespace(**args,out=a.original))
     denial=reject(lambda:verify_against(Namespace(**args,out=changed)),"independently admitted")
     changed_zip=a.evidence/"repacked-offline.zip"
@@ -85,6 +85,6 @@ def run(a):
 
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
-    for name in ("windows","registry","matched","disk","missing","reach","baseline","chain","original","lab","evidence"):
+    for name in ("windows","registry","matched","disk","missing","reach","baseline","chain","reach-admission","discovery-admission","original","lab","evidence"):
         p.add_argument("--"+name,type=Path,required=True)
     run(p.parse_args())

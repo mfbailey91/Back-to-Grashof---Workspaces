@@ -61,8 +61,19 @@ def phase(root, jobs, case, input_file):
     return streams[0][1], [item[0] for item in streams]
 
 
-def read_reach(root, windows):
+def read_reach(root, windows, receipt):
+    """Require a separate fresh raw verifier's exact per-view authority."""
+    if receipt is None:
+        raise ValueError("independent raw reach admission is required")
+    authority=admit(read_json(receipt),"independent raw reach admission unsealed")
+    if (authority.get("schema")!="uru.02f5d.raw-reach-admission.v1"
+            or authority.get("gate")!="PASS"
+            or authority.get("fresh_raw_replay") is not True
+            or authority.get("physical")!=file_hash(windows)
+            or set(authority.get("orders",{}))!={"forward","reverse"}):
+        raise ValueError("independent raw reach admission has wrong scope or physical input")
     reports=[]
+    registrations={reg["id"]:digest(reg) for reg in physical_windows(windows)}
     for side in ("full","reverse-verified"):
         path=root/side
         raw=root/("forward-raw" if side=="full" else "reverse-raw")
@@ -73,6 +84,24 @@ def read_reach(root, windows):
                 or manifest["run"]!=run["sha256"] or policy["reverse"]!=(side!="full")
                 or run["policy"]!=policy["sha256"]):
             raise ValueError("reach did not independently reopen each cold ordered point")
+        order="forward" if side=="full" else "reverse"
+        orders=authority["orders"][order]
+        if (manifest["sha256"]!=orders["readback"]
+                or run["sha256"]!=orders["run_manifest"]
+                or file_hash(raw/"manifest.json")!=orders["run_manifest_bytes"]
+                or policy["sha256"]!=orders["policy"]
+                or file_hash(raw/"policy.json")!=orders["policy_bytes"]
+                or policy["source"]!=orders["policy_source"]
+                or manifest["views"]!=authority["views"]
+                or manifest["scientific_sha256"]!=authority["scientific"]
+                or set(orders["views"])!=set(registrations)):
+            raise ValueError(f"{order}: decoded report differs from independent raw reach admission")
+        for name,registration in registrations.items():
+            file=path/"data"/f"{name}.json"
+            view=orders["views"][name]
+            if (view["registration"]!=registration or view["view"]!=manifest["views"][name]["sha256"]
+                    or view["bytes"]!=file_hash(file)):
+                raise ValueError(f"{order}: {name} differs from independent raw reach admission")
         reports.append((manifest,path))
     forward,reverse=reports
     if (forward[0]["run"]==reverse[0]["run"]
@@ -80,6 +109,30 @@ def read_reach(root, windows):
             or forward[0]["views"]!=reverse[0]["views"]):
         raise ValueError("reach opposite cold solve order disagrees")
     return forward
+
+
+def read_discovery(directory, matched=None, disk=None, missing=None, count=None):
+    """Bind automatic method claims to separate ordered search replays."""
+    if directory is None:
+        raise ValueError("independent discovery admission is required")
+    output={}
+    run_identities=set()
+    for order in ("forward","reverse"):
+        path=directory/f"discovery-{order}.json"
+        receipt=admit(read_json(path),"independent discovery admission unsealed")
+        if (receipt.get("schema")!="uru.02f5d.discovery-replay.v1" or receipt.get("gate")!="PASS"
+                or receipt["order"]!=order or receipt["missing_run"] in run_identities
+                or sum(receipt["checked"].values())!=receipt["count"]):
+            raise ValueError(f"{order}: detached discovery replay authority")
+        run_identities.add(receipt["missing_run"])
+        if matched is not None:
+            if (receipt["inputs"]!=file_hash(matched) or receipt["count"]!=count
+                    or receipt["disk_run"]!=read_json(disk/order/"manifest.json")["sha256"]
+                    or receipt["missing_run"]!=read_json(missing/order/"manifest.json")["sha256"]
+                    or receipt["policy"]!=read_json(missing/order/"policy.json")["sha256"]):
+                raise ValueError(f"{order}: discovery receipts do not bind the ordered policy and raw manifest")
+        output[order]=file_hash(path)
+    return output
 
 
 def coherent_reach(r, full):
@@ -97,7 +150,8 @@ def project(args, out):
     jobs=roster(args.matched,"forward")
     disk, disk_runs = phase(args.disk,jobs,"disk",args.matched)
     blocked, missing_runs = phase(args.missing,jobs,"missing",args.matched)
-    reach, reach_dir = read_reach(args.reach,args.windows)
+    discovery=read_discovery(args.discovery_admission,args.matched,args.disk,args.missing,len(jobs))
+    reach, reach_dir = read_reach(args.reach,args.windows,args.reach_admission)
     old_summary=admit(read_json(args.baseline/"manifest.json"),"inherited projection unsealed")
     chain=admit(read_json(args.chain),"inherited projection has no independently replayed packet chain")
     if chain["stage"]!=old_summary["stage"]:
@@ -198,7 +252,8 @@ def project(args, out):
     if sum(all_counts.values())!=registry["registrations"]:
         raise ValueError("projection does not cover the exact registered set")
     result=seal({"schema":"uru.02f5c.projection.v1","registry":registry["sha256"],"inherited":old_summary["sha256"],
-                 "inherited_chain":chain["sha256"],"reach":reach["sha256"],"disk_cold_runs":disk_runs,
+                 "inherited_chain":chain["sha256"],"reach":reach["sha256"],"reach_admission":file_hash(args.reach_admission),
+                 "discovery_admission":discovery,"disk_cold_runs":disk_runs,
                  "ray_cold_runs":missing_runs,"grids":grades,"finite_unique_matched_transitions":unique_matches,
                  "position_distinct":reach["totals_distinct"],"registered_R_F":all_counts,"full_pointing_open":len(residual)})
     write(out/"manifest.json",result)
@@ -217,6 +272,8 @@ def verify_against(args):
                 or (root/"residuals.json").read_bytes()!=(args.out/"residuals.json").read_bytes()):
             raise ValueError("projection differs from independently admitted exact scientific sources")
         return seal({"gate":"PASS","projection":manifest["sha256"],
+                     "reach_admission":file_hash(args.reach_admission),
+                     "discovery_admission":manifest["discovery_admission"],
                      "grids":{k:v["proof"] for k,v in manifest["grids"].items()}})
 
 
@@ -224,6 +281,8 @@ def main():
     cli=ArgumentParser(description=__doc__)
     for item in ("windows","registry","matched","disk","missing","reach","baseline","chain","out"):
         cli.add_argument("--"+item,type=Path,required=True)
+    cli.add_argument("--reach-admission",type=Path,required=True)
+    cli.add_argument("--discovery-admission",type=Path,required=True)
     cli.add_argument("--verify",type=Path)
     args=cli.parse_args()
     if args.verify:

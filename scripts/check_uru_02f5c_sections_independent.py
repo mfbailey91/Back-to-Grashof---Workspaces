@@ -99,6 +99,9 @@ def checked_section(path,budget):
     record=read_json(path)
     if record["status"]!="VERIFIED":
         return {"file":path.name,"gate":"OPEN","reason":"formal section was not certified"}
+    from grashof_workspace.pointing_families.uru_02f5d.boundary_checks import certify_section
+
+    record=certify_section(record)
     result=open_disk(Q(record["radius"]),Q(record["lower"]),budget)
     upper=strict_upper(record)
     for label in ("inside","outside"):

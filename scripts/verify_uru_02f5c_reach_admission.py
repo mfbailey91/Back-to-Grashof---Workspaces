@@ -51,6 +51,7 @@ def main():
     args=parser.parse_args()
     args.out.mkdir()
     reports={}
+    authority={}
     for order, name in (("forward","full"),("reverse","reverse-verified")):
         source=args.raw/f"{order}-raw"
         grammar(source)
@@ -63,6 +64,16 @@ def main():
             subprocess.run(command,stdout=output,stderr=subprocess.STDOUT,check=True)
         value=compare(args.proposed/name,recovered)
         reports[order]=value
+        policy=read_json(source/"policy.json")
+        raw=read_json(source/"manifest.json")
+        values={}
+        for name in sorted(value["views"]):
+            view=recovered/"data"/f"{name}.json"
+            values[name]={"view":value["views"][name]["sha256"],"bytes":file_hash(view),
+                          "registration":read_json(view)["registration"]}
+        authority[order]={"run_manifest":raw["sha256"],"run_manifest_bytes":file_hash(source/"manifest.json"),
+                          "policy":policy["sha256"],"policy_bytes":file_hash(source/"policy.json"),
+                          "policy_source":policy["source"],"readback":value["sha256"],"views":values}
     f,r=reports["forward"],reports["reverse"]
     if (f["run"]==r["run"] or f["scientific_sha256"]!=r["scientific_sha256"]
             or f["physical"]!=r["physical"] or f["views"]!=r["views"]):
@@ -72,7 +83,8 @@ def main():
                                          "run_manifests":{"forward":f["run"],"reverse":r["run"]},
                                          "readback_manifests":{"forward":f["sha256"],"reverse":r["sha256"]},
                                          "views":f["views"],"counts_distinct":f["totals_distinct"],
-                                         "direct":True,"fresh_raw_replay":True}))
+                                         "direct":True,"fresh_raw_replay":True,"schema":"uru.02f5d.raw-reach-admission.v1",
+                                         "orders":authority}))
     print("PASS fresh raw packet replay in two orders, complete 19-mask exact equality.")
 
 

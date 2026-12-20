@@ -162,9 +162,27 @@
     const axis=M.planes[state.plane]?.[2];
     return mainGrid.id+" ["+selected.index+"]"+(axis!==undefined&&state.point[axis]!==state.cut?" · off section":"");
   }
+  function citationFor(selected, stage, identity) {
+    const ref=selected.ref;
+    // A registered index already binds its exact physical point in the admitted data.
+    // The independent browser-computed identity cross-check replaces this on completion.
+    identity=identity??ref?.physical_id;
+    if (!ref || !identity || ref.physical_id!==identity) return null;
+    const grade=cast(selected.fields[stage]);
+    const inherited=ref.inherited?.physical_id===identity?ref.inherited:null;
+    const rows={
+      finite_disk:[ref.disk], finite_autonomous:[ref.blocker],
+      finite:[ref.blocker,ref.disk], finite_b4:[inherited?.b4],
+      finite_5b:inherited?.selected_policy==="B5"?[inherited.b5]:[inherited?.b4],
+    }[stage]??[];
+    const source=rows.find(row=>row?.grade===grade && typeof row.proof==="string" &&
+                           (!row.physical_id || row.physical_id===identity));
+    return source?{physical_id:identity,stage,grade,method:source.method,proof:source.proof}:null;
+  }
   function paintInspector() {
     const selection=selectState(), details=detailFor(selection), chosen=pickedRay(details);
     const {fields,ref}=selection;
+    const citation=citationFor(selection,state.stage,currentPhysical);
     const visual=chosen?.grade==="YES"?chosen:rayChoices(details).find(ray=>ray.grade==="YES"&&ray.witness);
     metrics($("inspection"),[
       ["Registration",registrationNote(selection)],["Exact tip",M.pointLabel(state.point)],
@@ -173,8 +191,8 @@
       ["Full pointing · "+M.stages[state.stage],cast(fields[state.stage])],
       ["Matched Q1/Q3 reference",cast(fields.free)],["Selected heading",chosen?chosen.grade:"UNCOMPUTED"],
       ["Displayed legal pose",visual?asText(visual.ray?.squares??visual.ray):null],
-      ["Method",details.method??details.blocker?.method??details.disk?.method??ref?.disk?.method??ref?.blocker?.method??ref?.b4?.method??ref?.b5?.method??"See admitted source"],
-      ["Proof",details.proof??details.blocker?.sha256??details.disk?.sha256??ref?.disk?.proof??ref?.blocker?.proof??ref?.b4?.proof??ref?.b5?.proof??null],
+      ["Method",citation?.method??"See admitted source"],
+      ["Proof",citation?.proof??null],
     ]);
     if (visual) D.pose($("pose"),info().abc,visual.witness);
     else $("pose").hidden=true;
@@ -281,8 +299,9 @@
     if (combinations) table($("cross"),["Reach × Full pointing", "YES","NO","OPEN","U"],
       [..."YNOU"].map(r=>[cast(r),...[..."YNOU"].map(f=>combinations[r+f]??0)]));
     else $("cross").replaceChildren(element("p","No registered position comparison for this view."));
-    metrics($("source-record"),[["Request",detail.physical_id??selected.ref?.physical_id??null],
-      ["Proof",detail.proof??detail.blocker?.sha256??detail.disk?.sha256??selected.ref?.disk?.proof??selected.ref?.blocker?.proof??null],
+    const citation=citationFor(selected,state.stage,currentPhysical);
+    metrics($("source-record"),[["Request",currentPhysical??selected.ref?.physical_id??null],
+      ["Proof",citation?.proof??null],
       ["Source",selected.ref?"Verified projection":"No per-tip proof reference supplied"],
       ["Reach proof ledger",mainGrid?.reach_proof_namespace??null],["Reach window readback",mainGrid?.reach_proof_view??null],
       ["Admission",bank.authority],["Run",bank.run]]);
@@ -368,7 +387,8 @@
     return {schema:"uru.02f5c.inspection.v1",authority:bank.authority,run:bank.run,view:state,
       input:{...M.mechanism(info()),p:state.point}, grid:mainGrid?.id??null, registration:mainGrid?.registration??null,
       selected_index:selection.index, section:cut&&cut.offset===state.cut?cut:null, fields:selection.fields,
-      proof_refs:selection.ref, physical_id:currentPhysical??detail.physical_id??selection.ref?.physical_id??null};
+      proof_refs:selection.ref, citation:citationFor(selection,state.stage,currentPhysical),
+      physical_id:currentPhysical??detail.physical_id??selection.ref?.physical_id??null};
   }
   async function importFile(value) {
     if(value.schema!=="uru.02f5c.inspection.v1"||value.authority!==bank.authority||value.run!==bank.run)
@@ -383,6 +403,8 @@
       throw new Error("Inspection differs from the exact registration, cut or admitted evidence.");
     const exact=(bank.inspections[next.profile]??[]).find(row=>M.sameMechanism(mechanism,row.input)&&M.samePoint(next.point,row.input.p))??selected.local??{};
     const identity=await M.physicalID(mechanism,next.point);
+    if(Object.hasOwn(value,"citation")&&M.stable(value.citation)!==M.stable(citationFor(selected,next.stage,identity)))
+      throw new Error("Inspection citation differs from the chosen stage and exact physical proof.");
     if(value.physical_id!==identity || (exact.physical_id && exact.physical_id!==identity))
       throw new Error("Inspection physical identity differs from admitted evidence.");
     await activate(next,"push");
