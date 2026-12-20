@@ -171,6 +171,54 @@ def load_replay(directory, output):
     return lookup, assets
 
 
+def admit_boundaries(path):
+    """Allow continuous labels only for source-reopened scopes and section receipts."""
+    from grashof_workspace.pointing_families.uru_02f.request import Request
+    from grashof_workspace.pointing_families.uru_02f3.directions import verify_heading
+    from grashof_workspace.pointing_families.uru_02f5b.verify_fixed_tip import verify_domain as verify_p047
+    from grashof_workspace.pointing_families.uru_02f5c import boundary, independent_p155, verify_disk
+
+    data=json_read(path)
+    raw_digest(data)
+    p047=Request.create((Fraction(2,3),Fraction(4,3),Fraction(1,5)),(0,0,0),
+                        stops=boundary.STOPS,units="degrees")
+    q=boundary.profile()
+    require(data["P047"]["status"]=="VERIFIED" and verify_p047(p047,data["P047"]["proof"]),
+            "P047 continuous overlay is missing the matching independent proof")
+    for key,scope in (("P155_positive","positive-X"),("P155_strip","negative-X-strip"),
+                      ("P155_threshold","negative-X-infimum")):
+        require(boundary.verify_domain(q,data[key],scope) and independent_p155.replay_scope(q,scope),
+                f"{key}: unsupported or altered continuous scope")
+    require(data["radial_extension"]["status"]=="OPEN",
+            "continuous numerical fill between proved radii has no matching proof")
+    radii={"89/100","9/10","91/100","93/100","19/20"}
+    require(len(data["sections"])==len(radii) and {row["radius"] for row in data["sections"]}==radii,
+            "incomplete fixed-radius section roster")
+    for summary in data["sections"]:
+        r=Fraction(summary["radius"])
+        proof=json_read(path.parent/f"r-{float(r):.2f}.json")
+        raw_digest(proof)
+        require(summary=={key:value for key,value in proof.items()
+                         if key not in {"sha256","inside","outside","partition"}},
+                "published fixed-radius row differs from its certificate")
+        if summary["status"]=="OPEN":
+            continue
+        lower,upper=map(Fraction,(proof["lower"],proof["upper"]))
+        require(summary["status"]=="VERIFIED" and lower<=upper and
+                boundary.check_strict_pair(r,*map(Fraction,proof["strict_upper_witness"])).hi==upper,
+                "fixed-radius upper witness or closed threshold changed")
+        boundary.verify_partition(r,lower,proof["partition"])
+        inside=proof["inside"]
+        require(verify_disk.verify(boundary.profile(tuple(map(Fraction,inside["tip"]))),inside["disk"])
+                and inside["disk"]["strict_status"]=="YES","fixed-radius inside disk did not reopen")
+        outside=proof["outside"]
+        if outside is not None:
+            require(verify_heading(boundary.profile(tuple(map(Fraction,outside["tip"]))),outside["ray"],
+                                   outside["verification"]) and outside["verification"]["strict_status"]=="NO",
+                    "fixed-radius outer direction exclusion did not reopen")
+    return data
+
+
 def build(args):
     projection=args.projection
     manifest=json_read(projection/"manifest.json")
@@ -238,9 +286,7 @@ def build(args):
         incoming=[]
     previous=inherited.get("stories",[]) if args.inherit_stories or args.fixture else []
     inspections=attributed_inspections([*incoming,*previous],profiles)
-    boundary=json_read(args.boundary) if args.boundary else {}
-    if boundary:
-        raw_digest(boundary)
+    boundary=(json_read(args.boundary) if args.fixture else admit_boundaries(args.boundary)) if args.boundary else {}
     census=inherited.get("boundary",{})
     summary={"traced":census.get("traced"),"cuts":census.get("cuts"),
              "untraced":sum(row["status"]=="MIXED" and not row["cuts"] for row in census.get("cells",[])),
