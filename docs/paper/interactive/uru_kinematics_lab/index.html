@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU Kinematics Lab · 02F.5C</title>
+<link rel="stylesheet" href="sheet.css">
+<script defer src="atlas-data.js"></script>
+<script defer src="model.js"></script>
+<script defer src="draw.js"></script>
+<script defer src="sheet.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div><p class="context">Back to Grashof / URU · Work 02F.5C</p><h1>URU Kinematics Lab</h1></div>
+<a href="manifest.json" id="bundle">Offline inventory</a>
+</header>
+<div class="sheet">
+<nav aria-label="Research panes">
+<button data-pane="workspace" aria-current="page">Workspace</button>
+<button data-pane="disk">Direction disk</button>
+<button data-pane="boundary">Formulations and boundaries</button>
+<button data-pane="evidence">Evidence and progress</button>
+</nav>
+<div class="toolbar">
+<label>Mechanism <select id="profile"></select></label>
+<label>Window <select id="window"></select></label>
+<label>Full-pointing stage <select id="stage"><option value="finite">02F.5C admitted</option><option value="finite_disk">5C disk only</option><option value="finite_autonomous">5C automatic exclusions</option><option value="finite_5b">02F.5B release</option><option value="finite_b4">02F.5B ordinary</option><option value="finite_5a">02F.5A release</option></select></label>
+<button id="swap">Swap links</button>
+<label><input type="checkbox" id="pair"> Compare paired arm</label>
+<span id="dimensions" class="mono"></span>
+</div>
+<p class="message" id="notice" role="status" aria-live="polite"></p>
+<section id="workspace" class="workspace panel">
+<div class="view">
+<div class="row">
+<div class="buttons" aria-label="Workspace projection"><button data-view="3D">Orbit</button><button data-view="XY">XY</button><button data-view="XZ">XZ</button><button data-view="YZ">YZ</button></div>
+<div class="buttons"><button id="fitReach">Fit reach</button><button id="fitFull">Fit pointing</button><button id="reset">Reset view</button></div>
+</div>
+<div class="row cut" id="cut-controls" hidden>
+<button id="nearSlice" aria-label="Previous section">−</button><label id="cut-label" for="cut">Section</label><input id="cut" type="range" min="0" step="1"><button id="farSlice" aria-label="Next section">+</button>
+</div>
+<div id="plots" class="plots">
+<figure><figcaption id="primary-caption"></figcaption><canvas id="primary" tabindex="0" aria-label="Registered workspace. Arrow keys select a nearby grid center."></canvas></figure>
+<figure id="paired-figure" hidden><figcaption id="paired-caption"></figcaption><canvas id="paired" tabindex="0" aria-label="Paired mechanism at the same coordinate scale"></canvas></figure>
+</div>
+<div class="row"><label>Zoom <input id="zoom" type="range" min="50" max="300"><output id="zoom-read"></output></label><span>Drag to orbit · Wheel to zoom · Select a center to inspect</span></div>
+<div class="row downloads"><button id="exportCsv">Section CSV</button><button id="exportPng">Labeled PNG</button><button id="exportJson">Inspection JSON</button><label class="import">Import inspection<input id="importJson" type="file" accept=".json,application/json"></label><button id="copyLink">Save inspection link</button></div>
+</div>
+<aside>
+<h2>Layers</h2>
+<div id="legend" class="legend"></div>
+<label>Reach opacity <input type="range" id="opacity" min="3" max="45"><output id="opacity-read"></output></label>
+<hr>
+<h2>Inspect exact tip</h2>
+<form id="exact" class="coordinates">
+<label>x <input id="x" required></label><label>y <input id="y" required></label><label>z <input id="z" required></label><button>Inspect</button>
+</form>
+<div id="inspection"></div>
+<button id="openDisk">Direction disk</button>
+<canvas id="pose" aria-label="Verified ordered mechanism pose" hidden></canvas>
+<details><summary>Physical stops</summary><div id="stops"></div></details>
+</aside>
+</section>
+<section id="disk" class="panel split" hidden>
+<div class="view"><h2>Direction disk</h2><p id="disk-tip" class="context"></p><canvas id="disk-canvas" tabindex="0" aria-label="Closed direction disk and verified leaves"></canvas><p id="disk-probe"></p></div>
+<aside><h2>Simultaneous branch admission</h2>
+<p class="eq">w = p − cd<br>A = d · ŵ, B = d · n<br>C² = 1 − A² − B²</p>
+<p>A leaf needs a common signed elbow for its shoulder and one of its wrist choices.</p>
+<div class="legend"><label><input id="disk-plus" type="checkbox" checked> Positive elbow</label><label><input id="disk-minus" type="checkbox" checked> Negative elbow</label><label><input id="disk-open" type="checkbox" checked> Unresolved leaves</label><label><input id="disk-shoulder" type="checkbox"> Shoulder predicate</label><label><input id="disk-wrist" type="checkbox"> Wrist predicate</label></div>
+<div id="disk-evidence"></div><div id="directions"></div>
+</aside>
+</section>
+<section id="boundary" class="panel split" hidden>
+<div class="view">
+<h2>Formulations and boundaries</h2><p id="boundary-tip" class="context"></p>
+<div id="boundary-domain"></div>
+<canvas id="boundary-canvas" aria-label="P047 and P155 central XZ sections at equal scale"></canvas>
+<p id="boundary-key">Squares are exact registered centers. Dashed outlines appear only for verified continuous sheets. The rings mark independently replayed exclusions.</p>
+<div id="section-rows"></div>
+</div>
+<aside>
+<h2>Full-pointing conditions</h2>
+<ol id="formulations">
+<li><b>Wrist shell</b><p>The wrist radius must stay in the elbow band for every tool direction.</p></li>
+<li><b>Yaw wedge</b><p>The horizontal disk of wrist centers must fit one of the closed signed yaw wedges.</p></li>
+<li><b>Shoulder and wrists</b><p>At least one combination must satisfy the shoulder and both wrist stops for each direction.</p></li>
+<li><b>Directional disk</b><p>Coverage of the entire closed disk establishes universal pointing at the selected tip.</p></li>
+</ol><div id="local-formulation"></div>
+</aside>
+</section>
+<section id="evidence" class="panel split" hidden>
+<div class="view"><h2>Evidence and progress</h2><p id="evidence-tip" class="context"></p><div id="counts"></div><div id="cross"></div></div>
+<aside><h2>Selected evidence</h2><div id="source-record"></div><div id="parameter-cuts"></div><div id="cohorts"></div></aside>
+</section>
+</div>
+</main>
+</body>
+</html>
