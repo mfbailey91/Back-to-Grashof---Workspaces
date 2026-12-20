@@ -15,12 +15,15 @@ from .rays import parse_ray
 
 VERSION = "02F3A.1"
 SCHEMA = "uru.02f3a.full-pointing.v1"
+ORDERED_SCHEMA = "uru.02f5.full-pointing.v1"
+ORDERED_VERSION = "02F5.1"
 HISTORICAL_VERSION = "02F3.1"
 HISTORICAL_SCHEMA = "uru.02f3.full-pointing.v1"
 INITIAL_CELLS = 192
 REFINED_CELLS = 384
 REFINEMENT_DEPTH = 5
 LABELS = {
+    "ordered-link-geometry": "The independently checked ordered-link construction resolves this tip.",
     "elbow-union": "Both admitted elbow families cover the full sphere.",
     "nominal-obstruction": "A profile-wide obstruction supplies an impossible direction at this tip.",
     "inherited-free-axes": "The inherited free-axis theorem resolves this full-pointing query.",
@@ -51,6 +54,8 @@ class FullPolicy:
 def _pack(q, policy, status, method, certificate, ray=None, display=None, *, historical=False):
     declared = asdict(policy)
     schema,version = SCHEMA,VERSION
+    if method=="ordered-link-geometry":
+        schema,version = ORDERED_SCHEMA,ORDERED_VERSION
     if historical:
         schema,version = HISTORICAL_SCHEMA,HISTORICAL_VERSION
         declared = {k:v for k,v in declared.items() if k not in {"use_probes","auto_refine"}}
@@ -162,7 +167,15 @@ def _verify(q, record, *, historical):
         policy = FullPolicy(**record["policy"])
         method, proof = record["method"], record["certificate"]
         ray, display = None,None
-        if method=="elbow-union":
+        if method=="ordered-link-geometry":
+            from ..uru_02f5.verify import verify
+
+            if (historical or not policy.use_family or not policy.use_obstructions
+                    or not verify(q,proof) or proof["status"] not in {"YES","NO"}):
+                return False
+            grade = proof["status"]
+            ray,display = proof["missing_ray"],proof["missing_direction"]
+        elif method=="elbow-union":
             if not policy.use_family or not verify_family(q,proof):
                 return False
             grade = "YES"

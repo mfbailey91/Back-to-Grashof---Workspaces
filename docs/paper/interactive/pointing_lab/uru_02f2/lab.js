@@ -150,8 +150,10 @@ globalThis.Uru02F2Lab=(()=>{
       return active()?directionRecord(snapshot()):null;
     }
 
+    const research=spatial&&query.get("research")==="02f5";
+    const endpoint=research?"02f5":spatial?"02f4":pointwise?"02f3":"02f2";
     const transport=()=>M.transport(()=>spatial?globalThis.uru02f4Replay:globalThis.uru02f2Replay,
-      location.protocol,spatial?"02f4":pointwise?"02f3":"02f2");
+      location.protocol,endpoint);
     const is3D=()=>model?.view().plane.axis==="volume";
     const axes=axis=>[0,1,2].filter(i=>"xyz"[i]!==axis);
     const resolvedSpec=()=>({
@@ -253,7 +255,7 @@ globalThis.Uru02F2Lab=(()=>{
       const s=draft?null:model?.view();
       verifyImported(s);
       verifyStudyGrid(s);
-      setButtonStates();pulse();
+      setButtonStates();researchGuide?.update();pulse();
       if(pendingVolume&&model?.view().gridState==="ready"){
         const spec=pendingVolume;pendingVolume=null;
         void model.setPlane(spec,model.view().p.map(M.numeric));
@@ -371,6 +373,8 @@ globalThis.Uru02F2Lab=(()=>{
         try{configure(M.readStudy(JSON.parse(query.get("study"))));return;}
         catch(error){draft=true;pendingError=error.message;studyCheck=error.message;}
       }
+      const guided=globalThis.Uru02F5UI?.initialStudy();
+      if(guided){configure(guided);return;}
       const initial=readState();
       if(!query.has("example")&&!query.has("lengths")&&!query.has("uru02b"))setExample("W");
       const now=readState();
@@ -404,6 +408,7 @@ globalThis.Uru02F2Lab=(()=>{
       for(const option of newModes){option.hidden=!active();option.disabled=!active();}
       studyTools.style.display=active()?"":"none";
       atlasView?.show(active());
+      researchGuide?.show(active());
       if(!active()){
         if(newModes.some(option=>option.selected))group.value="combined";
         physicalInspector.render(null,null,false);return;
@@ -794,7 +799,7 @@ globalThis.Uru02F2Lab=(()=>{
             const body=JSON.stringify(atlasSchema?{numeric:"binary64",study:raw}:
               {numeric:"binary64",request,evidence:raw.evidence.sphere_json});
             if(new Blob([body]).size>2*1024*1024)throw new Error("Study exceeds the 2 MiB live transfer limit.");
-            const response=await fetch("/api/"+(spatial?"02f4":"02f3")+"/evidence",{
+            const response=await fetch("/api/"+endpoint+"/evidence",{
               method:"POST",headers:{"Content-Type":"application/json"},body});
             const checked=await response.json();
             if(!response.ok||!checked.record?.sha256||
@@ -849,6 +854,10 @@ globalThis.Uru02F2Lab=(()=>{
       anchor:controls,render:pulse,study:currentStudy,load:study=>configure(M.readStudy(study)),
       pick:p=>{if(!model)return;setters.setTarget(p.map(M.numeric));selectedWitness=null;void model.select(p);},
       heading:changeHeading,feasible:()=>snapshot()?.record?.witness?.heading,link:relative=>new URL(relative,location.href).href
+    });
+    const researchGuide=globalThis.Uru02F5UI?.mount({
+      anchor:controls,active,snapshot,study:currentStudy,
+      load:configure,heading:changeHeading
     });
     const syncPointwise=pointwise?Uru02F3UI.mount({snapshot,request:()=>model?.request(),
       witness:()=>chosen(snapshot()),

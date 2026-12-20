@@ -37,7 +37,7 @@ class Pointwise:
                 self.full.move_to_end(key)
                 return deepcopy(self.full[key])
         # A clean full query consumes no prior selected ray or cached position verdict.
-        verified = full_pointing(q,self.policy)
+        verified = self.calculate_full(q)
         if not verify_full(q,verified):
             raise ValueError("full-pointing proof did not reopen")
         with self.lock:
@@ -45,6 +45,9 @@ class Pointwise:
             if len(self.full)>48:
                 self.full.popitem(last=False)
         return verified
+
+    def calculate_full(self,q):
+        return full_pointing(q,self.policy)
 
     @staticmethod
     def _decorate(base, full, checked, requested, supplemental=None):

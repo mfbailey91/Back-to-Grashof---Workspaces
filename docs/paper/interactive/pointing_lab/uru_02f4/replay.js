@@ -16,7 +16,9 @@
     return {...point, ...(angles && Object.keys(angles).length ? {angles} : {}),
       ...(heading == null ? {} : {heading})};
   };
-  const index = new Map(corpus.points.map(item => [stable(physical(item.request)), item]));
+  const research = new URLSearchParams(location.search).get("research")==="02f5";
+  const points = research ? [...corpus.points,...(globalThis.uru02f5Replay?.points??[])] : corpus.points;
+  const index = new Map(points.map(item => [stable(physical(item.request)), item]));
   const retained = new Map();
   const key = request => stable(physical(request));
   const bareRequest = ({heading,...request}) => request;
@@ -78,7 +80,7 @@
         if(key(authored)!==key(request))throw new Error("The study and replay request differ.");
       }
       const wanted=key(request),pinned=[];
-      for(const item of corpus.points){
+      for(const item of points){
         if(key(item.request)===wanted)pinned.push([item,item.record]);
         if(request.heading==null&&item.bare&&key(bareRequest(item.request))===wanted)pinned.push([item,item.bare]);
       }

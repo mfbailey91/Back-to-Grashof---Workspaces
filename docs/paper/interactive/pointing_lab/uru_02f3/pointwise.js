@@ -76,7 +76,7 @@ globalThis.Uru02F3UI=(()=>{
           return replay;
         });
       }
-      return fetch("/api/"+(atlas?"02f4":"02f3")+"/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},
+      return fetch("/api/"+(atlas&&query.get("research")==="02f5"?"02f5":atlas?"02f4":"02f3")+"/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({numeric:"binary64",...packet}),signal:controller.signal})
         .then(async res=>{const data=await res.json();if(!res.ok)throw new Error(data.error||"Calculation unavailable");return data;});
     }
