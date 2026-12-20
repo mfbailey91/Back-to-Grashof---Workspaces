@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from copy import deepcopy
 from threading import Lock
 
 from ..uru_02f.request import digest, encoded
@@ -34,13 +35,13 @@ class Pointwise:
         with self.lock:
             if key in self.full:
                 self.full.move_to_end(key)
-                return self.full[key]
+                return deepcopy(self.full[key])
         # A clean full query consumes no prior selected ray or cached position verdict.
         verified = full_pointing(q,self.policy)
         if not verify_full(q,verified):
             raise ValueError("full-pointing proof did not reopen")
         with self.lock:
-            self.full[key] = verified
+            self.full[key] = deepcopy(verified)
             if len(self.full)>48:
                 self.full.popitem(last=False)
         return verified
@@ -97,7 +98,7 @@ class Pointwise:
         return {**body,"direction_evidence_hash":digest((base["evidence_hash"],displayed_full,selected,supplemental))}
 
     def position_packet(self, authored):
-        return {"authored":authored,"record":self.position.point(authored)}
+        return {"authored":authored,"record":deepcopy(self.position.point(authored))}
 
     def derived_claims(self,q):
         return []
@@ -112,14 +113,15 @@ class Pointwise:
             if incoming:
                 if not verify_effective(q,result):
                     raise ValueError("reconciled evidence did not reopen")
-                self.claims[q.identity]=tuple(result["claims"])
+                self.claims[q.identity]=deepcopy(tuple(result["claims"]))
                 self.claims.move_to_end(q.identity)
                 if len(self.claims)>48:
                     self.claims.popitem(last=False)
-            return result
+            return deepcopy(result)
 
     def import_evidence(self,row,binary64,packet):
         authored,q=self.problem(row,binary64)
+        packet=deepcopy(packet)
         if not verify_effective(q,packet):
             raise ValueError("imported physical query or evidence did not reopen")
         position=self.position_packet(authored)
@@ -203,6 +205,10 @@ def reopen_point(row, answer, *, binary64=False):
     if checked is not None and checked["strict_status"]=="NO" and full["strict_status"] not in {"NO","CONFLICT"}:
         raise ValueError("selected admitted-union exclusion disagrees with the effective sphere")
     expected = Pointwise._decorate(base,full,checked,requested)
+    if (full["schema"]!=HISTORICAL and checked is not None and checked["strict_status"]=="YES"
+            and expected["position_evidence"]["strict_status"]=="YES"
+            and Pointwise._decorate(base,full,None,None)["position_evidence"]["strict_status"]!="YES"):
+        raise ValueError("selected position support is missing from the effective evidence")
     if encoded(answer)!=encoded(expected):
         raise ValueError("displayed pointwise evidence changed")
     return expected

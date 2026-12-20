@@ -36,6 +36,13 @@
     const same=globalThis.Uru02F4UI?.sameProfile;
     if(!same||!same(request,grid.input))throw new Error("The study atlas belongs to a different physical profile.");
     if(view.index!=null){
+      if(grid.axis_order.length===3){
+        const axis=grid.axis_order.indexOf(view.axis);
+        const stride=grid.axis_order.slice(0,axis).reduce((prod,k)=>prod*grid.axes[k].length,1);
+        const count=grid.axes[view.axis]?.length;
+        if(axis<0||!count||Math.floor(view.index/stride)%count!==view.slice)
+          throw new Error("The saved atlas center belongs to a different slice.");
+      }
       const row=await globalThis.uru02f4Replay.row(view.grid,view.index);
       if(!row||view.proof_id!==row.full.evidence_id||
           !globalThis.Uru02F2State.exactVector(request.p,row.p))
@@ -57,20 +64,33 @@
         throw new Error("Calculation required for this exact direction request.");
       return {record:check,revision:packet.revision,effective_id:identity};
     },
-    async openEvidence(request,proof,study=null) {
+    async openEvidence(request,proof,study=null,stillCurrent=()=>true) {
+      const M=globalThis.Uru02F2State;
+      const compact=study?.schema===M?.compactStudy;
+      const v2=study?.schema===M?.atlasStudy;
+      const attachment=study?.evidence?.point_json;
+      if((compact||v2)&&(typeof attachment!=="string"||!attachment.trim()))
+        throw new Error("Missing canonical point evidence.");
+      if(compact&&(study.evidence.sphere_json!==undefined||study.evidence.receipt_json!==undefined))
+        throw new Error("Compact studies must carry one authoritative point attachment.");
+      if(study){
+        const {units,...authored}=M.readStudy(study).input;
+        if(key(authored)!==key(request))throw new Error("The study and replay request differ.");
+      }
       const wanted=key(request),pinned=[];
       for(const item of corpus.points){
         if(key(item.request)===wanted)pinned.push([item,item.record]);
         if(request.heading==null&&item.bare&&key(bareRequest(item.request))===wanted)pinned.push([item,item.bare]);
       }
-      const entry=pinned.find(([,point])=>point.effective_full_json===proof&&
-        (!study?.evidence?.point_json||point.point_record_json===study.evidence.point_json));
+      const entry=pinned.find(([,point])=>compact?point.study_point_json===attachment:
+        point.effective_full_json===proof&&(attachment===undefined||point.point_record_json===attachment));
       if(!entry)throw new Error("Open the live Lab to verify the exact selected point and its sphere evidence.");
       const [item,point]=entry;
       if(study){
         const ev=study.evidence;
         for(const field of ["request_id","profile_id","calculation_id","evidence_hash","direction_evidence_hash","engine","receipt_json"])
-          if(ev[field]!==point[field])throw new Error("Study evidence or position receipt changed.");
+          if((!compact||field!=="receipt_json")&&ev[field]!==point[field])
+            throw new Error("Study evidence or position receipt changed.");
         if(stable(study.identities)!==stable(point.identities))throw new Error("Study calculation identities changed.");
         if(ev.witness_id&&!witnesses(point).some(pose=>pose?.witness_id===ev.witness_id))
           throw new Error("The saved assembly did not reopen.");
@@ -81,6 +101,7 @@
           throw new Error("The saved assembly belongs to a different request.");
         await atlasAssociation(study.atlas,request,point);
       }
+      if(!stillCurrent())throw new Error("The physical study changed while the import was being checked.");
       if(item.bare)retained.set(key(bareRequest(item.request)),item);
       else if(request.heading==null)retained.delete(wanted);
     },

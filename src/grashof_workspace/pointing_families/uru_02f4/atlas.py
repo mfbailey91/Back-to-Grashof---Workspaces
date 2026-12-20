@@ -134,7 +134,7 @@ class Evaluator:
         if archive is not None:
             if not isinstance(archive, HistoricalPosition):
                 raise ValueError("position archive metadata was not reopened")
-            original = archive.fields(index, q.identity)
+            original = archive.fields(index, q.identity, self.grid["source_grid_id"])
         if corrected is None:
             return original, None
         checked = reopen_position(self.lattice.physical(index), corrected)
@@ -251,6 +251,8 @@ class Evaluator:
                 position["strict_status"],
                 theoretical["strict_status"],
             } == {"YES", "NO"}:
+                if archive is not None and corrected is None:
+                    archive.reopen_override(self.lattice, index)
                 archived = position
                 position = _position(
                     "CONFLICT", "CONFLICT", "position-claims-disagree", "quarantined"

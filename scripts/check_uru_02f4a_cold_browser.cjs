@@ -51,6 +51,7 @@ async function inspect(page,{full,selected,clear=false}={}){
     const s=uru02f2Lab.snapshot(),f=uru02f3Lab.snapshot(),pose=uru02f2Lab.presentation();
     return {heading:s.heading,grade:s.headingRecord?.heading?.strict_status,
       full:f.full.strict_status,base:f.full.base.strict_status,identity:f.full.calculation_id,
+      position:s.record.position_evidence.strict_status,
       source:f.full.claims.map(c=>c.kind),point:s.record.request_id,
       arm:document.querySelector("#arm").dataset.f2Assembly,
       witness:pose.witness?.witness_id??null};
@@ -75,7 +76,10 @@ async function caseCheck(browser,row){
   await fs.mkdir(folder);
   const raw={...row.request,heading:null};
   const selected=row.id==="R009"?"NO":"YES";
-  const flags=row.id==="R009"?["--cells","24","--general-cover","--no-refine","--no-probes"]:["--no-refine"];
+  const positivePosition=row.id==="R003";
+  const full=positivePosition?"OPEN":selected;
+  const flags=row.id==="R009"||positivePosition?
+    ["--cells","24","--general-cover","--no-refine","--no-probes"]:["--no-refine"];
   const cleared=path.join(folder,"cleared.study.json");
   const first=await serve(folder,"first-service",flags,async(origin,pid)=>{
     const context=await browser.newContext({acceptDownloads:true});
@@ -84,8 +88,9 @@ async function caseCheck(browser,row){
       page.setDefaultTimeout(timeout);
       await page.goto(url(origin,raw));
       const initial=await inspect(page,{clear:true});
-      if(row.id==="R009"){
+      if(row.id==="R009"||positivePosition){
         assert.equal(initial.full,"OPEN");
+        if(positivePosition)assert.equal(initial.position,"OPEN");
         for(let i=0;i<3;i++)await page.locator("#f2Heading"+"XYZ"[i]).fill(String(row.request.heading[i]));
         await page.locator("#f2CheckHeading").click();
       }else{
@@ -94,12 +99,14 @@ async function caseCheck(browser,row){
         await page.locator("#f3Map").click();
         await page.waitForFunction(()=>uru02f3Lab.snapshot().map?.certificate?.status==="YES",null,{timeout});
       }
-      const active=await inspect(page,{full:selected,selected});
+      const active=await inspect(page,{full,selected});
+      if(positivePosition)assert.equal(active.position,"YES");
       if(selected==="NO")assert.equal(active.arm,"false");
       await save(page,"#f2ExportStudy",path.join(folder,"selected.study.json"));
       await save(page,"#f3Export",path.join(folder,"checked-direction.json"));
       await page.locator("#f2ClearHeading").click();
-      const clear=await inspect(page,{full:selected,clear:true});
+      const clear=await inspect(page,{full,clear:true});
+      if(positivePosition)assert.equal(clear.position,"YES");
       assert.equal(clear.arm,"false");
       assert.equal(clear.identity,active.identity);
       await save(page,"#f2ExportStudy",cleared);
@@ -116,21 +123,31 @@ async function caseCheck(browser,row){
       page.setDefaultTimeout(timeout);
       await page.goto(url(origin,raw));
       const cold=await inspect(page,{clear:true});
-      if(row.id==="R009")assert.equal(cold.full,"OPEN");
+      if(row.id==="R009"||positivePosition)assert.equal(cold.full,"OPEN");
+      if(positivePosition)assert.equal(cold.position,"OPEN");
       await reopen(page,cleared);
-      const after=await inspect(page,{full:selected,clear:true});
+      const after=await inspect(page,{full,clear:true});
+      if(positivePosition){
+        assert.equal(after.position,"YES");
+        const resaved=await save(page,"#f2ExportStudy",path.join(folder,"reopened.study.json"));
+        assert.deepEqual(resaved,JSON.parse(await fs.readFile(cleared,"utf8")));
+      }
       assert.equal(after.identity,first.clear.identity);
       assert.equal(after.arm,"false");
       const wrong=JSON.parse(await fs.readFile(cleared,"utf8"));
-      wrong.evidence.receipt_json="{}";
+      if(wrong.schema==="uru.02f4b.study.v3"){
+        const capsule=JSON.parse(wrong.evidence.point_json);
+        capsule.sphere.position.record.receipt_json="{}";
+        wrong.evidence.point_json=JSON.stringify(capsule);
+      }else wrong.evidence.receipt_json="{}";
       const rejected=path.join(folder,"wrong-receipt.json");
       await fs.writeFile(rejected,JSON.stringify(wrong));
       await reopen(page,rejected,400);
-      assert.deepEqual(await inspect(page,{full:selected,clear:true}),after);
+      assert.deepEqual(await inspect(page,{full,clear:true}),after);
       const result=await page.request.post(new URL("/api/02f4/evidence",origin).href,
         {headers:{"Content-Type":"application/json"},data:" ".repeat(2*1024*1024+1)});
-      assert.equal(result.status(),400);
-      assert.deepEqual(await inspect(page,{full:selected,clear:true}),after);
+      assert.equal(result.status(),413);
+      assert.deepEqual(await inspect(page,{full,clear:true}),after);
       await page.screenshot({path:path.join(folder,"after-restart.png"),fullPage:true});
       return {pid,cold,after,oversize:result.status(),mutatedReceipt:400};
     }finally{await context.close();}
@@ -173,7 +190,7 @@ async function transfer(browser){
   const browser=await chromium.launch({headless:true,executablePath:process.env.PA_POINTING_CHROME});
   const outcomes={};
   try{
-    for(const name of ["R007","R009","portable"]){
+    for(const name of ["R003","R007","R009","portable"]){
       try{
         outcomes[name]={gate:"PASS",result:await (name==="portable"?transfer(browser):caseCheck(browser,rows.find(r=>r.id===name)))};
       }catch(error){outcomes[name]={gate:"HOLD",error:String(error),stack:error.stack};}

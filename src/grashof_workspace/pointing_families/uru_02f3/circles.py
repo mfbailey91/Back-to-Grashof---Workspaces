@@ -239,6 +239,9 @@ def verify_circle(q, degree_azimuth, record, full=None):
             if values is None:
                 return False
         elif method == "uncomputed-circle-patches" and proof is None:
+            if (_free_certificate(q,azimuth) is not None or full is not None
+                    and (full["strict_status"]=="YES" or _isolated_obstruction(azimuth,full) is not None)):
+                return False
             values = _uniform("OPEN")
         else:
             return False

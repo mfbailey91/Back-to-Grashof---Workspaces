@@ -12,7 +12,7 @@ from pathlib import Path
 from grashof_workspace.pointing_families.uru_02f.request import digest, encoded
 from grashof_workspace.pointing_families.uru_02f3.bridge import Pointwise
 from grashof_workspace.pointing_families.uru_02f3.rays import parse_ray
-from grashof_workspace.pointing_families.uru_02f3.transfers import check_direction, check_study, same_display
+from grashof_workspace.pointing_families.uru_02f3.transfers import COMPACT_STUDY, check_direction, check_study, same_display
 
 AZIMUTHS=(0,90,180,270)
 
@@ -49,9 +49,18 @@ def with_branch(packet):
 def mutations(root, study, direction, grids):
     cases=[]
     changed=deepcopy(study)
-    position=json.loads(changed["evidence"]["receipt_json"])
-    position["method"]="calibration-mutated-after-download"
-    changed["evidence"]["receipt_json"]=encoded(position).decode()
+    evidence=changed["evidence"]
+    if changed["schema"]==COMPACT_STUDY:
+        capsule=json.loads(evidence["point_json"])
+        record=capsule["sphere"]["position"]["record"]
+        position=json.loads(record["receipt_json"])
+        position["method"]="calibration-mutated-after-download"
+        record["receipt_json"]=encoded(position).decode()
+        evidence["point_json"]=encoded(capsule).decode()
+    else:
+        position=json.loads(evidence["receipt_json"])
+        position["method"]="calibration-mutated-after-download"
+        evidence["receipt_json"]=encoded(position).decode()
     cases.append(("position-receipt",changed,lambda value:check_study(value,grids=grids)))
 
     changed=deepcopy(study)
@@ -101,7 +110,8 @@ def main():
         p.add_argument("--"+name,type=Path,required=True)
     a=p.parse_args()
     rows=read(a.inputs)
-    if len(rows)!=37 or len({r["id"] for r in rows})!=37:
+    if (len(rows) not in {37,42} or len({r["id"] for r in rows}) != len(rows)
+            or sum(r["id"].startswith("heading-") for r in rows) != 37):
         raise ValueError("unexpected independent physical heading roster")
     a.output.mkdir()
     observations={}
@@ -172,9 +182,12 @@ def main():
     report={"studies":len(observations),"directions":directions,"grades":grades,
             "cleared":cleared,"mutations":changed,"rows":observations,"failures":failures}
     write(a.output/"independent-readback.json",report)
-    print(f"{len(observations)}/37 studies, {directions}/148 direction bundles, {grades}, "
+    print(f"{len(observations)}/{len(rows)} studies, {directions}/{4*len(rows)} direction bundles, {grades}, "
           f"{len(changed)} semantic mutation checks, {len(failures)} failures")
-    return int(bool(failures) or len(observations)!=37 or directions!=148 or grades!={"YES":27,"NO":10})
+    original={k:v for k,v in observations.items() if k.startswith("heading-")}
+    original_grades=dict(Counter(x["study"] for x in original.values()))
+    return int(bool(failures) or len(observations)!=len(rows) or directions!=4*len(rows)
+               or original_grades!={"YES":27,"NO":10})
 
 
 if __name__=="__main__":

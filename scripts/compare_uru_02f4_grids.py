@@ -19,7 +19,10 @@ from grashof_workspace.pointing_families.uru_02f1.strict_math import ExactStops
 
 from grashof_workspace.pointing_families.uru_02f3.inner_alignment import reopen_position
 from grashof_workspace.pointing_families.uru_02f4.atlas import Evaluator, FULL_STATES
-from grashof_workspace.pointing_families.uru_02f4.bank import CSV_FIELDS, csv_row
+from grashof_workspace.pointing_families.uru_02f4.bank import CSV_FIELDS, csv_row, open_dataset
+from grashof_workspace.pointing_families.uru_02f4.history import (
+    HistoricalPositions, adopted_refinements, adopted_section, validate_archived_fields,
+)
 from grashof_workspace.pointing_families.uru_02f4.grid import Lattice, registered_studies
 from score_uru_02f4_oracle import axis
 
@@ -53,10 +56,16 @@ class GridAudit:
             self.errors.append(explanation)
 
 
-def _checked_position(root, lattice, row):
-    if row["limited_position"]["source"] != "checked-position":
+def _checked_position(root, name, lattice, grid_id, row):
+    position = row["limited_position"]
+    if row["full"]["status"] == "FULL" and position["strict_status"] == "NO":
+        raise ValueError("strict position exclusion contradicts the FULL point")
+    source = position["source"]
+    if source in {"frozen-02F2-position", "frozen-02F2A-matched-section"}:
+        validate_archived_fields(name, grid_id, position)
+    if source != "checked-position":
         return
-    ref = row["limited_position"]["evidence_id"]
+    ref = position["evidence_id"]
     if not isinstance(ref,str) or len(ref)!=64 or any(c not in "0123456789abcdef" for c in ref):
         raise ValueError("invalid position sidecar identity")
     receipt = read(root / "proofs" / f"{ref}.json")
@@ -140,9 +149,9 @@ def rows(root, name, audit=None):
                 counts["methods"][full["method"]] += 1
                 counts["by_ideal_full"][row["ideal"]["full"]][full["status"]] += 1
                 try:
-                    _checked_position(root,lattice,row)
-                except (ArithmeticError, FileNotFoundError, KeyError, TypeError, ValueError):
-                    report.disagree("missing or mismatched referenced position sidecar")
+                    _checked_position(root,name,lattice,model.grid["source_grid_id"],row)
+                except (ArithmeticError, FileNotFoundError, KeyError, TypeError, ValueError) as error:
+                    report.disagree(f"invalid position evidence: {error}")
                 csv_entry = next(data,None)
                 if csv_entry is not None:
                     report.csv_count += 1
@@ -211,6 +220,7 @@ def expected_rows(root, score):
                 problems.append(identity)
         outcome = {
             "denominator": denominator,
+            "position_scope": "unverified-historical-position; full mask scoring only",
             "expected_denominator": lattice.total,
             "observed_denominator": audit.observed,
             "csv_denominator": audit.csv_count,
@@ -264,22 +274,49 @@ def _subset(base, tightened):
     )
 
 
-def paired_edits(root):
+EDIT_REGISTRATIONS = (
+    ("09-edited-27", "09-released-27"),
+    ("10-released-27", "10-edited-27"),
+    ("W-released-27", "W-edited-27"),
+    ("W-released-41", "W-edited-41"),
+    ("w-q4-90-section", "w-q4-89-section"),
+)
+
+
+def reopen_edit_positions(root, volume, source_02f2a):
+    """Require complete archive-backed position replay before issuing position claims."""
+    with HistoricalPositions(volume) as history:
+        for name in sorted({name for edit in EDIT_REGISTRATIONS for name in edit}):
+            lattice = Lattice.create(physical_registrations()[name])
+            original = (adopted_section(source_02f2a,name,lattice)
+                        if name.startswith("w-q4-") else history.iter_positions(lattice.native))
+            checked = adopted_refinements(source_02f2a,lattice) if name == "09-edited-27" else None
+            open_dataset(root,name,Evaluator(lattice),archive=original,corrected=checked)
+
+
+def _before_after(row, grid):
+    return {"grid":grid, "request_id":row["request_id"], "position":row["limited_position"],
+            "full":row["full"]}
+
+
+def paired_edits(root, *, volume=None, source_02f2a=None):
+    if (volume is None) != (source_02f2a is None):
+        raise ValueError("position replay requires both frozen sources")
+    archive_reopened = volume is not None
+    if archive_reopened:
+        reopen_edit_positions(root, volume, source_02f2a)
     available = read(root / "registry.json")["datasets"]
-    registrations = [
-        ("09-edited-27", "09-released-27"),
-        ("10-released-27", "10-edited-27"),
-        ("W-released-27", "W-edited-27"),
-        ("W-released-41", "W-edited-41"),
-        ("w-q4-90-section", "w-q4-89-section"),
-    ]
     out = {}
-    for original, edited in registrations:
+    for original, edited in EDIT_REGISTRATIONS:
         parent, child = available[original], available[edited]
         if not _subset(parent["input"], child["input"]):
             raise ValueError("comparison is not a nested physical tightening")
         full_change, position_change = Counter(), Counter()
-        lost, conflict = [], []
+        strict, numerical, full_loss, conflict = [], [], [], []
+        remaining_reachable_open = 0
+        stop_edit = [{"joint":i, "before":left, "after":right}
+                     for i,(left,right) in enumerate(zip(parent["input"]["stops"],child["input"]["stops"],strict=True),1)
+                     if encoded(left)!=encoded(right)]
         for a, b in zip(rows(root, original), rows(root, edited), strict=True):
             if a["index"] != b["index"] or encoded(a["p"]) != encoded(b["p"]):
                 raise ValueError("profile comparison changed its literal centers")
@@ -287,8 +324,17 @@ def paired_edits(root):
             a_full, b_full = a["full"]["status"], b["full"]["status"]
             full_change[f"{a_full} to {b_full}"] += 1
             position_change[f"{a_pos['status']} to {b_pos['status']}"] += 1
-            if a_pos["status"] == "YES" and b_pos["strict_status"] == "NO":
-                lost.append(a["index"])
+            if archive_reopened and b_pos["status"] == "YES" and b_pos["strict_status"] == "OPEN":
+                remaining_reachable_open += 1
+            if archive_reopened and a_pos["status"] == "YES" and b_pos["strict_status"] == "NO":
+                record = {"index":a["index"], "p":a["p"], "stop_edit":stop_edit,
+                          "before":_before_after(a,original), "after":_before_after(b,edited)}
+                if a_pos["strict_status"] == "YES":
+                    strict.append(record)
+                elif a_pos["strict_status"] == "OPEN" and a_pos["pose_status"] == "VERIFIED_NUMERIC":
+                    numerical.append(record)
+            if (a_full,b_full)==("FULL","NO"):
+                full_loss.append(a["index"])
             if (
                 (a_full, b_full) == ("NO", "FULL")
                 or a_pos["strict_status"] == "NO"
@@ -298,10 +344,34 @@ def paired_edits(root):
         out[f"{original} to {edited}"] = {
             "full": full_change,
             "position": position_change,
-            "verified_position_loss_indices": lost,
+            "position_scope":"complete archive-backed replay" if archive_reopened else "unverified-historical-position",
+            "strict_position_losses":strict, "numerical_only_position_losses":numerical,
+            "position_yes_strict_open_after":remaining_reachable_open if archive_reopened else None,
+            "full_pointing_loss_indices":full_loss,
             "conflict_indices": conflict,
         }
     return out
+
+
+def write_losses(path, paired):
+    fields=("tightening","kind","index","x","y","z","stops","before_grid","after_grid",
+            "before_request","after_request","before_position","after_position","before_strict","after_strict",
+            "before_pose","after_pose","before_position_receipt","after_position_receipt",
+            "before_full","after_full","before_full_receipt","after_full_receipt")
+    with path.open("x",newline="",encoding="utf-8") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(fields)
+        for name,result in paired.items():
+            for field,kind in (("strict_position_losses","strict"),("numerical_only_position_losses","numerical-only")):
+                for row in result[field]:
+                    before,after=row["before"],row["after"]
+                    p,q=before["position"],after["position"]
+                    u,v=before["full"],after["full"]
+                    writer.writerow((name,kind,row["index"],*row["p"],encoded(row["stop_edit"]).decode(),
+                                    before["grid"],after["grid"],before["request_id"],after["request_id"],
+                                    p["status"],q["status"],p["strict_status"],q["strict_status"],
+                                    p["pose_status"],q["pose_status"],p["evidence_id"],q["evidence_id"],
+                                    u["status"],v["status"],u["evidence_id"],v["evidence_id"]))
 
 
 def main():
@@ -309,7 +379,14 @@ def main():
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--expected", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--volume",type=Path)
+    parser.add_argument("--source-02f2a",type=Path)
+    parser.add_argument("--position-losses",type=Path)
     args = parser.parse_args()
+    if bool(args.volume) != bool(args.source_02f2a):
+        parser.error("--volume and --source-02f2a must be supplied together")
+    if args.position_losses and not args.volume:
+        parser.error("position loss CSV requires authenticated historical archives")
     official=physical_registrations()
     registry=read(args.candidate/"registry.json")
     if (encoded(read(args.candidate/"inputs.json")) != encoded(official)
@@ -321,7 +398,9 @@ def main():
     if oracle.keys()!=keys:
         raise ValueError("oracle does not contain all thirteen independent scopes")
     controls = expected_rows(args.candidate, oracle)
-    nested = paired_edits(args.candidate)
+    nested = paired_edits(args.candidate, volume=args.volume, source_02f2a=args.source_02f2a)
+    if args.position_losses:
+        write_losses(args.position_losses,nested)
     passed = all(row["accepted"] for row in controls.values()) and not any(
         row["conflict_indices"] for row in nested.values()
     )

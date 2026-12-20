@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from grashof_workspace.pointing_families.uru_02f.request import encoded
-from grashof_workspace.pointing_families.uru_02f3.transfers import check_direction, check_study
+from grashof_workspace.pointing_families.uru_02f3.transfers import check_direction, check_study, selected_ray
 
 
 def reopen(study,point=None,direction=None,grids=None):
@@ -19,6 +19,16 @@ def reopen(study,point=None,direction=None,grids=None):
         details=check_direction(direction)
         if details["proof"]!=target["sha256"]:
             raise ValueError("study and direction export reference different sphere receipts")
+        if selected_ray(opened["physical"])!=selected_ray({"heading":details["selected"]}):
+            raise ValueError("study and direction export select different exact oriented rays")
+        witness=study["evidence"].get("witness_id")
+        if "witness_id" in details and details["witness_id"]!=witness:
+            raise ValueError("study and direction export select different assemblies")
+        if witness is not None and details["selected"] is not None:
+            attachment=direction.get("heading") or {}
+            candidates=[attachment.get("witness"),*attachment.get("alternatives",())]
+            if not any(item is not None and item["witness_id"]==witness for item in candidates):
+                raise ValueError("study and direction export select incompatible poses")
     return {
         "status":target["strict_status"],"base_status":target["base"]["strict_status"],
         "reason":target["reason"],"method":target["method"],"physical_id":target["physical_id"],

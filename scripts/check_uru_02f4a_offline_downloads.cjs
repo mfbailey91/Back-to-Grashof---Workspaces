@@ -4,15 +4,21 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
 const path=require("node:path");
 const {pathToFileURL}=require("node:url");
+const {spawn}=require("node:child_process");
 const {chromium}=require(process.env.PA_POINTING_PLAYWRIGHT||"playwright");
 
-const [viewer,requests,output]=process.argv.slice(2);
-if(!output)throw new Error("Usage: check_uru_02f4a_offline_downloads.cjs VIEWER PHYSICAL_REQUESTS OUTPUT");
-const route=pathToFileURL(path.join(viewer,"lab","index.html"));
-route.search="?lab=v2&family=A&workspace=limited&experiment=02f4";
+const [viewer,requests,output,live,python,grids]=process.argv.slice(2);
+const isolated=live==="--fresh";
+if(!output||isolated&&(!python||!grids))
+  throw new Error("Usage: check_uru_02f4a_offline_downloads.cjs VIEWER PHYSICAL_REQUESTS OUTPUT [--fresh PYTHON GRIDS | LIVE_ORIGIN]");
+function labRoute(origin){
+  const route=origin?new URL("/index.html",origin):pathToFileURL(path.join(viewer,"lab","index.html"));
+  route.search="?lab=v2&family=A&workspace=limited&experiment=02f4";
+  return route;
+}
 const AZIMUTHS=[0,90,180,270];
 const states=[];
-const hold=20000;
+const hold=live?90000:20000;
 const minimalStudy=request=>({
   schema:"uru.02f3.study.v1",input:request,policy:{assisted:false},
   view:{plane:{axis:"z",offset:0,n:27},layer:"full_pointing",mode:"section",clip:false}
@@ -42,8 +48,32 @@ async function save(page,button,directory,name){
   return {target,record:JSON.parse(await fs.readFile(target,"utf8"))};
 }
 
-async function offline(browser,run){
-  const context=await browser.newContext({offline:true,acceptDownloads:true,viewport:{width:1440,height:900}});
+async function service(directory,name,run){
+  if(!isolated)return run(labRoute(live),null);
+  const log=await fs.open(path.join(directory,name+"-service.log"),"w");
+  const child=spawn(python,["-B",path.join(__dirname,"serve_uru_02f4.py"),"--lab",path.join(viewer,"lab"),
+    "--grids",grids,"--port","0"],{stdio:["ignore","pipe",log.fd],
+    env:{...process.env,PYTHONDONTWRITEBYTECODE:"1",OPENBLAS_NUM_THREADS:"1"}});
+  const done=new Promise(resolve=>child.once("close",resolve));
+  try{
+    const origin=await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error("Fresh Pointing Lab service did not start.")),10000);
+      child.once("error",reject);
+      child.stdout.on("data",message=>{
+        const address=String(message).match(/http:\/\/127\.0\.0\.1:\d+/);
+        if(address){clearTimeout(timer);resolve(address[0]);}
+      });
+    });
+    return await run(labRoute(origin),child.pid);
+  }finally{
+    child.kill();
+    await done;
+    await log.close();
+  }
+}
+
+async function browse(browser,run){
+  const context=await browser.newContext({offline:!live,acceptDownloads:true,viewport:{width:1440,height:900}});
   const page=await context.newPage();
   const remote=[],errors=[];
   page.on("request",request=>{if(/^https?:/i.test(request.url()))remote.push(request.url());});
@@ -51,7 +81,7 @@ async function offline(browser,run){
   page.setDefaultTimeout(hold);
   try{
     const result=await run(page);
-    assert.deepEqual(remote,[],"replay must remain offline");
+    if(!live)assert.deepEqual(remote,[],"replay must remain offline");
     assert.deepEqual(errors,[],"native page errors");
     return result;
   }finally{
@@ -59,26 +89,34 @@ async function offline(browser,run){
   }
 }
 
-async function openInput(page,request){
+async function openInput(page,route,request){
   const link=new URL(route);
   link.searchParams.set("study",JSON.stringify(minimalStudy(request)));
   await page.goto(link.href);
   await ready(page,request.heading);
 }
 
-async function coldImport(browser,file,target){
-  return offline(browser,async page=>{
-    await page.goto(route.href);
-    await ready(page,[1,0,0]);
+async function coldImport(browser,file,target,raw){
+  return service(path.dirname(file),"cold",async(route,pid)=>browse(browser,async page=>{
+    if(isolated)await openInput(page,route,{...raw,heading:null});
+    else{
+      await page.goto(route.href);
+      await ready(page,[1,0,0]);
+    }
+    const response=live?page.waitForResponse(r=>new URL(r.url()).pathname==="/api/02f4/evidence"):null;
     await page.locator("#f2StudyInput").setInputFiles(file);
+    if(response){
+      const transaction=await response;
+      assert.equal(transaction.status(),200,await transaction.text());
+    }
     await ready(page,target.selected,target.physical);
     await page.waitForFunction(()=>/Study reopened with the same checked point receipt/.test(
       document.querySelector("#f2StudyReadout")?.textContent??""),null,{timeout:hold});
     const actual=await state(page);
     for(const key of ["physical","selected","selectedId","status","full","effective","sphere","witnessed"])
       assert.deepEqual(actual[key],target[key],key);
-    return actual;
-  });
+    return {...actual,service:pid};
+  }));
 }
 
 async function captureCase(browser,row){
@@ -86,14 +124,16 @@ async function captureCase(browser,row){
   await fs.mkdir(folder,{recursive:true});
   const result={id:row.id,request:row.request,phase:"study",directions:[]};
   try{
-    const file=await offline(browser,async page=>{
-      await openInput(page,row.request);
+    const file=await service(folder,"capture",async(route,pid)=>browse(browser,async page=>{
+      result.captureService=pid;
+      await openInput(page,route,row.request);
       const before=result.before=await state(page);
       assert.deepEqual(before.selected,row.request.heading);
       const saved=await save(page,"#f2ExportStudy",folder,"download.study.json");
       const detached=await save(page,"#f2PinReceipt",folder,"checked-point.json");
-      assert.equal(await fs.readFile(detached.target,"utf8"),saved.record.evidence.receipt_json);
-      const whole=JSON.parse(saved.record.evidence.sphere_json);
+      const whole=saved.record.evidence.sphere_json?JSON.parse(saved.record.evidence.sphere_json):
+        JSON.parse(saved.record.evidence.point_json).sphere;
+      assert.equal(await fs.readFile(detached.target,"utf8"),whole.position.record.receipt_json);
       assert.equal(whole.sha256,before.sphere);
       assert.deepEqual(saved.record.input.heading,before.selected);
       result.phase="directions";
@@ -122,9 +162,10 @@ async function captureCase(browser,row){
         }
       }
       return saved.target;
-    });
+    }));
     result.phase="cold-import";
-    result.reopened=await coldImport(browser,file,result.before);
+    result.reopened=await coldImport(browser,file,result.before,row.request);
+    if(isolated)assert.notEqual(result.captureService,result.reopened.service);
     result.gate=result.directions.every(check=>check.gate==="PASS")?"PASS":"HOLD";
   }catch(error){result.gate="HOLD";result.error=String(error);}
   return result;
@@ -134,8 +175,8 @@ async function cleared(browser,blocked){
   assert.ok(blocked,"a packaged blocked ray is required for the cleared control");
   const folder=path.join(output,"cleared");
   await fs.mkdir(folder,{recursive:true});
-  const {file,original,cleared}=await offline(browser,async page=>{
-    await openInput(page,blocked.request);
+  const {file,original,cleared}=await service(folder,"capture",async(route,pid)=>browse(browser,async page=>{
+    await openInput(page,route,blocked.request);
     const original=await state(page);
     assert.equal(original.status,"NO");
     await page.locator("#f2ClearHeading").click();
@@ -147,13 +188,13 @@ async function cleared(browser,blocked){
     const file=await save(page,"#f2ExportStudy",folder,"cleared.study.json");
     assert.equal(file.record.input.heading,null);
     return {file,original,cleared};
-  });
-  return {gate:"PASS",origin:blocked.id,original,cleared,reopened:await coldImport(browser,file.target,cleared)};
+  }));
+  return {gate:"PASS",origin:blocked.id,original,cleared,reopened:await coldImport(browser,file.target,cleared,blocked.request)};
 }
 
 async function mapDownload(browser,row){
-  return offline(browser,async page=>{
-    await openInput(page,row.request);
+  return service(output,"map",async(route,pid)=>browse(browser,async page=>{
+    await openInput(page,route,row.request);
     await page.locator("#f3Map").click();
     await page.waitForFunction(()=>window.uru02f3Lab?.snapshot()?.map?.record_json,null,{timeout:hold});
     const {record}=await save(page,"#f3Export",output,"mapped-direction.json");
@@ -161,14 +202,16 @@ async function mapDownload(browser,row){
     assert.equal(record.map.status,"YES");
     assert.equal(record.map.parent_id,record.full.physical_id);
     return {gate:"PASS",scope:record.map.branch,proof:record.map.certificate.sha256};
-  });
+  }));
 }
 
 (async()=>{
   const roster=JSON.parse(await fs.readFile(requests,"utf8"));
-  assert.equal(roster.length,37);
-  assert.equal(new Set(roster.map(row=>row.id)).size,37);
-  assert.ok(roster.every(row=>/^heading-[0-9]+$/.test(row.id)&&row.request?.heading!=null));
+  const standard=roster.filter(row=>/^heading-[0-9]+$/.test(row.id));
+  assert.equal(standard.length,37);
+  assert.ok([37,42].includes(roster.length));
+  assert.equal(new Set(roster.map(row=>row.id)).size,roster.length);
+  assert.ok(roster.every(row=>row.request?.heading!=null));
   await fs.mkdir(output,{recursive:true});
   const browser=await chromium.launch({headless:true,executablePath:process.env.PA_POINTING_CHROME});
   let clearedResult,mapResult;
@@ -192,9 +235,10 @@ async function mapDownload(browser,row){
   }finally{await browser.close();}
   const studyImports=states.filter(row=>row.reopened).length;
   const circles=states.flatMap(row=>row.directions).filter(row=>row.gate==="PASS").length;
-  const blocked=states.filter(row=>row.before?.status==="NO").length;
+  const blocked=states.filter(row=>/^heading-/.test(row.id)&&row.before?.status==="NO").length;
+  const verified=states.filter(row=>/^heading-/.test(row.id)&&row.gate==="PASS");
   await fs.writeFile(path.join(output,"browser-controls.json"),
-    JSON.stringify({studyImports,circles,blocked,cleared:clearedResult,map:mapResult,states},null,2)+"\n");
-  console.log(`${studyImports}/37 actual offline studies reimported, ${circles}/148 direction bundles captured, ${blocked} blocked headings.`);
-  if(studyImports!==37||circles!==148||blocked!==10||clearedResult?.gate!=="PASS"||mapResult?.gate!=="PASS")process.exitCode=1;
+    JSON.stringify({studyImports,circles,blocked,standardStudies:verified.length,standardCircles:verified.flatMap(row=>row.directions).length,cleared:clearedResult,map:mapResult,states},null,2)+"\n");
+  console.log(`${studyImports}/${roster.length} actual ${live?"live":"offline"} studies reimported, ${circles}/${4*roster.length} direction bundles captured, ${blocked} blocked headings.`);
+  if(studyImports!==roster.length||circles!==4*roster.length||verified.length!==37||blocked!==10||clearedResult?.gate!=="PASS"||mapResult?.gate!=="PASS")process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1;});

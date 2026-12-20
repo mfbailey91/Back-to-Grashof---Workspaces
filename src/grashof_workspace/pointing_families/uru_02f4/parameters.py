@@ -14,6 +14,14 @@ from ..uru_02f1.request import physical_input
 
 HISTORICAL_SCHEMA = "uru.02f4.w5-parameter-tile.v1"
 SCHEMA = "uru.02f4.w5-parameter-tile.v2"
+
+
+def _interval(value):
+    if not isinstance(value, (tuple, list)) or len(value) != 2:
+        raise ValueError("parameter intervals require two explicit endpoints")
+    return tuple(map(exact, value))
+
+
 def _domains():
     return {"shoulder": [-170, 170], "wrist": [-165, 165], "elbow_magnitude": [100, 140]}
 
@@ -31,8 +39,8 @@ def _limits(alpha):
 
 def _historical_tile(yaw, finger, second_elbow):
     """Prove existence or emptiness throughout a closed mechanism parameter tile."""
-    a0, a1 = map(Q, yaw)
-    c0, c1 = map(Q, finger)
+    a0, a1 = _interval(yaw)
+    c0, c1 = _interval(finger)
     if not (0 < a0 <= a1 < 30 and 0 < c0 <= c1 < 1) or type(second_elbow) is not bool:
         raise ValueError("tile outside the W5 parameter proof domain")
     near, far = _limits(a0), _limits(a1)
@@ -66,8 +74,8 @@ def _verify_historical_tile(packet):
     """Rebind tile limits and check existence or impossibility without a lattice."""
     try:
         q = packet["second_elbow"]
-        alpha_lo, alpha_hi = map(Q, packet["yaw"])
-        c_lo, c_hi = map(Q, packet["finger_ratio"])
+        alpha_lo, alpha_hi = _interval(packet["yaw"])
+        c_lo, c_hi = _interval(packet["finger_ratio"])
         if not (
             0 < alpha_lo <= alpha_hi < 30 and 0 < c_lo <= c_hi < 1 and type(q) is bool
         ):
@@ -95,8 +103,8 @@ def _verify_historical_tile(packet):
 
 
 def _box(yaw, finger, both, scale):
-    a, b = map(exact, yaw)
-    u, v = map(exact, finger)
+    a, b = _interval(yaw)
+    u, v = _interval(finger)
     scale = exact(scale)
     if not (0 < a <= b < 30 and 0 < u <= v < 1 and scale > 0 and type(both) is bool):
         raise ValueError("tile outside the W5 parameter proof domain")
@@ -236,7 +244,7 @@ def verify_parameter_tile(packet):
             return False
         required = _required_corners(status, a, b, u, v)
         corners = body["corners"]
-        return set(corners) == set(required) and all(
+        return isinstance(corners, dict) and set(corners) == set(required) and all(
             _verify_corner(corners[key], scope, both, scale, key)
             for key, scope in required.items()
         )

@@ -290,6 +290,11 @@ def _pose_record(q, direction, witness, proof):
     contact = witness["contact"]
     if contact not in {None,"named-direction-contact","exact-full-extension",INNER_CONTACT}:
         raise ValueError("unknown directional contact provenance")
+    if contact == "named-direction-contact" and not any(
+            tuple(candidate["source"]) == tuple(witness["source"])
+            and tuple(candidate["free"]) == tuple(witness["free"])
+            for candidate in _named_contact_candidates(q, proof)):
+        raise ValueError("named contact lacks a matching exact bearing realization")
     if contact == INNER_CONTACT and not proof.get("inner_alignment"):
         raise ValueError("inner-alignment contact lacks its exact geometry")
     if contact == "exact-full-extension" and not proof.get("alignment"):

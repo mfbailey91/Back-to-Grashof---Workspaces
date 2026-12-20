@@ -27,7 +27,7 @@ globalThis.Uru02F4Gallery=(()=>{
     let installed=null,contents=null;
 
     function parse(raw){
-      if(![M.pointwiseStudy,M.atlasStudy].filter(Boolean).includes(raw?.schema)||!raw.input||!raw.view||
+      if(![M.pointwiseStudy,M.atlasStudy,M.compactStudy].filter(Boolean).includes(raw?.schema)||!raw.input||!raw.view||
           !M.finite(raw.input.abc,3)||!M.finite(raw.input.p,3)||raw.policy?.assisted!==false)
         throw Error("A checked 02F.4 study input is required.");
       M.checkProfile(raw.input.stops,raw.input.angles??{});

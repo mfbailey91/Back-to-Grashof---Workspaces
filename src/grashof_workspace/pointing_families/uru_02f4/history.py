@@ -5,22 +5,39 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from zipfile import ZipFile
 
 from ..uru_02f.request import digest, encoded
 from ..uru_02f2.engine import Grid, compact, present
+from ..uru_02f3.inner_alignment import BoundaryEngine, reopen_position
 
 POSITION_ARCHIVE = "0c05fcfc5b5332c82955f7012388c657abed02c38ffa30f185ec4d3719bb156a"
 VOLUME = "volumes/"
 POSITION_STATES = {"YES", "NO", "OPEN", "CONFLICT"}
+POSITION_FIELDS = ("status", "strict_status", "method", "pose_status", "evidence_id", "source", "shard_sha256")
+_ISSUER = object()
 
 
+def proof_id(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
-@dataclass(frozen=True)
+
+@dataclass(frozen=True, slots=True)
+class _ArchiveMembership:
+    """Process-local record of one bound row of the authenticated source."""
+    issuer: object
+    grid: str
+    index: int
+    request: str
+    fields: tuple
+
+
+@dataclass(frozen=True, slots=True)
 class HistoricalPosition:
-    """Position-only metadata from a reopened, pinned historical archive."""
+    """A historical position row must reopen through its verified membership."""
 
     index: int
     request_id: str
@@ -31,19 +48,42 @@ class HistoricalPosition:
     evidence_id: str
     source: str
     shard_sha256: str
+    _member: _ArchiveMembership | None = field(default=None, repr=False, compare=False)
 
-    def fields(self, index, request_id):
-        if self.index != index or self.request_id != request_id:
-            raise ValueError("archived position does not answer this physical center")
+    def fields(self, index, request_id, grid_id=None):
+        member = self._member
+        actual = tuple(getattr(self, name) for name in POSITION_FIELDS)
+        if (
+            type(member) is not _ArchiveMembership or member.issuer is not _ISSUER
+            or not proof_id(grid_id) or member.grid != grid_id
+            or self.index != member.index or member.index != index
+            or self.request_id != member.request or member.request != request_id
+            or actual != member.fields
+            or not proof_id(self.evidence_id) or not proof_id(self.shard_sha256)
+        ):
+            raise ValueError("historical position lacks verified archive membership for this center")
         if self.source not in {"frozen-02F2-position", "frozen-02F2A-matched-section"}:
             raise ValueError("invalid historical position source")
         if not {self.status, self.strict_status} <= POSITION_STATES:
             raise ValueError("invalid historical position grade")
-        return {
-            key: getattr(self, key)
-            for key in ("status", "strict_status", "method", "pose_status",
-                        "evidence_id", "source", "shard_sha256")
-        }
+        return dict(zip(POSITION_FIELDS, actual, strict=True))
+
+    def reopen_override(self, lattice, index):
+        """A compact historical row alone cannot override current strict evidence."""
+        raw = lattice.physical(index)
+        reopened = reopen_position(raw, BoundaryEngine().point(raw))
+        if (reopened["request_id"] != self.request_id
+                or reopened["strict_status"] != self.strict_status):
+            raise ValueError("historical conflict lacks an independently replayed position proof")
+        return reopened
+
+
+def _from_member(grid, index, request_id, **values):
+    # Called only after the pinned archive or adopted section supplied and
+    # authenticated this exact record. Nothing in a candidate row can mint it.
+    proof = _ArchiveMembership(_ISSUER, grid, index, request_id,
+                               tuple(values[key] for key in POSITION_FIELDS))
+    return HistoricalPosition(index, request_id, **values, _member=proof)
 
 
 class HistoricalPositions:
@@ -91,7 +131,8 @@ class HistoricalPositions:
         return json.loads(self.archive.read(VOLUME + path))
 
     def iter_positions(self, grid):
-        name, archive_grid = self.by_grid[grid.metadata()["grid_id"]]
+        grid_id = grid.metadata()["grid_id"]
+        name, archive_grid = self.by_grid[grid_id]
         dataset = self.datasets[name]
         width = archive_grid.n**2
         names = [f"{start:06d}.json" for start in range(0, archive_grid.total, width)]
@@ -104,7 +145,7 @@ class HistoricalPositions:
             rows = item["rows"]
             if (
                 item["start"] != start
-                or item["grid_id"] != grid.metadata()["grid_id"]
+                or item["grid_id"] != grid_id
                 or len(rows) != width
                 or digest(rows) != item["sha256"]
                 or item["sha256"] != dataset["shards"][filename]
@@ -119,8 +160,8 @@ class HistoricalPositions:
                     or row["strict_status"] not in POSITION_STATES
                 ):
                     raise ValueError("misplaced archived position row")
-                yield HistoricalPosition(
-                    index=index,
+                yield _from_member(
+                    grid_id, index=index,
                     request_id=row["request_id"],
                     status=row["status"],
                     strict_status=row["strict_status"],
@@ -145,6 +186,32 @@ ADOPTED_A2 = {
 ADOPTED_A4 = "468d8026b4a95c88fa12ecbd103fd55feb0ee6b3549e436d2c71fea1d3508aab"
 
 
+@lru_cache(maxsize=1)
+def _official_history_grids():
+    from .grid import registered_studies
+
+    repo = Path(__file__).resolve().parents[4]
+    nominal = json.loads((repo / "configs/uru_02f2/grids.json").read_bytes())
+    specifications = registered_studies(nominal)
+    return {
+        name: Grid.create(specifications[name]).metadata()["grid_id"]
+        for name in nominal.keys() | ADOPTED_A2.keys()
+    }
+
+
+def validate_archived_fields(name, grid_id, position):
+    """Syntax and scope only: these serialized fields cannot confer authority."""
+    if (set(position) != set(POSITION_FIELDS) or not proof_id(grid_id)
+            or _official_history_grids().get(name) != grid_id
+            or not proof_id(position["evidence_id"]) or not proof_id(position["shard_sha256"])
+            or not {position["status"], position["strict_status"]} <= POSITION_STATES):
+        raise ValueError("invalid detached historical position fields or dataset")
+    section = ADOPTED_A2.get(name)
+    expected_source = "frozen-02F2A-matched-section" if section else "frozen-02F2-position"
+    if position["source"] != expected_source or section and position["shard_sha256"] != section[1]:
+        raise ValueError("historical position source or section digest differs")
+
+
 def source_bytes(path, expected):
     content = path.read_bytes()
     if hashlib.sha256(content).hexdigest() != expected:
@@ -158,6 +225,7 @@ def adopted_section(root, name, lattice):
     entries = list(csv.DictReader(raw.decode().splitlines()))
     if len(entries) != lattice.total:
         raise ValueError("incomplete inherited matched-baseline section")
+    grid_id = lattice.metadata()["source_grid_id"]
     for index, entry in enumerate(entries):
         q = lattice.query(index)
         p = [float(entry[key]) for key in "xyz"]
@@ -169,8 +237,8 @@ def adopted_section(root, name, lattice):
         ):
             raise ValueError("historical section center or identity changed")
         status = entry["position_status"]
-        yield HistoricalPosition(
-            index=index,
+        yield _from_member(
+            grid_id, index=index,
             request_id=q.identity,
             status="NO" if status == "OUTSIDE_IDEAL" else status,
             strict_status=entry["strict_status"],

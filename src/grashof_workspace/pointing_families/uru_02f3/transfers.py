@@ -8,14 +8,20 @@ from .bridge import Pointwise, reopen_point
 from .circles import verify_circle
 from .directions import heading, verify_heading
 from .evidence import read_position, verify_effective, verify_map
+from .rays import parse_ray
 
 STUDY="uru.02f4a.study.v2"
+COMPACT_STUDY="uru.02f4b.study.v3"
+CAPSULE="uru.02f4b.study-point.v1"
 DIRECTION="uru.02f4a.pointwise-evidence.v2"
 OLD_STUDY="uru.02f3a.study.v1"
+STUDY_SCHEMAS=frozenset((STUDY,COMPACT_STUDY,OLD_STUDY))
 OLD_DIRECTION="uru.02f3a.pointwise-evidence.v1"
 
 
 def canonical(text):
+    if not isinstance(text,str) or not text.strip():
+        raise ValueError("missing canonical proof text")
     value=json.loads(text)
     if not isinstance(value,dict) or encoded(value).decode()!=text:
         raise ValueError("embedded proof did not preserve canonical receipt bytes")
@@ -45,6 +51,7 @@ def _read_atlas(study,q,root):
     from ..uru_02f4.bank import read
     from ..uru_02f4.atlas import Evaluator
     from ..uru_02f4.grid import Lattice
+    from ..uru_02f4.history import validate_archived_fields
 
     view=study.get("atlas")
     if view is None:
@@ -119,12 +126,76 @@ def _read_atlas(study,q,root):
     for reference,attachment in sidecars.items():
         if encoded(read(root/"proofs"/f"{reference}.json"))!=encoded(attachment):
             raise ValueError("atlas proof sidecar bytes changed")
+    if encoded(position) != encoded(expected["limited_position"]):
+        validate_archived_fields(slug, grid["source_grid_id"], position)
+        if (expected["limited_position"]["strict_status"] in {"YES", "NO"}
+                and position["strict_status"] != expected["limited_position"]["strict_status"]):
+            raise ValueError("historical position disagrees with independently checked geometry")
+        # This packet carries only compact historical fields. The separate
+        # archive-backed dataset replay is required to verify that layer.
+        if view["layer"] == "position":
+            return "center-position-unverified"
     # The association does not substitute a row grade for the active point proof.
     return "center"
 
 
+def compact_point(point):
+    """Keep one sphere, with an exact reference to a retained heading where available."""
+    sphere=point["effective_full"]
+    heading=point["heading"]
+    selected=None
+    if heading is not None:
+        proof=heading["checked_heading"]
+        retained=any(claim["kind"]=="selected" and encoded(claim["proof"])==encoded(proof)
+                     for claim in sphere["claims"])
+        selected={"claim":digest(proof)} if retained else {"proof":proof}
+    return {"schema":CAPSULE,"sphere":sphere,"selected":selected}
+
+
+def _open_compact(packet, q, requested):
+    if set(packet)!={"schema","sphere","selected"} or packet["schema"]!=CAPSULE:
+        raise ValueError("malformed compact point")
+    sphere=packet["sphere"]
+    if not verify_effective(q,sphere):
+        raise ValueError("compact sphere proof did not reopen")
+    selected=packet["selected"]
+    if selected is None:
+        checked=None
+    elif not isinstance(selected,dict):
+        raise ValueError("malformed compact selection")
+    elif set(selected)=={"proof"}:
+        checked=selected["proof"]
+        if not isinstance(checked,dict):
+            raise ValueError("malformed compact heading proof")
+    elif set(selected)=={"claim"}:
+        hits=[claim["proof"] for claim in sphere["claims"]
+              if claim["kind"]=="selected" and digest(claim["proof"])==selected["claim"]]
+        if len(hits)!=1:
+            raise ValueError("unresolved compact selection reference")
+        checked=hits[0]
+    else:
+        raise ValueError("unknown or ambiguous compact selection reference")
+    if (requested is None)!=(checked is None):
+        raise ValueError("compact selection differs from the authored ray")
+    if checked is not None and not verify_heading(q,requested,checked):
+        raise ValueError("compact selection proof did not reopen")
+    saved=read_position(q,sphere["position"])
+    if saved is None:
+        raise ValueError("compact point has no checked position")
+    point=Pointwise._decorate(saved,sphere,checked,requested)
+    if encoded(packet)!=encoded(compact_point(point)):
+        raise ValueError("compact point contains a repeated or inconsistent attachment")
+    return point
+
+
+def selected_ray(request):
+    ray=request.get("heading")
+    return None if ray is None else parse_ray(ray)[0]
+
+
 def check_study(study, *, detached=None, grids=None, binary64=True):
-    if study["schema"] not in {OLD_STUDY,STUDY}:
+    schema=study["schema"]
+    if schema not in STUDY_SCHEMAS:
         raise ValueError("unsupported pointwise study schema")
     physical={k:v for k,v in study["input"].items() if k!="units"}
     if set(physical)-{"abc","p","stops","angles","heading"} or study["input"].get("units","model")!="model":
@@ -133,33 +204,39 @@ def check_study(study, *, detached=None, grids=None, binary64=True):
         raise ValueError("unexpected study policy")
     _,q=Pointwise.problem(physical,binary64)
     evidence=study["evidence"]
-    proof=canonical(evidence["sphere_json"])
-    if not verify_effective(q,proof):
-        raise ValueError("sphere proof did not reopen")
-    saved=read_position(q,proof["position"])
-    if evidence["receipt_json"]!=saved["receipt_json"] or (detached is not None and
-            detached!=saved["receipt_json"].encode()):
-        raise ValueError("detached or embedded position receipt differs")
-    point_json=evidence.get("point_json")
-    if point_json is None:
-        if study["schema"]==STUDY:
-            raise ValueError("study has no checked selected point")
-        requested=physical.get("heading")
-        selected=heading(q,requested) if requested is not None else None
-        if selected is not None and not verify_heading(q,requested,selected):
-            raise ValueError("historical selected heading did not reopen")
-        point=Pointwise._decorate(saved,proof,selected,requested)
+    core={"request_id","profile_id","calculation_id","evidence_hash","direction_evidence_hash","engine"}
+    if schema==COMPACT_STUDY:
+        if not isinstance(evidence,dict) or set(evidence)-core-{"point_json","witness_id"}:
+            raise ValueError("unexpected repeated or unknown compact attachment")
+        point=_open_compact(canonical(evidence.get("point_json")),q,physical.get("heading"))
+        proof=point["effective_full"]
+        saved=point["checked_position"]
     else:
-        point=canonical(point_json)
-        if not same_display(point["effective_full"],proof):
-            raise ValueError("point and sphere packets disagree")
+        proof=canonical(evidence["sphere_json"])
+        if not verify_effective(q,proof):
+            raise ValueError("sphere proof did not reopen")
+        saved=read_position(q,proof["position"])
+        if saved is None or evidence["receipt_json"]!=saved["receipt_json"]:
+            raise ValueError("embedded position receipt differs")
+        point_json=evidence.get("point_json")
+        if point_json is None and schema==OLD_STUDY:
+            requested=physical.get("heading")
+            selected=heading(q,requested) if requested is not None else None
+            if selected is not None and not verify_heading(q,requested,selected):
+                raise ValueError("historical selected heading did not reopen")
+            point=Pointwise._decorate(saved,proof,selected,requested)
+        else:
+            point=canonical(point_json)
+            if encoded(point["effective_full"])!=encoded(proof):
+                raise ValueError("point and sphere packets disagree")
+    if detached is not None and detached!=saved["receipt_json"].encode():
+        raise ValueError("detached position receipt differs")
     reopen_point(physical,point,binary64=binary64)
-    fields=("request_id","profile_id","calculation_id","evidence_hash","direction_evidence_hash","engine")
-    if any(not same_display(point[key],evidence.get(key)) for key in fields):
+    if any(not same_display(point[key],evidence.get(key)) for key in core):
         raise ValueError("study evidence identity differs from its checked point")
     if "identities" in study and not same_display(study["identities"],point["identities"]):
         raise ValueError("study calculation identity changed")
-    if study["schema"]==STUDY and "identities" not in study:
+    if schema in {STUDY,COMPACT_STUDY} and "identities" not in study:
         raise ValueError("study calculation identities are missing")
     selection=study.get("selection")
     witness=evidence.get("witness_id")
@@ -199,9 +276,11 @@ def check_direction(study, *, binary64=True):
         raise ValueError("displayed heading or sphere differs from current checked evidence")
     position=study["position"]
     position_point=canonical(position["point_record_json"])
-    if not same_display({k:v for k,v in position.items() if k not in {"point_record_json","effective_full_json"}},
+    if not same_display({k:v for k,v in position.items() if k not in {"point_record_json","effective_full_json","study_point_json"}},
                         position_point):
         raise ValueError("detached position display changed")
+    if "study_point_json" in position and encoded(canonical(position["study_point_json"]))!=encoded(compact_point(position_point)):
+        raise ValueError("detached compact receipt differs")
     reopen_point({**study["physical"], **({"heading":study["selected"]} if position_point["heading"] is not None else {})},
                  position_point,binary64=binary64)
     if (not same_display(position_point["checked_position"],point["checked_position"])
@@ -212,6 +291,13 @@ def check_direction(study, *, binary64=True):
         raise ValueError("direction attachments use different effective sphere identities")
     result={"verdict":proof["strict_status"],"proof":proof["sha256"],"scope":"admitted union",
             "selected":physical.get("heading")}
+    selection=study.get("selection")
+    if selection is not None:
+        fields={"request_id","calculation_id","direction_evidence_hash"}
+        if (set(selection)!=fields|{"witness_id"} or any(selection[key]!=point[key] for key in fields)
+                or not _witness(point,selection["witness_id"])):
+            raise ValueError("saved direction assembly did not reopen")
+        result["witness_id"]=selection["witness_id"]
     for key in ("circle","map"):
         text=checked[key+"_json"]
         if text is None:
@@ -223,6 +309,9 @@ def check_direction(study, *, binary64=True):
         if key=="map":
             if not verify_map(q,packet):
                 raise ValueError("sphere map does not verify for the declared branch")
+            if (packet["branch"]=="union" and packet["status"] in {"YES","NO"}
+                    and proof["strict_status"] not in {packet["status"],"CONFLICT"}):
+                raise ValueError("union map and effective sphere are from different calculation stages")
             result[key]={"scope":packet["branch"],"proof":(packet.get("certificate") or {}).get("sha256"),
                          "status":packet["status"]}
         else:

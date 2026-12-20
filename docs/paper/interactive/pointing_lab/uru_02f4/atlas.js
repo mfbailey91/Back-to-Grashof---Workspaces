@@ -163,19 +163,19 @@ globalThis.Uru02F4UI=(()=>{
     const values=grid.axes[axis].map(number),bytes=cellBytes(view.grid);
     const low=values[0],high=values.at(-1),width=Math.max(1,w-76),left=(w-width)/2;
     const middle=h/2,px=value=>left+(value-low)/(high-low||1)*width;
-    const marked=[];
+    const pixels=values.map(px),marked=[];
     context.clearRect(0,0,w,h);
     context.font="12px system-ui,sans-serif";
     context.fillStyle="#506971";
     context.fillText(axis.toUpperCase()+" axis · "+Object.entries(grid.fixed)
       .map(([key,value])=>key+" = "+degrees(number(value))).join("   "),12,20);
-    context.fillText("Each mark represents one registered point. Use its center index for overlapping samples.",12,39,w-24);
+    context.fillText("Pick a center in the strip, or inspect a FULL mark in the lane above.",12,39,w-24);
     context.strokeStyle="#6b87956c";
     context.strokeRect(left,middle-13,width,26);
     values.forEach((value,k)=>{
       const state=grade(bytes.charCodeAt(k),view.layer,ideal);
       context.fillStyle=palette[state];
-      const x=px(value);
+      const x=pixels[k];
       context.fillRect(x-.5,middle-4,1,8);
       if(state==="FULL"&&!ideal)marked.push({x,k});
     });
@@ -183,10 +183,10 @@ globalThis.Uru02F4UI=(()=>{
       // The larger glyph gives an isolated classified sample visible area.
       // Its width is a display mark and carries no extent in model units.
       context.fillStyle=palette.FULL;
-      context.fillRect(x-3,middle-11,6,22);
+      context.fillRect(x-3,middle-27,6,13);
       if(k===view.index){
         context.strokeStyle="#2e4c5c";
-        context.strokeRect(x-4,middle-12,8,24);
+        context.strokeRect(x-4,middle-28,8,15);
       }
     }
     context.fillStyle="#506971";
@@ -200,21 +200,35 @@ globalThis.Uru02F4UI=(()=>{
       if(low<=coordinate&&coordinate<=high){
         const x=px(coordinate);
         context.strokeStyle="#6e4f39";
-        context.beginPath();context.moveTo(x,middle-22);context.lineTo(x,middle-15);context.stroke();
+        context.beginPath();context.moveTo(x,middle+10);context.lineTo(x,middle+20);context.stroke();
       }
     }
-    return (x,y)=>{
-      if(x<left-4||x>left+width+4||Math.abs(y-middle)>13)return null;
-      const glyph=marked.find(item=>Math.abs(x-item.x)<=4);
-      if(glyph)return glyph.k;
-      const value=low+(x-left)/width*(high-low);
-      let a=0,b=values.length-1;
-      while(b-a>1){
-        const i=Math.floor((a+b)/2);
-        if(values[i]<value)a=i;else b=i;
+    const inStrip=(x,y)=>x>=left-4&&x<=left+width+4&&Math.abs(y-middle)<=13;
+    const nearest=x=>{
+      // Invert the same projected coordinate used to draw. Split the
+      // projected intervals at their midpoint, with ties toward low index.
+      let lo=0,hi=pixels.length-1;
+      while(hi-lo>1){
+        const mid=Math.floor((hi+lo)/2);
+        if(pixels[mid]<=x)lo=mid;else hi=mid;
       }
-      return Math.abs(value-values[a])<=Math.abs(value-values[b])?a:b;
+      return x<=(pixels[lo]+pixels[hi])/2?lo:hi;
     };
+    const hit=(x,y)=>inStrip(x,y)?nearest(x):null;
+    hit.choices=(x,y)=>{
+      if(y>=middle-29&&y<middle-13){
+        return marked.filter(mark=>Math.abs(mark.x-x)<=4).map(mark=>mark.k);
+      }
+      if(!inStrip(x,y))return [];
+      const index=nearest(x);
+      let low=index,high=index;
+      // A native pointer can quantize nearby samples to one CSS pixel.
+      // Preserve all those choices without favoring any verdict.
+      while(low>0&&Math.abs(pixels[low-1]-x)<=1.02)low--;
+      while(high+1<pixels.length&&Math.abs(pixels[high+1]-x)<=1.02)high++;
+      return Array.from({length:high-low+1},(_,i)=>low+i);
+    };
+    return hit;
   }
 
   function draw(context,w,h,view,target,ideal){
@@ -390,6 +404,8 @@ globalThis.Uru02F4UI=(()=>{
       +'<label>Named point <select id="f4Pins"></select></label><button id="f4UsePin" type="button">Inspect exact point</button>'
       +'<label>Center index <input id="f4Index" type="number" min="0" step="1"></label>'
       +'<button id="f4UseIndex" type="button">Inspect center</button>'
+      +'<div id="f4AxialChoices" hidden><label>Plotted center <select id="f4AxialChoice"></select></label> '
+      +'<button id="f4ConfirmAxial" type="button">Inspect plotted center</button></div>'
       +'<button id="f4Undo" type="button" disabled>Undo atlas selection</button>'
       +'<button id="f4Missing" type="button" hidden>Check missing direction</button>'
       +'<button id="f4Feasible" type="button" hidden>Check feasible direction</button>'
@@ -399,7 +415,7 @@ globalThis.Uru02F4UI=(()=>{
       +'<div id="f4Regions" class="readout"></div>'
       +'<div id="f4Row" class="readout" role="status"></div>';
     api.anchor.after(panel);
-    let view=null,row=null,rowState="",load=0,profileMatches=false,previous=null;
+    let view=null,row=null,rowState="",load=0,profileMatches=false,previous=null,choiceKey=null;
     const defaultId=inventory().find(([id])=>id==="w5-15-27")?.[0]??inventory()[0]?.[0];
     const getPin=()=>sources()?.studies?.find(entry=>entry.id===$("f4Pins").value);
     for(const [id] of inventory())$("f4Grid").add(new Option(stored(id,"label")??id,id));
@@ -407,7 +423,14 @@ globalThis.Uru02F4UI=(()=>{
     for(const key of ["f4UsePin","f4UseIndex"])$(key).disabled=!defaultId;
     if(defaultId)view=defaultView(defaultId);
 
+    function clearChoices(){
+      choiceKey=null;
+      $("f4AxialChoices").hidden=true;
+      $("f4AxialChoice").replaceChildren();
+    }
+    const currentChoiceKey=()=>view&&[view.grid,view.axis,view.slice,view.layer].join(":");
     function controls(){
+      clearChoices();
       if(!view)return;
       const grid=dataset(view.grid);
       $("f4Grid").value=view.grid;
@@ -507,7 +530,7 @@ globalThis.Uru02F4UI=(()=>{
       view.slice=Number($("f4Slice").value);detach();controls();api.render();
     };
     $("f4Layer").onchange=()=>{
-      view.layer=$("f4Layer").value;api.render();
+      view.layer=$("f4Layer").value;clearChoices();api.render();
     };
     $("f4UsePin").onclick=()=>{
       const pin=getPin();
@@ -521,6 +544,10 @@ globalThis.Uru02F4UI=(()=>{
       const saved=previous;
       previous=null;$("f4Undo").disabled=true;
       api.load(saved);
+    };
+    $("f4ConfirmAxial").onclick=()=>{
+      if(choiceKey!==currentChoiceKey()||!profileMatches||$("f4AxialChoice").value==="")return;
+      void inspect(Number($("f4AxialChoice").value));
     };
     $("f4Missing").onclick=()=>api.heading(row.full.blocked_ray);
     function feasibleRay(){
@@ -538,6 +565,7 @@ globalThis.Uru02F4UI=(()=>{
       if(!view){$("f4Summary").textContent="The atlas requires its registered dataset. Point calculations remain separate.";return;}
       let grid=dataset(view.grid);
       profileMatches=Boolean(s&&sameProfile(s,grid.input));
+      if(!profileMatches&&choiceKey!==null)clearChoices();
       if(s&&!profileMatches){
         const other=inventory().find(([,g])=>g.kind===grid.kind&&g.n===grid.n&&
           defaultAxis(g)===defaultAxis(grid)&&sameProfile(s,g.input));
@@ -622,13 +650,36 @@ globalThis.Uru02F4UI=(()=>{
         }
         return;
       }
-      idealHit=draw(ideal.context,ideal.width,ideal.height,view,s.p,true);
-      displayedHit=draw(limited.context,limited.width,limited.height,view,s.p,false);
+      idealHit={pick:draw(ideal.context,ideal.width,ideal.height,view,s.p,true),width:ideal.width,height:ideal.height};
+      displayedHit={pick:draw(limited.context,limited.width,limited.height,view,s.p,false),width:limited.width,height:limited.height};
     }
     function click(event,isIdeal){
       const canvas=event.currentTarget,rect=canvas.getBoundingClientRect();
-      const hit=isIdeal?idealHit:displayedHit;
-      const index=hit?.(event.clientX-rect.left,event.clientY-rect.top);
+      const plotted=isIdeal?idealHit:displayedHit;
+      if(!plotted)return;
+      const style=getComputedStyle(canvas),length=name=>parseFloat(style[name])||0;
+      const left=length("borderLeftWidth")+length("paddingLeft"),right=length("borderRightWidth")+length("paddingRight");
+      const top=length("borderTopWidth")+length("paddingTop"),bottom=length("borderBottomWidth")+length("paddingBottom");
+      const x=(event.clientX-rect.left-left)*plotted.width/(rect.width-left-right);
+      const y=(event.clientY-rect.top-top)*plotted.height/(rect.height-top-bottom);
+      const hit=plotted.pick;
+      if(hit?.choices){
+        clearChoices();
+        const candidates=hit.choices(x,y);
+        if(!candidates.length||!view||!profileMatches)return;
+        const grid=dataset(view.grid),bytes=cellBytes(view.grid),select=$("f4AxialChoice");
+        for(const index of candidates){
+          const coords=registeredCoordinates(grid,index);
+          select.add(new Option("Center "+index+" · ("+coords.join(", ")+") · "+
+            grade(bytes.charCodeAt(index),view.layer,isIdeal),String(index)));
+        }
+        const nearest=hit(x,y);
+        if(candidates.includes(nearest))select.value=String(nearest);
+        choiceKey=currentChoiceKey();
+        $("f4AxialChoices").hidden=false;
+        return;
+      }
+      const index=hit?.(x,y);
       if(index!=null)void inspect(index);
     }
     mountParameterAtlas(panel,corner=>{

@@ -13,6 +13,9 @@ from grashof_workspace.pointing_families.uru_02f.request import encoded
 from serve_uru_02f2 import Laboratory, LaboratoryHandler
 from grashof_workspace.pointing_families.uru_02f3.bridge import Pointwise
 from grashof_workspace.pointing_families.uru_02f3.full import FullPolicy
+from grashof_workspace.pointing_families.uru_02f3.transfers import (
+    COMPACT_STUDY, canonical as open_canonical, check_study, compact_point, same_display, selected_ray,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,11 +26,14 @@ def canonical(record):
 
 
 def point_wire(record):
-    return {**record, "point_record_json": canonical(record),
-            "effective_full_json": canonical(record["effective_full"])}
+    return {**record, "point_record_json":canonical(record),
+            "effective_full_json":canonical(record["effective_full"]),
+            "study_point_json":canonical(compact_point(record))}
 
 
 class Handler(LaboratoryHandler):
+    timeout = 15
+
     def is_point_route(self, path):
         return path.startswith("/api/02f3/")
 
@@ -46,36 +52,47 @@ class Handler(LaboratoryHandler):
             return
         try:
             size=int(self.headers.get("Content-Length","0"))
-            if not 0<size<=2*1024*1024:
-                raise ValueError("evidence attachment exceeds its 2 MiB limit")
+            if size>2*1024*1024:
+                self.close_connection=True
+                self.reply(413,{"error":"Evidence exceeds the 2 MiB live transfer limit."})
+                return
+            if size<=0:
+                raise ValueError("empty evidence transfer")
             if self.headers.get("Content-Type","").split(";",1)[0]!="application/json":
                 raise ValueError("expected an application/json evidence attachment")
-            data=json.loads(self.rfile.read(size))
-            if not isinstance(data,dict) or (set(data) not in (
-                    {"request","numeric","evidence"},{"request","numeric","evidence","study"})):
+            body=self.rfile.read(size)
+            if len(body)!=size:
+                self.close_connection=True
+                raise ValueError("incomplete evidence transfer")
+            data=json.loads(body)
+            if not isinstance(data,dict) or set(data) not in (
+                    {"numeric","study"},{"request","numeric","evidence"},{"request","numeric","evidence","study"}):
                 raise ValueError("invalid evidence attachment fields")
             numeric=data["numeric"]
             if numeric not in {"binary64","exact"}:
                 raise ValueError("invalid numeric convention")
-            attachment=data["evidence"]
+            request=data.get("request")
+            attachment=data.get("evidence")
             association="absent"
             if "study" in data:
-                from grashof_workspace.pointing_families.uru_02f3.transfers import check_study,same_display
-
                 checked=check_study(data["study"],grids=getattr(self.server,"atlas_grids",None),
                                     binary64=numeric=="binary64")
-                actual={k:v for k,v in checked["physical"].items() if v is not None or k!="heading"}
-                sent={k:v for k,v in data["request"].items() if v is not None or k!="heading"}
-                if not same_display(actual,sent) or attachment!=data["study"]["evidence"]["sphere_json"]:
-                    raise ValueError("study and import request differ")
+                actual=checked["physical"]
+                if "request" in data:
+                    physical=lambda r:{k:v for k,v in r.items() if k!="heading"}
+                    if (data["study"]["schema"]==COMPACT_STUDY
+                            or not same_display(physical(actual),physical(request))
+                            or selected_ray(actual)!=selected_ray(request)
+                            or attachment!=data["study"]["evidence"].get("sphere_json")):
+                        raise ValueError("study and import request differ")
+                request=actual
                 attachment=checked["sphere"]
                 association=checked["atlas_scope"]
             elif isinstance(attachment,str):
-                from grashof_workspace.pointing_families.uru_02f3.transfers import canonical as open_canonical
                 attachment=open_canonical(attachment)
-            answer=self.point_engine(path).import_evidence(data["request"],numeric=="binary64",attachment)
+            answer=self.point_engine(path).import_evidence(request,numeric=="binary64",attachment)
             self.reply(200, {"record": {**answer, "effective_full_json": canonical(answer)}, "atlas_scope":association})
-        except (ArithmeticError, AttributeError, KeyError, RecursionError, TypeError, ValueError):
+        except (ArithmeticError, AttributeError, KeyError, OSError, RecursionError, TypeError, ValueError):
             self.reply(400,{"error":"Physical identity or attached proof did not reopen."})
         finally:
             self.server.slots.release()

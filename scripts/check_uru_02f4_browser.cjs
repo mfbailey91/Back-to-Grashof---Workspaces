@@ -121,7 +121,7 @@ async function live(page){
   assert.equal(study.atlas.index,7320);
   assert.equal(study.atlas.layer,"difference");
   assert.ok(study.atlas.proof_id);
-  assert.equal(JSON.parse(study.evidence.sphere_json).sha256,localCenter.proof);
+  assert.equal((study.evidence.sphere_json?JSON.parse(study.evidence.sphere_json):JSON.parse(study.evidence.point_json).sphere).sha256,localCenter.proof);
   const csv=await download(page,"#f4Csv","w5-local-centers.csv.gz");
   assert.equal(csv.bytes[0],0x1f);
   assert.equal(csv.bytes[1],0x8b);

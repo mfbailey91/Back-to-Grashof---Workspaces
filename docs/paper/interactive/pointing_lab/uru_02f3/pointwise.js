@@ -118,12 +118,18 @@ globalThis.Uru02F3UI=(()=>{
       const snapshot=api.snapshot(),current=atlas?activePoint(snapshot):(snapshot?.headingRecord??snapshot?.record);
       if(!current||atlas&&(!full||current.effective_full?.calculation_id!==full.calculation_id))return;
       const section=circle?.record_json?circle:null,scope=map?.record_json?map:null;
+      if(atlas&&scope?.branch==="union"&&["YES","NO"].includes(scope.status)&&
+          ![scope.status,"CONFLICT"].includes(current.effective_full.strict_status))return;
+      const {study_point_json,...position}=snapshot?.record??{};
+      const witness=atlas?api.witness()?.witness_id:null;
       api.save(atlas?"URU-02F4A-direction-evidence.json":"URU-02F3-direction-evidence.json",JSON.stringify({
         schema:atlas?"uru.02f4a.pointwise-evidence.v2":"uru.02f3a.pointwise-evidence.v1",
         physical:request(),selected:snapshot?.heading??null,
-        position:snapshot?.record??null,heading:current.heading??null,
+        position:snapshot?.record?position:null,heading:current.heading??null,
         full,circle:section,map:scope,
-        ...(atlas?{effective_id:full.calculation_id,azimuth:section?.azimuth_degrees??null}:{}),
+        ...(atlas?{effective_id:full.calculation_id,azimuth:section?.azimuth_degrees??null,
+          ...(witness?{selection:{witness_id:witness,request_id:current.request_id,
+            calculation_id:current.calculation_id,direction_evidence_hash:current.direction_evidence_hash}}:{})}:{}),
         checked:{
           point_json:current.point_record_json??null,
           sphere_json:current.effective_full_json??null,
@@ -186,11 +192,24 @@ globalThis.Uru02F3UI=(()=>{
           stopMap();map=null;mapError="";mapKey=wantedMap;
           const controller=mapFlight=new AbortController(), rev=s.revision;
           mapJob="f3-map:"+crypto.randomUUID();
-          run("map",{request:request(),branch,job:mapJob,cells:768,depth:7,revision:rev},controller).then(data=>{
+          const requestedBranch=branch;
+          run("map",{request:request(),branch,job:mapJob,cells:768,depth:7,revision:rev},controller).then(async data=>{
+            const record=data.record;
             if(controller!==mapFlight||data.revision!==rev||
-                data.record.parent_id&&data.record.parent_id!==physical)return;
-            mapJob=null;map=data.record;api.render();
-            if(data.record.branch==="union"&&["YES","NO"].includes(data.record.status))void api.inspect();
+                record.parent_id&&record.parent_id!==physical||
+                record.branch&&record.branch!==requestedBranch)return;
+            mapJob=null;
+            if(record.branch==="union"&&["YES","NO"].includes(record.status)){
+              if(!atlas){void api.inspect();}
+              else if(location.protocol!=="file:"){
+                await api.inspect();
+                if(controller!==mapFlight)return;
+                const current=activePoint(api.snapshot());
+                if(![record.status,"CONFLICT"].includes(current?.effective_full?.strict_status))
+                  throw new Error("The updated sphere could not reopen with this admitted union map.");
+              }
+            }
+            map=record;api.render();
           }).catch(error=>{if(controller===mapFlight&&error.name!=="AbortError"){mapError=error.message;api.render();}});
         }
       }

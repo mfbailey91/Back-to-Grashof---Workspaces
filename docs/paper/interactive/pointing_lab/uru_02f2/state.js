@@ -181,7 +181,7 @@
     return merged.length===1?merged[0]:merged;
   }
   const pointwise=()=>globalThis.Uru02F3UI?.active()===true;
-  const pointwiseStudy="uru.02f3a.study.v1",atlasStudy="uru.02f4a.study.v2";
+  const pointwiseStudy="uru.02f3a.study.v1",atlasStudy="uru.02f4a.study.v2",compactStudy="uru.02f4b.study.v3";
   const studyVersion="uru.02f2a.study.v1";
   const headingValid=value=>finite(value,3)&&Math.hypot(...value.map(numeric))>0 ||
     pointwise()&&Boolean(globalThis.Uru02F3UI.vector(value));
@@ -233,11 +233,17 @@
       full_pointing_id,selected_heading_id,selected_ray:ray};
   }
   function readStudy(raw){
-    expect(plain(raw)&&(["uru.02f2.study.v1",studyVersion].includes(raw.schema)||pointwise()&&[pointwiseStudy,atlasStudy,"uru.02f3.study.v1"].includes(raw.schema))&&plain(raw.input)&&plain(raw.view)&&
+    expect(plain(raw)&&(["uru.02f2.study.v1",studyVersion].includes(raw.schema)||pointwise()&&[pointwiseStudy,atlasStudy,compactStudy,"uru.02f3.study.v1"].includes(raw.schema))&&plain(raw.input)&&plain(raw.view)&&
       plain(raw.policy)&&raw.policy.assisted===false,"Unsupported study schema or calculation policy.");
     if([atlasStudy,pointwiseStudy].includes(raw.schema)&&raw.evidence?.sphere_json!==undefined)
-      expect(typeof raw.evidence.sphere_json==="string"&&raw.evidence.sphere_json.length<=2*1024*1024,
+      expect(typeof raw.evidence.sphere_json==="string"&&raw.evidence.sphere_json.length<=16*1024*1024,
         "Invalid canonical sphere evidence.");
+    if([atlasStudy,compactStudy].includes(raw.schema)&&raw.evidence!==undefined)
+      expect(plain(raw.evidence)&&typeof raw.evidence.point_json==="string"&&raw.evidence.point_json.trim(),
+        "Missing canonical point evidence.");
+    if(raw.schema===compactStudy&&raw.evidence!==undefined)
+      expect(raw.evidence.sphere_json===undefined&&raw.evidence.receipt_json===undefined,
+        "Compact studies must carry one authoritative point attachment.");
     const atlas=raw.atlas!==undefined&&globalThis.Uru02F4UI?.active()?globalThis.Uru02F4UI.meta(raw.atlas):undefined;
     const {abc,p,stops,heading,angles={},units="model"}=raw.input;
     expect(finite(abc,3)&&numeric(abc[0])>0&&numeric(abc[1])>0&&numeric(abc[2])>=0&&finite(p,3),
@@ -754,5 +760,5 @@
       undo:()=>data.prior&&setProfile(data.prior.stops,data.prior.angles,data.prior.elbowEnvelope)};
   }
   return {defaults,clone,stable,numeric,finite,vector,exactVector,center,position,span,scalar,simple,checkProfile,readStudy,restrictElbow,
-    getDisplay,pairs,counts,csv,create,transport,rowSpec,sectionSpec,ordered,studyVersion,pointwiseStudy,atlasStudy};
+    getDisplay,pairs,counts,csv,create,transport,rowSpec,sectionSpec,ordered,studyVersion,pointwiseStudy,atlasStudy,compactStudy};
 });

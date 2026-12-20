@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from grashof_workspace.pointing_families.uru_02f3.transfers import (
-    DIRECTION, OLD_DIRECTION, OLD_STUDY, STUDY, check_direction, check_study as open_study,
+    DIRECTION, OLD_DIRECTION, STUDY_SCHEMAS, check_direction, check_study as open_study,
 )
 
 
@@ -40,7 +40,7 @@ def main():
         item = json.loads(raw)
         try:
             schema=item.get("schema")
-            if schema in {OLD_STUDY,STUDY}:
+            if schema in STUDY_SCHEMAS:
                 evidence=check_study(file,item,args.grids)
             elif schema in {OLD_DIRECTION,DIRECTION}:
                 evidence=check_direction(item)

@@ -246,7 +246,7 @@ globalThis.Uru02F2Lab=(()=>{
       $("f2SetReference").disabled=draft||!s?.section?.complete;
       $("f2ExportStudy").disabled=draft||!s||spatial&&(
         s.pinState!=="ready"||Boolean(s.heading)&&s.headingState!=="ready"||
-        !(s.headingRecord??s.record)?.point_record_json);
+        !(s.headingRecord??s.record)?.study_point_json);
       $("f2UndoProfile").disabled=!(draft||s?.prior);
     }
     function notify(){
@@ -277,7 +277,7 @@ globalThis.Uru02F2Lab=(()=>{
       const atlas=atlasView?.save(s);
       return M.readStudy({
         ...(atlas?{atlas}:{}),
-        schema:spatial?M.atlasStudy:pointwise?M.pointwiseStudy:M.studyVersion,
+        schema:spatial?M.compactStudy:pointwise?M.pointwiseStudy:M.studyVersion,
         input:{...model.request(),heading:s.heading??null,units:studyUnits??"model"},
         view:{plane:chosenPlane,layer:group.value,mode:s.plane.axis==="volume"?"volume":"section",
           clip:$("f2Clip").checked,...(studyCamera?{camera:studyCamera}:{})},
@@ -741,44 +741,64 @@ globalThis.Uru02F2Lab=(()=>{
       const study=currentStudy(),s=snapshot();
       if(!study||!s||draft)return;
       const r=s.headingRecord??s.record,w=chosen(s);
-      if(spatial&&(!r?.point_record_json||s.pinState!=="ready"||
+      if(spatial&&(!r?.study_point_json||s.pinState!=="ready"||
           Boolean(s.heading)!==Boolean(r.heading)||s.heading&&s.headingState!=="ready"))return;
       const result={
         ...study,policy:{assisted:false},
         ...(r?{evidence:{request_id:r.request_id,profile_id:r.profile_id,calculation_id:r.calculation_id,
           evidence_hash:r.evidence_hash,direction_evidence_hash:r.direction_evidence_hash,
-          engine:r.engine,receipt_json:r.receipt_json,...(w?{witness_id:w.witness_id}:{}),
-          ...(pointwise&&r.effective_full_json?{sphere_json:r.effective_full_json}:{}),
-          ...(spatial?{point_json:r.point_record_json}:{})}}:{})
+          engine:r.engine,...(w?{witness_id:w.witness_id}:{}),
+          ...(spatial?{point_json:r.study_point_json}:{
+            receipt_json:r.receipt_json,
+            ...(pointwise&&r.effective_full_json?{sphere_json:r.effective_full_json}:{})
+          })}}:{})
       };
-      save(spatial?"URU-02F4A-study.json":pointwise?"URU-02F3A-study.json":"URU-02F2-study.json",JSON.stringify(result,null,2)+"\n","application/json");
+      const content=JSON.stringify(result,null,2)+"\n";
+      if(spatial&&(new Blob([content]).size>16*1024*1024||
+          new Blob([JSON.stringify({numeric:"binary64",study:result})]).size>2*1024*1024)){
+        studyCheck="Study exceeds the 2 MiB live transfer or 16 MiB file limit.";
+        notify();return;
+      }
+      save(spatial?"URU-02F4B-study.json":pointwise?"URU-02F3A-study.json":"URU-02F2-study.json",content,"application/json");
     }
     $("f2ExportStudy").onclick=exportStudy;
     $("f2StudyInput").onchange=async event=>{
       const input=event.target,file=input.files[0];
       if(!file)return;
       try{
-        if(file.size>16*1024*1024)throw new Error("Study exceeds the import size limit.");
+        if(file.size>16*1024*1024)throw new Error("Study exceeds the 16 MiB file limit.");
         const lastModel=model,lastState=lastModel?.view();
         const raw=JSON.parse(await file.text());
         let study=M.readStudy(raw);
-        const pointwiseSchema=pointwise&&[M.pointwiseStudy,M.atlasStudy].includes(raw.schema);
+        const atlasSchema=[M.atlasStudy,M.compactStudy].includes(raw.schema);
+        const pointwiseSchema=pointwise&&(raw.schema===M.pointwiseStudy||atlasSchema);
         const inputOnly=pointwiseSchema&&raw.evidence===undefined&&raw.identities===undefined&&
           raw.selection===undefined&&raw.grid===undefined;
+        const stillCurrent=()=>{
+          const now=lastModel?.view();
+          return model===lastModel&&lastState?.revision===now?.revision&&lastState?.selection===now?.selection;
+        };
+        let evidence=raw.evidence;
         if(pointwiseSchema&&!inputOnly){
-          if(!raw.evidence?.sphere_json)throw new Error("This checked study has no sphere attachment.");
+          if(raw.schema!==M.compactStudy&&!raw.evidence?.sphere_json)throw new Error("This checked study has no sphere attachment.");
+          if(raw.schema===M.compactStudy){
+            const compact=JSON.parse(raw.evidence.point_json);
+            evidence={...raw.evidence,receipt_json:compact.sphere.position.record.receipt_json};
+          }
           const {units,...request}=study.input;
           if(spatial&&location.protocol==="file:"){
             const replay=globalThis.uru02f4Replay;
             if(!replay)throw new Error("Open the live Lab to check this exact evidence.");
-            await replay.openEvidence(request,raw.evidence.sphere_json,raw);
+            await replay.openEvidence(request,raw.evidence.sphere_json,raw,stillCurrent);
           }else{
+            const body=JSON.stringify(atlasSchema?{numeric:"binary64",study:raw}:
+              {numeric:"binary64",request,evidence:raw.evidence.sphere_json});
+            if(new Blob([body]).size>2*1024*1024)throw new Error("Study exceeds the 2 MiB live transfer limit.");
             const response=await fetch("/api/"+(spatial?"02f4":"02f3")+"/evidence",{
-              method:"POST",headers:{"Content-Type":"application/json"},
-              body:JSON.stringify({numeric:"binary64",request,evidence:raw.evidence.sphere_json,
-                ...(raw.schema===M.atlasStudy?{study:raw}:{})})});
+              method:"POST",headers:{"Content-Type":"application/json"},body});
             const checked=await response.json();
-            if(!response.ok||!checked.record?.sha256)
+            if(!response.ok||!checked.record?.sha256||
+                atlasSchema&&checked.record.physical_id!==raw.evidence.request_id)
               throw new Error(checked.error||"Study sphere evidence did not reopen.");
             if(study.atlas&&checked.atlas_scope==="unavailable"){
               const {atlas,...withoutAtlas}=study;
@@ -786,15 +806,13 @@ globalThis.Uru02F2Lab=(()=>{
             }
           }
         }
-        const now=lastModel?.view();
-        if(model!==lastModel||lastState?.revision!==now?.revision||lastState?.selection!==now?.selection)
-          throw new Error("The physical study changed while the import was being checked.");
+        if(!stillCurrent())throw new Error("The physical study changed while the import was being checked.");
         if(inputOnly){
           const {atlas,...authored}=study;
           configure(authored);
           studyProvenance="Only the authored inputs were imported. The Lab recalculates their evidence.";
           notify();
-        }else configure(study,raw.evidence??null);
+        }else configure(study,evidence??null);
       }catch(error){studyCheck=error.message;notify();}
       input.value="";
     };
@@ -833,6 +851,7 @@ globalThis.Uru02F2Lab=(()=>{
       heading:changeHeading,feasible:()=>snapshot()?.record?.witness?.heading,link:relative=>new URL(relative,location.href).href
     });
     const syncPointwise=pointwise?Uru02F3UI.mount({snapshot,request:()=>model?.request(),
+      witness:()=>chosen(snapshot()),
       render:pulse,save,heading:changeHeading,inspect:()=>model?.inspect(),setPreset:stops=>{
         if(!model)return;
         draft=false;pendingError="";

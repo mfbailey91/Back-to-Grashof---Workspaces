@@ -51,7 +51,7 @@ async function paint(page,w,h,dpr){
       const xp=38+(x+1.5)/3*(w-76), yp=h/2;
       let visible=0;
       for(let i=Math.floor((xp-4)*dpr);i<=Math.ceil((xp+4)*dpr);i++){
-        for(let j=Math.floor((yp-11)*dpr);j<=Math.ceil((yp+11)*dpr);j++){
+        for(let j=Math.floor((yp-28)*dpr);j<=Math.ceil((yp+11)*dpr);j++){
           const start=4*(j*canvas.width+i), [r,g,b,a]=gdata.subarray(start,start+4);
           if(a>75&&g-r>30&&g-b>8)visible++;
         }
@@ -71,8 +71,16 @@ async function paint(page,w,h,dpr){
 
 async function pointer(page,index,x){
   const size=await page.locator("#workspace").boundingBox();
-  const position={x:38+(x+1.5)/3*(size.width-76),y:size.height/2};
-  await page.locator("#workspace").click({position});
+  const offset=await page.locator("#workspace").evaluate(canvas=>{
+    const style=getComputedStyle(canvas);
+    return [style.borderLeftWidth,style.borderRightWidth,style.borderTopWidth,style.borderBottomWidth].map(parseFloat);
+  });
+  const plotX=38+(x+1.5)/3*(size.width-76);
+  await page.mouse.click(size.x+offset[0]+plotX*(size.width-offset[0]-offset[1])/size.width,size.y+size.height/2);
+  if(await page.locator("#f4AxialChoices").isVisible()){
+    await page.locator("#f4AxialChoice").selectOption(String(index));
+    await page.locator("#f4ConfirmAxial").click();
+  }
   const after=await match(page,index);
   assert.equal(after.status,"FULL");
   assert.equal(after.p[0],index===233?"-517/500":"517/500");
