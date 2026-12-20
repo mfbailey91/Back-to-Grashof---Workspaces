@@ -72,9 +72,10 @@ def run(args):
     method=Counter()
     deltas=Counter()
     duplicates=Counter()
-    samples=[]
     conflicts=[]
     residual=[]
+    replacements=[]
+    shared_overlap=0
     for job in jobs:
         ident=job["physical_id"]
         prior=job["baseline"]
@@ -87,6 +88,14 @@ def run(args):
                                   "b4":four.get(ident),"b5":newer,"destinations":job["destinations"]})
             elif current=="O":
                 final="Y"
+            elif ident in four:
+                original=four[ident]
+                replacements.append({"physical_id":ident,"b4_method":original["method"],
+                                     "b4_proof":original["proof"],"b5_proof":newer["proof"],
+                                     "b4_visited":original["visited"],"b4_seconds":original["seconds"],
+                                     "b5_seconds":newer["seconds"]})
+            else:
+                shared_overlap+=1
         unique[(current,final)]+=1
         trans=(current,final)
         deltas[trans]+=len(job["destinations"])
@@ -173,11 +182,17 @@ def run(args):
              "rows":stage["statistics"],"baseline_scientific_cost":{"visited":sum(r["visited"] for r in four.values()),
                      "max_seconds":max(b4_time),"median_seconds":statistics.median(b4_time),
                      "seconds_not_used_in_decisions":True},
-             "b5_new_distinct":changed,"b5_already_yes":sum(five[j]["grade"]=="YES" and
-                (grade(four[j]) if j in four else next_job["baseline"])=="Y"
-                for next_job in jobs if (j:=next_job["physical_id"]) in five),
+             "b5_new_distinct":changed,
+             "b5_already_yes":shared_overlap+len(replacements),
+             "b5_replacement_cost":{"shared_analytical_overlap":shared_overlap,
+                     "reopened_b4_solver_positives":len(replacements),
+                     "b4_signed_cells_visited":sum(row["b4_visited"] for row in replacements),
+                     "b5_sphere_cells_visited":0,
+                     "b4_measured_seconds":sum(row["b4_seconds"] for row in replacements),
+                     "b5_measured_seconds":sum(row["b5_seconds"] for row in replacements)},
              "residual_distinct":len(residual),
              "residual_registrations":sum(len(r["destinations"]) for r in residual)}
+    write(args.out/"replacement-proofs.json",replacements)
     write(args.out/"manifest.json",seal(summary))
     print(json.dumps({"registered":registered_counts,"unique":summary["matched_distinct_b4_to_b5"],
                      "residual":[summary["residual_distinct"],summary["residual_registrations"]]},indent=2))
