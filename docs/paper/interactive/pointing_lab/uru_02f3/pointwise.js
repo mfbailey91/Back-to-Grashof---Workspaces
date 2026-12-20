@@ -61,6 +61,8 @@ globalThis.Uru02F3UI=(()=>{
     let physical=null,circle=null,map=null,full=null,circleKey=null,mapKey=null,mapWanted=false,branch="union";
     let circleFlight=null,mapFlight=null,mapJob=null,drawContext=null,pointer=null,mapError="";
     const atlas=globalThis.Uru02F4UI?.active();
+    const research=query.get("research");
+    const endpoint=atlas?(["02f5","02f5a"].includes(research)?research:"02f4"):"02f3";
     const request=()=>{const {heading,...rest}=api.request()??{};return rest;};
     const activePoint=s=>{
       const current=s?.heading?s.headingRecord:s?.record;
@@ -76,7 +78,7 @@ globalThis.Uru02F3UI=(()=>{
           return replay;
         });
       }
-      return fetch("/api/"+(atlas&&query.get("research")==="02f5"?"02f5":atlas?"02f4":"02f3")+"/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},
+      return fetch("/api/"+endpoint+"/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({numeric:"binary64",...packet}),signal:controller.signal})
         .then(async res=>{const data=await res.json();if(!res.ok)throw new Error(data.error||"Calculation unavailable");return data;});
     }

@@ -150,8 +150,8 @@ globalThis.Uru02F2Lab=(()=>{
       return active()?directionRecord(snapshot()):null;
     }
 
-    const research=spatial&&query.get("research")==="02f5";
-    const endpoint=research?"02f5":spatial?"02f4":pointwise?"02f3":"02f2";
+    const research=spatial&&["02f5","02f5a"].includes(query.get("research"));
+    const endpoint=research?query.get("research"):spatial?"02f4":pointwise?"02f3":"02f2";
     const transport=()=>M.transport(()=>spatial?globalThis.uru02f4Replay:globalThis.uru02f2Replay,
       location.protocol,endpoint);
     const is3D=()=>model?.view().plane.axis==="volume";
@@ -331,7 +331,7 @@ globalThis.Uru02F2Lab=(()=>{
       editorLink.href=edit.href;
       return true;
     }
-    function configure(study,evidence=null){
+    function configure(study,evidence=null,{external=false}={}){
       const {input,view,reference}=study;
       model?.dispose();
       model=null;draft=false;pendingError="";studyCheck="";gridCheck="";identityCheck="";
@@ -363,6 +363,7 @@ globalThis.Uru02F2Lab=(()=>{
       const activePlane=view.mode==="volume"?{...plane,axis:"volume",offset:null}:plane;
       model=M.create({...input,plane:activePlane,reference,pointOnly:pointwise},transport(),notify);
       if(spatial)atlasView.restore(study.atlas);
+      if(external)researchGuide?.acceptImport(study);
       editor();void model.refresh();
     }
     function start(options){
@@ -814,10 +815,10 @@ globalThis.Uru02F2Lab=(()=>{
         if(!stillCurrent())throw new Error("The physical study changed while the import was being checked.");
         if(inputOnly){
           const {atlas,...authored}=study;
-          configure(authored);
+          configure(authored,null,{external:true});
           studyProvenance="Only the authored inputs were imported. The Lab recalculates their evidence.";
           notify();
-        }else configure(study,evidence??null);
+        }else configure(study,evidence??null,{external:true});
       }catch(error){studyCheck=error.message;notify();}
       input.value="";
     };

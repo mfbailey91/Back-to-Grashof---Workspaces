@@ -3,7 +3,7 @@
 globalThis.Uru02F5UI=(()=>{
   const query=new URLSearchParams(location.search);
   const active=()=>query.get("lab")==="v2"&&query.get("family")==="A"&&
-    query.get("workspace")==="limited"&&query.get("experiment")==="02f4"&&query.get("research")==="02f5";
+    query.get("workspace")==="limited"&&query.get("experiment")==="02f4"&&["02f5","02f5a"].includes(query.get("research"));
   const positive=["19/20","0","0"], negative=["-19/20","0","0"];
   const longFirst=["1","1/8","1/50"], shortFirst=["1/8","1","1/50"];
   const stops=(alpha,shoulder,wristYaw,wristPitch)=>[
@@ -71,6 +71,18 @@ globalThis.Uru02F5UI=(()=>{
     if(!["file:","http:","https:"].includes(url.protocol)||url.origin!==location.origin)return null;
     return url;
   }
+  function atlasLink(){
+    if(query.get("research")!=="02f5a")return;
+    const atlas=new URL("uru_02f5a/atlas/index.html",location.href);
+    const raw=query.get("atlasReturn");
+    if(!raw)return ["Pointing Workspace Atlas",atlas];
+    try{
+      const requested=new URL(raw,location.href);
+      if(requested.origin===atlas.origin&&requested.protocol===atlas.protocol&&requested.pathname===atlas.pathname)
+        return ["Return to atlas section",requested];
+    }catch{}
+    return ["Pointing Workspace Atlas",atlas];
+  }
   function mount(api){
     if(!active())return null;
     const styles=document.createElement("style");
@@ -98,7 +110,9 @@ globalThis.Uru02F5UI=(()=>{
       +'<dl class="f5-labels"><dt>Tip</dt><dd id="f5Target"></dd><dt>Original profile</dt><dd id="f5Original"></dd>'
       +'<dt>Current profile</dt><dd id="f5Current"></dd><dt>Selected ray</dt><dd id="f5Direction"></dd>'
       +'<dt>Whole sphere</dt><dd id="f5Full"></dd><dt>Selected direction</dt><dd id="f5Heading"></dd>'
-      +'<dt>Position</dt><dd id="f5Position"></dd></dl><div id="f5Links" class="f5-controls"></div>';
+      +'<dt>Verified position</dt><dd id="f5Position"></dd><dt>Position solver</dt><dd id="f5BasePosition"></dd>'
+      +'</dl><p id="f5HistoryMode" hidden>Disconnected replay shows the checked snapshot for this exact selection. '
+      +'Use the local service to extend its evidence history.</p><div id="f5Links" class="f5-controls"></div>';
     api.anchor.after(guide);
     const $=id=>guide.querySelector("#"+id);
     for(const [id,value] of Object.entries(cases))$("f5Pin").add(new Option(id+" · "+value.label,id));
@@ -113,13 +127,13 @@ globalThis.Uru02F5UI=(()=>{
       $("f5Rays").append(button);
     }
     let guideIndex=sequence.indexOf(idFor(query.get("pin"))??"B01"),shown=null,origin=null;
-    let displayedLinkKey="",stopKey="";
+    let imported=null,displayedLinkKey="",stopKey="";
     function load(input){
       $("f5EditError").textContent="";
       api.load(studyFor(input,api.study()));
     }
     function choose(id){
-      origin=physical(baselineId(id));
+      if(!imported)origin=physical(baselineId(id));
       load(physical(id));
     }
     function selectStop(){
@@ -143,7 +157,10 @@ globalThis.Uru02F5UI=(()=>{
       load({...current,abc:[b,a,c]});
     };
     $("f5Restore").onclick=()=>{
-      if(origin){guideIndex=Math.max(0,sequence.indexOf(pinOf(origin)));load(origin);}
+      if(!origin)return;
+      guideIndex=Math.max(0,sequence.indexOf(pinOf(origin)));
+      if(imported){$("f5EditError").textContent="";api.load(imported);}
+      else load(origin);
     };
     $("f5Joint").onchange=selectStop;
     $("f5ApplyStop").onclick=()=>{
@@ -194,29 +211,35 @@ globalThis.Uru02F5UI=(()=>{
       const full=s.coverageRecord??s.record?.full_pointing,heading=s.headingRecord?.heading;
       status("f5Full",full?.strict_status??full?.status,full?.reason??full?.method);
       status("f5Heading",s.headingState==="ready"?heading?.strict_status??heading?.status:null);
-      const position=s.record?.strict_status??s.record?.status;
-      const poseReach=heading?.strict_status==="YES"&&heading.witness&&s.headingState==="ready";
-      const positionReason=[s.record?.method,
-        poseReach&&position==="OPEN"?"Selected physical pose verifies reach":null].filter(Boolean).join(" · ");
-      status("f5Position",position,positionReason);
+      const {units,...request}=input;
+      $("f5HistoryMode").hidden=location.protocol!=="file:"||
+        Boolean(globalThis.uru02f4Replay?.keepsHistory(request));
+      const point=s.headingRecord??s.record;
+      const verified=point?.position_evidence;
+      status("f5Position",verified?.strict_status??verified?.status,verified?.method);
+      status("f5BasePosition",point?.strict_status??point?.status,point?.method);
       const key=JSON.stringify([study.input,study.view,id]);
       if(key===displayedLinkKey)return;
       displayedLinkKey=key;
       const url=new URL(location.href);
       url.searchParams.set("study",JSON.stringify(studyFor(input,study)));
-      const assets=globalThis.uru02f5Assets?.[id]??{};
+      const assets=(globalThis.uru02f5aAssets??globalThis.uru02f5Assets)?.[id]??{};
       const links=[["Exact study",url.href],["Evidence",assets.evidence],["XY section",assets.xy],
-        ["XZ section",assets.xz],["Parameter plot",assets.parameters]];
-      $("f5Links").replaceChildren(...links.filter(([,href])=>href).flatMap(([label,href])=>{
-        const target=safeLink(href);
+        ["XZ section",assets.xz],["Parameter plot",assets.parameters],atlasLink()].filter(Boolean);
+      $("f5Links").replaceChildren(...links.filter(([,href])=>href).flatMap(([label,asset])=>{
+        const target=safeLink(asset.href??asset);
         if(!target)return [];
         const link=document.createElement("a");
         link.textContent=label;link.href=target.href;
+        if(asset.panel){link.dataset.panel=asset.panel;link.dataset.sha256=asset.sha256;}
         return [link];
       }));
     }
     globalThis.uru02f5Lab={update,selected:()=>shown};
-    return {update,show:visible=>{
+    return {update,acceptImport:study=>{
+      imported=structuredClone(study);
+      origin=imported.input;
+    },show:visible=>{
       const changed=guide.hidden===visible;
       guide.hidden=!visible;
       if(changed&&visible)update();

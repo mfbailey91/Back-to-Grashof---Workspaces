@@ -79,7 +79,11 @@ globalThis.Uru02F4UI=(()=>{
 
   function meta(value){
     const grid=dataset(value?.grid);
-    if(!grid||value.schema!==schema||value.dataset_id!==grid.id||
+    const required=["schema","grid","dataset_id","axis","slice","layer","index"];
+    if(!grid||!required.every(key=>Object.hasOwn(value,key))||
+        Object.keys(value).some(key=>!required.includes(key)&&key!=="proof_id")||
+        Object.hasOwn(value,"proof_id")&&value.proof_id!==null&&typeof value.proof_id!=="string"||
+        value.schema!==schema||value.dataset_id!==grid.id||
         !layers.includes(value.layer)||!Number.isInteger(value.slice)||
         !axes.includes(value.axis)||value.slice<0||
         (isVolume(grid)?value.slice>=grid.axes[value.axis].length:

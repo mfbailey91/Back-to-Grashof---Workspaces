@@ -97,7 +97,7 @@ async function partial(origin,body){
   if(!output)throw new Error("usage: check_uru_02f4b_wire.cjs PYTHON LAB GRIDS NEW_OUTPUT");
   await fs.mkdir(output);
   const sequence=Array.from({length:27},(_,i)=>i);
-  const forward=suite("forward-service",async(page,origin,pid)=>{
+  const forward=()=>suite("forward-service",async(page,origin,pid)=>{
     const initial=await inspect(page),history=[],stages={};
     for(const i of sequence){
       const state=await select(page,i);
@@ -118,7 +118,7 @@ async function partial(origin,body){
     await page.screenshot({path:path.join(output,"native-27.png"),fullPage:true});
     return {pid,initial,history,stages};
   });
-  const reverse=suite("reverse-service",async(page,origin,pid)=>{
+  const reverse=()=>suite("reverse-service",async(page,origin,pid)=>{
     await inspect(page);
     const history=[];
     for(const i of [...sequence].reverse())history.push(await select(page,i));
@@ -126,7 +126,8 @@ async function partial(origin,body){
     await save(page,"reverse-final.json");
     return {pid,history,matching};
   });
-  const [first,reversed]=await Promise.all([forward,reverse]);
+  const first=await forward();
+  const reversed=await reverse();
   assert.deepEqual(reversed.matching,first.history.at(-1));
   const cold=await suite("cold-service",async(page,origin,pid)=>{
     const initial=await inspect(page);
@@ -162,6 +163,14 @@ async function partial(origin,body){
     await upload(page,staleFile,400);
     assert.deepEqual(await inspect(page,ray(26)),replay);
     const bytes=Buffer.from(JSON.stringify(authored));
+    const paddedFile=path.join(output,"exact-file-limit.json");
+    const validFile=Buffer.alloc(fileLimit,32);
+    Buffer.from(JSON.stringify(file.study)).copy(validFile);
+    await fs.writeFile(paddedFile,validFile);
+    const normalized=await upload(page,paddedFile,200);
+    assert.deepEqual(JSON.parse(normalized),{numeric:"binary64",study:file.study});
+    await fs.unlink(paddedFile);
+    assert.deepEqual(await inspect(page,ray(26)),replay);
     const generous=Buffer.alloc(fileLimit+1,32);
     bytes.copy(generous);
     const large=path.join(output,"over-file-limit.json");
@@ -175,7 +184,7 @@ async function partial(origin,body){
     assert.deepEqual(await inspect(page,ray(26)),replay);
     await page.screenshot({path:path.join(output,"native-cold.png"),fullPage:true});
     return {pid,initial,replay,clear,exact:{bytes:limit,status:exact},above:{bytes:limit+1,status:above},
-      partial:"400",stale:"400",file_limit:{bytes:fileLimit+1,posted}};
+      partial:"400",stale:"400",file_limit:{exact_bytes:fileLimit,exact_status:200,oversize_bytes:fileLimit+1,posted}};
   });
   assert.equal(new Set([first.pid,reversed.pid,cold.pid]).size,3);
   const evidence={forward:first,reverse:reversed,cold};

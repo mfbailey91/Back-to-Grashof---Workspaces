@@ -56,9 +56,20 @@ def _read_atlas(study,q,root):
     view=study.get("atlas")
     if view is None:
         return "absent"
-    keys={"schema","grid","dataset_id","axis","slice","layer","index","proof_id"}
-    if not isinstance(view,dict) or set(view)-keys or view["schema"]!="uru.02f4.study-view.v1":
-        raise ValueError("invalid atlas association")
+    keys={"schema","grid","dataset_id","axis","slice","layer","index"}
+    if (not isinstance(view,dict) or not keys <= set(view) or set(view)-keys-{"proof_id"}
+            or view["schema"]!="uru.02f4.study-view.v1"):
+        raise ValueError("invalid or missing atlas association identity")
+    identity=lambda v:isinstance(v,str) and len(v)==64 and all(c in "0123456789abcdef" for c in v)
+    index=view["index"]
+    if (not isinstance(view["grid"],str) or not view["grid"].replace("-","").isalnum()
+            or not identity(view["dataset_id"]) or view["axis"] not in {"x","y","z"}
+            or type(view["slice"]) is not int or view["slice"]<0
+            or view["layer"] not in {"pointing","position","difference"}
+            or index is not None and (type(index) is not int or index<0)):
+        raise ValueError("invalid atlas association fields")
+    if view.get("proof_id") is not None and (index is None or not identity(view["proof_id"])):
+        raise ValueError("a proof reference requires an exact center and verified evidence identity")
     if root is None:
         return "unavailable"
     registry=read(root/"registry.json")
@@ -194,7 +205,7 @@ def selected_ray(request):
 
 
 def check_study(study, *, detached=None, grids=None, binary64=True):
-    schema=study["schema"]
+    schema=study.get("schema") if isinstance(study,dict) else None
     if schema not in STUDY_SCHEMAS:
         raise ValueError("unsupported pointwise study schema")
     physical={k:v for k,v in study["input"].items() if k!="units"}
@@ -205,21 +216,26 @@ def check_study(study, *, detached=None, grids=None, binary64=True):
     _,q=Pointwise.problem(physical,binary64)
     evidence=study["evidence"]
     core={"request_id","profile_id","calculation_id","evidence_hash","direction_evidence_hash","engine"}
+    attachments={"point_json","witness_id"} if schema==COMPACT_STUDY else {"point_json","witness_id","sphere_json","receipt_json"}
+    if not isinstance(evidence,dict) or set(evidence)-core-attachments:
+        raise ValueError("unexpected study evidence attachment")
+    if not core <= set(evidence) or any(not isinstance(evidence[k],str) or not evidence[k].strip() for k in core):
+        raise ValueError("missing checked study evidence identity")
+    if "witness_id" in evidence and evidence["witness_id"] is not None and not isinstance(evidence["witness_id"],str):
+        raise ValueError("invalid saved witness identity")
     if schema==COMPACT_STUDY:
-        if not isinstance(evidence,dict) or set(evidence)-core-{"point_json","witness_id"}:
-            raise ValueError("unexpected repeated or unknown compact attachment")
         point=_open_compact(canonical(evidence.get("point_json")),q,physical.get("heading"))
         proof=point["effective_full"]
         saved=point["checked_position"]
     else:
-        proof=canonical(evidence["sphere_json"])
+        proof=canonical(evidence.get("sphere_json"))
         if not verify_effective(q,proof):
             raise ValueError("sphere proof did not reopen")
         saved=read_position(q,proof["position"])
-        if saved is None or evidence["receipt_json"]!=saved["receipt_json"]:
+        if saved is None or evidence.get("receipt_json")!=saved["receipt_json"]:
             raise ValueError("embedded position receipt differs")
         point_json=evidence.get("point_json")
-        if point_json is None and schema==OLD_STUDY:
+        if "point_json" not in evidence and schema==OLD_STUDY:
             requested=physical.get("heading")
             selected=heading(q,requested) if requested is not None else None
             if selected is not None and not verify_heading(q,requested,selected):

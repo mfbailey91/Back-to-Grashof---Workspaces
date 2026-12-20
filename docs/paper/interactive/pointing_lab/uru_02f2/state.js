@@ -183,6 +183,22 @@
   const pointwise=()=>globalThis.Uru02F3UI?.active()===true;
   const pointwiseStudy="uru.02f3a.study.v1",atlasStudy="uru.02f4a.study.v2",compactStudy="uru.02f4b.study.v3";
   const studyVersion="uru.02f2a.study.v1";
+  const pointEvidenceFields=["request_id","profile_id","calculation_id","evidence_hash","direction_evidence_hash","engine"];
+  function checkStudyEvidence(schema,evidence){
+    if(evidence===undefined||![pointwiseStudy,atlasStudy,compactStudy].includes(schema))return;
+    const extras=schema===compactStudy?["point_json","witness_id"]:["sphere_json","receipt_json","point_json","witness_id"];
+    expect(plain(evidence)&&Object.keys(evidence).every(k=>[...pointEvidenceFields,...extras].includes(k)),
+      "Unexpected study evidence attachment.");
+    expect(pointEvidenceFields.every(k=>typeof evidence[k]==="string"&&evidence[k].trim()),
+      "Missing checked study evidence identity.");
+    if(schema!==compactStudy)
+      expect(["sphere_json","receipt_json"].every(k=>typeof evidence[k]==="string"&&evidence[k].trim()&&evidence[k].length<=16*1024*1024),
+        "Missing or invalid checked position and sphere evidence.");
+    if(schema!==pointwiseStudy||Object.hasOwn(evidence,"point_json"))
+      expect(typeof evidence.point_json==="string"&&evidence.point_json.trim(),"Missing canonical point evidence.");
+    if(Object.hasOwn(evidence,"witness_id"))
+      expect(evidence.witness_id===null||studyDigest(evidence.witness_id),"Invalid saved witness identity.");
+  }
   const headingValid=value=>finite(value,3)&&Math.hypot(...value.map(numeric))>0 ||
     pointwise()&&Boolean(globalThis.Uru02F3UI.vector(value));
   const studyDigest=value=>typeof value==="string"&&/^[0-9a-f]{64}$/.test(value);
@@ -235,16 +251,13 @@
   function readStudy(raw){
     expect(plain(raw)&&(["uru.02f2.study.v1",studyVersion].includes(raw.schema)||pointwise()&&[pointwiseStudy,atlasStudy,compactStudy,"uru.02f3.study.v1"].includes(raw.schema))&&plain(raw.input)&&plain(raw.view)&&
       plain(raw.policy)&&raw.policy.assisted===false,"Unsupported study schema or calculation policy.");
-    if([atlasStudy,pointwiseStudy].includes(raw.schema)&&raw.evidence?.sphere_json!==undefined)
-      expect(typeof raw.evidence.sphere_json==="string"&&raw.evidence.sphere_json.length<=16*1024*1024,
-        "Invalid canonical sphere evidence.");
-    if([atlasStudy,compactStudy].includes(raw.schema)&&raw.evidence!==undefined)
-      expect(plain(raw.evidence)&&typeof raw.evidence.point_json==="string"&&raw.evidence.point_json.trim(),
-        "Missing canonical point evidence.");
-    if(raw.schema===compactStudy&&raw.evidence!==undefined)
-      expect(raw.evidence.sphere_json===undefined&&raw.evidence.receipt_json===undefined,
-        "Compact studies must carry one authoritative point attachment.");
-    const atlas=raw.atlas!==undefined&&globalThis.Uru02F4UI?.active()?globalThis.Uru02F4UI.meta(raw.atlas):undefined;
+    if([pointwiseStudy,atlasStudy,compactStudy].includes(raw.schema)){
+      expect(Object.keys(raw.policy).length===1,"Unexpected study policy.");
+      expect(Object.keys(raw.input).every(k=>["abc","p","stops","heading","angles","units"].includes(k)),
+        "Unexpected physical study input.");
+    }
+    checkStudyEvidence(raw.schema,raw.evidence);
+    const atlas=raw.atlas!=null&&globalThis.Uru02F4UI?.active()?globalThis.Uru02F4UI.meta(raw.atlas):undefined;
     const {abc,p,stops,heading,angles={},units="model"}=raw.input;
     expect(finite(abc,3)&&numeric(abc[0])>0&&numeric(abc[1])>0&&numeric(abc[2])>=0&&finite(p,3),
       "Expected positive link lengths and a finite target.");

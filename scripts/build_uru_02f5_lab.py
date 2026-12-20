@@ -27,9 +27,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def capture(row):
+def capture(row, engine_type=OrderedPointwise):
     key,raw,rays=row
-    engine=OrderedPointwise()
+    engine=engine_type()
     initial,_=engine.point(raw,True)
     initial=reopen_point(raw,initial,binary64=True)
     packs=[]
@@ -41,7 +41,7 @@ def capture(row):
         else:
             # Each requested ray is a separate physical control. Earlier tested
             # rays are not inputs to the clean whole-sphere decision.
-            engine=OrderedPointwise()
+            engine=engine_type()
             checked,bare=engine.point(request,True)
             checked=reopen_point(request,checked,binary64=True)
             bare=reopen_point(raw,bare,binary64=True)
