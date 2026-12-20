@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arm 09 · URU Pointing Lab</title>
+<link rel="stylesheet" href="section.css">
+<script defer src="../pointing_math.js"></script>
+<script defer src="../articulated_robot.js"></script>
+<script defer src="../uru_inverse.js"></script>
+<script defer src="../uru_position.js"></script>
+<script defer src="../uru_request.js"></script>
+<script defer src="section-data.js"></script>
+<script defer src="section.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><p class="context">Pointing Laboratory · Work 02E</p><h1>Arm 09 workspace section</h1>
+  <p>Move along the test line and inspect the five joint angles that reach the selected pin.</p></div>
+  <nav><a href="../../index.html">Review index</a><a href="../index.html?lab=v2&amp;family=A&amp;workspace=limited">02C Pointing Lab</a></nav>
+</header>
+<div class="toolbar">
+  <div class="probes" id="probes" aria-label="Arm 09 test line"></div>
+  <div class="actions"><button id="download" type="button">Download evidence</button><label class="button">Reopen evidence<input id="reopen" type="file" accept=".json,application/json"></label></div>
+</div>
+<p id="notice" role="status" class="notice"></p>
+<div class="columns">
+  <section aria-labelledby="section-title">
+    <div class="panel-head"><h2 id="section-title">Physical workspace</h2><label><input id="overlay" type="checkbox" checked> Limited overlay</label></div>
+    <canvas id="physical" width="700" height="540" tabindex="0" aria-label="Meridional section of the arm 09 position workspace"></canvas>
+    <div class="legend"><span class="ideal">Ideal shell</span><span class="inside">Certified reachable</span><span class="outside">Certified absent</span><span class="open">Open</span></div>
+    <div class="form-row"><label>Zoom <input id="zoom" type="range" min="1" max="75" value="7"></label><label>Phase <select id="phase"></select></label><output id="cell"></output></div>
+    <form id="target-form" class="form-row"><label>Radius <input id="radius" required inputmode="decimal"></label><label>Height <input id="height" required inputmode="decimal"></label><button>Set pin</button></form>
+  </section>
+  <section aria-labelledby="robot-title">
+    <div class="panel-head"><h2 id="robot-title">Pinned mechanism</h2><label><input id="ghost" type="checkbox" checked> Ideal ghost</label><label>Zoom <input id="robot-zoom" type="range" min=".65" max="2" step=".05" value="1.5"></label><button id="camera">Reset camera</button></div>
+    <canvas id="robot" width="760" height="540" aria-label="Articulated five-joint URU pose and ideal ghost"></canvas>
+    <p id="pose-state"></p>
+    <label for="branch">Physical assembly</label> <select id="branch"></select>
+  </section>
+  <section aria-labelledby="chart-title">
+    <div class="panel-head"><h2 id="chart-title">Configuration atlas</h2><label>Pitch view <select id="pitch-view"><option value="full">Full range</option><option value="low">Lower stop</option><option value="high">Upper stop</option></select></label><label><input id="events-layer" type="checkbox" checked> Slice events</label></div>
+    <canvas id="chart" width="700" height="435" tabindex="0" aria-label="Yaw and shoulder pitch chart at the selected pin"></canvas>
+    <div class="legend"><span class="ideal">Ideal support</span><span class="inside">Positive assembly</span><span class="other">Negative assembly</span><span class="open">Unresolved</span></div>
+    <form id="pair-form" class="form-row"><label>Yaw ° <input id="yaw" required inputmode="decimal"></label><label>Pitch ° <input id="pitch" required inputmode="decimal"></label><button>Check pair</button></form>
+    <p class="small">The chart samples the implicit relation for display. A selected pair is evaluated separately. Unsampled regions remain open.</p>
+  </section>
+  <section aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Physical stops and evidence</h2>
+    <div class="summary" id="decisions"></div>
+    <table><thead><tr><th>Joint</th><th>Source °</th><th>Physical °</th><th>Turns</th><th>Stop °</th><th>Clearance °</th></tr></thead><tbody id="joints"></tbody></table>
+    <p id="residual" class="small"></p>
+    <form id="profile-form" class="form-row"><label>Wrist yaw half-width ° <input id="wrist-limit" value="165"></label><button>Apply profile</button><button type="button" id="reset-profile">Reviewed stops</button></form>
+    <form id="heading-form" class="form-row"><label>Heading XYZ <input id="heading" value="0, 0, 1"></label><button>Check heading</button></form>
+    <p id="heading-detail" class="small"></p>
+  </section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,922 @@
+[
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · wrist contact at ±90°",
+    "input": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "p": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -90,
+          90
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "x",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · wrist contact excluded at ±89°",
+    "input": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "p": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -89,
+          89
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "x",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    },
+    "reference": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -90,
+          90
+        ],
+        [
+          -165,
+          165
+        ]
+      ]
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "09 · gap at the released shoulder stop",
+    "input": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "p": [
+        -0.35826923076923073,
+        -0.47769230769230764,
+        0.17913461538461536
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "09 · gap recovers at the 122° shoulder stop",
+    "input": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "p": [
+        -0.35826923076923073,
+        -0.47769230769230764,
+        0.17913461538461536
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          122
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    },
+    "reference": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ]
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "10 · pocket at the released yaw stop",
+    "input": {
+      "abc": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "p": [
+        1.3764856629687632,
+        -2.399637607348719,
+        1.0875148128250753
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "z",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "10 · pocket excluded at ±59° yaw",
+    "input": {
+      "abc": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "p": [
+        1.3764856629687632,
+        -2.399637607348719,
+        1.0875148128250753
+      ],
+      "stops": [
+        [
+          -59,
+          59
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "z",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    },
+    "reference": {
+      "abc": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ]
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · full pointing at ±15° yaw",
+    "input": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          -15,
+          15
+        ],
+        null,
+        [
+          80,
+          140
+        ],
+        null,
+        null
+      ],
+      "heading": [
+        1,
+        0,
+        0
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · legal heading at ±14° yaw",
+    "input": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          -14,
+          14
+        ],
+        null,
+        [
+          80,
+          140
+        ],
+        null,
+        null
+      ],
+      "heading": [
+        1,
+        0,
+        0
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · excluded heading at ±14° yaw",
+    "input": {
+      "abc": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          -14,
+          14
+        ],
+        null,
+        [
+          80,
+          140
+        ],
+        null,
+        null
+      ],
+      "heading": [
+        0.21951219512195122,
+        -0.975609756097561,
+        0
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "09 · unresolved edited-profile center",
+    "input": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          122
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        -0.8888888888888888,
+        0.6666666666666666,
+        0.8888888888888888
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "z",
+        "offset": 0.8888888888888888,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "section"
+    },
+    "policy": {
+      "assisted": false
+    },
+    "reference": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ]
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "09 · released spatial comparison, 27³",
+    "input": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        -0.35826923076923073,
+        -0.47769230769230764,
+        0.17913461538461536
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "x",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "09 · released spatial comparison, 41³",
+    "input": {
+      "abc": [
+        1.5,
+        0.75,
+        0.75
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        -0.35826923076923073,
+        -0.47769230769230764,
+        0.17913461538461536
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "x",
+        "offset": 0,
+        "n": 41
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "10 · released spatial comparison, 27³",
+    "input": {
+      "abc": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        1.3764856629687632,
+        -2.399637607348719,
+        1.0875148128250753
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "10 · released spatial comparison, 41³",
+    "input": {
+      "abc": [
+        1.55,
+        1.4,
+        0.05
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        1.3764856629687632,
+        -2.399637607348719,
+        1.0875148128250753
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "y",
+        "offset": 0,
+        "n": 41
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · released spatial comparison, 27³",
+    "input": {
+      "abc": [
+        1,
+        1,
+        0.25
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "z",
+        "offset": 0,
+        "n": 27
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  },
+  {
+    "schema": "uru.02f2.study.v1",
+    "label": "W · released spatial comparison, 41³",
+    "input": {
+      "abc": [
+        1,
+        1,
+        0.25
+      ],
+      "stops": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "p": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "units": "model"
+    },
+    "view": {
+      "plane": {
+        "axis": "z",
+        "offset": 0,
+        "n": 41
+      },
+      "layer": "combined",
+      "mode": "volume"
+    },
+    "policy": {
+      "assisted": false
+    }
+  }
+]

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="uru_02e_route.js" data-entry="../../../../results/pointing_program/02e_uru/2026-12-18_work02e_review/viewer/lab/uru_02e/index.html"></script>
+<script src="uru_02f_route.js" data-entry="../../../../results/pointing_program/02f_uru/2026-12-18_work02f_review/viewer/lab/uru_02f/index.html"></script>
+<script src="uru_02f1_route.js" data-entry="../../../../results/pointing_program/02f1_uru/2026-12-18_work02f1_review/viewer/lab/uru_02f1/index.html"></script>
 <title>Pointing Laboratory · Great-circle workspace</title>
 <link rel="stylesheet" href="v3.css">
 <link rel="stylesheet" href="pointing.css">
@@ -66,6 +69,7 @@
 <section class="panel workspace-panel">
 <h2>4 · Recovered pointing workspace</h2>
 <p class="sub">Atlas-line intersections pull back into balls and shells around the shoulder. The orange marker shows the tool target.</p>
+<p id="review02d2Context" data-root="../index.html" hidden><a id="review02d2Return">← Return to the 02D.2 cut</a> · <span></span></p>
 <div class="workspace-controls">
   <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option><option value="limited">Joint-limited URU</option></select></label>
   <label>Regions <select id="workspaceGroup"><option value="combined">Combined overlay</option><option value="reachable">Reachable</option><option value="full_pointing">Full pointing</option></select></label>
@@ -89,6 +93,11 @@
 </div>
 <div id="workread" class="readout">
 </div>
+<dl class="workspace-point-evidence" id="workspacePointEvidence" hidden aria-label="Joint-limited point evidence">
+  <div><dt>Position reach</dt><dd id="workspaceReachEvidence"></dd></div>
+  <div><dt>Requested heading</dt><dd id="workspaceHeadingEvidence"></dd></div>
+  <div><dt>Full coverage</dt><dd id="workspaceFullEvidence"></dd></div>
+</dl>
 </section>
 </div>
 <section class="panel wide">
@@ -158,13 +167,20 @@
 <script src="uru_inverse.js"></script>
 <script src="uru_position.js"></script>
 <script src="uru_request.js"></script>
+<script src="uru_02d2_route.js"></script>
 <script src="uru_model.js"></script>
+<script src="uru_evidence.js"></script>
 <script src="uru_view.js"></script>
 <script src="lab_workspace_view.js"></script>
 <script src="v2_direction_sphere.js"></script>
 <script src="v2_pose.js"></script>
 <script src="v2_overlays.js"></script>
 <script src="v2_preview.js"></script>
+<script src="uru_02f4/atlas.js"></script>
+<script src="uru_02f3/pointwise.js"></script>
+<script src="uru_02f2/state.js"></script>
+<script src="uru_02f2/inspection.js"></script>
+<script src="uru_02f2/lab.js"></script>
 <script src="enhancements.js"></script>
 <script src="families_source.js"></script>
 <script src="families_bd.js"></script>

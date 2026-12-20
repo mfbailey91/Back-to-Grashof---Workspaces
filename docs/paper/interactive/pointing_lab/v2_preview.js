@@ -158,14 +158,17 @@ const PointingLabPreview = (() => {
     if (shown.kind === "target") circle(g,tip,3.1,"#166d62");
   }
 
-  function update(lengths,target,direction,pose,atlas) {
-    const shown = resolve(lengths,target,direction,pose);
+  function update(lengths,target,direction,pose,atlas,verifiedLimited) {
+    const shown = verifiedLimited??resolve(lengths,target,direction,pose);
     const sphere = PointingMath.directionCoverage(...lengths,target);
     const classification = coverage(atlas,sphere.status);
     result.dataset.coverage = classification;
     result.dataset.pose = shown.kind;
-    result.firstElementChild.textContent = status[classification].label;
-    if (shown.kind === "heading") {
+    result.firstElementChild.textContent = (verifiedLimited?"Ideal · ":"")+status[classification].label;
+    if(verifiedLimited){
+      summary.textContent=shown.kind==="heading-witness"?"Verified exact heading and position":
+        shown.kind==="witness"?"Verified exact position":"No verified physical assembly";
+    }else if (shown.kind === "heading") {
       const difference = (shown.angularDisplacement*180/Math.PI).toFixed(1);
       summary.textContent = (shown.closestCertified
         ? "Closest feasible heading · " : "Feasible reference heading · ")
@@ -201,10 +204,10 @@ const PointingLabPreview = (() => {
       poseFields[key].textContent = value;
       poseFields[key].title = value;
     }
-    for (const id of ["atlasread","workread"]) {
+    for (const id of (verifiedLimited?["atlasread"]:["atlasread","workread"])) {
       const element = document.getElementById(id);
       element.dataset.coverage = classification;
-      element.textContent += " Requested target · "+status[classification].label+".";
+      element.textContent += (verifiedLimited?" Ideal requested target · ":" Requested target · ")+status[classification].label+".";
     }
     const note = document.getElementById("v2DecompNote");
     note.hidden = shown.kind !== "heading" && shown.kind !== "target";

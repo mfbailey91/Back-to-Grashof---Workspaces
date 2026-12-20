@@ -7,7 +7,7 @@ const LabWorkspaceView = (() => {
     ? "{"+fmt(lo)+"}" : "["+fmt(lo)+", "+fmt(hi)+"]").join(" ∪ ") || "∅";
   const modeLayers = (layers,mode) => mode==="combined" ? layers : {[mode]:layers[mode]};
 
-  function section(g,w,h,reachable,full,{extent,target,targetMarker},mode) {
+  function section(g,w,h,reachable,full,{extent,target,targetMarker,samples,removed,projected=false},mode) {
     const center = [w/2,h/2], scale = Math.min(w,h)*.46/extent;
     const drawBands = (bands,fill,stroke) => {
       for (const [lo,hi] of bands) {
@@ -35,6 +35,23 @@ const LabWorkspaceView = (() => {
     g.save();
     if (mode!=="full_pointing") drawBands(reachable,"#e0e6ed","#8699a9");
     if (mode!=="reachable") drawBands(full,"#83c5b8","#12766b");
+    if(samples){
+      const value=globalThis.Uru02F2State?.numeric??Number;
+      const spacing=(globalThis.Uru02F2State?.span(samples.grid)??
+        samples.grid.abc.reduce((sum,x)=>sum+value(x),0))*2/samples.grid.n;
+      const axes=[0,1,2].filter(i=>"xyz"[i]!==samples.grid.axis);
+      // Colored marks denote solved centers. Their sides are a display glyph, not tested cells.
+      const edge=spacing*scale*.71;
+      for(const row of samples.rows){
+        if(!row||!row.ideal)continue;
+        const x=center[0]+value(row.p[axes[0]])*scale-edge/2,y=center[1]-value(row.p[axes[1]])*scale-edge/2;
+        g.fillStyle=({YES:"#138576",NO:"#e0e6ed",OPEN:"#b69239",CONFLICT:"#8d3b87"})[row.status]||"#83909d";
+        g.fillRect(x,y,edge,edge);
+        if(removed?.has(row.index)){
+          g.strokeStyle="#ae563a";g.lineWidth=1;g.strokeRect(x-.5,y-.5,edge+1,edge+1);
+        }
+      }
+    }
     g.beginPath();
     g.moveTo(10,center[1]); g.lineTo(w-10,center[1]);
     g.moveTo(center[0],10); g.lineTo(center[0],h-10);
@@ -44,9 +61,15 @@ const LabWorkspaceView = (() => {
     g.stroke();
     g.setLineDash([]);
     WorkspaceMeshView.mark(g,center,"#263c50",2.2);
-    const projected = [center[0]+target[0]*scale,center[1]-target[1]*scale];
-    if (targetMarker) targetMarker(g,projected);
-    else WorkspaceMeshView.mark(g,projected,"#c57524",4);
+    const targetScreen = [center[0]+target[0]*scale,center[1]-target[1]*scale];
+    if(samples){
+      g.setLineDash([2,4]);g.strokeStyle="#b86638";g.lineWidth=.65;g.beginPath();
+      g.moveTo(targetScreen[0],10);g.lineTo(targetScreen[0],h-10);
+      g.moveTo(10,targetScreen[1]);g.lineTo(w-10,targetScreen[1]);g.stroke();g.setLineDash([]);
+    }
+    if (projected) WorkspaceMeshView.mark(g,targetScreen,"#dce5e2",4,"#b86638");
+    else if (targetMarker) targetMarker(g,targetScreen);
+    else WorkspaceMeshView.mark(g,targetScreen,"#c57524",4);
     if (mode==="full_pointing" && !full.length) WorkspaceMeshView.label(g,w,h,"∅ Full-pointing set");
     g.restore();
   }
@@ -54,6 +77,7 @@ const LabWorkspaceView = (() => {
   function init(readState,renderLab,targetMarker) {
     const lookup = id => document.getElementById(id);
     const cache = new Map();
+    const pointEvidence=UruRequest.evidenceSession(UruEvidence);
     const route = lookup("workspaceRoute"), group = lookup("workspaceGroup");
     const cutaway = lookup("workspaceCutaway"), wire = lookup("workspaceWire");
     const generate = lookup("generateWorkspaceMesh"), download = lookup("downloadWorkspaceMesh");
@@ -67,9 +91,9 @@ const LabWorkspaceView = (() => {
     let linkedRequest=null,profileError="";
     if(parameters.has("uru02b")){
       try { linkedRequest=UruRequest.fromSearch(location.search); }
-      catch (error) { profileError="Invalid Work 02C request. "+error.message; }
+      catch (error) { profileError="Invalid URU request. "+error.message; }
     }
-    let stops=linkedRequest?.limits || UruModel.profiles.sector,limitRecord=null,idealRecord=null;
+    let stops=linkedRequest?.limits || UruModel.profiles.sector,limitRecord=null,idealRecord=null,evidenceRecord=null;
     let requestedResolution=linkedRequest?.resolution || 52;
     let requestedDirections=linkedRequest?.direction_count || 54;
     if(!linkedRequest && parameters.has("n")){
@@ -94,19 +118,20 @@ const LabWorkspaceView = (() => {
       idealPane.hidden=!active;
       idealStats.hidden=!active;limitedStats.hidden=!active;
       idealState.hidden=!active;limitedState.hidden=!active;
+      lookup("workspacePointEvidence").hidden=!active;
       paneTitle.textContent=active?"Joint-limited":"Workspace";
       document.body.classList.toggle("uru-comparison",active&&parameters.get("lab")==="v2");
     }
     updateLayout();
+    const experiment = globalThis.Uru02F2Lab?.attach({readState,renderLab,contextFor,drawSection:section,targetMarker});
     const geometryKey = lengths => lengths.join(",");
     const work02Lengths=[1,1,.25];
-    const sameVector=(left,right,tolerance=2e-12)=>Boolean(left&&right)&&
-      left.length===right.length&&left.every((value,index)=>
-        Math.abs(value-right[index])<=tolerance*Math.max(1,Math.abs(value),Math.abs(right[index])));
+    const sameVector=(left,right)=>Boolean(left&&right)&&
+      left.length===right.length&&left.every((value,index)=>value===right[index]);
     const profileName=limits=>Object.keys(UruModel.profiles).find(
       name=>JSON.stringify(UruModel.profiles[name])===JSON.stringify(limits))||"custom";
     function requestFor(state=readState()){
-      const match=sameVector(state.lengths,work02Lengths,0)?{id:"W"}:preset(state.lengths);
+      const match=sameVector(state.lengths,work02Lengths)?{id:"W"}:preset(state.lengths);
       const sameLengths=linkedRequest&&sameVector(state.lengths,linkedRequest.lengths);
       const sameTarget=linkedRequest&&sameVector(state.target,linkedRequest.target);
       const sameDirection=linkedRequest&&sameVector(state.direction,linkedRequest.direction);
@@ -116,6 +141,9 @@ const LabWorkspaceView = (() => {
         direction:sameDirection?linkedRequest.direction:state.direction,target_provenance:sameTarget?
           linkedRequest.target_provenance:"derived-slider",
         direction_provenance:sameDirection?linkedRequest.direction_provenance:"derived-slider",
+        target_construction:sameTarget?linkedRequest.target_construction:null,
+        coverage_mode:linkedRequest?.coverage_mode,
+        missing_heading:sameLengths&&sameTarget?linkedRequest?.missing_heading:null,
         profile:profileName(stops),limits:stops,frame:linkedRequest?.frame||"base_xyz",
         units:linkedRequest?.units||"common_length_and_degrees",resolution:requestedResolution,
         direction_count:requestedDirections,solver_version:UruRequest.SOLVER_VERSION,
@@ -130,13 +158,15 @@ const LabWorkspaceView = (() => {
         limits,UruRequest.solverOptions(request))};
     }
     function limitMesh(lengths){
-      const key=JSON.stringify([UruModel.version,lengths,stops,requestedResolution,requestedDirections]);
+      const key=JSON.stringify([UruEvidence.version,lengths,stops,requestedResolution,requestedDirections]);
       if(limitRecord?.key!==key){
         limitRecord={key};
         try {
           if(profileError)throw Error(profileError);
           limitRecord.model=UruModel.fields(lengths,stops);
-          limitRecord.mesh=UruModel.build(lengths,stops,requestedResolution,requestedDirections);
+          limitRecord.mesh=UruEvidence.build(lengths,stops,requestedResolution,requestedDirections);
+          limitRecord.rule=UruEvidence.theorem(lengths,stops);
+          limitRecord.shell=UruPosition.radialShell(lengths,stops);
         }catch(e){limitRecord.error=e.message;}
       }
       return limitRecord;
@@ -157,18 +187,22 @@ const LabWorkspaceView = (() => {
     const recordFor = lengths => cache.get(geometryKey(lengths));
     const visibleLayer = () => group.value;
     const classificationLabel={FULL:"Full pointing",PARTIAL:"Limited pointing",NONE:"Unreachable",
-      UNKNOWN:"Unresolved",NO:"Unreachable",YES:"Reachable"};
+      UNKNOWN:"Unresolved",NO:"Unreachable",YES:"Reachable",CONFLICT:"Evidence conflict"};
     function setState(element,kind,label){
       element.dataset.kind=kind;element.textContent=label||classificationLabel[kind]||kind;
     }
+    const heldFull=(mesh,mode)=>mode==="full_pointing"&&mesh?.meta.full_export?.status==="WITHHELD"&&
+      !mesh.full_pointing.contacts?.length;
     function metricMarkup(mesh,reference){
       return ["reachable","full_pointing"].map((key,index)=>{
-        const value=mesh[key].volume,base=reference[key].volume;
-        const relative=mesh===reference||base<=0?"":
+        const analytical=index&&mesh.meta.full_export;
+        const value=analytical?UruEvidence.fullVolume(mesh):mesh[key].volume,base=reference[key].volume;
+        const relative=analytical||mesh===reference||base<=0?"":
           "<em>"+Number((100*value/base).toFixed(2))+"% kept</em>";
         const label=index?(mesh.meta.full_status==="PROVED_EMPTY"?"Full · proved empty":
           ["UNKNOWN","SAMPLED_CANDIDATE"].includes(mesh.meta.full_status)?"Full · unresolved":
-          "Full pointing"):"Reachable · direct position";
+          analytical?"Full pointing · analytical volume":"Full pointing"):"Reachable · direct position";
+        if(index&&mesh.meta.full_status==="UNKNOWN")return "<div><span>"+label+"</span><b>—</b></div>";
         const displayed=value>0?Number(value.toPrecision(4)).toString():"0";
         return "<div><span>"+label+" · u³</span><b>"+displayed+"</b>"+relative+"</div>";
       }).join("");
@@ -176,24 +210,15 @@ const LabWorkspaceView = (() => {
     function limitedEvidence(lengths,target,direction){
       const rec=limitMesh(lengths);
       if(!rec.mesh||!rec.model)return {rec};
-      const solved=solveRequest(lengths,target,direction,stops);
-      const request=solved.result;
-      // Keep the authored position used by the direction solver. The Lab may
-      // reconstruct a slightly different vector when it restores sliders.
-      target=solved.request.target;
-      const position=globalThis.UruPosition?.decide
-        ? UruPosition.decide(lengths,target,stops,{directionCount:requestedDirections})
-        : {decision:"UNKNOWN",reason:"Direct position solver unavailable"};
-      let full="UNKNOWN",proof=null;
-      if(rec.model.fiveStopExclusion&&globalThis.UruPosition?.fiveStopFullExclusion){
-        try { proof=UruPosition.fiveStopFullExclusion(lengths,stops,target); }
-        catch { proof=null; }
+      const canonical=requestFor({lengths,target,direction});
+      const key=UruEvidence.key(canonical);
+      if(evidenceRecord?.key!==key){
+        const evidence=pointEvidence.assess(canonical,{model:rec.model,rule:rec.rule,shell:rec.shell});
+        const full={CONFIRMED:"YES",EXCLUDED:"NO",QUARANTINED:"CONFLICT"}[evidence.full_layer]||"UNKNOWN";
+        evidenceRecord={key,rec,request:evidence.requested_direction,position:evidence.rawPosition,
+          proof:evidence.proof,evidence,full};
       }
-      const evidence=UruModel.targetEvidence(rec.model.classify(target,position),position,proof,request);
-      if(proof?.full_pointing==="NO"||rec.model.fullExclusion||request.status==="NO")full="NO";
-      else if(evidence.classification==="FULL")full="YES";
-      else if(evidence.classification==="PARTIAL"||evidence.classification==="NONE")full="NO";
-      return {rec,request,position,proof,evidence,full};
+      return evidenceRecord;
     }
 
     function ensureMesh() {
@@ -229,6 +254,14 @@ const LabWorkspaceView = (() => {
       const isSection = route.value==="section", isSampled = route.value==="sampled";
       const record = recordFor(lengths);
       updateLayout();
+      experiment?.update();
+      if(experiment?.active()){
+        const volume=experiment.is3D();
+        canvas.dataset.threeD=String(volume);idealCanvas.dataset.threeD=String(volume);
+        cutaway.disabled=wire.disabled=!volume;
+        generate.hidden=true;
+        return;
+      }
       canvas.dataset.threeD = String(!isSection);
       idealCanvas.dataset.threeD = String(comparisonVisible());
       cutaway.disabled = isSection;
@@ -245,14 +278,18 @@ const LabWorkspaceView = (() => {
       if(fullOption.textContent!==label)fullOption.textContent=label;
       if(route.value==="limited"){
         const item=limitMesh(lengths),ideal=idealMesh(lengths);
-        download.disabled=!item.mesh||!ideal.mesh;
+        const fullHeld=heldFull(item.mesh,visibleLayer());
+        download.disabled=!item.mesh||!ideal.mesh||fullHeld;
+        download.title=fullHeld?item.mesh.meta.full_export.reason:"";
         download.textContent="Export limited OBJ";
         return;
       }
+      download.title="";
       download.textContent = isSampled ? "Export sampled OBJ" : "Export analytical OBJ";
     }
 
     function updateReadout() {
+      if(experiment?.active()){experiment.renderReadout();return;}
       const {lengths,target,direction} = readState();
       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
       const record = recordFor(lengths);
@@ -262,12 +299,17 @@ const LabWorkspaceView = (() => {
         if(!rec.mesh||!ideal.mesh){readout.textContent=rec.error||ideal.error;return;}
         setState(idealState,ideal.model.classify(target));
         setState(limitedState,evidence.classification,evidence.classification==="UNKNOWN"?
-          (evidence.position.decision==="YES"?"Reachable · coverage open":"Reach unresolved"):
-          evidence.classification==="PARTIAL"&&proof?.full_pointing==="NO"?"Full pointing excluded":undefined);
+          (evidence.position.decision==="YES"?"Reachable · full pointing undecided":
+            evidence.full_layer==="EXCLUDED"?"Full excluded · reach unresolved":"Reach unresolved"):
+          evidence.classification==="PARTIAL"&&evidence.full_layer==="EXCLUDED"?"Full pointing excluded":undefined);
         idealStats.innerHTML=metricMarkup(ideal.mesh,ideal.mesh);
         limitedStats.innerHTML=metricMarkup(rec.mesh,ideal.mesh);
         const label=stops.map((t,i)=>"q"+(i+1)+" "+(t?t.join("…")+"°":"free")).join(" · ");
-        readout.textContent="Work 02C · Only this panel applies stops. "+label+". Position "+evidence.position.decision+
+        const text=UruRequest.evidenceRows(evidence);
+        lookup("workspaceReachEvidence").textContent=text.reach;
+        lookup("workspaceHeadingEvidence").textContent=text.heading;
+        lookup("workspaceFullEvidence").textContent=text.coverage;
+        readout.textContent="Work 02D.2 · Joint-limited point and workspace reference. "+label+". Position "+evidence.position.decision+
           " ("+evidence.position.basis.replaceAll("_"," ")+
           (evidence.position.direct_decision!==evidence.position.decision?
             ", direct search "+evidence.position.direct_decision:"")+")"+
@@ -275,7 +317,11 @@ const LabWorkspaceView = (() => {
           UruRequest.enclosureReadout(position)+UruRequest.unresolvedReadout(evidence)+UruRequest.meshReadout(rec.mesh.meta)+
           (proof?.full_pointing==="NO"?"Exact five-stop proof excludes full pointing. ":
             rec.mesh.meta.full_status==="PROVED_EMPTY"?(rec.mesh.meta.full_exclusion||"Full pointing excluded")+". ":
-            rec.model.requireIK?"Sampled full pointing is provisional. ":"Analytical wrist test. ")+
+            rec.mesh.meta.full_status==="UNKNOWN"?"Full pointing coverage is unresolved. ":"Analytical wrist test. ")+
+          (rec.mesh.meta.full_export?.status==="WITHHELD"?
+            "Full-pointing mesh unavailable. "+rec.mesh.meta.full_export.reason+". ":"")+
+          (requestFor({lengths,target,direction}).coverage_mode==="heading-only"?
+            "The linked point uses the heading-only diagnostic. ":"")+
           requestedResolution+" divisions · "+requestedDirections+" direction controls. "+
           "Mesh volumes are estimates. All other panels remain ideal.";
         return;
@@ -303,6 +349,7 @@ const LabWorkspaceView = (() => {
       return {context,width,height,ratio};
     }
     function draw(g,w,h,camera) {
+      if(experiment?.active()){experiment.draw(g,w,h,camera);return;}
       const {lengths,target,direction} = readState();
       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
       const mode = visibleLayer(), extent = 1.12*Math.max(lengths.reduce((a,b) => a+b),Math.hypot(...target));
@@ -314,7 +361,7 @@ const LabWorkspaceView = (() => {
         const ratio=g.canvas.width/w;
         const idealView=contextFor(idealCanvas);
         const idealPose=solveRequest(lengths,target,direction,UruModel.profiles.free).result;
-        const limitedPose=solveRequest(lengths,target,direction,stops).result;
+        const limitedPose=limitedEvidence(lengths,target,direction).request;
         UruView.render(idealView.context,idealCanvas.width,idealCanvas.height,ideal.mesh,camera,
           {...options,direction,mode,pose:idealPose,pixelRatio:idealView.ratio,transparent:true});
         UruView.render(g,g.canvas.width,g.canvas.height,rec.mesh,camera,{...options,direction,
@@ -340,10 +387,11 @@ const LabWorkspaceView = (() => {
       renderLab();
     };
     download.onclick = () => {
+      if(experiment?.active()){experiment.exportSection();return;}
       const {lengths} = readState(), mode = visibleLayer();
       if(route.value==="limited"){
         const rec=limitMesh(lengths);
-        if(!rec.mesh)return;
+        if(!rec.mesh||heldFull(rec.mesh,mode))return;
         const url=URL.createObjectURL(new Blob([UruModel.obj(rec.mesh,mode)],{type:"text/plain"}));
         const link=document.createElement("a");link.href=url;
         link.download="URU-"+mode+"-limited.obj";
@@ -365,7 +413,14 @@ const LabWorkspaceView = (() => {
       setTimeout(() => URL.revokeObjectURL(url),1000);
     };
 
-    return {update,updateReadout,draw,is3d:() => route.value!=="section",request:requestFor};
+    function outgoingRequest(){
+      const state=readState(),q=requestFor(state);
+      if(route.value!=="limited"||experiment?.active())return q;
+      const evidence=limitedEvidence(state.lengths,state.target,state.direction).evidence;
+      return pointEvidence.linked(q,evidence);
+    }
+    return {update,updateReadout,draw,is3d:() => experiment?.active()?experiment.is3D():route.value!=="section",
+      request:outgoingRequest,syncStudyLinks:()=>experiment?.syncStudyLinks()??false};
   }
-  return {init};
+  return {init,drawSampleSection:section};
 })();

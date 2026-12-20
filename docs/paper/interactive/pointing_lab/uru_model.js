@@ -282,8 +282,9 @@
   // A rotationally invariant profile retains exact radial bands, including
   // separated shells thinner than a grid step and isolated contact radii.
   function spherical(bands,n){
-    const vertices=[],faces=[],contacts=[];
+    const vertices=[],faces=[],contacts=[],boundaries=[];
     function sphere(r,inner){
+      const start=faces.length;
       const m=2*n,top=vertices.push([0,0,r])-1;
       const tri=(a,b,c)=>faces.push(inner?[a,c,b]:[a,b,c]);
       for(let i=1;i<n;i++){
@@ -300,12 +301,54 @@
         }
         tri(bottom,bottom-m+next,bottom-m+j);
       }
+      return {start,end:faces.length,radius:r,inner};
     }
     for(const [lo,hi] of bands){
       if(lo===hi){contacts.push(lo);continue;}
-      sphere(hi,false);if(lo>0)sphere(lo,true);
+      const surfaces=[sphere(hi,false)];
+      if(lo>0)surfaces.push(sphere(lo,true));
+      boundaries.push(surfaces);
     }
-    return {...measure(vertices,faces),contacts};
+    return {...measure(vertices,faces),contacts,boundaries};
+  }
+  function auditedPitchSpheres(policy,requested,scale){
+    const {bands,contacts,endpointOpen}=policy;
+    const solid=bands.full.flatMap(([lower,upper],i)=>bands.full_widths[i]>0?
+      [{lower,upper,width:bands.full_widths[i],limit:Math.min(.002*scale,bands.full_widths[i]/4)}]:[]);
+    const faceBudget=250000;
+    const report={requested_resolution:requested,face_budget:faceBudget,contact_count:contacts.length,
+      bands:solid.map(({lower,upper,width,limit})=>({lower,upper,thickness:width,error_limit:limit}))};
+    const empty={vertices:[],faces:[],contacts,volume:0,area:0};
+    const withheld=reason=>({mesh:empty,report:{...report,status:"WITHHELD",reason}});
+    if(endpointOpen)return withheld("A guarded analytical band endpoint is open");
+    if(!solid.length)return {mesh:empty,report:{...report,status:contacts.length?"CONTACT_ONLY":"PROVED_EMPTY"}};
+    if(solid.some(b=>!(b.upper>b.lower)||b.limit<=128*Number.EPSILON*scale))
+      return withheld("Analytical shell separation is below the guarded binary64 mesh resolution");
+    const even=value=>2*Math.ceil(value/2);
+    const count=solid.reduce((sum,band)=>sum+(band.lower>0?2:1),0);
+    const maxN=2*Math.floor((1+Math.sqrt(1+faceBudget/count))/4);
+    // Latitude and azimuth step by pi/n. The initial estimate uses the
+    // diagonal's sagitta; the continuous triangle audit is decisive.
+    const initial=solid.map((band,i)=>{
+      const previous=Math.max(solid[i-1]?.upper??-Infinity,...contacts.filter(r=>r<=band.lower));
+      const gap=band.lower-previous;
+      return Math.PI*Math.max(Math.sqrt(band.upper/(4*band.limit)),Math.sqrt(band.lower/gap));
+    });
+    let n=even(Math.max(requested,...initial));
+    report.minimum_estimated_resolution=n;
+    while(n<=maxN){
+      const mesh=spherical(solid.map(({lower,upper})=>[lower,upper]),n);
+      const specs=solid.map((band,i)=>({...band,boundaries:mesh.boundaries[i]}));
+      const audit=Surface.auditSpherical(mesh,specs,scale,contacts);
+      report.audit=audit;
+      if(!audit.errors.length)return {mesh:{...mesh,contacts},report:{...report,
+        status:"BOUNDED_APPROXIMATION",rendered_resolution:n,exported_resolution:n,
+        face_count:mesh.faces.length,strictly_contained:false}};
+      if(audit.errors.some(reason=>reason!=="Continuous triangle bound exceeded"))
+        return withheld(audit.errors.join(". "));
+      n=even(Math.max(n+2,n*Math.sqrt(audit.worst_error_ratio)*1.02));
+    }
+    return withheld("Required shell tessellation exceeds the "+faceBudget+"-triangle export budget");
   }
   // A certified subset obtained by pointing the free wrist exactly along or
   // against the proximal radial direction.  Two yaw wedges are present because
@@ -381,6 +424,25 @@
     const m=fields(lengths,stops),extent=m.scale*1.035,step=2*extent/n,size=(n+1)**3;
     const common={version,lengths,limits_degrees:stops,n,
       scope:"Static, all assemblies. Independent lifted intervals, no collision or path constraints."};
+    const policy=options.coveragePolicy;
+    if(policy?.restoreIdeal){
+      const ideal=build(lengths,free,n,count);
+      return {...ideal,meta:{...ideal.meta,...common,full_status:"ANALYTICAL",
+        method:"ideal position and pointing restored by half-pitch reflection"}};
+    }
+    if(policy?.bands){
+      const full=policy.bands.full;
+      const {mesh,report}=auditedPitchSpheres(policy,n,m.scale);
+      return {reachable:spherical(policy.bands.reachable,n),full_pointing:mesh,
+        diagnostics:{sample_masks:null},
+        meta:{...common,extent,directions:0,position_solver:"equal-link pitch bands",
+          position_status:"EXACT",full_status:policy.endpointOpen?"UNKNOWN":full.length?"ANALYTICAL":"PROVED_EMPTY",
+          full_exclusion:full.length||policy.endpointOpen?null:
+            "The radial and transverse necessary conditions have disjoint ranges",
+          full_export:report,
+          method:"analytical closed pitch bands, sphere tessellation",bands:policy.bands,
+          zero_measure:"Isolated radii are contacts outside the solid mesh."}};
+    }
     const lockedReason=lengths[0]===1&&lengths[1]===1&&lengths[2]===.25?
       "Reviewed W q5=0 meridian proof excludes full pointing":
       "The q5=0 meridian condition excludes full pointing for these lengths";
@@ -416,12 +478,14 @@
     const mask=m.requireIK?masks(m,count):null;
     const possible=mask?new Float64Array(size):null;
     const positionLedger={yes:0,no:0,unknown:0};
+    let legacySampledFullNodes=0;
     let i=0;
     for(let k=-n/2;k<=n/2;k++)for(let j=-n/2;j<=n/2;j++)for(let h=-n/2;h<=n/2;h++){
       const x=h*step,y=j*step,z=k*step;
       let r=m.reach(x,y,z),f=m.full(x,y,z);
       if(mask && r>0) {
         const bits=mask(x,y,z);
+        if(bits&2)legacySampledFullNodes++;
         const position=Position.decide(lengths,[x,y,z],stops);
         positionLedger[position.decision.toLowerCase()]++;
         // Position is solved independently.  Direction samples are retained
@@ -449,7 +513,8 @@
       Surface.extractGrid(possible,extent,n,refine?
         {decide,iterations:7,mode:"possible",chordPasses:0}:undefined);
     let reachable=confirmedReach;
-    const fullPointing=m.fullExclusion?{vertices:[],faces:[],volume:0,area:0}
+    const fullPointing=m.fullExclusion||(mask&&policy?.suppressSampleMesh)?
+      {vertices:[],faces:[],volume:0,area:0}
       :traced?lobes(m,n):Surface.extractGrid(B,extent,n);
     let positionStatus=m.requireIK?"NUMERICAL_WITNESS_RECONSTRUCTION":"APPROXIMATE_BOUNDARY";
     let unresolvedPosition=m.requireIK&&positionLedger.unknown>0
@@ -475,7 +540,8 @@
     if(confirmedReach.refinement?.centroid_audit?.no)blockers.push("DIRECT_CENTROID_EXCLUSION");
     if(confirmedReach.refinement?.centroid_audit?.unknown)blockers.push("UNRESOLVED_CENTROID");
     const result={reachable,full_pointing:fullPointing,
-      diagnostics:{sample_masks:mask?{directions:count}:null,raw_reach_mesh:rawReach,
+      diagnostics:{sample_masks:mask?{directions:count,...(policy?.suppressSampleMesh?
+        {legacy_full_nodes:legacySampledFullNodes}:null)}:null,raw_reach_mesh:rawReach,
         established_reach_lower_bound:establishedLowerBound,
         position_envelopes:mask?{confirmed:confirmedReach,possible:possibleReach,
           volume_gap:possibleReach.volume-confirmedReach.volume}:null}};
@@ -504,12 +570,22 @@
     let offset=1;
     for(const name of ["reachable","full_pointing"]){
       if(mode!=="combined"&&mode!==name)continue;
+      if(bundle.meta.evidence_version&&name==="full_pointing"&&bundle.meta.full_status==="UNKNOWN"&&
+          !bundle.meta.full_export){
+        lines.push("# Full-pointing mesh withheld because coverage is unresolved");
+        continue;
+      }
       const mesh=bundle[name];
-      const id=bundle.meta.directions?(name==="reachable"?"any_hit_sample":"all_tested_candidate"):name;
+      const id=bundle.meta.evidence_version?(name==="reachable"?"reachable_estimate":name):
+        bundle.meta.directions?(name==="reachable"?"any_hit_sample":"all_tested_candidate"):name;
+      const withheld=name==="full_pointing"&&bundle.meta.full_export?.status==="WITHHELD";
+      if(withheld)lines.push("# Full-pointing solid withheld: "+bundle.meta.full_export.reason);
       lines.push("g "+id);
-      for(const v of mesh.vertices)lines.push("v "+v.map(x=>Number(x.toPrecision(10))).join(" "));
-      for(const f of mesh.faces)lines.push("f "+(f[0]+offset)+" "+(f[1]+offset)+" "+(f[2]+offset));
-      offset+=mesh.vertices.length;
+      if(!withheld){
+        for(const v of mesh.vertices)lines.push("v "+v.join(" "));
+        for(const f of mesh.faces)lines.push("f "+(f[0]+offset)+" "+(f[1]+offset)+" "+(f[2]+offset));
+        offset+=mesh.vertices.length;
+      }
       for(const radius of mesh.contacts||[]){
         lines.push("g "+id+"_zero_volume_contact","# contact radius "+radius);
         if(!radius){lines.push("v 0 0 0","p "+offset++);continue;}

@@ -126,7 +126,7 @@
   function drawScene(g,w,h,s,p,d,opts={}){
     const {a,b,c}=state,stage=opts.stage||'all',robot=opts.style==='robot',compact=!!opts.compact;
     const lengths = [a,b,c], request = {target:p,direction:d};
-    const shown = preview?.resolve(lengths,p,d,s);
+    const shown = globalThis.Uru02F2Lab?.presentation() ?? preview?.resolve(lengths,p,d,s);
     if (shown) ({pose:s,target:p,direction:d} = shown);
     const isReference = shown?.kind==='heading' || shown?.kind==='target';
     const overlay = opts.overlay ? preview?.overlayOptions() : null;
@@ -167,6 +167,7 @@
       if (stage!=='closure' && stage!=='slice') {
         if (isReference) drawReference();
         else stroke3D(g,P,T,add(T,mul(d,.21)),'#b86638',2.3);
+        if(shown?.otherHeading)axisArrow(g,P,T,shown.otherHeading,.30,'#956a5e','request');
         g.restore();
         return;
       }
@@ -375,10 +376,12 @@
   drawArm=function(g,w,h,a,b,c,p,d,s){drawScene(g,w,h,s,p,d,{style:'robot',stage:settings.focus,overlay:true})};
   drawAtlas=function(g,w,h,q,a,b,c){drawColoredAtlas(g,w,h,q,a,b,c)};
   drawWorkspace=function(g,w,h) {
-    visualWorkspace.draw(g,w,h,{azimuth:angle(settings.cam.az),elevation:angle(settings.cam.el),zoom:settings.cam.zoom});
+    visualWorkspace.draw(g,w,h,{azimuth:angle(settings.cam.az),elevation:angle(settings.cam.el),zoom:settings.cam.zoom,
+      nativeAngles:[settings.cam.az,settings.cam.el]});
   };
   const previousRender=render;
   render=function(){previousRender();renderPointing();visualWorkspace.update();visualWorkspace.updateReadout();
+    if(globalThis.Uru02F2Lab?.matches())syncWorkspaceLinks();
     const query=atlas(state.a,state.b,state.c,norm(point()));
     if(settings.sliceFollow){settings.sliceHeight=contrast(query)[2];$('sliceHeight').value=String(settings.sliceHeight);}
     updateSliceUI();const plane=sectionPlane(state.a,state.b,state.c,query),section=ctx('atlasSection');
@@ -401,7 +404,15 @@
       $('v_'+k).textContent=displayed+units;
     }
     if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000);
-    preview?.update([a,b,c],p,d,s,query);
+    const pinned=globalThis.Uru02F2Lab?.presentation();
+    preview?.update([a,b,c],p,d,s,query,pinned);
+    if(pinned){
+      const request=globalThis.Uru02F2Lab.directionPresentation();
+      const heading=request?.requested?(request.heading?.status??"OPEN"):"No heading selected";
+      $("status").firstElementChild.textContent="IDEAL · "+$("status").firstElementChild.textContent;
+      $("status").children[1].textContent="Limited requested heading · "+heading;
+    }
+    globalThis.Uru02F2Lab?.readArm();
   };
   // Requested sweep angles and measured replay samples are separate state.
   let directionMode = "direction";
@@ -556,10 +567,16 @@
     const current = workspaceExamples.find(item => item.lengths_decimal.every(
       (length,i) => Number(length)===[state.a,state.b,state.c][i]));
     examples.value = current?.id || "";
+    syncWorkspaceLinks();
+  }
+  function syncWorkspaceLinks() {
     const request=visualWorkspace.request();
-    const search=UruRequest.toSearch(request);
-    $("workspaceGallery").href = "workspace_atlas/index.html"+search;
-    $("uruCompare").href=$("uruProfile").href="uru.html"+search;
+    if(!visualWorkspace.syncStudyLinks()){
+      const search=UruRequest.toSearch(request);
+      $("workspaceGallery").href = Uru02D2Route.link("workspace_atlas/index.html"+search,request);
+      $("uruCompare").href=$("uruProfile").href=Uru02D2Route.link("uru.html"+search,request);
+    }
+    Uru02D2Route.render(request);
   }
 
   function restoreReplay() {
@@ -755,13 +772,44 @@
     }
     const orbit = ctx("sphere"), face = ctx("faceCircle"), strip = ctx("circleStrip");
     const basis = cameraBasis();
+    const limited=globalThis.Uru02F2Lab?.directionPresentation();
+    const work03=globalThis.Uru02F2Lab?.syncPointwise(sweep.lambda,{
+      basis,zoom:settings.cam.zoom,setPlane:value=>{sweep.lambda=value;render();}
+    });
+    if(limited){
+      $("sphereCoverage").textContent="Ideal · "+$("sphereCoverage").textContent;
+      $("circleCoverage").textContent="Ideal · "+$("circleCoverage").textContent;
+      $("requestCoverage").textContent+=" · limited full coverage "+(limited.coverage?.status??"OPEN");
+      $("sphereread").textContent+=" Shading shows ideal coverage. "+(limited.requested?
+        "Selected limited heading "+(limited.heading?.status??"OPEN")+".":"No limited heading selected.");
+    }
+    let shownSection=section;
+    if(work03){
+      const record=work03.circle, full=work03.full;
+      shownSection=Uru02F3UI.circleView(record);
+      $("sphereCoverage").textContent="Limited full pointing · "+(full?.status??"UNCOMPUTED");
+      $("circleCoverage").textContent=record?.strict_status==="NO"&&record.trace_status==="OPEN"?
+        "Incomplete circle · remaining arcs unresolved":"Limited circle · "+(record?.trace_status??"UNCOMPUTED");
+      $("requestCoverage").textContent=full?.reason??"Awaiting a checked full-pointing result.";
+      $("circleArc").textContent=record?"Source plane λ "+angularText(sweep.lambda):"Circle evidence pending";
+      const n=record?.contacts?.filter(c=>c.status==="YES").length??0;
+      const blocked=record?.contacts?.filter(c=>c.status==="NO").length??0;
+      $("circleIntervals").textContent=record?
+        (record.reason??"Checked circle evidence.")+(n?" "+n+" admitted contact"+(n===1?"":"s")+".":"")+
+        (blocked?" "+blocked+" excluded direction"+(blocked===1?"":"s")+".":""):
+        "No checked circle data for this plane yet.";
+      $("sphereread").textContent=anglesReadout+" "+
+        (work03.branch==="union"?"Admitted union.":"Inspecting the "+work03.branch+" elbow only. Union verdict remains above.")+
+        " Hatched arcs are unresolved. Orange marks checked exclusions.";
+    }
     if (preview) {
-      plotV2DirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,a,b,c,p,d,trace?.samples);
+      plotV2DirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,a,b,c,p,d,trace?.samples,
+        work03?{...limited,work03}:limited);
     } else {
       plotDirectionSphere(orbit.x,orbit.w,orbit.h,basis,settings.cam.zoom,lam,d,section,trace?.samples);
     }
-    plotFaceCircle(face.x,face.w,face.h,section,beta);
-    plotIntervalStrip(strip.x,strip.w,strip.h,section,beta);
+    plotFaceCircle(face.x,face.w,face.h,shownSection,beta);
+    plotIntervalStrip(strip.x,strip.w,strip.h,shownSection,beta);
     $("progress").value = Math.round((directionMode==="sweep"&&settings.mode==="great"
       ? sweep.beta/360 : settings.phase)*1000);
     const displayedAssembly=ik(a,b,c,p,d);
@@ -957,7 +1005,18 @@
   };
   // Do not silently change pose, geometry, or the exact oracle when switching views.
   $('capture').onclick=()=>{if(settings.view==='slides'&&settings.slide===6){window.print();return}let focus=settings.view==='slides'?paneList[settings.slide].querySelector('canvas'):$('arm');if(!focus)return;let link=document.createElement('a');link.href=focus.toDataURL('image/png');link.download=`pointing-${settings.view}-${scenes[settings.slide][0].replaceAll(' ','-')}.png`;link.click()};
-  refreshSlide();linkedExample();render();
+  refreshSlide();linkedExample();
+  globalThis.Uru02F2Lab?.start({
+    setTarget,setExample,
+    setLengths:abc=>{restoreReplay();restoreDemo();[state.a,state.b,state.c]=abc;baseline=null;},
+    setDirection:d=>{restoreReplay();restoreDemo();directionMode="direction";displayedDirection(d);},
+    setWorkspaceCamera:camera=>{
+      [settings.cam.az,settings.cam.el]=camera.nativeAngles??[degrees(camera.azimuth),degrees(camera.elevation)];
+      settings.cam.zoom=camera.zoom;
+      document.querySelectorAll('[data-camera]').forEach(button=>button.classList.remove("selected"));
+    }
+  });
+  render();
   window.pointingLab={getState:()=>({...state}),getView:()=>({...settings}),setView,goToSlide:i=>{settings.slide=clamp(i,0,scenes.length-1);refreshSlide()},setCamera,setAnimationMode,play:()=>setPlaying(true),pause:()=>setPlaying(false),scrub,
     selectMode, setSweep, loadReplay, setExample,
     getPointing:()=>{const target=point(),direction=pointing();
@@ -975,6 +1034,6 @@
     getSection:()=>{let query=atlas(state.a,state.b,state.c,norm(point())),s=sectionPlane(state.a,state.b,state.c,query);return {kind:s.kind,height:s.height??null,normal:s.normal,axisX:s.axisX,axisY:s.axisY,origin:s.anchor,activeSignedDistance:secSigned(contrast(query),s),outline:planeEdgePolygon(octaVertices,octaEdges,s),zones:sliceRegions(s).map(t=>({kind:t.kind,vertices:t.poly})),query:contrast(query),lineEndpoints:s.kind==='armline'?[s.start,s.end]:null}}};
   if (preview) window.pointingLab.getDisplayedPose = () => {
     const {a,b,c}=state,p=point(),d=pointing();
-    return preview.resolve([a,b,c],p,d,ik(a,b,c,p,d));
+    return globalThis.Uru02F2Lab?.presentation() ?? preview.resolve([a,b,c],p,d,ik(a,b,c,p,d));
   };
 })();

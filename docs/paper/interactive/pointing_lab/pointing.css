@@ -66,3 +66,6 @@
 
 #workspaceExample { width: 100%; max-width: 166px; min-width: 0; }
 #jointDemoStamp { border-left: 3px solid #18877e; padding-left: 8px; }
+.workspace-point-evidence{margin:.5rem 0;font-size:.88rem}
+.workspace-point-evidence>div{display:grid;grid-template-columns:minmax(8rem,25%) 1fr;gap:.65rem;padding:.3rem 0;border-bottom:1px solid #dbe6e9}
+.workspace-point-evidence dt{font-weight:600}.workspace-point-evidence dd{margin:0}

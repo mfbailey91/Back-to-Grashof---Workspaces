@@ -1,0 +1,763 @@
+{
+  "cases": [
+    {
+      "K": "-15/32",
+      "M": true,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": false,
+      "abc": [
+        "1/4",
+        2,
+        1
+      ],
+      "candidate": "CLOSED",
+      "id": "T2",
+      "roots_in_range": [
+        "97/56"
+      ],
+      "target": [
+        "2",
+        "0",
+        "0"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "211/200",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": false,
+      "abc": [
+        1,
+        "3/2",
+        "4/5"
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "A05",
+      "roots_in_range": [
+        "961/500"
+      ],
+      "target": [
+        "2",
+        "0",
+        "0"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "19/200",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        1,
+        "3/2"
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-BLOCK",
+      "roots_in_range": [
+        "419/400"
+      ],
+      "target": [
+        "6/5",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "0",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": -1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        2,
+        1,
+        4
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "P-SEPARATE",
+      "roots_in_range": [],
+      "target": [
+        "3",
+        "0",
+        "2"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "0",
+      "M": true,
+      "Q_at_height": 0,
+      "Q_at_radius": 0,
+      "Q_max_sign": 0,
+      "T": true,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "candidate": "CLOSED",
+      "id": "P-AXIAL",
+      "roots_in_range": [],
+      "target": [
+        "0",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-1/2",
+      "M": true,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": true,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "candidate": "CLOSED",
+      "id": "P-ORIGIN",
+      "roots_in_range": [],
+      "target": [
+        "0",
+        "0",
+        "0"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "1/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": -1,
+      "T": false,
+      "V": false,
+      "Y": false,
+      "abc": [
+        1,
+        1,
+        0
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "P-ZERO-C",
+      "roots_in_range": [],
+      "target": [
+        "1",
+        "0",
+        "0"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "15/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": -1,
+      "T": false,
+      "V": false,
+      "Y": false,
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "candidate": "NOT_APPLICABLE",
+      "id": "P-EMPTY",
+      "roots_in_range": [],
+      "target": [
+        "4",
+        "0",
+        "0"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "53/50",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": false,
+      "abc": [
+        1,
+        "3/2",
+        "4/5"
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "P-NO-YAW",
+      "roots_in_range": [
+        "481/250"
+      ],
+      "target": [
+        "2",
+        "0",
+        "1/10"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-1",
+      "M": false,
+      "Q_at_height": 0,
+      "Q_at_radius": -1,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        2,
+        1,
+        5
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-Q0",
+      "roots_in_range": [
+        "2"
+      ],
+      "target": [
+        "4",
+        "0",
+        "2"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-20000000399999999/20000000000000000",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": -1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        2,
+        1,
+        5
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-Q0-MINUS",
+      "roots_in_range": [
+        "40000000399999999/20000000000000000"
+      ],
+      "target": [
+        "4",
+        "0",
+        "199999999/100000000"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-19999999599999999/20000000000000000",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": -1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        2,
+        1,
+        5
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "P-Q0-PLUS",
+      "roots_in_range": [],
+      "target": [
+        "4",
+        "0",
+        "200000001/100000000"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-1",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 0,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        5,
+        6,
+        4
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-END",
+      "roots_in_range": [
+        "5"
+      ],
+      "target": [
+        "3",
+        "0",
+        "4"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 0,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        4,
+        6,
+        3
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-END-KNEG",
+      "roots_in_range": [
+        "5"
+      ],
+      "target": [
+        "3",
+        "0",
+        "4"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "11/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        4,
+        3,
+        5
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-INTERIOR",
+      "roots_in_range": [
+        "5/2",
+        "53/14"
+      ],
+      "target": [
+        "5",
+        "0",
+        "2"
+      ],
+      "vertex_in_range": true
+    },
+    {
+      "K": "9",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        5,
+        4,
+        6
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-VERTEX",
+      "roots_in_range": [
+        "5"
+      ],
+      "target": [
+        "6",
+        "0",
+        "3"
+      ],
+      "vertex_in_range": true
+    },
+    {
+      "K": "17",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        9,
+        8,
+        10
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-VERTEX-L",
+      "roots_in_range": [
+        "9"
+      ],
+      "target": [
+        "9",
+        "0",
+        "6"
+      ],
+      "vertex_in_range": true
+    },
+    {
+      "K": "-3",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        1,
+        4
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-CENTER",
+      "roots_in_range": [],
+      "target": [
+        "3",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "1/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        1,
+        2
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-ELL-ZERO",
+      "roots_in_range": [
+        "5/4"
+      ],
+      "target": [
+        "2",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "1/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": -1,
+      "Q_max_sign": -1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        3,
+        3,
+        2
+      ],
+      "candidate": "NO_COMPONENT",
+      "id": "P-SEPARATE-L0",
+      "roots_in_range": [],
+      "target": [
+        "2",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "1/2",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        7,
+        7,
+        7
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-STEEP",
+      "roots_in_range": [
+        "197/28"
+      ],
+      "target": [
+        "7",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-1",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        4,
+        6,
+        4
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-NEGATIVE-K",
+      "roots_in_range": [
+        "11/2"
+      ],
+      "target": [
+        "3",
+        "0",
+        "5"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-1",
+      "M": false,
+      "Q_at_height": 0,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "abc": [
+        1,
+        2,
+        1
+      ],
+      "candidate": "SWEEP_CANDIDATE",
+      "id": "P-YAW-EDGE",
+      "roots_in_range": [
+        "1"
+      ],
+      "target": [
+        "1",
+        "0",
+        "1"
+      ],
+      "vertex_in_range": false
+    },
+    {
+      "K": "-17/256",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": -45,
+      "id": "G-3-4-6-3--45",
+      "roots_in_range": [],
+      "vertex_in_range": false,
+      "weights": [
+        3,
+        4,
+        6,
+        3
+      ]
+    },
+    {
+      "K": "-17/256",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": 45,
+      "id": "G-3-4-6-3-+45",
+      "roots_in_range": [],
+      "vertex_in_range": false,
+      "weights": [
+        3,
+        4,
+        6,
+        3
+      ]
+    },
+    {
+      "K": "-17/256",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": -45,
+      "id": "G-3-6-4-3--45",
+      "roots_in_range": [],
+      "vertex_in_range": false,
+      "weights": [
+        3,
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "K": "-17/256",
+      "M": false,
+      "Q_at_height": 1,
+      "Q_at_radius": 1,
+      "Q_max_sign": 1,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": 45,
+      "id": "G-3-6-4-3-+45",
+      "roots_in_range": [],
+      "vertex_in_range": false,
+      "weights": [
+        3,
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "K": "-1/256",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 0,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": -45,
+      "id": "G-4-5-3-4--45",
+      "roots_in_range": [
+        "1/4"
+      ],
+      "vertex_in_range": false,
+      "weights": [
+        4,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "K": "-1/256",
+      "M": false,
+      "Q_at_height": -1,
+      "Q_at_radius": 0,
+      "Q_max_sign": 0,
+      "T": false,
+      "V": true,
+      "Y": true,
+      "candidate": "SWEEP_CANDIDATE",
+      "elevation": 45,
+      "id": "G-4-5-3-4-+45",
+      "roots_in_range": [
+        "1/4"
+      ],
+      "vertex_in_range": false,
+      "weights": [
+        4,
+        5,
+        3,
+        4
+      ]
+    }
+  ],
+  "integer_box_counts": {
+    "CLOSED": 3574,
+    "NOT_APPLICABLE": 1392,
+    "NO_COMPONENT": 10963,
+    "SWEEP_CANDIDATE": 878
+  },
+  "reference_sections": [
+    {
+      "counts": {
+        "CLOSED": 139,
+        "NO_COMPONENT": 261
+      },
+      "elevation": -90
+    },
+    {
+      "counts": {
+        "CLOSED": 140,
+        "NO_COMPONENT": 257,
+        "SWEEP_CANDIDATE": 3
+      },
+      "elevation": -45
+    },
+    {
+      "counts": {
+        "CLOSED": 156,
+        "NO_COMPONENT": 244
+      },
+      "elevation": 0
+    },
+    {
+      "counts": {
+        "CLOSED": 140,
+        "NO_COMPONENT": 257,
+        "SWEEP_CANDIDATE": 3
+      },
+      "elevation": 45
+    },
+    {
+      "counts": {
+        "CLOSED": 139,
+        "NO_COMPONENT": 261
+      },
+      "elevation": 90
+    }
+  ],
+  "scope": "Predictions to falsify. NO_COMPONENT includes incomplete images."
+}

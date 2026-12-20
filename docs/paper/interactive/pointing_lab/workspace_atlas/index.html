@@ -18,6 +18,9 @@
     <label for="example">Inspect case</label>
     <select id="example"></select>
     <a id="open-limits" class="action" href="../uru.html?view=atlas">Joint-limited atlas</a>
+    <a class="action" href="../index.html?lab=v2&amp;family=A&amp;workspace=limited&amp;experiment=02e">Arm 09 · 02E section</a>
+    <a class="action" href="../index.html?lab=v2&amp;family=A&amp;workspace=limited&amp;experiment=02f">02F · Joint-limit explorer</a>
+    <a class="action" href="../index.html?lab=v2&amp;family=A&amp;workspace=limited&amp;experiment=02f1">02F.1 · Analytical closure</a>
     <a id="open-lab" class="action" href="../index.html">Open this query in the lab</a>
   </div>
   <div class="control-group">
@@ -52,7 +55,13 @@
     <a href="plates/comparison.pdf">Print plates</a>
   </div>
 </div>
+<p id="review02d2Context" data-root="../../index.html" hidden><a id="review02d2Return">← Return to the 02D.2 cut</a> · <span></span></p>
 <p id="route-status" class="method-note" aria-live="polite"></p>
+<dl class="workspace-point-evidence" id="atlasPointEvidence" hidden aria-label="Linked joint-limited point evidence">
+  <div><dt>Position reach</dt><dd id="atlasReachEvidence"></dd></div>
+  <div><dt>Requested heading</dt><dd id="atlasHeadingEvidence"></dd></div>
+  <div><dt>Full coverage</dt><dd id="atlasFullEvidence"></dd></div>
+</dl>
 <div id="plates"></div>
 <section id="section-plate" class="section-plate">
   <h2>Physical workspace sections</h2>
@@ -66,13 +75,23 @@
 </main>
 <script src="../pointing_math.js"></script>
 <script src="../workspace_cases.js"></script>
+<script src="../uru_surface.js"></script>
 <script src="../uru_inverse.js"></script>
 <script src="../uru_position.js"></script>
 <script src="../uru_request.js"></script>
+<script src="../uru_02d2_route.js"></script>
+<script src="../uru_model.js"></script>
+<script src="../uru_evidence.js"></script>
 <script src="../articulated_robot.js"></script>
 <script src="mesh_view.js"></script>
 <script src="sampled_view.js"></script>
 <script src="gallery_data.js"></script>
+<script src="../uru_02f4/atlas.js"></script>
+<script src="../uru_02f3/pointwise.js"></script>
+<script src="../uru_02f2/state.js"></script>
+<script src="../lab_workspace_view.js"></script>
+<script src="uru_02f2_gallery.js"></script>
+<script src="uru_02f4_gallery.js"></script>
 <script src="gallery.js"></script>
 </body>
 </html>

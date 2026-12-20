@@ -15,6 +15,53 @@
   const PI=Math.PI,TAU=2*PI,DEG=PI/180;
   const finite3=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
   const unrestricted=pair=>pair===null||pair[1]-pair[0]>=360;
+  function decimalParts(value){
+    const [digits,exponent="0"]=String(value).split("e");
+    return [BigInt(digits.replace(".","")),(digits.split(".")[1]||"").length-Number(exponent)];
+  }
+  function decimalIntegers(values){
+    const parts=values.map(decimalParts);
+    const power=Math.max(0,...parts.map(([,decimals])=>decimals));
+    return {denominator:10n**BigInt(power),
+      integers:parts.map(([value,decimals])=>value*10n**BigInt(power-decimals))};
+  }
+  function anyTurn(pair){
+    if(pair===null)return true;
+    const width=pair[1]-pair[0];
+    if(Math.abs(width-360)>1e-10)return width>360;
+    const {denominator,integers:[lo,hi]}=decimalIntegers(pair);
+    return hi-lo>=360n*denominator;
+  }
+  const floorDiv=(x,y)=>x/y-(x%y<0n?1n:0n);
+  const ceilDiv=(x,y)=>-floorDiv(-x,y);
+  function pitchZero(lo,turn){
+    return turn*ceilDiv(lo,turn);
+  }
+  function containsPitchZero(pair){
+    if(pair===null)return true;
+    const {denominator,integers:[lo,hi]}=decimalIntegers(pair);
+    return pitchZero(lo,360n*denominator)<=hi;
+  }
+  function pitchDescriptor(lengths,limits){
+    const pair=limits[4];
+    if(!pair||!limits.slice(0,4).every(anyTurn))return null;
+    const {denominator,integers:[lo,hi]}=decimalIntegers(pair);
+    const full=360n*denominator,quarter=90n*denominator;
+    for(const sign of [1,-1]){
+      const start=sign===1?0n:-quarter,end=start+quarter;
+      const shift=full*ceilDiv(lo-start,full);
+      if(hi>=shift+end)return {kind:"canonical-half",sign,zero:360*Number(shift/full),
+        alpha:90,angle:[90n,1n]};
+    }
+    const {integers:[a,b,c]}=decimalIntegers(lengths);
+    if(a!==b||a!==4n*c||c<=0n)return null;
+    const zero=pitchZero(lo,full),negative=zero-lo,positive=hi-zero;
+    if(positive<0n||negative>quarter||positive>quarter)return null;
+    const sign=negative>positive?-1:1,numerator=sign<0?negative:positive;
+    return {kind:numerator===0n?"locked-zero":"w-interior",sign,
+      zero:360*Number(zero/full),alpha:Number(numerator+"e-"+(denominator.toString().length-1)),
+      angle:[numerator,denominator]};
+  }
   const intervalContains=(pair,angle)=>{
     if(pair===null)return true;
     const lo=pair[0]*DEG,hi=pair[1]*DEG;
@@ -38,7 +85,7 @@
   function radialShell(lengths,limits) {
     validate(lengths,limits);
     const [a,b,c]=lengths,q5=limits[4];
-    if([0,1,2,3].every(i=>unrestricted(limits[i]))&&intervalContains(q5,0)){
+    if([0,1,2,3].every(i=>anyTurn(limits[i]))&&containsPitchZero(q5)){
       const A=b+c,B=Math.abs(b-c);
       const lower=Math.min(Math.abs(a-A),Math.abs(a-B)),upper=a+b+c;
       const locked=q5!==null&&q5[0]===q5[1]&&q5[0]%360===0;
@@ -100,15 +147,15 @@
   // For equal proximal links and free q1..4, the minimum reach for
   // symmetric pitch [-A,A] (0<=A<=90, c<=a) follows at q4=pi. Fixed
   // q5 gives a concave minimum squared radius as a function of cos(q4).
-  function pitchBand(l,s){
+  function pitchBand(l,s,descriptor=pitchDescriptor(l,s)){
     const [a,b,c]=l,pair=s[4];
-    if(!pair||!c||c>a||a!==b||!s.slice(0,4).every(unrestricted))return null;
+    if(!pair||!c||c>a||a!==b||!s.slice(0,4).every(anyTurn)||!containsPitchZero(pair))return null;
     // (q1+pi,pi-q2,-q3,-q4,-q5) gives the same position and tool
     // pointing, so a one-sided pitch range is enough when q1..4 are free.
     const zero=360*Math.ceil(pair[0]/360);
     if(zero>pair[1])return null;
-    const sign=zero-pair[0]>pair[1]-zero?-1:1;
-    const alpha=Math.max(zero-pair[0],pair[1]-zero);
+    const sign=descriptor?.sign??(zero-pair[0]>pair[1]-zero?-1:1);
+    const alpha=descriptor?.alpha??Math.max(zero-pair[0],pair[1]-zero);
     if(alpha<=0||alpha>=90)return null;
     const B=Math.hypot(a-c,2*Math.sqrt(a*c)*Math.sin(alpha*DEG/2));
     return {alpha,sign,lower:Math.max(0,a-B),upper:a+b+c};
@@ -676,6 +723,7 @@
   function makeProbe(lengths,limits) {
     return (x,y,z)=>decide(lengths,[x,y,z],limits).decision==="YES";
   }
-  return Object.freeze({radialShell,pitchBand,excludeFiveBoxes,decide,makeProbe,fixedWristCandidates,
+  return Object.freeze({radialShell,pitchBand,pitchDescriptor,decimalIntegers,anyTurn,lift,
+    excludeFiveBoxes,decide,makeProbe,fixedWristCandidates,
     fiveStopApplicable,fiveStopFullExclusion,independentPosition});
 });

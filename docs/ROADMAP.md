@@ -96,6 +96,25 @@ arm 06 as the clean control, signed-yaw-preserving extraction, yaw-crease cell
 splits, local neighbor refinement, shifted 52/76 comparisons and independent
 interior samples. Work 02.5 physical motion remains `NOT_RUN`.
 
+**December 17 Work 02D checkpoint.** The [02D development comparison](pointing_program/02D_URU.md)
+leaves both reconstruction methods experimental. Start the next geometry
+pass with blind recovery of the open arm 10 cut cell. Resolve the yaw-stop
+crease there, then repeat the primary cuts at 52 and 76 divisions over the
+declared phases. Run a frozen common-probe comparison against rebuilt
+A-refined after discovery passes, with matched cost and explicit
+abstentions. Quantitative volume and topology each require independent
+acceptance evidence. The [offline review and gate records](../results/pointing_program/02d_uru/2026-12-17_work02d_review/index.html)
+give the exact remaining cases.
+
+**December 17 Work 02D.1 checkpoint.** The
+[02D.1 comparison](pointing_program/02D1_URU.md) records the scoped pitch proof
+and the verified missing-heading replay. All three 2,048-strip phases recover
+the arm 10 pocket at the reviewed height. The blind nonzero-height B1 and
+independently seeded Cartesian runs leave it open. Resume at the smallest
+retained slab with an independently verified positive neighborhood, then
+repeat the shifted cuts before matched confirmation. The 02C reconstruction
+remains the default.
+
 ## R0 — Canonicalize the project contract
 
 **Question:** Can a new reader find one thesis, one status ledger, one ladder, and one roadmap?

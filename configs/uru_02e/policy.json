@@ -1,0 +1,14 @@
+{
+  "schema": "uru.02e.frozen-policy.v1",
+  "angular": 48,
+  "depth": 8,
+  "max_nodes": {"52": 70000, "76": 70000},
+  "yaw_budget": 48,
+  "bound_budget": 8192,
+  "section_offsets_in_cells": [0, 0.5],
+  "seam_offsets": [0, "pi/n"],
+  "independent_points_per_arm": 256,
+  "decision_rule": "8 phases per arm, keep every unexcluded remainder open",
+  "pilot": "09 n52 compared angular 48 and 192 at 20000 visits; chose adaptive spatial splitting before arm 10 and W scoring.",
+  "development_inputs": "Published arm 09 section and test line were known. No probe coordinates, saved stops witness or expected point labels enter the section generator."
+}

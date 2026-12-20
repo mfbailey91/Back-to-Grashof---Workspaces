@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URU 02D.1 · Coverage and reconstruction review</title>
+  <link rel="stylesheet" href="uru_02d_review.css">
+  <style>
+    .section-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #pilot { overflow-x: auto; }
+    @media (max-width: 800px) { .section-comparison { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <script defer src="d1-review-data.js"></script>
+  <script defer src="uru_02d1_review.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Pointing Workspace Atlas · URU</p>
+    <h1>Which headings are missing, and which cells were searched?</h1>
+  </header>
+  <p id="disposition" class="notice"></p>
+  <section aria-labelledby="pointing">
+    <h2 id="pointing">W at ±59°</h2>
+    <label>Heading
+      <select id="heading">
+        <option value="0">+Z · legal heading</option>
+        <option value="1">Meridian · forbidden heading</option>
+      </select>
+    </label>
+    <dl id="w-result"></dl>
+    <p class="actions"><a id="w-editor">Inspect and replay in the editor</a><a id="w-lab">Open articulated Lab</a></p>
+    <p>The frozen 02D section left this point violet. All 54, 126 and 254 sampled headings passed. All eight regular inverse branches violate the wrist stop for the meridian heading.</p>
+  </section>
+  <section aria-labelledby="cut-heading">
+    <h2 id="cut-heading">Arm 10 · fixed-height section</h2>
+    <div class="controls">
+      <label>Strip phase <select id="phase"></select></label>
+      <label><input id="zoom" type="checkbox" checked> Zoom to the missed pocket</label>
+      <label><input type="checkbox" id="open" checked> Show open cells</label>
+    </div>
+    <div class="panes section-comparison">
+      <figure><canvas id="b0" width="600" height="410" aria-label="02D world cells, fixed-height section"></canvas>
+        <figcaption id="b0-label"></figcaption></figure>
+      <figure><canvas id="b1" width="600" height="410" aria-label="02D.1 radial strips, same section and coordinates"></canvas>
+        <figcaption id="b1-label"></figcaption></figure>
+    </div>
+    <p>Green marks numerical interior, amber marks open cells, and the red marker is the held-out point for this cut. The builder was given the height. The blind slab was built without the height.</p>
+    <p class="actions">
+      <a id="arm10-editor">Inspect arm 10 in the Lab</a>
+      <a id="arm09-editor">Inspect arm 09's excluded midpoint</a>
+      <a id="download-section" download="uru-02d1-section.json">Download selected section JSON</a>
+      <a id="download-table" download="uru-02d1-section-comparison.csv">Download comparison CSV</a>
+    </p>
+  </section>
+  <section aria-labelledby="pilot-heading">
+    <h2 id="pilot-heading">Blind 3D results</h2>
+    <div id="pilot"></div>
+    <p id="surface-reason"></p>
+    <a id="download-reference" href="reference/10_A-refined.obj" download>Download arm 10 A-refined reference OBJ</a>
+  </section>
+  <footer><a href="decision.md">Review decision</a> · <a href="gates.json">Gate evidence</a> · <a href="calibration/w60.json">W ±60° mesh calibration</a></footer>
+</main>
+</body>
+</html>

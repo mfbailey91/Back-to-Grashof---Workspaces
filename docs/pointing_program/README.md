@@ -6,6 +6,18 @@ The strongest current result is an exact answer to a pointwise question. At a fi
 
 **Review the implementation.** Open the [offline 01A–05 results index](../../results/pointing_program/index.html) for gate status, primary release files, representative Lab captures, verification totals and the exact evidence needed to resume each held case. The [Work 02C authoritative release](../../results/pointing_program/02c_uru/2026-12-17_work02c_release_authoritative/manifest.json) is the current limited-URU reference; the [01A–05 corrective bundle](../../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/manifest.json) remains current for those earlier packages. Pre-review, 02B and the earlier 02C packaging candidates are preserved as historical evidence.
 
+**Work 02D development review.** Compare the cylindrical and Cartesian experiments at shared physical targets and open the articulated Lab from the selected point. Both candidates remain local previews. [Review the cutaways and downloads](../../results/pointing_program/02d_uru/2026-12-17_work02d_review/index.html) · [Methods and gate disposition](02D_URU.md).
+
+**Work 02D.1 review.** Compare the frozen search with the new B1 strips at
+the same arm 10 coordinates, and inspect W's independently verified missing
+heading. [Offline comparison](../../results/pointing_program/02d1_uru/2026-12-17_work02d1_review/index.html)
+· [Methods and gate disposition](02D1_URU.md).
+
+**Work 02D.2 review.** Download and reopen the B2 cut windows for arm 09,
+arm 10 and W. The local cuts pass their preserved probes. Whole-domain
+selection remains held. [Open the offline Atlas and Lab](../../results/pointing_program/02d2_uru/2026-12-17_work02d2_review/index.html)
+· [Methods and gate disposition](02D2_URU.md).
+
 **Start in the lab.** At lengths 1, 0.8, 0.3 and target (0.3, 0, 0), rotate the section plane from 0° to 90°. The feasible circle grows from about 282° to a full turn, yet one ninth of the sphere remains missing. The six measured designs include two examples of the same distinction at the outer boundary. This is the shortest way to explain why a good four-bar animation cannot settle the workspace question.
 
 ## The eight work packages

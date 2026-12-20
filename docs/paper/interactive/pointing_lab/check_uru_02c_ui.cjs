@@ -28,6 +28,7 @@ function launch(input) {
     }
     get valueAsNumber(){return Number(this.value);}
     querySelectorAll(){return this.inputs;}
+    replaceChildren(...children){this.children=children;}
     contains(){return false;} append(){} setAttribute(){} getContext(){return raster;} addEventListener(){} click(){}
   }
   const el={plane:Object.assign(new Element(),{value:"XY"})};

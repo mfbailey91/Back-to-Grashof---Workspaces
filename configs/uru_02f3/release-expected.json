@@ -1,0 +1,216 @@
+{
+  "physical_sha256": "7bb0820db1302bc72bbef8a703515cbc639ffea5037400e573662d03b0ce4401",
+  "grades": {
+    "W5-positive-15/positive-x": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-positive-15/d-plus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "NO",
+      "realized": false
+    },
+    "W5-positive-15/d-minus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-positive-15/near-tangent": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-positive-15/clean-full": {
+      "full": "NO"
+    },
+    "W5-negative-15/positive-x": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-negative-15/d-plus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-negative-15/d-minus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "NO",
+      "realized": false
+    },
+    "W5-negative-15/near-tangent": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-negative-15/clean-full": {
+      "full": "NO"
+    },
+    "W5-union-15/positive-x": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-15/d-plus": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-15/d-minus": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-15/near-tangent": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-15/clean-full": {
+      "full": "YES"
+    },
+    "W5-union-14/positive-x": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-14/d-plus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-14/d-minus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "W5-union-14/near-tangent": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "NO",
+      "realized": false
+    },
+    "W5-union-14/clean-full": {
+      "full": "NO"
+    },
+    "Wfree-15/positive-x": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-15/d-plus": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-15/d-minus": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-15/near-tangent": {
+      "position": "YES",
+      "full": "YES",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-15/clean-full": {
+      "full": "YES"
+    },
+    "Wfree-15/circle-0": {
+      "circle": "FULL",
+      "contacts": 0
+    },
+    "Wfree-15/circle-90": {
+      "circle": "FULL",
+      "contacts": 0
+    },
+    "Wfree-14/positive-x": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-14/d-plus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-14/d-minus": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "YES",
+      "realized": true
+    },
+    "Wfree-14/near-tangent": {
+      "position": "YES",
+      "full": "NO",
+      "heading": "NO",
+      "realized": false
+    },
+    "Wfree-14/clean-full": {
+      "full": "NO"
+    },
+    "Wfree-14/circle-0": {
+      "circle": "FULL",
+      "contacts": 0
+    },
+    "Wfree-14/circle-90": {
+      "circle": "PARTIAL",
+      "contacts": 4
+    },
+    "nominal-W": {
+      "full": "NO"
+    },
+    "nominal-09": {
+      "full": "NO"
+    },
+    "nominal-10": {
+      "full": "NO"
+    },
+    "unequal-family": {
+      "full": "YES"
+    },
+    "unequal-overlapping-caps": {
+      "full": "NO"
+    },
+    "exact-outer-outward": {
+      "position": "YES",
+      "heading": "YES",
+      "full": "NO",
+      "realized": true
+    },
+    "exact-outer-inward": {
+      "position": "YES",
+      "heading": "NO",
+      "full": "NO",
+      "realized": false
+    },
+    "exact-outer-blocked-shoulder": {
+      "position": "NO",
+      "heading": "NO",
+      "full": "NO",
+      "realized": false
+    }
+  }
+}

@@ -8,6 +8,7 @@
 "use strict";
 const path=require('node:path'),base=path.resolve(process.argv[2]||process.cwd());
 const M=require(path.join(base,"uru_model.js")),I=require(path.join(base,'uru_inverse.js'));
+const evidencePolicy=process.argv.includes("--02d")?require(path.join(base,"uru_evidence.js")):null;
 const {PI,cos,sin,acos,atan2,hypot,abs,sqrt,min,max}=Math,deg=PI/180,tau=2*PI;
 const seed=0x2c202612;let next=seed;
 const rand=()=>((next=(Math.imul(1664525,next)+1013904223)>>>0)/4294967296);
@@ -67,7 +68,7 @@ function independent(l,p,d,limits){
  return {kind:numericalIssue?"NUMERIC":uncertain?"SINGULAR":"NO"};
 }
 const card=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-const reports={},failures=[],cautions=[];
+const reports={},failures=[],cautions=[],moved=[];
 const rows=[];
 for(const [a,c] of [[1,.25],[1.2,.6],[.75,.02],[1,1.5],[1,1.95],[1,2],[.001,.0003],[80,4]]){
  for(const A of [0,15,30,45,55,65,75,80,85,89,90]){
@@ -84,10 +85,11 @@ for(const l of [[1,1,.25],[1.6,1.2,.2],[1.4,1.1,.5],[.5,2,1]]){
    sector:M.profiles.sector, narrow:M.profiles.worked, five:M.profiles.five
  })){ rows.push([key,l,s]);}
 }
-const info=()=>({targets:0,classification:{FULL:0,PARTIAL:0,UNKNOWN:0,NONE:0},directions:0,independent:{YES:0,EDGE:0,SINGULAR:0,NO:0,NUMERIC:0},library:{YES:0,NO:0,UNKNOWN:0},worstError:0,failures:0,radial:0,contacts:0});
+const info=()=>({targets:0,classification:{FULL:0,PARTIAL:0,UNKNOWN:0,NONE:0,...(evidencePolicy?{CONFLICT:0}:{})},directions:0,independent:{YES:0,EDGE:0,SINGULAR:0,NO:0,NUMERIC:0},library:{YES:0,NO:0,UNKNOWN:0},worstError:0,failures:0,radial:0,contacts:0});
 const all=info();
 for(const [key,l,s,A] of rows){
  const [a,b,c]=l,m=M.fields(l,s),maxr=a+b-c,minr=abs(a-b)+c,sub=reports[key]??=info();
+ const rule=evidencePolicy?.theorem(l,s);
  const targets=[[0,0,0]],radii=[0,c,minr,maxr,abs(c-abs(a-b)),maxr-1e-7*a,maxr+1e-7*a];
  if(A!==undefined)radii.push(c+2*a*cos(A*deg),c-2*a*cos(A*deg),2*a*sin(A*deg));
  for(const r of radii)if(r>0){
@@ -95,7 +97,11 @@ for(const [key,l,s,A] of rows){
  }
  for(let i=0;i<22;i++)targets.push(scale(rand()*(a+b+c),polar()));
  for(const p of targets){
-  const cls=m.classify(p);
+  const old=m.classify(p);
+  const evidence=evidencePolicy?.assess({lengths:l,target:p,direction:card[0],limits:s,
+    target_provenance:"computed-challenge"},{model:m,rule,section:true});
+  const cls=evidence?.classification??old;
+  if(old!==cls)moved.push({key,l,p,s,old,cls,position:evidence.position,coverage:evidence.coverage});
   for(const t of [sub,all]){t.targets++;t.classification[cls]++;}
   if(cls!=="FULL")continue;
   const rho=hypot(...p),ax=atan2(p[1],p[0]);
@@ -120,5 +126,37 @@ for(const [key,l,s,A] of rows){
   }
  }
 }
-console.log(JSON.stringify({seed,method:"Pointwise challenge of FULL labels via independently reconstructed circular intersections, rotation FK and project IK. Contact-only exclusions near radial equalities require provenance review.",all,reports,failures,cautions},null,2));
-if(all.failures)process.exitCode=1;
+const additional=[];
+if(evidencePolicy){
+ const l=[1,1,.25];
+ const cases=[
+   ["closed-60-inner",[-60,60],[[1.25,0,0],[.75,1,0],[0,0,1.25]]],
+   ["closed-60-outer",[-60,60],[[1.75,0,0],[0,0,1.75],[1.05,1.4,0]]],
+   ["open-60-band",[-60,60],[[1.5,0,0],[0,1.6,0],[0,0,1.7]]],
+   ["folded-80-contact",[-80,80],[[.25,0,0],[.15,.2,0],[0,0,.25]]],
+   ["reflected-half-pitch",[0,90],[[0,0,0],[.25,0,0],[0,0,1.75]]],
+ ];
+ for(const [kind,pair,points] of cases){
+  const s=[null,null,null,null,pair],t=info();
+  for(const p of points){
+   t.targets++;
+   const rho=hypot(...p);
+   const extra=rho?[scale(1/rho,p),scale(-1/rho,p)]:[];
+   for(const d of [...card,...extra,...Array.from({length:256},polar)]){
+    const f=independent(l,p,d,s);
+    const obs=evidencePolicy.assess({lengths:l,target:p,direction:d,limits:s,
+      target_provenance:"authored-decimal",direction_provenance:"derived-challenge"});
+    t.directions++;t.independent[f.kind]++;t.library[obs.requested_direction.status]++;
+    t.worstError=max(t.worstError,f.error||0);
+    if(f.kind==="NO"||obs.classification!=="FULL"||obs.requested_direction.status==="NO"){
+     t.failures++;
+     if(t.failures===1)t.first_failure={p,d,independent:f.kind,classification:obs.classification,
+       direction:obs.requested_direction.status};
+    }
+   }
+  }
+  additional.push({kind,pair,points,...t});
+ }
+}
+console.log(JSON.stringify({seed,method:"Pointwise challenge of FULL labels via independently reconstructed circular intersections, rotation FK and project IK. Contact-only exclusions near radial equalities require provenance review.",all,reports,failures,cautions,...(evidencePolicy?{evidence_version:evidencePolicy.version,moved,additional}:null)},null,2));
+if(all.failures||all.classification.CONFLICT||additional.some(row=>row.failures))process.exitCode=1;

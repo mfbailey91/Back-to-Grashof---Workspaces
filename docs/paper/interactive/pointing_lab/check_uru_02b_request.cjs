@@ -16,7 +16,7 @@ assert.deepEqual(Request.fromSearch(Request.toSearch(v2)),v2);
 assert.notEqual(Request.geometryKey(v2),Request.geometryKey({...v2,solver_version:Request.SOLVER_VERSION}));
 assert.equal(Request.meshReadout({}),"");
 assert.match(Request.meshReadout({position_ledger:{yes:11,no:4,unknown:5}}),/5 unresolved of 20 screened positions/);
-assert.match(Request.unresolvedReadout({classification:"UNKNOWN",position:{decision:"YES"}}),/Reach confirmed/);
+assert.match(Request.unresolvedReadout({classification:"UNKNOWN",position:{decision:"YES"}}),/The tip can reach this point/);
 assert.match(Request.unresolvedReadout({classification:"UNKNOWN",position:{decision:"UNKNOWN",
   direct_reason:"Small wrist box"}}),/Reach unresolved.*Small wrist box/);
 assert.equal(Request.unresolvedReadout({classification:"PARTIAL"}),"");
@@ -58,7 +58,7 @@ for(const name of ["uru.html","index.html","workspace_atlas/index.html"]){
   assert(html.includes("uru_position.js"),`${name} must load the direct position solver`);
 }
 const ui=read("uru_ui.js");
-assert(ui.includes("R.toSearch(committedRequest)"));
+assert(ui.includes("R.toSearch(session.linked(committedRequest,evidence))"));
 assert(ui.includes("stale meshes are blocked"));
 assert(ui.includes("stale query evidence is blocked"));
 assert(ui.includes("requestFromControls()"));
@@ -68,7 +68,7 @@ assert(ui.includes("R.reconstructionKey(next)"));
 assert(ui.includes("R.solverOptions(committedRequest)"));
 assert(ui.includes("solver_version:R.SOLVER_VERSION"));
 assert(ui.includes("linkedRequest?.solver_version===R.SOLVER_VERSION"));
-assert(ui.includes("limitedTargetStatus(p,pose)"));
+assert(ui.includes("session.assess(committedRequest"));
 assert(ui.includes("direction_evidence"));
 
 const lab=read("lab_workspace_view.js");
@@ -76,11 +76,11 @@ assert(!lab.includes("stops,40,126"));
 assert(!lab.includes("stops, 40, 126"));
 assert(lab.includes("requestedResolution"));
 assert(lab.includes("requestedDirections"));
-assert(lab.includes("UruPosition.decide"));
+assert(lab.includes("pointEvidence.assess(canonical"));
 assert(lab.includes("UruRequest.solverOptions(request)"));
 assert(lab.includes("solver_version:UruRequest.SOLVER_VERSION"));
 assert(lab.includes("linkedRequest.solver_version===UruRequest.SOLVER_VERSION"));
-assert(lab.includes("targetEvidence(rec.model.classify(target,position),position,proof,request)"));
+assert(lab.includes("UruEvidence.build(lengths,stops,requestedResolution,requestedDirections)"));
 
 const gallery=read("workspace_atlas/gallery.js");
 assert(!gallery.includes('states.get("03")'),"custom geometry must not fall back to case 03");

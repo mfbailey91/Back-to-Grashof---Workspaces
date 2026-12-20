@@ -110,6 +110,25 @@ browser replay and replacement screenshot remain `BLOCKED`; the new 02C
 interface instead has its own passing offline-browser evidence and does not
 rewrite that earlier gate.
 
+**Work 02D development comparison.** The independent cylindrical and
+Cartesian paths recover an arm 10 interior on the targeted cut, retain the
+arm 09 midpoint exclusion between reachable endpoints and reproduce W's
+separated ray intervals. The blind full arm 10 cut leaves the target's cell
+open. The baseline and point-evidence gates pass for their exercised
+scope. Discovery, matched-cost selection, quantitative volume and topology
+remain held. The 02C solver stays the point reference. The Atlas and Lab
+apply profile-specific full-pointing proofs and exclusions before displaying
+sampled candidates. See the [02D methods and disposition](pointing_program/02D_URU.md)
+and [offline review](../results/pointing_program/02d_uru/2026-12-17_work02d_review/index.html).
+
+**Work 02D.1 development checkpoint.** The pointing tools separate reach,
+requested heading, coverage and the finite sample result. The W theorem
+handles symmetric pitch and lifted half-pitch containment under their
+respective premises. The B1 strip runs recover the arm 10 pocket at the
+reviewed height in all three 2,048-strip phases. A blind 3D run still leaves
+the pocket open. See the [methods and disposition](pointing_program/02D1_URU.md)
+and [offline comparison](../results/pointing_program/02d1_uru/2026-12-17_work02d1_review/index.html).
+
 ## Machine-readable rung labels
 
 ```text
