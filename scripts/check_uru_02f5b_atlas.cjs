@@ -100,7 +100,12 @@ async function run(browser,mode,url) {
     assert.ok(imageMatch.max<=1,"The exported image differs from the displayed section.");
     result.checks.imageMatch=imageMatch;
     const csv=await download(page,"csv",path.join(folder,"P154-xy.csv"));
-    assert.match(csv.toString(),/43444,-18\/25,0,0,YES,YES,NO,YES,PROVED_LOSS/);
+    const csvPosition=await page.evaluate(()=>window.Uru5bAtlasModel.grade(
+      window.uru5bAtlasGrids["P154-detail"].fields.position[43444]));
+    const matched=csv.toString().split(/\r?\n/).find(row=>row.startsWith("43444,"));
+    assert.deepEqual(matched?.split(",").slice(0,9),["43444","-18/25","0","0","YES","YES","NO",csvPosition,"PROVED_LOSS"]);
+    assert.equal(b.selection.fields.position,"YES");
+    assert.equal(b.selection.record.base_position,"OPEN");
     assert.match(csv.toString().split(/\r?\n/)[0],/finite_5a,finite_b4,delta_b4,delta_b5,grid_registration,policy,plane,slice$/);
     const point=JSON.parse(await download(page,"json",path.join(folder,"P154-43444.json")));
     assert.equal(point.physical_id,b.selection.record.physical_id);
