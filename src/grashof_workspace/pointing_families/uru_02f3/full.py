@@ -17,12 +17,16 @@ VERSION = "02F3A.1"
 SCHEMA = "uru.02f3a.full-pointing.v1"
 ORDERED_SCHEMA = "uru.02f5.full-pointing.v1"
 ORDERED_VERSION = "02F5.1"
+SUCCESSOR_SCHEMA = "uru.02f5a.full-pointing.v1"
+SUCCESSOR_VERSION = "02F5A.1"
 HISTORICAL_VERSION = "02F3.1"
 HISTORICAL_SCHEMA = "uru.02f3.full-pointing.v1"
 INITIAL_CELLS = 192
 REFINED_CELLS = 384
 REFINEMENT_DEPTH = 5
 LABELS = {
+    "reversal-obstruction": "The anti-radial direction is excluded by the calibrated wrist stops.",
+    "contact-ray-exclusion": "A geometry-derived contact gap contains a verified excluded direction.",
     "ordered-link-geometry": "The independently checked ordered-link construction resolves this tip.",
     "elbow-union": "Both admitted elbow families cover the full sphere.",
     "nominal-obstruction": "A profile-wide obstruction supplies an impossible direction at this tip.",
@@ -56,6 +60,8 @@ def _pack(q, policy, status, method, certificate, ray=None, display=None, *, his
     schema,version = SCHEMA,VERSION
     if method=="ordered-link-geometry":
         schema,version = ORDERED_SCHEMA,ORDERED_VERSION
+    if method in {"reversal-obstruction","contact-ray-exclusion"}:
+        schema,version = SUCCESSOR_SCHEMA,SUCCESSOR_VERSION
     if historical:
         schema,version = HISTORICAL_SCHEMA,HISTORICAL_VERSION
         declared = {k:v for k,v in declared.items() if k not in {"use_probes","auto_refine"}}
@@ -167,7 +173,24 @@ def _verify(q, record, *, historical):
         policy = FullPolicy(**record["policy"])
         method, proof = record["method"], record["certificate"]
         ray, display = None,None
-        if method=="ordered-link-geometry":
+        if method in {"reversal-obstruction","contact-ray-exclusion"}:
+            if historical or not policy.use_family or not policy.use_obstructions:
+                return False
+            if method=="reversal-obstruction":
+                from ..uru_02f5a.independent import verify_reversal
+
+                if not verify_reversal(q,proof):
+                    return False
+            else:
+                from ..uru_02f5a.contact import verify as verify_contact
+
+                if not policy.use_probes or not verify_contact(q,proof):
+                    return False
+            if proof["strict_status"]!="NO":
+                return False
+            grade = "NO"
+            ray,display = proof["missing_ray"],proof["missing_direction"]
+        elif method=="ordered-link-geometry":
             from ..uru_02f5.verify import verify
 
             if (historical or not policy.use_family or not policy.use_obstructions
