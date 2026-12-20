@@ -7,14 +7,15 @@ const {createHash}=require("node:crypto");
 const {pathToFileURL}=require("node:url");
 const {chromium}=require(process.env.PA_POINTING_PLAYWRIGHT||"playwright");
 
-const [entry,output]=process.argv.slice(2);
+const [entry,output,release="02f5a"]=process.argv.slice(2);
 const pins=["B01","A01","A04","A05","A06","A02","A03"];
 const angles=[0,90,180,270];
 const sum=bytes=>createHash("sha256").update(bytes).digest("hex");
 const deadline={timeout:20000};
 const result={};
 const root=pathToFileURL(entry);
-root.search="?lab=v2&family=A&workspace=limited&experiment=02f4&research=02f5a";
+assert.ok(["02f5a","02f5b"].includes(release),"Choose a supported featured release.");
+root.search="?lab=v2&family=A&workspace=limited&experiment=02f4&research="+release;
 
 async function waitForPin(page,pin){
   await page.waitForFunction(wanted=>{
@@ -127,7 +128,7 @@ async function inspect(browser,id){
 }
 
 async function main(){
-  assert.ok(entry&&output,"usage: node check_featured.cjs OFFLINE_LAB_INDEX NEW_OUTPUT_DIR");
+  assert.ok(entry&&output,"usage: node check_featured.cjs OFFLINE_LAB_INDEX NEW_OUTPUT_DIR [02f5a|02f5b]");
   await fs.mkdir(output);
   const executablePath=process.env.PA_POINTING_CHROME;
   const browser=await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),

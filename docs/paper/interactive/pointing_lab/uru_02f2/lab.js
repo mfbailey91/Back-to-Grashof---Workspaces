@@ -150,7 +150,7 @@ globalThis.Uru02F2Lab=(()=>{
       return active()?directionRecord(snapshot()):null;
     }
 
-    const research=spatial&&["02f5","02f5a"].includes(query.get("research"));
+    const research=spatial&&["02f5","02f5a","02f5b"].includes(query.get("research"));
     const endpoint=research?query.get("research"):spatial?"02f4":pointwise?"02f3":"02f2";
     const transport=()=>M.transport(()=>spatial?globalThis.uru02f4Replay:globalThis.uru02f2Replay,
       location.protocol,endpoint);

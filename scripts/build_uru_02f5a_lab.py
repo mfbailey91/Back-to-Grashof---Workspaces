@@ -49,13 +49,13 @@ def circles(q, proof):
     return records
 
 
-def history(raw, packets):
+def history(raw, packets, *, engine_type=SuccessorPointwise):
     """Preseal every retained subset, including the empty and cleared states.
 
     A browser chooses an existing certificate by exact request and set union.
     It cannot sign, relabel or compose a new proof packet.
     """
-    engine=SuccessorPointwise()
+    engine=engine_type()
     _,q=engine.problem(raw,True)
     initial=raw_point(packets[0]["record"])
     base=initial["effective_full"]
@@ -128,7 +128,7 @@ class WireBank:
                             for mask,chosen in value["selected"].items()}}
 
 
-def import_atlas_replay(path):
+def import_atlas_replay(path, *, engine_type=SuccessorPointwise):
     entries=read(path)
     if not isinstance(entries,list):
         raise ValueError("atlas replay must be an array of canonical native packs")
@@ -137,7 +137,7 @@ def import_atlas_replay(path):
         answer=reopen_point(request,raw_point(pack["record"]),binary64=True)
         if pack["record"]!=point_wire(answer):
             raise ValueError("atlas point disagrees with its canonical wire record")
-        _,q=SuccessorPointwise.problem(request,True)
+        _,q=engine_type().problem(request,True)
         if pack["bare"] is not None:
             physical={k:v for k,v in request.items() if k!="heading"}
             bare=reopen_point(physical,raw_point(pack["bare"]),binary64=True)
@@ -154,17 +154,17 @@ def import_atlas_replay(path):
     return entries
 
 
-def image(source,target,panel):
+def image(source,target,panel,release):
     shutil.copy2(source,target)
-    return {"href":f"uru_02f5a/figures/{target.name}","panel":panel,
+    return {"href":f"uru_{release}/figures/{target.name}","panel":panel,
             "sha256":hashlib.sha256(target.read_bytes()).hexdigest()}
 
 
-def panels(figures,lab):
+def panels(figures,lab,release="02f5a"):
     """Separate the two axes from the checked comparison plot for served links."""
     from PIL import Image
 
-    target=lab/"uru_02f5a/figures"
+    target=lab/f"uru_{release}/figures"
     target.mkdir()
     with Image.open(figures/"guided-xy-xz.png") as combined:
         width,height=combined.size
@@ -173,13 +173,15 @@ def panels(figures,lab):
     result={}
     for name in ("xy","xz"):
         file=target/f"{name}.png"
-        result[name]={"href":f"uru_02f5a/figures/{name}.png","panel":name.upper(),
+        result[name]={"href":f"uru_{release}/figures/{name}.png","panel":name.upper(),
                       "sha256":hashlib.sha256(file.read_bytes()).hexdigest()}
-    result["parameters"]=image(figures/"ordered-share-finger.png",target/"parameters.png","ORDERED_SHARE")
+    result["parameters"]=image(figures/"ordered-share-finger.png",target/"parameters.png","ORDERED_SHARE",release)
+    if release=="02f5b":
+        result["P047-domain"]=image(figures/"closed-p047-sections.png",target/"p047-domain.png","P047_DOMAIN",release)
     return result
 
 
-def main():
+def main(*, release="02f5a", engine_type=SuccessorPointwise):
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("pins","parent-viewer","viewer","evidence","figures"):
         parser.add_argument("--"+name,type=Path,required=True)
@@ -201,7 +203,7 @@ def main():
     shelf={}
     summary={}
     groups=[]
-    worker=partial(capture,engine_type=SuccessorPointwise)
+    worker=partial(capture,engine_type=engine_type)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         with (args.evidence/"pins.jsonl.gz").open("xb") as stream, gzip.GzipFile(fileobj=stream,mode="wb",mtime=0) as receipts:
             for key,case,packets in pool.map(worker,jobs):
@@ -213,7 +215,7 @@ def main():
                     groups.append((packets[0]["request"],packets))
                 receipts.write(encoded({"id":key,"case":case,"pointwise":packets})+b"\n")
                 print(key,case["full"],case["method"],flush=True)
-        variants=list(pool.map(make_history,groups))
+        variants=list(pool.map(partial(make_history,engine_type=engine_type),groups))
     (args.evidence/"pin-summary.json").write_bytes(encoded({"input_sha256":digest(jobs),"pins":summary}))
     bank=WireBank()
     variants=[bank.history(v) for v in variants]
@@ -222,7 +224,7 @@ def main():
         for v in variants
     ]))
     if args.atlas_replay:
-        for packet in import_atlas_replay(args.atlas_replay):
+        for packet in import_atlas_replay(args.atlas_replay,engine_type=engine_type):
             shelf[encoded(packet["request"])]=packet
     shutil.copytree(args.parent_viewer,args.viewer)
     for name in ("SHA256SUMS","offline-manifest.json"):
@@ -233,27 +235,28 @@ def main():
         text=src.read_text()
         if name=="index.html":
             additions=('<script src="uru_02f4/atlas-data.js"></script>\n'
-                       '<script>const researchVersion=new URLSearchParams(location.search).get("research");'
-                       'if(["02f5","02f5a"].includes(researchVersion))'
+                       '<script>const researchVersion=new URLSearchParams(location.search).get("research");'+
+                       ('if(["02f5","02f5a","02f5b"].includes(researchVersion))' if release=="02f5b" else 'if(["02f5","02f5a"].includes(researchVersion))')+
                        "document.write('<script src=\"uru_'+researchVersion+'/research-replay.js\"><\\/script>');</script>\n"
                        '<script src="uru_02f4/replay.js"></script>\n')
             text=text.replace("</head>",additions+"</head>",1)
         dst.write_text(text)
-    research=lab/"uru_02f5a"
+    research=lab/f"uru_{release}"
     research.mkdir()
-    linked=panels(args.figures,lab)
+    linked=panels(args.figures,lab,release)
     assets={}
     for key in GUIDE:
         (research/f"{key}.json").write_bytes(encoded(summary[key]))
-        assets[key]={"evidence":f"uru_02f5a/{key}.json",**linked}
+        assets[key]={"evidence":f"uru_{release}/{key}.json",**linked}
     payload={"points":[bank.packet(v) for v in shelf.values()],"histories":variants,"fragments":bank.fragments}
-    (research/"research-replay.js").write_bytes(b"globalThis.uru02f5aReplay="+json_script(payload)+
-        b";\nglobalThis.uru02f5aAssets="+json_script(assets)+b";\n")
-    (args.viewer/"index.html").write_text("""<!doctype html><html lang="en"><meta charset="UTF-8">
+    (research/"research-replay.js").write_bytes(f"globalThis.uru{release}Replay=".encode()+json_script(payload)+
+        f";\nglobalThis.uru{release}Assets=".encode()+json_script(assets)+b";\n")
+    landing="""<!doctype html><html lang="en"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="lab/v3.css">
 <title>URU 02F.5A Pointing Lab</title><main><h1>URU 02F.5A Pointing Workspace</h1>
-<p><a href='"""+ROUTE.replace("&","&amp;")+"""'>Open the Pointing Lab</a></p>
-<p><a href="lab/uru_02f5a/atlas/index.html">Open the Pointing Workspace Atlas</a></p></main></html>""")
+<p><a href='"""+ROUTE.replace("02f5a",release).replace("&","&amp;")+"""'>Open the Pointing Lab</a></p>
+<p><a href="lab/uru_02f5a/atlas/index.html">Open the Pointing Workspace Atlas</a></p></main></html>"""
+    (args.viewer/"index.html").write_text(landing.replace("02F.5A", "02F.5B").replace("uru_02f5a", "uru_02f5b") if release=="02f5b" else landing)
     if args.atlas:
         shutil.copytree(args.atlas,research/"atlas")
     if args.archive:
@@ -262,8 +265,8 @@ def main():
         pack_offline(args.viewer,args.archive)
 
 
-def make_history(item):
-    return history(*item)
+def make_history(item,*,engine_type=SuccessorPointwise):
+    return history(*item,engine_type=engine_type)
 
 
 if __name__=="__main__":

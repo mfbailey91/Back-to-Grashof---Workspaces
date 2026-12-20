@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU Pointing Workspace Atlas</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="atlas-data.js"></script>
+<script defer src="model.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap mast">
+<div><h1>Pointing Workspace Atlas</h1><p>URU joint limits and full pointing at a fixed tip</p></div>
+<nav class="switch" aria-label="Atlas views">
+<button type="button" data-tab="space" aria-pressed="true">Workspaces</button>
+<button type="button" data-tab="profiles" aria-pressed="false">Profiles</button>
+<button type="button" data-tab="parameters" aria-pressed="false">Parameter boundaries</button>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<p class="error" id="error" role="status" hidden></p>
+<section id="space" aria-label="Workspace comparison">
+<div class="card controls">
+<label>Mechanism <select id="profile"></select></label>
+<button type="button" id="swap">Swap links</button>
+<label>Window <select id="window"><option value="detail">Detail</option><option value="overview">Overview</option></select></label>
+<label>Example <select id="story"><option value="">Exact inspection</option></select></label>
+<a id="openLab" class="action" aria-disabled="true">Open tip in Pointing Lab</a>
+</div>
+<div class="card context" id="mechanism"></div>
+<div class="card" id="unsampled" hidden></div>
+<div id="views" class="views" hidden>
+<section class="card view">
+<div class="line">
+<h2>Workspace in 3D</h2>
+<div class="switch layers" id="layers" aria-label="Workspace layers">
+<button type="button" data-layer="ideal">Ideal</button><button type="button" data-layer="free">Free shoulder / wrists</button>
+<button type="button" data-layer="finite" aria-pressed="true">Five stops</button><button type="button" data-layer="position">Position</button>
+<button type="button" data-layer="change4">5A → B4</button><button type="button" data-layer="change5">B4 → B5</button>
+</div>
+</div>
+<p class="meta" id="windowInfo"></p>
+<label id="overlayControl" hidden><input type="checkbox" id="overlay"> Verified boundary overlay</label>
+<p class="meta" id="domainNote"></p>
+<canvas id="cloud" aria-label="Rotatable Cartesian workspace"></canvas>
+<div class="line controls bottom">
+<label>Zoom <input type="range" id="zoom" min="50" max="240" value="100"></label>
+<button type="button" id="reset">Reset view</button>
+<label><input type="checkbox" id="clip"> Cut at section</label>
+</div>
+<div id="legend" class="legend" aria-label="Grade filters"></div>
+</section>
+<section class="card view">
+<div class="line">
+<h2>Section</h2>
+<div class="switch" id="planes" aria-label="Cartesian planes">
+<button type="button" data-plane="xy">XY</button><button type="button" data-plane="xz" aria-pressed="true">XZ</button><button type="button" data-plane="yz">YZ</button>
+</div>
+<label>Scale <select id="aspect"><option value="equal">Equal units</option><option value="fit">Fit axes</option></select></label>
+</div>
+<p class="meta" id="sectionInfo"></p>
+<canvas id="section" aria-label="Select a sampled center in the section"></canvas>
+<div class="line controls bottom">
+<button type="button" id="previous" aria-label="Previous slice">−</button>
+<label class="slice">Slice <input type="range" id="slice" min="0" value="0"></label>
+<button type="button" id="next" aria-label="Next slice">+</button><button type="button" id="center">Center slice</button>
+</div>
+<div class="line controls edits">
+<button type="button" id="csv">Section CSV</button><button type="button" id="png">Section image</button>
+<label>Index <input type="number" id="index" min="0" step="1"></label><button type="button" id="go">Inspect index</button>
+</div>
+</section>
+</div>
+<section class="card inspection" aria-label="Exact inspection">
+<div class="line"><div><h2>Selected tip</h2><output id="tip"></output></div>
+<div class="line"><button type="button" id="json">Export inspection JSON</button>
+<button type="button" id="import">Import inspection JSON</button>
+<input type="file" id="importInspection" accept="application/json,.json" hidden></div></div>
+<div class="readings" id="readings"></div>
+<p id="reason" class="evidence"></p>
+<div class="details" id="caseProof"></div>
+<details>
+<summary>Joint stops and exact edit</summary>
+<p id="stops"></p>
+<div class="line controls edits">
+<label>Exact X <input id="target-x" size="11" spellcheck="false"></label>
+<label>Exact Y <input id="target-y" size="11" spellcheck="false"></label>
+<label>Exact Z <input id="target-z" size="11" spellcheck="false"></label>
+<button type="button" id="inspectExact">Inspect coordinate</button>
+</div>
+<div class="line controls edits">
+<label>Joint <select id="joint"><option value="0">Q1 yaw</option><option value="1">Q2 shoulder</option><option value="2">Q3 elbow</option><option value="3">Q4 wrist yaw</option><option value="4">Q5 wrist pitch</option></select></label>
+<label>Closed components in degrees <input id="editStop" size="24" spellcheck="false"></label>
+<button type="button" id="editLab">Inspect edited stops in Lab</button>
+</div>
+</details>
+</section>
+</section>
+<section id="profiles" class="card view" aria-label="Registered profiles" hidden>
+<div class="line"><h2>Mechanism profiles</h2><label>Profile status <select id="profileFilter"><option value="all">All</option><option>NONEMPTY</option><option>EMPTY</option><option>OPEN</option></select></label></div>
+<p class="meta">Six inspected tips per registered mechanism. The spatial column records which profiles have generated voxel windows.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Profile</th><th>Ordered a, b, c</th><th>Joint limits</th><th>Profile existence</th><th>Sampled tips</th><th>Spatial data</th></tr></thead><tbody id="profileRows"></tbody>
+</table></div>
+</section>
+<section id="parameters" class="card view" aria-label="Ordered-link parameter boundaries" hidden>
+<div class="line"><h2>Ordered share and scaled finger length</h2>
+<label>Elbow range <select id="band"></select></label><label>Yaw <select id="yaw"></select></label>
+<label>Boundary filter <select id="cellFilter"><option value="all">All cells</option><option value="traced">Traced boundaries</option><option value="MIXED">Mixed</option><option value="NONEMPTY">Uniform nonempty</option><option value="EMPTY">Uniform empty</option><option value="OPEN">Open</option></select></label></div>
+<p class="meta" id="parameterInfo"></p>
+<canvas id="plot" aria-label="Select a registered ordered-link mechanism or parameter cell"></canvas>
+<div class="line controls" id="boundaryCases"></div>
+<div id="boundaryInset"></div>
+<div id="boundaryDetail" class="details"></div>
+</section>
+<footer>Colors apply to the sampled centers. The checked window has finite extent.</footer>
+</main>
+</body>
+</html>

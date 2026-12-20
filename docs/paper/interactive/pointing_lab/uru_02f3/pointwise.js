@@ -62,7 +62,7 @@ globalThis.Uru02F3UI=(()=>{
     let circleFlight=null,mapFlight=null,mapJob=null,drawContext=null,pointer=null,mapError="";
     const atlas=globalThis.Uru02F4UI?.active();
     const research=query.get("research");
-    const endpoint=atlas?(["02f5","02f5a"].includes(research)?research:"02f4"):"02f3";
+    const endpoint=atlas?(["02f5","02f5a","02f5b"].includes(research)?research:"02f4"):"02f3";
     const request=()=>{const {heading,...rest}=api.request()??{};return rest;};
     const activePoint=s=>{
       const current=s?.heading?s.headingRecord:s?.record;

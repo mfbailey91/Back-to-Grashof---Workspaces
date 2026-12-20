@@ -17,7 +17,8 @@
       ...(heading == null ? {} : {heading})};
   };
   const experiment = new URLSearchParams(location.search).get("research");
-  const research = experiment==="02f5a"?globalThis.uru02f5aReplay:
+  const research = experiment==="02f5b"?globalThis.uru02f5bReplay:
+    experiment==="02f5a"?globalThis.uru02f5aReplay:
     experiment==="02f5"?globalThis.uru02f5Replay:null;
   const fragments=research?.fragments??[];
   function canonical(fields) {

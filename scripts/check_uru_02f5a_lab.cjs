@@ -10,6 +10,7 @@ const [origin,offline,output,version="02f5a",legacyStudy]=process.argv.slice(2);
 const old=version==="02f5";
 const axes=["1,0,0","-1,0,0","0,1,0","0,-1,0","0,0,1","0,0,-1"];
 const result={};
+const comparisonPanels={"XY section":"XY","XZ section":"XZ","Parameter plot":"ORDERED_SHARE","P047 proved domain":"P047_DOMAIN"};
 const current=page=>page.evaluate(()=>{
   const s=window.uru02f2Lab?.snapshot(),study=window.uru02f2Lab?.study(),record=s?.headingRecord??s?.record;
   return {input:study?.input,view:study?.view,physical:record?.request_id,
@@ -54,7 +55,7 @@ async function save(page,name){
 }
 async function figures(page,context,check){
   const assets=await page.locator("#f5Links a").evaluateAll(links=>links
-    .filter(a=>["XY section","XZ section","Parameter plot"].includes(a.textContent))
+    .filter(a=>["XY section","XZ section","Parameter plot","P047 proved domain"].includes(a.textContent))
     .map(a=>({name:a.textContent,url:a.href,sha:a.dataset.sha256,panel:a.dataset.panel})));
   const proof=[];
   for(const asset of assets){
@@ -69,9 +70,10 @@ async function figures(page,context,check){
       proof.push({...asset,status,pixels,bytesMatch:sha===asset.sha});
     }finally{await tab.close();}
   }
-  check(proof.length===3&&proof.every(a=>a.status===200&&a.pixels?.every(v=>v>0)&&a.bytesMatch)&&
-    proof.every(a=>({"XY section":"XY","XZ section":"XZ","Parameter plot":"ORDERED_SHARE"})[a.name]===a.panel)&&
-    new Set(proof.map(a=>a.sha)).size===3,"figure status, decoding and intended panel");
+  const expected=version==="02f5b"?4:3;
+  check(proof.length===expected&&proof.every(a=>a.status===200&&a.pixels?.every(v=>v>0)&&a.bytesMatch)&&
+    proof.every(a=>comparisonPanels[a.name]===a.panel)&&
+    new Set(proof.map(a=>a.sha)).size===expected,"figure status, decoding and intended panel");
   return proof;
 }
 async function run(browser,name,base,noNetwork){
@@ -161,8 +163,11 @@ async function run(browser,name,base,noNetwork){
     if(!noNetwork&&!old)await test("delayed",async()=>{
       let release,observe;
       const held=new Promise(resolve=>{release=resolve;});
-      const ready=new Promise(resolve=>{observe=resolve;});
-      const pattern="**/api/02f5a/point";
+      let timer;
+      const ready=new Promise((resolve,reject)=>{
+        observe=resolve;timer=setTimeout(()=>reject(new Error("The delayed point was not intercepted")),15000);
+      });
+      const pattern="**/api/"+version+"/point";
       async function delay(route){
         if(route.request().postDataJSON()?.request?.abc?.[1]!=="1/8")return route.continue();
         const response=await route.fetch();
@@ -182,7 +187,7 @@ async function run(browser,name,base,noNetwork){
         check(before.physical===after.physical&&before.proof===after.proof&&after.input.p[0]==="7/8"&&after.assembly==="true",
           "late A01 response does not draw a stale pose or replace B01");
         return {before,after};
-      }finally{release();await page.unroute(pattern,delay);}
+      }finally{clearTimeout(timer);release();await page.unroute(pattern,delay);}
     });
     if(!old)await test("w5History",async()=>{
       const input={abc:[1,1,.25],p:[1,0,0],stops:[[-14,14],[-170,170],[[-140,-100],[100,140]],[-165,165],[-165,165]],heading:[1,0,0]};
@@ -221,13 +226,16 @@ async function run(browser,name,base,noNetwork){
         const modified=structuredClone(raw);
         if(kind==="extra")modified.evidence.selected_json="not a proof";
         else delete modified.atlas.index;
+        const before=(await current(page)).readout;
         await page.locator("#f2StudyInput").setInputFiles({
           name:kind+".json", mimeType:"application/json",buffer:Buffer.from(JSON.stringify(modified))
         });
-        await page.waitForFunction(before=>document.querySelector("#f2StudyReadout")?.textContent!==before,good.readout,{timeout:3000}).catch(()=>{});
+        await page.waitForFunction(prior=>document.querySelector("#f2StudyReadout")?.textContent!==prior,before,{timeout:3000}).catch(()=>{});
         const after=await current(page);
         rejects[kind]=after.readout;
-        check(after.physical===good.physical&&after.proof===good.proof&&/Invalid|Unexpected|Missing|requires|may not|must/i.test(after.readout),
+        const refused=kind==="extra"?/Unexpected study evidence attachment/i:
+          /saved atlas view does not match|invalid atlas|missing (atlas|index)|requires.*index/i;
+        check(after.physical===good.physical&&after.proof===good.proof&&refused.test(after.readout),
           "typed refusal with unchanged state: "+kind);
       }
       return {good,rejects};

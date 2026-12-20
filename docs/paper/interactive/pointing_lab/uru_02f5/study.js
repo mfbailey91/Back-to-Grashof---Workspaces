@@ -3,7 +3,7 @@
 globalThis.Uru02F5UI=(()=>{
   const query=new URLSearchParams(location.search);
   const active=()=>query.get("lab")==="v2"&&query.get("family")==="A"&&
-    query.get("workspace")==="limited"&&query.get("experiment")==="02f4"&&["02f5","02f5a"].includes(query.get("research"));
+    query.get("workspace")==="limited"&&query.get("experiment")==="02f4"&&["02f5","02f5a","02f5b"].includes(query.get("research"));
   const positive=["19/20","0","0"], negative=["-19/20","0","0"];
   const longFirst=["1","1/8","1/50"], shortFirst=["1/8","1","1/50"];
   const stops=(alpha,shoulder,wristYaw,wristPitch)=>[
@@ -72,8 +72,9 @@ globalThis.Uru02F5UI=(()=>{
     return url;
   }
   function atlasLink(){
-    if(query.get("research")!=="02f5a")return;
-    const atlas=new URL("uru_02f5a/atlas/index.html",location.href);
+    const release=query.get("research");
+    if(!["02f5a","02f5b"].includes(release))return;
+    const atlas=new URL("uru_"+release+"/atlas/index.html",location.href);
     const raw=query.get("atlasReturn");
     if(!raw)return ["Pointing Workspace Atlas",atlas];
     try{
@@ -113,6 +114,13 @@ globalThis.Uru02F5UI=(()=>{
       +'<dt>Verified position</dt><dd id="f5Position"></dd><dt>Position solver</dt><dd id="f5BasePosition"></dd>'
       +'</dl><p id="f5HistoryMode" hidden>Disconnected replay shows the checked snapshot for this exact selection. '
       +'Use the local service to extend its evidence history.</p><div id="f5Links" class="f5-controls"></div>';
+    if(query.get("research")==="02f5b"){
+      const detail=document.createElement("details");
+      detail.id="f5Branches";
+      detail.hidden=true;
+      detail.innerHTML='<summary>Checked inverse branches</summary><ul></ul>';
+      guide.querySelector("#f5Links").before(detail);
+    }
     api.anchor.after(guide);
     const $=id=>guide.querySelector("#"+id);
     for(const [id,value] of Object.entries(cases))$("f5Pin").add(new Option(id+" · "+value.label,id));
@@ -127,7 +135,7 @@ globalThis.Uru02F5UI=(()=>{
       $("f5Rays").append(button);
     }
     let guideIndex=sequence.indexOf(idFor(query.get("pin"))??"B01"),shown=null,origin=null;
-    let imported=null,displayedLinkKey="",stopKey="";
+    let imported=null,displayedLinkKey="",stopKey="",displayedBranches="";
     function load(input){
       $("f5EditError").textContent="";
       api.load(studyFor(input,api.study()));
@@ -211,6 +219,26 @@ globalThis.Uru02F5UI=(()=>{
       const full=s.coverageRecord??s.record?.full_pointing,heading=s.headingRecord?.heading;
       status("f5Full",full?.strict_status??full?.status,full?.reason??full?.method);
       status("f5Heading",s.headingState==="ready"?heading?.strict_status??heading?.status:null);
+      const branchView=$("f5Branches");
+      if(branchView){
+        const certificate=s.headingState==="ready"&&heading?.strict_status==="NO"?heading.checked_heading?.certificate:null;
+        const checked=certificate?.kind==="EXCLUDED", branches=checked?certificate.branches??[]:[];
+        const items=branches.map(row=>{
+          const label=["bearing_sign","elbow_sign","wrist_form"].flatMap((k,i)=>
+            row[k]===undefined?[]:[["Yaw","Elbow","Wrist"][i]+" "+row[k]]).join(" · ");
+          return label+" fails "+row.excluded.map(index=>"Q"+index).join(", ");
+        });
+        if(checked&&!items.length)items.push("Exact geometric exclusion applies to every inverse branch.");
+        const binding=JSON.stringify(items);
+        if(binding!==displayedBranches){
+          const list=branchView.querySelector("ul");
+          list.replaceChildren(...items.map(text=>{
+            const li=document.createElement("li");li.textContent=text;return li;
+          }));
+          displayedBranches=binding;
+        }
+        branchView.hidden=!checked;
+      }
       const {units,...request}=input;
       $("f5HistoryMode").hidden=location.protocol!=="file:"||
         Boolean(globalThis.uru02f4Replay?.keepsHistory(request));
@@ -223,9 +251,11 @@ globalThis.Uru02F5UI=(()=>{
       displayedLinkKey=key;
       const url=new URL(location.href);
       url.searchParams.set("study",JSON.stringify(studyFor(input,study)));
-      const assets=(globalThis.uru02f5aAssets??globalThis.uru02f5Assets)?.[id]??{};
+      const research=query.get("research");
+      const bank=research==="02f5b"?globalThis.uru02f5bAssets:research==="02f5a"?globalThis.uru02f5aAssets:globalThis.uru02f5Assets;
+      const assets=bank?.[id]??{};
       const links=[["Exact study",url.href],["Evidence",assets.evidence],["XY section",assets.xy],
-        ["XZ section",assets.xz],["Parameter plot",assets.parameters],atlasLink()].filter(Boolean);
+        ["XZ section",assets.xz],["Parameter plot",assets.parameters],["P047 proved domain",assets["P047-domain"]],atlasLink()].filter(Boolean);
       $("f5Links").replaceChildren(...links.filter(([,href])=>href).flatMap(([label,asset])=>{
         const target=safeLink(asset.href??asset);
         if(!target)return [];
