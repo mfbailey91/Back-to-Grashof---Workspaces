@@ -3,10 +3,12 @@ from fractions import Fraction as Q
 from functools import lru_cache
 
 from ..uru_02f._predicate_math import Interval as I, root, trig
-from ..uru_02f.request import digest
+from ..uru_02f.request import FULL_POINTING, digest
 from ..uru_02f5c import boundary
 
 P=I.point
+SCHEMA="uru.02f5e.p155-contact-point.v2"
+DIAGNOSTIC_PAD=Q(1,2**44)
 A,B,C=boundary.LENGTHS
 K=A*A-B*B
 H=A*A+B*B
@@ -94,7 +96,7 @@ def evaluate_squared(r2):
 
 
 def reference(q):
-    if not boundary.recognized(q):
+    if q.requested_heading is not None or not boundary.recognized(q):
         return None
     x,y,z=q.query.exact_target
     if x==0:
@@ -133,8 +135,14 @@ def classify(q):
         else:
             return None
         rule="negative-sheet-planar-wrist-contact"
-        proof={"radius_squared":str(r2),"wrist_radius":radius.json(),"limit_height":band.json(),
-               "unsquared_residual":residual.json(),"wrist_dot_contact":["cos15","sin15","0"],
-               "closed_equality":True}
-    body={"schema":"uru.02f5d.p155-contact-point.v1","physical_id":q.identity,"grade":grade,"rule":rule,"proof":proof}
+        # Published diagnostic bounds include an explicit precision margin for
+        # the independent unsquared monotone reader. The grade used the tight bounds.
+        def expanded(interval):
+            return I(interval.lo-DIAGNOSTIC_PAD,interval.hi+DIAGNOSTIC_PAD).json()
+
+        proof={"radius_squared":str(r2),"wrist_radius":expanded(radius),"limit_height":expanded(band),
+               "unsquared_residual":expanded(residual),"unsquared_sign":"positive-root",
+               "wrist_dot_contact":["cos15","sin15","0"],"closed_equality":True}
+    body={"schema":SCHEMA,"physical_id":q.identity,"query_id":q.task_id(FULL_POINTING),
+          "task":FULL_POINTING,"grade":grade,"rule":rule,"proof":proof}
     return {**body,"sha256":digest(body)}

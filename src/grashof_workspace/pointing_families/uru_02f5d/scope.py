@@ -3,7 +3,14 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
 
-from ..uru_02f.request import Request
+from ..uru_02f.request import FULL_POINTING, Request
+
+
+RECEIPT_SCHEMA="uru.02f5e.dispatch.v1"
+
+
+def receipt(q, body, task=FULL_POINTING):
+    return {**body,"schema":RECEIPT_SCHEMA,"physical_id":q.identity,"task":task,"query_id":q.task_id(task)}
 
 
 @dataclass(frozen=True)

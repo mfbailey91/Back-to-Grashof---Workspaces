@@ -23,6 +23,10 @@ from ..uru_02e.chart import ChartQuery
 Scalar = float | int | str | Fraction
 FIVE_STOP_DEGREES = ((-60,60),(-135,120),(15,145),(-165,165),(-165,165))
 SCHEMA = "uru.02f.request.v1"
+TASK_SCHEMA = "uru.02f.task.v1"
+FULL_POINTING = "full-pointing"
+DIRECTED_HEADING = "directed-heading"
+REACH = "reach"
 
 
 def encoded(value: Any) -> bytes:
@@ -146,9 +150,9 @@ class Request:
                      profile: Profile, *, heading: tuple[Scalar,Scalar,Scalar] | None=None) -> Request:
         q=ChartQuery(lengths,target)
         if heading is not None:
-            direction=tuple(float(exact(x)) for x in heading)
-            if len(direction)!=3 or not math.isclose(math.hypot(*direction),1.,rel_tol=0,abs_tol=2e-12):
-                raise ValueError("requested heading must be a finite unit vector")
+            direction=tuple(exact(x) for x in heading)
+            if len(direction)!=3 or not any(direction):
+                raise ValueError("requested heading must be a finite nonzero three-component ray")
         return cls(q,profile,{"lengths":[scalar(a) for a in lengths],"target":[scalar(a) for a in target]},heading)
 
     @classmethod
@@ -168,6 +172,27 @@ class Request:
     @property
     def identity(self) -> str:
         return digest(self.payload())
+
+    def directed_ray(self) -> dict[str,Any]:
+        """Normalize positive scale while preserving every component sign."""
+        if self.requested_heading is None:
+            raise ValueError("the directed-heading task needs an explicit ray")
+        components=tuple(exact(v) for v in self.requested_heading)
+        norm2=sum(v*v for v in components)
+        return {"schema":"uru.02f3.signed-squares.v1",
+                "squares":[str(v*abs(v)/norm2) for v in components]}
+
+    def task_id(self, task: str) -> str:
+        """Bind a requested computation to the archived static physical key."""
+        if task==DIRECTED_HEADING:
+            direction=self.directed_ray()
+        elif task in (REACH,FULL_POINTING):
+            if task==FULL_POINTING and self.requested_heading is not None:
+                raise ValueError("the full-pointing task cannot contain a requested ray")
+            direction=None
+        else:
+            raise ValueError("unknown calibrated task")
+        return digest({"schema":TASK_SCHEMA,"physical_id":self.identity,"task":task,"ray":direction})
 
     def as_dict(self) -> dict[str,Any]:
         return {**self.payload(),"id":self.identity,

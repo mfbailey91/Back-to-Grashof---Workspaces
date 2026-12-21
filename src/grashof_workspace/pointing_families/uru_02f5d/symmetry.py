@@ -5,7 +5,8 @@ from ..uru_02f.request import digest
 from ..uru_02f3.directions import heading
 from ..uru_02f3.rays import SCHEMA as SQUARED_RAY
 from ..uru_02f5c.disk_geometry import geometry
-from .scope import centered
+from ..uru_02f.request import FULL_POINTING
+from .scope import centered, receipt
 
 SWAP=str.maketrans("abcdefghijkl","ghijklabcdef")
 
@@ -51,7 +52,7 @@ def transport(source,target,evidence):
         result={"kind":"disk","grade":"YES","proof":proof}
     else:
         ray=evidence.get("ray")
-        if evidence["grade"]!="NO" or ray is None:
+        if evidence["kind"] not in ("ray","fallback") or evidence["grade"]!="NO" or ray is None:
             return None
         if isinstance(ray,dict):
             if ray.get("schema")!=SQUARED_RAY:
@@ -65,5 +66,6 @@ def transport(source,target,evidence):
         if proof["strict_status"]!="NO":
             return None
         result={"kind":"ray","grade":"NO","proof":proof,"ray":new_ray}
-    return {**result,"method":"signed-reflection","physical_id":target.identity,"source":source.identity,
-            "reflections":[y,z],"source_proof":digest(evidence["proof"])}
+    return receipt(target,{**result,"method":"signed-reflection","source":source.identity,
+                   "source_query":source.task_id(FULL_POINTING),"reflections":[y,z],
+                   "source_proof":digest(evidence["proof"]),"source_receipt":digest(evidence)})

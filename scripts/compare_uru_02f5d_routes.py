@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""External 02F.5D parity. Reads historical verdicts only after all cold runs seal."""
+"""Archived 02F.5D scientific comparison. Use the 5E reader for timing admission."""
 from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
-from statistics import mean
 import numpy as np
 
 from grashof_workspace.pointing_families.uru_02f.request import digest
@@ -13,6 +12,8 @@ from uru_02f5c_disk import file_hash,read,read_rows,roster,sealed,store_json
 
 def view(path,requests,old):
     m=read(path/"manifest.json")
+    if m.get("schema")!="uru.02f5d.bench.v1":
+        raise ValueError("02F.5E measurements require compare_uru_02f5e_routes.py")
     if m!=sealed({k:v for k,v in m.items() if k!="sha256"}):
         raise ValueError("unsealed cold order")
     packets=path/"proofs.jsonl.gz"
@@ -90,21 +91,14 @@ def main():
         if f["order_digest"]==r["order_digest"] or f["scientific"]!=r["scientific"] or f["workers"]!=r["workers"]:
             raise ValueError("raw cold orders are not comparable")
         run[route]={"forward":f,"reverse":r}
-    speed={}
-    for route,measure in run.items():
-        row={}
-        for cost in ("solve_plus_readback_elapsed_s","worker_cpu_s"):
-            direct=mean(run["direct"][order]["cost"][cost] for order in ("forward","reverse"))
-            other=mean(measure[order]["cost"][cost] for order in ("forward","reverse"))
-            row[cost]=direct/other
-        speed[route]=row
+    archive={route:{order:entry["sha256"] for order,entry in measure.items()} for route,measure in run.items()}
     summary=sealed({"gate":"PASS","requests":len(requests),"all_decisions":dict(Counter(old.values())),
                     "registered_matched":sum(len(r["destinations"]) for r in requests),
                     "prior_decisive_changes":0,"reflection_groups":run["combined"]["forward"]["groups"],
                     "bad_absolute_x_groups":bad["pointing"],"bad_absolute_x_reach":bad["reach"],"example_wrong_fold":examples,
-                    "runs":run,"relative_to_direct":speed})
+                    "archive_manifests":archive,"timing_admission":"legacy records have no independent measurement authority"})
     store_json(a.out,summary)
-    print(summary["all_decisions"],speed,flush=True)
+    print(summary["all_decisions"],flush=True)
 
 
 if __name__=="__main__":

@@ -15,7 +15,7 @@ def test_reflections_preserve_signed_sheet_and_reopen(xyz):
     q=boundary.profile(xyz)
     target=boundary.profile((xyz[0],xyz[1],-xyz[2]))
     a=dispatch.Dispatcher("combined").run(q).receipt
-    base={**a,"kind":"ray","proof":a["proof"]["proof"]} if a["kind"]=="fallback" else a
+    base=a
     trans=symmetry.transport(q,target,base)
     assert verify_transport.verify(q,target,trans,base)
     assert symmetry.transport(q,boundary.profile((-xyz[0],0,xyz[2])),base) is None
