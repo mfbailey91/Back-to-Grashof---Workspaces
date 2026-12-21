@@ -22,7 +22,7 @@ from uru_02f5f_topology import verify_package
 
 
 ARCHIVE="1fbbaf6a73fda14aec580097cc214c1a513ebf8dcd2de86046876dea2332129d"
-PREVIOUS="25660fa747a7e4e018f03b52b608374b79dc8379633e2dddfee3677b84e3"
+PREVIOUS="25660fa747a7e4e018f03b52b608374b79dc8379633e2dddfee3677bfb7b84e3"
 EDGE_FIXTURE="d8fc5717c70ff32e9189127014279a3a0b7831d124ce8708bcc1477a7fa0b920"
 BASE_FILES={"registrations.jsonl.gz","former-open.jsonl.gz","reference-labels.jsonl.gz"}
 REF_FIELDS={"arm","tip","request","reference"}
