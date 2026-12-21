@@ -119,9 +119,12 @@ def replay_windows(parent, row):
     return grids
 
 
-def paired_tiers(callback, resolutions, authority, evidence, binary=False):
+def paired_tiers(callback, resolutions, authority, evidence, binary=False, diagnostics=None):
     ma, da = contour(*callback(resolutions[0]),binary=binary)
     mb, db = contour(*callback(resolutions[1]),binary=binary)
+    if diagnostics is not None:
+        for level, mesh, record in zip(resolutions, (ma, mb), (da, db)):
+            record["geometry_registration"] = diagnostics(level, mesh)
     signatures = [{(part["euler"],part["winding"]) for part in d["topology"]["components"]} for d in (da,db)]
     topology_stable = signatures[0] == signatures[1] and len(
         da["topology"]["components"]) == len(db["topology"]["components"])

@@ -198,7 +198,11 @@ def process(task):
         elif row["cohort"]=="original" and tag=="FL":
             element=mathematical_layer(row,rule_for(row,settings["authority"])) or registered_fl(row,windows)
         elif row["cohort"]=="original" and tag=="RL":
-            element=verified_reach_layer(row,settings["levels"])
+            if settings["sparse_replay"]:
+                from grashof_workspace.pointing_families.uru_02f5e.reach_replay import reconstruct
+                element=reconstruct(row,settings["levels"],settings["sparse_replay"])
+            else:
+                element=verified_reach_layer(row,settings["levels"])
         elif row["cohort"]=="balanced" and row.get("continuous_status","VERIFIED")=="VERIFIED":
             element=balanced_layer(row,tag,settings["levels"])
         if element is None:
@@ -336,7 +340,8 @@ def build(args):
             raise ValueError("projection has no exact replay admission")
         parent_grids=auth["grids"]
     settings={"parent_grids":parent_grids,"output":str(args.output),"parent":str(args.parent),"levels":args.levels,"authority":controls(args.rules),
-              "balanced_masks":str(args.balanced_masks) if args.balanced_masks else None}
+              "balanced_masks":str(args.balanced_masks) if args.balanced_masks else None,
+              "sparse_replay":getattr(args,"sparse_replay",None)}
     for row in rows:
         normalize_radial(row)
         if row["cohort"] == "original":
@@ -349,8 +354,8 @@ def build(args):
             shutil.copyfile(file,args.output/file.name)
     with ProcessPoolExecutor(args.workers) as workers:
         mapped=list(workers.map(process,((row,settings) for row in rows)))
-    provenance={name:digest_file(path) for name in ("original","parent_admission","balanced","balanced_admission","sweep","rules")
-                if (path:=getattr(args,name)) is not None}
+    provenance={name:digest_file(path) for name in ("original","parent_admission","balanced","balanced_admission","sweep","rules","sparse_replay")
+                if (path:=getattr(args,name,None)) is not None}
     metadata={"schema":"uru.02f5d.workspace-atlas.v1","run_id":args.run_id,
               "fixture":args.fixture,"input_digests":provenance,"rows":mapped,
               "cohorts":dict(Counter(row["cohort"] for row in mapped)),"balanced_gains":balanced_gains,
@@ -378,7 +383,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)
     construction=sub.add_parser("build")
-    for name in ("original","parent","parent-admission","balanced","balanced-masks","balanced-admission","sweep","rules","output"):
+    for name in ("original","parent","parent-admission","balanced","balanced-masks","balanced-admission","sweep","rules","sparse-replay","output"):
         construction.add_argument("--"+name,type=Path,required=name=="output")
     construction.add_argument("--run-id",required=True)
     construction.add_argument("--fixture",action="store_true")

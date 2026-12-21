@@ -27,12 +27,15 @@ def _triangles(on, off, point):
     return [[a,b,d], [a,d,c]]
 
 
-def contour(grid, field, known=None, binary=False):
+def contour(grid, field, known=None, binary=False, mirror_axis=None):
     """Contour a signed field, excluding any cell incident to an unknown sample.
 
     Binary input is a 0/1 field with an isovalue of 0.5. Scalar input uses 0,
     includes equality in membership, and interpolates edges linearly.
     """
+    if mirror_axis is not None and mirror_axis not in (0,1,2):
+        raise ValueError("mirror axis must be X, Y or Z")
+    tets = TETS if mirror_axis is None else tuple(tuple(n ^ (1 << mirror_axis) for n in tet) for tet in TETS)
     field = np.asarray(field, dtype=float) - (0.5 if binary else 0)
     want = tuple(len(a) for a in grid.axes)
     if known is None:
@@ -72,7 +75,7 @@ def contour(grid, field, known=None, binary=False):
                 vertices.append(v)
             return seen[key]
 
-        for tet in TETS:
+        for tet in tets:
             on = [a for a in tet if values[a] >= 0]
             off = [a for a in tet if values[a] < 0]
             if not on or not off:
