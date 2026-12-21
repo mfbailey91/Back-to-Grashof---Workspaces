@@ -9,7 +9,7 @@ from .verify_shoulders import shoulder_bound
 
 
 @lru_cache(maxsize=256)
-def checked_edges(lengths,r2,height,budget):
+def checked_edges(physical_id,lengths,r2,height,budget):
     from .edges import produce
     from .verify_edges import check
     try:
@@ -32,6 +32,8 @@ def select_slab(query,r2,shoulder,slabs,policy):
         if not lo<=r2<=hi:
             continue
         packet=row["edge_cover"]
+        if packet["radius_squared"]!=[str(lo),str(hi)]:
+            raise ValueError("supplied radial slab is detached from its range")
         if packet["leaf_budget"]>policy["edge_budget"]:
             continue
         checked=reader.read_edge(query.lengths,encoded(packet))
@@ -60,6 +62,7 @@ def classify(query, *, topology=None, policy=reader.POLICY, slabs=None):
             if grade!="NO":
                 detail["edges"],envelope=select_slab(query,r2,bounds,slabs,policy)
                 if detail["edges"] is None:
-                    detail["edges"],envelope=checked_edges(query.lengths,r2,abs(query.tip[2]),policy["edge_budget"])
+                    detail["edges"],envelope=checked_edges(
+                        query.physical_id,query.lengths,r2,abs(query.tip[2]),policy["edge_budget"])
             grade,reason,detail["failure_bands"]=reader.reopened_union(query.tip[2],envelope,bounds)
     return receipts.seal(query,reader.METHOD,policy,grade,reason,detail)
