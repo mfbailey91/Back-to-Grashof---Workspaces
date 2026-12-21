@@ -11,17 +11,16 @@ from uru_02f5c_disk import file_hash,read,roster,sealed,store_json
 from uru_02f5d_benchmark import ROOT, roots, seal_matches, verify_run
 
 ROUTE_SCHEDULE=(
-    ("direct","analytical","axial","combined","symmetry"),
-    ("axial","symmetry","direct","analytical","combined"),
-    ("combined","direct","symmetry","axial","analytical"),
+    ("forward",("direct","analytical","axial","combined","symmetry")),
+    ("reverse",("symmetry","combined","axial","analytical","direct")),
+    ("forward",("axial","symmetry","analytical","direct","combined")),
 )
 
 
 def schedule(repetitions):
-    for rep,routes in enumerate(ROUTE_SCHEDULE[:repetitions],1):
-        for order,modes in (("forward",routes),("reverse",routes[::-1])):
-            for route in modes:
-                yield f"rep-{rep}-{route}-{order}",route,order
+    for rep,(order,routes) in enumerate(ROUTE_SCHEDULE[:repetitions],1):
+        for route in routes:
+            yield f"rep-{rep}-{route}-{order}",route,order
 
 
 def checkpoint_identity(path,route,order,inputs,build):
