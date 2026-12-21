@@ -1,5 +1,6 @@
 """Produce and independently reopen the local 02G handoff and its archives."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 from io import StringIO
 import csv
@@ -244,6 +245,11 @@ def verify_gate_file(destination,context):
         raise ValueError("release disposition moved")
     return saved
 
+
+def checksum_ledger(files):
+    return "".join(f"{files[name]['sha256']}  {name}\n" for name in sorted(files))
+
+
 def verify_manifest(destination,context,*,portable=False):
     body=run.reopen(run.read(destination/"manifest.json"))
     required=set(FILES)|{"SHA256SUMS","manifest.json"}
@@ -254,7 +260,7 @@ def verify_manifest(destination,context,*,portable=False):
     ignored=("manifest.json","SHA256SUMS","ARCHIVE_SHA256SUMS",BUNDLE,"stage.json")
     if run.inventory(destination,ignored)!=body["files"]:
         raise ValueError("resealed archive census inconsistent")
-    lines="".join(f"{meta['sha256']}  {name}\n" for name,meta in body["files"].items())
+    lines=checksum_ledger(body["files"])
     if (destination/"SHA256SUMS").read_text()!=lines:
         raise ValueError("release checksum ledger differs")
     # Recalculate accepted science from its evidence, even after an outer ledger was resealed.
@@ -325,20 +331,31 @@ def checks(dst,context):
         subprocess.run((*command,"recover","--repo",str(source),"--source",str(release),"--output",str(recovered)),check=True)
         env=recovery_env(recovered)
         paths=sorted((recovered/"tests").glob("test_uru_02f*.py"))+sorted((recovered/"tests").glob("test_uru_02g_atlas*.py"))
-        with (dst/"logs/family-tests.log").open("xb") as log:
-            subprocess.run((sys.executable,"-m","pytest","-p","no:cacheprovider","-o","addopts=","-q",
-                            *(str(path.relative_to(recovered)) for path in paths)),cwd=recovered,env=env,
-                            stdout=log,stderr=subprocess.STDOUT,check=True)
-        offline=temp/"disconnected atlas"
-        extract(dst/"URU_02G_Offline_Atlas.zip",offline)
-        cmd=("node",str(recovered/"scripts/check_uru_02g_atlas.cjs"),str(offline/"atlas"),str(dst/"logs/browser"))
-        with (dst/"logs/browser.log").open("xb") as log:
-            subprocess.run(cmd,cwd=recovered,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-        with (dst/"logs/recovery-science.json").open("xb") as log:
-            subprocess.run((sys.executable,str(recovered/"scripts/verify_uru_through_02g.py"),
-                "--work-only","--kit",str(context["kit"]),"--release5e",str(context["release5e"]),
-                "--release5f",str(context["release5f"]),"--output",str(context["output"]),"--workers",str(context["workers"])),
-                cwd=recovered,env=env,stdout=log,check=True)
+
+        def family():
+            with (dst/"logs/family-tests.log").open("xb") as log:
+                subprocess.run((sys.executable,"-m","pytest","-p","no:cacheprovider","-o","addopts=","-q",
+                                *(str(path.relative_to(recovered)) for path in paths)),cwd=recovered,env=env,
+                                stdout=log,stderr=subprocess.STDOUT,check=True)
+
+        def browser():
+            offline=temp/"disconnected atlas"
+            extract(dst/"URU_02G_Offline_Atlas.zip",offline)
+            cmd=("node",str(recovered/"scripts/check_uru_02g_atlas.cjs"),str(offline/"atlas"),str(dst/"logs/browser"))
+            with (dst/"logs/browser.log").open("xb") as log:
+                subprocess.run(cmd,cwd=recovered,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+
+        def science():
+            with (dst/"logs/recovery-science.json").open("xb") as log:
+                subprocess.run((sys.executable,str(recovered/"scripts/verify_uru_through_02g.py"),
+                    "--work-only","--kit",str(context["kit"]),"--release5e",str(context["release5e"]),
+                    "--release5f",str(context["release5f"]),"--output",str(context["output"]),"--workers",str(context["workers"])),
+                    cwd=recovered,env=env,stdout=log,check=True)
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            checks=[pool.submit(item) for item in (family,browser,science)]
+            for result in checks:
+                result.result()
 
 def stage(stage_id,destination,context):
     dst=destination
@@ -408,7 +425,7 @@ Open `atlas/index.html` after extracting the offline atlas ZIP. The browser test
                        "source_tree":run.git_text(src,"rev-parse","HEAD^{tree}"),
                        "run_id":context["run_id"],"stage_count":len(acceptance),"files":files})
     run.write(dst/"manifest.json",manifest)
-    (dst/"SHA256SUMS").write_text("".join(f"{meta['sha256']}  {name}\n" for name,meta in files.items()))
+    (dst/"SHA256SUMS").write_text(checksum_ledger(files))
     pack(dst/BUNDLE,portable_entries(stages,dst))
     (dst/"ARCHIVE_SHA256SUMS").write_text("".join(f"{run.sha(dst/name)}  {name}\n" for name in (*NESTED,BUNDLE)))
     rows=run.read(dst/"logs/browser/browser.json")["routes"]

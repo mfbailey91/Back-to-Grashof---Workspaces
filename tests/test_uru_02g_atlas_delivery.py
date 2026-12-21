@@ -44,3 +44,13 @@ def test_independent_decline_is_not_a_valid_stage_receipt(monkeypatch,tmp_path):
     monkeypatch.setattr(runner,"hook",lambda *args: lambda *unused: False)
     with pytest.raises(ValueError,match="declined"):
         runner.independent("G1",tmp_path,{})
+
+
+def test_checksum_ledger_matches_serialized_inventory_key_order():
+    from grashof_workspace.pointing_families.uru_02g_atlas.release_stage import checksum_ledger
+
+    files={
+        "logs/browser/screenshot.png":{"sha256":"screenshot"},
+        "logs/browser.log":{"sha256":"browser"},
+    }
+    assert checksum_ledger(files)=="browser  logs/browser.log\nscreenshot  logs/browser/screenshot.png\n"
