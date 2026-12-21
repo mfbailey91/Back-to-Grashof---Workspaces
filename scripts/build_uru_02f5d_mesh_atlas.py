@@ -18,9 +18,10 @@ from grashof_workspace.pointing_families.uru_02f.request import Request, digest,
 from grashof_workspace.pointing_families.uru_02f5b.fixed_tip import domain as domain5b
 from grashof_workspace.pointing_families.uru_02f5b.verify_fixed_tip import verify_domain
 from grashof_workspace.pointing_families.uru_02f5d.atlas_model import (
-    closed_wedges, ideal, original_profiles, paired_tiers, radial, read_json, rebuild_reach,
+    closed_wedges, original_profiles, paired_tiers, radial, read_json, rebuild_reach,
     registered_fl, replay_windows,
 )
+from grashof_workspace.pointing_families.uru_02f5e.radial_admission import check_radial
 from grashof_workspace.pointing_families.uru_02f5d.reconstruct.isosurface import section
 from grashof_workspace.pointing_families.uru_02f5d.reconstruct.mesh_manifest import (
     digest_file, reopen_obj, write_json, write_obj,
@@ -43,12 +44,7 @@ def javascript(path, name, argument):
 
 
 def normalize_radial(row):
-    data = row.get("radial") or {}
-    result = ideal(row["abc"])
-    for key in COLS:
-        if key in data:
-            result[key] = data[key]
-    return result
+    return check_radial(row)
 
 
 def controls(path):
@@ -89,6 +85,9 @@ def rule_for(row, authority):
         if any(cert[k]!=v for k,v in exact.items()) or cert["status"]!=("EMPTY" if kind=="empty" else "NONEMPTY"):
             raise ValueError("unsupported W5 classification")
     elif kind=="p155":
+        from grashof_workspace.pointing_families.uru_02f5c.boundary import recognized
+        if not recognized(q):
+            raise ValueError("domain authority does not match actual P155 physical scope")
         constants=contact.constants()[-1]
         if not verify_contact.admitted_profile() or cert["profile"]!=q.identity or cert["bounds"]!={k:v.json() for k,v in constants.items()}:
             raise ValueError("P155 domain did not reopen")
@@ -308,12 +307,6 @@ def balanced_admission(index, masks, path):
 
 
 def build(args):
-    args.output.mkdir()
-    for directory in ("geometry","mesh","lookup"):
-        (args.output/directory).mkdir()
-    for file in SOURCE.iterdir():
-        if file.is_file() and file.suffix in {".html",".js",".css"}:
-            shutil.copyfile(file,args.output/file.name)
     rows=[]
     balanced_gains={}
     if args.balanced and not args.fixture:
@@ -344,6 +337,16 @@ def build(args):
         parent_grids=auth["grids"]
     settings={"parent_grids":parent_grids,"output":str(args.output),"parent":str(args.parent),"levels":args.levels,"authority":controls(args.rules),
               "balanced_masks":str(args.balanced_masks) if args.balanced_masks else None}
+    for row in rows:
+        normalize_radial(row)
+        if row["cohort"] == "original":
+            rule_for(row, settings["authority"])
+    args.output.mkdir()
+    for directory in ("geometry","mesh","lookup"):
+        (args.output/directory).mkdir()
+    for file in SOURCE.iterdir():
+        if file.is_file() and file.suffix in {".html",".js",".css"}:
+            shutil.copyfile(file,args.output/file.name)
     with ProcessPoolExecutor(args.workers) as workers:
         mapped=list(workers.map(process,((row,settings) for row in rows)))
     provenance={name:digest_file(path) for name in ("original","parent_admission","balanced","balanced_admission","sweep","rules")
