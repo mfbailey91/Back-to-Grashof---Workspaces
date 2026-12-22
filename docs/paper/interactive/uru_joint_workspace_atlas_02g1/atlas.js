@@ -218,14 +218,14 @@
       const c=canvas(400,365,roles[tag]+" of "+row.case);
       const support=node("p",(status[data.region_status]||data.region_status||"Reference")+" · "+(data.proof_scope||data.authority));
       block.append(title,c,support);
-      if(data.material_components!==null)block.append(node("p",data.material_components+" material components"));
+      if(data.material_components!==null)block.append(node("p",data.material_components+(data.material_components===1?" material component":" material components")));
       if(data.volume_status==="numerical")block.append(node("p","Numerical volume "+fmt(data.numerical_volume)+" model units³"));
       if(data.unattempted)block.append(node("p",data.unattempted.toLocaleString()+" unattempted centers across the recorded grids"));
       if(data.reconstruction_evidence){
         const a=node("a","Checked reconstruction evidence");a.href=data.reconstruction_evidence;block.append(a);
       }
       if(data.unknown_mask){
-        const a=node("a","Download finest grade mask");a.href=data.unknown_mask;a.download="";block.append(node("br"),a);
+        const a=node("a","Download historical grade mask");a.href=data.unknown_mask;a.download="";block.append(node("br"),a);
       }
       pane.append(block);detailEntries.push({row,tag,canvas:c,detail:true});
     }
@@ -391,7 +391,9 @@
   $("reset").addEventListener("click",()=>{$("angle").value=35;$("offset").value=0;$("offset").step=".01";
     $("plane").value="orbit";$("opacity").value=.42;$("fit").checked=false;$("quarter").checked=false;refresh();redrawModel();});
   $("known").addEventListener("change",()=>{
-    const id=$("known").value;if(id==="")return;const item=selected.inspections[Number(id)];query(item.p,item).catch(report);
+    const id=$("known").value;if(id==="")return;const item=selected.inspections[Number(id)];
+    if(item.section){$("plane").value=item.section.plane;$("offset").value=item.section.offset;}
+    query(item.p,item).catch(report);
   });
   $("pose").addEventListener("change",()=>{const option=$("pose").value;if(option.startsWith("witness"))writePose(witnessed[Number(option.slice(7))||0].q_deg);else writePose(selected.poses[Number(option)].q_deg);});
   $("tip-form").addEventListener("submit",event=>{event.preventDefault();const values=new FormData(event.currentTarget);

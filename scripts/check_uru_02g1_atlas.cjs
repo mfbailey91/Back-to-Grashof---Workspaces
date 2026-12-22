@@ -29,6 +29,11 @@ async function run(){
     await page.goto(url,{waitUntil:"domcontentloaded"});
     await page.locator("#overlay[data-loaded]").waitFor();
     assert.match(await page.locator("#case-title").textContent(),/Arm 10.*Narrow/);
+    await page.getByRole("link",{name:"Parameter study"}).click();
+    assert.equal(await page.locator("#topology tbody tr").count(),108);
+    assert.equal(await page.locator("#events tbody tr").count(),18);
+    await page.getByRole("link",{name:"Back to workspace atlas"}).click();
+    await page.locator("#overlay[data-loaded]").waitFor();
     assert.match(await page.locator("#stops").innerText(),/J1\s+\[-13, 13\].*J2/s);
     assert.match(await page.locator("#stops").innerText(),/\[-175, -120\] or \[120, 175\]/);
     await page.screenshot({path:path.join(out,"10-narrow.png"),animations:"disabled"});
@@ -101,6 +106,8 @@ async function run(){
       assert.equal(point.physical_id,row.physical_id);
       assert.equal(point.reach,reach);
       assert.equal(point.full,full);
+      assert.equal(await page.locator("#plane").inputValue(),row.inspections[index].section.plane);
+      assert.equal(await page.locator("#offset").inputValue(),row.inspections[index].section.offset);
       await page.screenshot({path:path.join(out,key+".png"),animations:"disabled"});
       research.push({case:key,tip:point.p,reach,full,direction:point.direction});
     }

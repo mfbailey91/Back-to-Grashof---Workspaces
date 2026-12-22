@@ -152,7 +152,7 @@ def test_m27_actual_missing_asset_offline_check_and_hidden_exports(context,deliv
 
 def test_m29_stale_browser_report_rejected_even_when_wrapper_is_current(tmp_path,context,delivered):
     delivery,browser=browser_artifact(context,delivered)
-    if records.read(delivered/"atlas.json")["source"]!=records.digest(context.code):
+    if records.read(delivered/"atlas/atlas.json")["source"]!=records.digest(context.code):
         pytest.skip("atlas was built with a different source fingerprint")
     stage=tmp_path/"stale-browser-stage"
     stage.mkdir()

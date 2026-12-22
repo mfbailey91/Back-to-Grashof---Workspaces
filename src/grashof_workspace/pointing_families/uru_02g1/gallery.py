@@ -1,6 +1,8 @@
 """Assemble and independently reopen the 02G.1 research atlas."""
 from base64 import b64decode
 from collections import Counter
+import csv
+from html import escape
 from fractions import Fraction
 from math import degrees
 from gzip import decompress
@@ -118,6 +120,9 @@ def layer_entry(row, tag, updated):
         if item.get("mesh"):
             mesh = f"current/{stage}/{item['mesh']}"
             entry["key"] = item["key"]
+            if grade == "qualified-sampled":
+                entry.pop("unknown_mask", None)
+                entry.pop("unattempted", None)
         if item.get("evidence"):
             evidence = f"current/{stage}/{item['evidence']}"
         volume, material = item.get("numerical_volume"), item.get("material_components")
@@ -178,7 +183,7 @@ def research_points(context, row):
         return [{
             "p": p, "ray": ray, "direction": proof["strict_status"], "reach": "YES", "full": "YES",
             "pose": pose, "proof": proof, "full_proof": edge, "label": "Two crossings at z = −0.9",
-            "section_view": "current/C05/section-overlay.png",
+            "section_view": "current/C05/section-overlay.png", "section": {"plane": "XY", "offset": "-0.9"},
         }], [("C05", "section-overlay.png")]
     if case == "02-typical90" and (stages / "C06/reach02-edges.json").is_file():
         p = ["-27/20", "-33/1000", "-159/80"]
@@ -189,7 +194,7 @@ def research_points(context, row):
         return [{
             "p": p, "ray": None, "direction": "OPEN", "reach": "NO", "full": "NO", "pose": None,
             "proof": edge, "label": "Rear opening missed by the historical mesh",
-            "section_view": "current/C06/reach02-local-overlay.png",
+            "section_view": "current/C06/reach02-local-overlay.png", "section": {"plane": "YZ", "offset": "-1.35"},
         }], [("C06", "reach02-local-overlay.png"), ("C06", "reach02-local-section.json")]
     if case == "08-narrow" and (stages / "C04/batches/L80-00000.json.gz").is_file():
         from .recover08 import decode
@@ -203,15 +208,61 @@ def research_points(context, row):
             "p": candidate["tip"], "ray": None, "direction": "OPEN", "reach": "NO", "full": "NO",
             "pose": None, "proof": candidate,
             "label": "Recovered reach exclusion and cavity section",
-            "section_view": "current/C04/mesh.json",
+            "section_view": "current/C04/mesh.json", "section": {"plane": "XY", "offset": "0"},
         }], []
     return [], []
+
+
+def study_assets(context):
+    source = context.output / "stages/C07"
+    raw_topology = member(source, "topology.csv").read_bytes()
+    raw_events = member(source, "scalar_events.csv").read_bytes()
+    topology = list(csv.DictReader(raw_topology.decode().splitlines()))
+    events = list(csv.DictReader(raw_events.decode().splitlines()))
+    counts = Counter(row["decision"] for row in topology)
+
+    def cell(value):
+        return "<td>" + escape(str(value)) + "</td>"
+
+    rows = [
+        "<tr>" + "".join(cell(row[key]) for key in
+                         ("arm", "half_ranges", "decision", "proven_count", "reason")) + "</tr>"
+        for row in topology
+    ]
+    brackets = [
+        "<tr>" + "".join(cell(row[key]) for key in
+                         ("arm", "event", "side", "step_deg", "S_deg", "W4_deg", "W5_deg")) + "</tr>"
+        for row in events
+    ]
+    page = (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>URU 02G.1 parameter study</title><link rel="stylesheet" href="style.css">'
+        '<style>table{border-collapse:collapse;width:100%}td,th{padding:.45rem;text-align:left;'
+        'border-bottom:1px solid #d4dfdf;vertical-align:top}.table-wrap{overflow-x:auto}</style>'
+        '<main class="wrap"><p><a href="index.html">Back to workspace atlas</a></p>'
+        '<h1>Joint-limit parameter study</h1>'
+        f'<p>{counts["ACCEPT"]} of {len(topology)} topology profiles verified. '
+        f'{counts["PARTIAL"]} profiles remain open.</p>'
+        '<p>The three half-ranges are for J2, J4 and J5, in degrees. '
+        'A component count describes connected regions of fixed tips with full pointing.</p>'
+        '<p><a href="parameters/topology.csv" download>Topology CSV</a> · '
+        '<a href="parameters/scalar_events.csv" download>Scalar events CSV</a></p>'
+        '<div class="table-wrap"><table id="topology"><thead><tr><th>Arm</th><th>J2 / J4 / J5</th>'
+        '<th>Decision</th><th>Components</th><th>Evidence scope</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div><h2>Scalar brackets</h2>'
+        '<div class="table-wrap"><table id="events"><thead><tr><th>Arm</th><th>Event</th><th>Side</th>'
+        '<th>Step</th><th>J2</th><th>J4</th><th>J5</th></tr></thead><tbody>'
+        + "".join(brackets) + '</tbody></table></div></main></html>'
+    )
+    return {"study.html": page.encode(), "parameters/topology.csv": raw_topology,
+            "parameters/scalar_events.csv": raw_events}
 
 
 def core_document(frozen, cases, context):
     settings = {key: frozen[key] for key in ("arms", "classes", "order", "aliases", "levels") if key in frozen}
     return {**settings, "schema": "uru.02g1.atlas.v1", "cases": cases, "references": [],
-            "source": digest(context.code),
+            "source": digest(context.code), "parameter_study": "study.html",
             "scope": "Four calibrated workspace tasks. Diagnostic surfaces have no solid export."}
 
 
@@ -221,8 +272,12 @@ def assemble(destination, context):
     root = destination / "atlas"
     root.mkdir()
     for name in ("index.html", "style.css", "atlas.js", "render.js"):
-        template = "docs/paper/interactive/uru_joint_workspace_atlas_02g1" if name == "atlas.js" else WEB
+        template = "docs/paper/interactive/uru_joint_workspace_atlas_02g1" if name in {"atlas.js", "index.html"} else WEB
         copy2(context.source / template / name, root / name)
+    for name, data in study_assets(context).items():
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     for name in files:
         if name.startswith(("arms/", "thumbs/", "evidence/", "mesh/")):
             checked_copy(old_root, root, name, files[name])
@@ -325,9 +380,12 @@ def check_atlas(root, context):
     if len(document["cases"]) != len(frozen["cases"]):
         raise ValueError("atlas cohort missing")
     for name in ("index.html", "style.css", "atlas.js", "render.js"):
-        template = "docs/paper/interactive/uru_joint_workspace_atlas_02g1" if name == "atlas.js" else WEB
+        template = "docs/paper/interactive/uru_joint_workspace_atlas_02g1" if name in {"atlas.js", "index.html"} else WEB
         if sha(member(root, name)) != sha(context.source / template / name):
             raise ValueError(f"atlas program differs from current source: {name}")
+    for name, data in study_assets(context).items():
+        if member(root, name).read_bytes() != data:
+            raise ValueError("parameter study differs from the checked C07 rows")
     counts = Counter()
     controls = 0
     bindings = []
