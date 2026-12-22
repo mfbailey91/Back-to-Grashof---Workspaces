@@ -82,6 +82,58 @@ worker count belong to provenance and are excluded from the canonical comparison
     }
 
 
+def data_tables(context):
+    """Publish views of checked source records without regrading any tip."""
+    from ..uru_02f5f.baseline import read_stream
+
+    stages = context.output / "stages"
+    parent = context.parent / "stages"
+    initial = {row["request"]: row for stage in ("G1", "G2")
+               for row in read_stream(parent / stage / "points.jsonl.gz")}
+    supplemental = {row["request"] for row in
+                    read(parent / "02G.release/proofs/near-turn-addendum.json")["rows"]}
+    points = []
+    for row in read_stream(stages / "C02/original.jsonl.gz"):
+        old = initial[row["request"]]
+        points.append({"physical_id": row["physical_id"], "request": row["request"],
+                       "tip": " ".join(row["tip"]), "first_pass": old["combined"],
+                       "published_parent": "NO" if row["request"] in supplemental else old["combined"],
+                       "successor": row["combined"], "proof": row["sha256"]})
+    transfers = {row["request"]: row for row in read_stream(stages / "C03/transfers.jsonl.gz")}
+    holdouts = []
+    for row in read(parent / "H1/summary.json")["rows"]:
+        variant = transfers.get(row["request"])
+        holdouts.append({"physical_id": row["physical_id"], "request": row["request"],
+                         "tip": " ".join(row["tip"]), "parent": row["combined"],
+                         "successor": variant["grade"] if variant else row["combined"],
+                         "proof": variant["sha256"] if variant else ""})
+    edges = []
+    for row in read(stages / "C05/edges.json"):
+        edges.append({"case": "01-typical90", "layer": "FL", "tips": encoded(row["points"]).decode().strip(),
+                      "grades": " ".join(row["grade"]), "events": encoded(row["events"]).decode().strip()})
+    for row in read(stages / "C06/reach02-edges.json")["examples"]:
+        edges.append({"case": "02-typical90", "layer": "RL", "tips": encoded(row["tips"]).decode().strip(),
+                      "grades": " ".join(row["grades"]), "events": encoded(row["brackets"]).decode().strip()})
+    coverage = [{"case": row["case"], "cohort": row["cohort"], "layer": tag,
+                 "physical_id": row["physical_id"], "task": layer["task"],
+                 "qualification": layer["qualification"], "source": layer["source_stage"],
+                 "evidence": layer["reconstruction_evidence"], "solid_export": layer["solid_export"]}
+                for row in read(stages / "C08/atlas/atlas.json")["cases"]
+                for tag, layer in row["layers"].items()]
+    return {
+        "point_parity.csv": table(points, ("physical_id", "request", "tip", "first_pass", "published_parent",
+                                          "successor", "proof")).encode(),
+        "holdouts.csv": table(holdouts, ("physical_id", "request", "tip", "parent", "successor", "proof")).encode(),
+        "edges.csv": table(edges, ("case", "layer", "tips", "grades", "events")).encode(),
+        "coverage.csv": table(coverage, ("case", "cohort", "layer", "physical_id", "task", "qualification",
+                                         "source", "evidence", "solid_export")).encode(),
+        "mesh_audit.json": (stages / "C06/inventory.json").read_bytes(),
+        "benchmark.json": (stages / "C03/timing-summary.json").read_bytes(),
+        "topology.csv": (stages / "C07/topology.csv").read_bytes(),
+        "scalar_events.csv": (stages / "C07/scalar_events.csv").read_bytes(),
+    }
+
+
 def suite_command(source):
     roster = sorted({path.relative_to(source).as_posix()
                      for pattern in ("test_uru_02f*.py", "test_uru_02g_atlas*.py", "test_uru_02g1*.py")
@@ -122,7 +174,7 @@ def verify_test_run(directory, context):
 
 
 def produce(directory, context, upstream):
-    for name, data in reports(upstream).items():
+    for name, data in {**reports(upstream), **data_tables(context)}.items():
         (directory / name).write_bytes(data)
     command = [*suite_command(context.source), "--junitxml", str(directory / "tests.xml")]
     environment = {**suite_environment(context.source), "URU02G1_NEGATIVE_KIT": str(context.kit),
@@ -133,7 +185,7 @@ def produce(directory, context, upstream):
 
 
 def read_stage(directory, context, upstream):
-    for name, expected in reports(upstream).items():
+    for name, expected in {**reports(upstream), **data_tables(context)}.items():
         if (directory / name).read_bytes() != expected:
             raise ValueError(f"release report does not match independent stage decisions: {name}")
     tests = verify_test_run(directory, context)
