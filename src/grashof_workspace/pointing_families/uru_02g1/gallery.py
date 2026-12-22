@@ -335,7 +335,7 @@ def check_atlas(root, context):
         if any(row[key] != original[key] for key in CASE_FIELDS if key != "sections"):
             raise ValueError("atlas case or physical cohort differs from parent registry")
         picks, proof_files = research_points(context, original)
-        if row["inspections"] != picks + original["inspections"]:
+        if encoded(row["inspections"]) != encoded(picks + original["inspections"]):
             raise ValueError("saved inspection is detached from its exact physical tip")
         for stage, name in proof_files:
             if sha(member(root, f"current/{stage}/{name}")) != sha(member(context.output / "stages" / stage, name)):
