@@ -15,3 +15,6 @@ outputs/r3a_campaign_bundles/
 
 .DS_Store
 **/.DS_Store
+
+# Local 02G.1 reconstruction evidence and offline deliverables.
+/results/pointing_program/02g1_uru/
