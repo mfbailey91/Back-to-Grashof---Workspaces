@@ -1,0 +1,7 @@
+PASS 10 frozen arms, boundary requests, closed meshes, alternate wrist, scaling, nested sampling and refinement.
+{
+  fkRoundTrips: 4000,
+  residual: 4.577566798522238e-15,
+  tests: 175500,
+  hits: 36969
+}

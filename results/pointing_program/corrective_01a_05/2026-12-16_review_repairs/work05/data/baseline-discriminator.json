@@ -1,0 +1,33 @@
+{
+  "claim_boundary": "This is a frame-chart discriminator, not a motion return.",
+  "distinguishing_test": "tests/test_pointing_planar_slice.py::test_00_old_world_lambda_rejects_b_equator_but_oriented_frame_roundtrips",
+  "old_behavior": {
+    "admitted": false,
+    "chart": "world-meridian-lambda=0",
+    "error": "Source orientation lies off this fixed-lambda section"
+  },
+  "proposed_result": {
+    "alpha": -1.5707963267948966,
+    "beta": 1.5707963267948966,
+    "frame_columns": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "frame_digest": "5273a9774880750aab6be788d35e17eb56d1f02c8a9a34e6a14f535a1bab5d7e",
+    "rotation_residual": 1.2246467991473532e-16
+  },
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a"
+}

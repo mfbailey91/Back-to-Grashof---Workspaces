@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "atlas": {
+      "cards_exercised": 10
+    },
+    "case03": {
+      "full_pointing": "PROVED_EMPTY",
+      "missing_direction": [
+        0.8375864460328166,
+        0,
+        0.5463048099935744
+      ],
+      "reach_nonempty": true
+    },
+    "custom_roundtrip": {
+      "direction_count": 54,
+      "geometry_id": "custom",
+      "lengths": [
+        1.31,
+        1.07,
+        0.43
+      ],
+      "resolution": 52
+    },
+    "history_restore": {
+      "consistent_if_restored": false,
+      "stale_exports_blocked": true
+    },
+    "locked_shell": {
+      "directions_used": 0,
+      "displayed_mesh_volume": 47.58,
+      "position_status": "EXACT",
+      "reference_volume": 47.647488579445195
+    },
+    "narrow": {
+      "classification": "NONE",
+      "direction": "NO",
+      "position": "NO"
+    },
+    "offline": {
+      "console_errors": 0,
+      "downloads": [
+        "URU_query.json",
+        "URU_query.json",
+        "URU_W_custom_combined_limited.obj"
+      ],
+      "network_requests": 0
+    },
+    "periodic_seam": {
+      "direction": "YES",
+      "q4_degrees": 180,
+      "q5_degrees": -120
+    },
+    "provenance": {
+      "edited_evidence_id": "lab-live-request",
+      "edited_target_provenance": "derived-slider",
+      "unchanged_evidence_preserved": true
+    },
+    "w_roundtrip": {
+      "geometry_id": "W",
+      "lengths": [
+        1,
+        1,
+        0.25
+      ]
+    }
+  },
+  "schema": "uru_02b_offline_browser_v1",
+  "screenshots": [
+    "uru-02b-narrow-side-by-side.png",
+    "uru-02b-locked-reach-shell.png",
+    "uru-02b-case03-rejected-heading.png"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "category": "measured_returns",
+  "claim_boundary": "Planar winding is analytical and is not a measured physical return. No component, signed lift, unvisited arc, or path-connectivity claim is made.",
+  "reason": "No Work05 continuation or yoke/offset reconstruction campaign was run.",
+  "returns": [],
+  "status": "NOT_RUN"
+}

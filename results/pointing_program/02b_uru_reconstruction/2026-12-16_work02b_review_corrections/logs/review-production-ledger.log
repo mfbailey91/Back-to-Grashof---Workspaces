@@ -1,0 +1,23 @@
+{
+  "schema": "uru_02b_production_vs_review_ledger_v1",
+  "scope": "supplied selected grid nodes only; not a continuous or global certificate",
+  "rows": 158385,
+  "reference_counts": {
+    "recovered_yes": 22349,
+    "excluded_distance": 135938,
+    "excluded_refinement": 98
+  },
+  "production_counts": {
+    "YES": 22349,
+    "NO": 135938,
+    "UNKNOWN": 98
+  },
+  "policy": {
+    "recovered_yes": "YES",
+    "excluded_distance": "NO",
+    "excluded_refinement": "UNKNOWN",
+    "unknown": "UNKNOWN"
+  },
+  "disagreements": 0,
+  "global_certificate_claimed": false
+}

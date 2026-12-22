@@ -1,0 +1,99 @@
+{
+  "01": {
+    "unknown": 14066,
+    "new_witnesses": 2525,
+    "distance_exclusions": 11523,
+    "remaining_for_subdivision": 18
+  },
+  "02": {
+    "unknown": 15583,
+    "new_witnesses": 452,
+    "distance_exclusions": 15127,
+    "remaining_for_subdivision": 4
+  },
+  "03": {
+    "unknown": 15570,
+    "new_witnesses": 1876,
+    "distance_exclusions": 13678,
+    "remaining_for_subdivision": 16
+  },
+  "04": {
+    "unknown": 12972,
+    "new_witnesses": 3410,
+    "distance_exclusions": 9562,
+    "remaining_for_subdivision": 0
+  },
+  "05": {
+    "unknown": 12935,
+    "new_witnesses": 3591,
+    "distance_exclusions": 9344,
+    "remaining_for_subdivision": 0
+  },
+  "06": {
+    "unknown": 16212,
+    "new_witnesses": 327,
+    "distance_exclusions": 15862,
+    "remaining_for_subdivision": 23
+  },
+  "07": {
+    "unknown": 16196,
+    "new_witnesses": 2780,
+    "distance_exclusions": 13416,
+    "remaining_for_subdivision": 0
+  },
+  "08": {
+    "unknown": 9929,
+    "new_witnesses": 3423,
+    "distance_exclusions": 6506,
+    "remaining_for_subdivision": 0
+  },
+  "09": {
+    "unknown": 16035,
+    "new_witnesses": 2973,
+    "distance_exclusions": 13045,
+    "remaining_for_subdivision": 17
+  },
+  "10": {
+    "unknown": 14407,
+    "new_witnesses": 24,
+    "distance_exclusions": 14383,
+    "remaining_for_subdivision": 0
+  },
+  "W": {
+    "unknown": 14480,
+    "new_witnesses": 968,
+    "distance_exclusions": 13492,
+    "remaining_for_subdivision": 20
+  },
+  "control": {
+    "thin_min_radius": 1.8400097069048809,
+    "thin_reach_lower_bound": 0.18700781225300797,
+    "thin_two_stop_full_pointing.obj": {
+      "faces": 79200,
+      "impossible_centroids": 1832,
+      "min_radius": 1.6687915524865473,
+      "face_number": 101,
+      "center": [
+        0.949548320814098,
+        -0.9481229770294766,
+        -0.9921119153192094
+      ]
+    },
+    "thin_two_stop_reachable_established.obj": {
+      "faces": 79200,
+      "impossible_centroids": 1832,
+      "min_radius": 1.6687915524865473,
+      "face_number": 101,
+      "center": [
+        0.949548320814098,
+        -0.9481229770294766,
+        -0.9921119153192094
+      ]
+    }
+  },
+  "verification": {
+    "max_FK_error": 1.7235296186091125e-15,
+    "minimum_rejection_margin": 5.292677767276821e-06,
+    "max_distance_disagreement": 8.340550472496489e-15
+  }
+}

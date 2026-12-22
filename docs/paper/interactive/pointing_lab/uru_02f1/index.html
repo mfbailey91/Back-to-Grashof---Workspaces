@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU · 02F1 analytical closure</title>
+<link rel="stylesheet" href="explorer.css">
+<script defer src="../pointing_math.js"></script>
+<script defer src="../articulated_robot.js"></script>
+<script defer src="../uru_inverse.js"></script>
+<script defer src="../uru_position.js"></script>
+<script defer src="model.js"></script>
+<script defer src="data.js"></script>
+<script defer src="explorer.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><p class="tag">Pointing Laboratory · Work 02F.1</p>
+  <h1>URU analytical closure</h1>
+  <p>Compare the fixed x = 0 sections, then select a point to inspect the physical stops, signed chart and decision evidence.</p></div>
+  <nav aria-label="Laboratory links"><a href="../../index.html">Review index</a><a href="../index.html?lab=v2&amp;family=A&amp;workspace=limited">02C Lab</a></nav>
+</header>
+<p id="publication" class="status" role="status">Loading release information</p>
+<section class="pilot-panel" aria-labelledby="pilot-title">
+  <div class="panel-head"><h2 id="pilot-title">Center sections · x = 0</h2><span id="pilot-count"></span></div>
+  <div class="pilot-grid">
+    <canvas id="pilot-09" width="420" height="420" aria-label="Arm 09 x = 0 independent section"></canvas>
+    <canvas id="pilot-10" width="420" height="420" aria-label="Arm 10 x = 0 independent section"></canvas>
+    <canvas id="pilot-W" width="420" height="420" aria-label="Arm W x = 0 independent section"></canvas>
+  </div>
+  <p id="mark-scope" class="small">Outlined circles identify the eight historical rule misses. Each dot represents one computed position.</p>
+  <div id="pilot-misses" class="controls" aria-label="Historical rule misses"></div>
+</section>
+<div class="toolbar">
+  <label>Arm <select id="arm"><option>09</option><option>10</option><option>W</option></select></label>
+  <label>Voxel grid <select id="n"><option value="41">41³</option><option value="27">27³</option></select></label>
+  <label>Layer <select id="layer">
+    <option value="pair">Ideal and limited</option><option value="inside">All inside ideal</option><option value="ideal">Ideal reach</option>
+    <option value="yes">Reachable</option><option value="no">Excluded by stops</option>
+    <option value="open">Open</option><option value="conflict">Conflict</option><option value="outside">Outside ideal</option>
+    <option value="missing">Sample unavailable</option>
+  </select></label>
+  <label>Color <select id="color"><option value="decision">Decision</option><option value="signs">Assembly and wrist</option>
+  <option value="stop">Nearest physical stop</option><option value="rule">Evidence source</option><option value="previous">Change from 02F</option></select></label>
+  <label>Exact pin <select id="pin"></select></label>
+  <button id="save-png">Save PNG</button>
+  <button id="export">Save inspection JSON</button>
+  <label class="button">Reopen JSON<input id="import" type="file" accept=".json,application/json"></label>
+  <button id="csv">Download sample CSV</button>
+</div>
+<p id="status" class="status" role="status">Loading sealed point records…</p>
+<div class="dashboard">
+  <section class="volume-panel" id="volume-panel">
+    <div class="panel-head"><h2>Voxel centers</h2><output id="voxel-scope"></output></div>
+    <div id="volumes" class="volumes"><canvas id="voxel" width="780" height="615" aria-label="Rotatable voxel-center view"></canvas>
+    <canvas id="voxel-limited" hidden width="780" height="615" aria-label="Limited pose centers at the same view"></canvas></div>
+    <div class="controls">
+      <label>Azimuth <input id="turn" type="range" min="-180" max="180" value="-37"></label>
+      <label>Elevation <input id="elevation" type="range" min="-70" max="80" value="24"></label>
+      <label>Clip at height <input id="clip" type="range" min="0" max="40" value="40"></label>
+      <button id="reset-camera" type="button">Reset camera</button>
+    </div>
+    <div id="volume-legend" class="legend"></div>
+  </section>
+  <section class="section-panel">
+    <div class="panel-head"><h2>Section samples</h2>
+      <label>Plane <select id="mode"><option value="pilot">Center x = 0</option><option value="meridian">Signed meridian</option><option value="detail">Detail</option><option value="xy">XY</option><option value="xz">XZ</option><option value="yz">YZ</option></select></label>
+    </div>
+    <canvas id="section" width="700" height="615" aria-label="Signed meridian and movable axial point sections"></canvas>
+    <div class="controls"><label>Slice <input id="slice" type="range" min="0" max="40" value="20"></label>
+    <output id="slice-value"></output>
+    <label>Section zoom <input id="section-zoom" type="range" min="1" max="4" step="0.1" value="1"></label></div>
+    <label id="marker-choice" hidden>Coincident markers <select id="marker-pick"></select></label>
+    <p id="distance" class="small"></p>
+    <div id="section-legend" class="legend"></div>
+  </section>
+  <section>
+    <div class="panel-head"><h2>Pinned mechanism</h2>
+    <label><input id="ghost" type="checkbox" checked> Ideal ghost</label>
+    <label>Zoom <input id="zoom" type="range" min="0.65" max="2.2" value="1.26" step="0.02"></label></div>
+    <canvas id="robot" width="780" height="565" aria-label="Articulated URU model at the chosen point"></canvas>
+    <p id="pose-scope" class="small"></p>
+    <div class="controls"><label>Verified pose <select id="pose"></select></label></div>
+  </section>
+  <section class="readout">
+    <div class="panel-head"><h2>Selected point</h2><span id="decision" data-status="OPEN"></span></div>
+    <div id="pin-name" class="pin"></div>
+    <div id="target" class="xyz"></div>
+    <p id="reason"></p><p id="grade" class="small"></p><p id="source" class="small"></p>
+    <table aria-label="Physical joint angles, stops and clearances"><thead><tr><th>Joint</th><th>Source °</th><th>Physical °</th><th>Turns</th><th>Stops °</th><th>Active sides</th><th>Clearance °</th></tr></thead><tbody id="angles"></tbody></table>
+    <p id="residual" class="small"></p><p id="identity" class="small"></p><p id="receipt" class="small"></p>
+    <form id="profile-form" class="controls"><label>Wrist yaw half-width ° <input id="wrist" inputmode="decimal" size="5"></label>
+    <button>Apply profile</button><button id="profile-reset" type="button">Use released profile</button></form>
+    <p class="small" id="profile"></p>
+    <div class="panel-head"><h2>Signed atlas</h2><label>Diagram <select id="chart-view">
+      <option value="original">Original stops</option><option value="auxiliary">Checked auxiliary profile</option>
+    </select></label></div>
+    <canvas id="xs" width="700" height="315" aria-label="The selected pin's signed joint-limit chart"></canvas>
+    <div id="xs-legend" class="legend"></div>
+    <p id="xs-caption" class="small"></p>
+    <output id="xs-event" class="small"></output>
+  </section>
+</div>
+<footer>Each mark represents a single position. Tool direction is free. Pose evidence, strict decisions and chart coverage have separate fields.</footer>
+</main>
+</body>
+</html>

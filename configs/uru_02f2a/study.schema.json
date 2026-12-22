@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "02F.2A Pointing Lab study",
+  "type": "object",
+  "required": ["schema", "input", "view", "policy"],
+  "properties": {
+    "schema": {"const": "uru.02f2a.study.v1"},
+    "input": {
+      "type": "object",
+      "required": ["abc", "p", "stops", "heading", "units"],
+      "properties": {
+        "abc": {"$ref": "#/$defs/vector"},
+        "p": {"$ref": "#/$defs/vector"},
+        "stops": {"$ref": "#/$defs/stops"},
+        "heading": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/vector"}]},
+        "units": {"const": "model"},
+        "angles": {"$ref": "#/$defs/calibration"}
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": ["plane", "mode", "layer"],
+      "properties": {
+        "plane": {
+          "type": "object",
+          "required": ["axis", "offset", "n"],
+          "properties": {
+            "axis": {"enum": ["x", "y", "z", "volume"]},
+            "offset": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/scalar"}]},
+            "n": {"enum": [27, 41]},
+            "span": {"$ref": "#/$defs/scalar"}
+          }
+        },
+        "mode": {"enum": ["section", "volume"]},
+        "layer": {"enum": ["combined", "reachable", "full_pointing", "removed", "open"]},
+        "clip": {"type": "boolean"},
+        "camera": {
+          "type": "object",
+          "required": ["azimuth", "elevation", "zoom"],
+          "properties": {
+            "azimuth": {"type": "number"},
+            "elevation": {"type": "number"},
+            "zoom": {"type": "number", "exclusiveMinimum": 0},
+            "nativeAngles": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["abc", "stops"],
+      "properties": {
+        "abc": {"$ref": "#/$defs/vector"},
+        "stops": {"$ref": "#/$defs/stops"},
+        "angles": {"$ref": "#/$defs/calibration"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["assisted"],
+      "properties": {"assisted": {"const": false}}
+    },
+    "identities": {
+      "type": "object",
+      "required": ["schema", "solver", "proof_suite", "physical_request_id", "authored_request_id",
+        "position_calculation_id", "selected_heading_id", "full_pointing_id", "selected_ray"],
+      "properties": {
+        "schema": {"const": "uru.02f2a.identities.v1"},
+        "solver": {"type": "string"},
+        "proof_suite": {"type": "string"},
+        "physical_request_id": {"$ref": "#/$defs/id"},
+        "authored_request_id": {"$ref": "#/$defs/id"},
+        "position_calculation_id": {"$ref": "#/$defs/id"},
+        "selected_heading_id": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+        "full_pointing_id": {"$ref": "#/$defs/id"},
+        "selected_ray": {"oneOf": [
+          {"type": "null"},
+          {
+            "type": "object",
+            "required": ["schema", "ratios", "norm_squared"],
+            "properties": {
+              "schema": {"const": "uru.02f2a.normalized-ray.v1"},
+              "ratios": {"$ref": "#/$defs/vector"},
+              "norm_squared": {"$ref": "#/$defs/scalar"}
+            }
+          }
+        ]}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "required": ["request_id", "calculation_id", "witness_id"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/id"},
+        "calculation_id": {"$ref": "#/$defs/id"},
+        "witness_id": {"$ref": "#/$defs/id"},
+        "direction_evidence_hash": {"$ref": "#/$defs/id"}
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["id", "ideal_id", "order", "total", "completed_ranges"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "ideal_id": {"$ref": "#/$defs/id"},
+        "order": {"const": "xyz-increasing-first-axis-fast"},
+        "total": {"enum": [729, 1681, 19683, 68921]},
+        "completed_ranges": {
+          "type": "array", "items": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": {"type": "integer", "minimum": 0}
+          }
+        },
+        "reference_id": {"$ref": "#/$defs/id"},
+        "grid_calculation_id": {"$ref": "#/$defs/id"},
+        "reference_calculation_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "evidence": {"type": "object", "description": "Saved point receipt and its display binding. Rechecked on import."}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scalar": {"oneOf": [
+      {"type": "number"},
+      {"type": "string", "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$|^[+-]?[0-9]+/[+-]?[0-9]+$"}
+    ]},
+    "vector": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/scalar"}},
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/scalar"}},
+    "domain": {"oneOf": [
+      {"type": "null"},
+      {"$ref": "#/$defs/interval"},
+      {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/interval"}}
+    ]},
+    "stops": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/domain"}},
+    "calibration": {
+      "type": "object",
+      "properties": {
+        "units": {"enum": ["degrees", "radians"]},
+        "signs": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"enum": [-1, 1]}},
+        "offsets": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/scalar"}}
+      }
+    }
+  }
+}

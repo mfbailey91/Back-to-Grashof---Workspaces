@@ -1,0 +1,14 @@
+{
+  "deterministic_comparison": "PASS",
+  "deterministic_exclusions": [
+    "browser/browser-record.json",
+    "browser/uru-02b-case03-rejected-heading.png",
+    "browser/uru-02b-locked-reach-shell.png",
+    "browser/uru-02b-narrow-side-by-side.png"
+  ],
+  "deterministic_payload_status": "MATCHED_REHEARSAL",
+  "elapsed_seconds": 248.08601665496826,
+  "full_package_byte_identical": false,
+  "kit_absolute": "/Users/mikebailey/Documents/Back to Grashof - Workspaces/outputs/Cursor_Work_02B",
+  "output_absolute": "/Users/mikebailey/Documents/Back-to-Grashof-URU-02B/results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_verified_release"
+}

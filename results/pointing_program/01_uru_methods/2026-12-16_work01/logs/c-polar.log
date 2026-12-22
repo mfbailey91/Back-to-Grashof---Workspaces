@@ -1,0 +1,5 @@
+C control, fixed angle only: critical r/|z| ≈ 0.066840392
+Seed 914: 75 eligible random cases in 173 draws plus 1 control
+At 0.95 times each estimate: 912 feasible checks passed
+At 1.05 times each estimate: 76 excluded headings confirmed numerically
+Zero mismatches or unknowns. No whole-sphere or boundary certification.

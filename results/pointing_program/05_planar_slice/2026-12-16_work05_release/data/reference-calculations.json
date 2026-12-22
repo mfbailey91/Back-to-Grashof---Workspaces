@@ -1,0 +1,567 @@
+{
+  "category": "reference_calculations",
+  "claim_boundary": "The marked role theorem and explicit planar embeddings apply only to the declared axis restrictions. The finite integer enumeration is not a global certificate over continuous geometry.",
+  "counterexamples": {
+    "a_missing_meridian_wrist_squared": {
+      "decimal": 0.0,
+      "denominator": 1,
+      "numerator": 0
+    },
+    "a_tilted_plane_wrist_squared": {
+      "maximum_wrist_squared": 0.18,
+      "minimum_wrist_squared": 0.18
+    },
+    "b_off_plane_shoulder_distance_squared": {
+      "decimal": 1.1875,
+      "denominator": 16,
+      "numerator": 19
+    },
+    "b_required_forearm_squared": {
+      "decimal": 1.0,
+      "denominator": 1,
+      "numerator": 1
+    },
+    "c_exclusion_certified_lower_bound": 0.030453
+  },
+  "frame": {
+    "determinant": 1.0,
+    "digest": "5273a9774880750aab6be788d35e17eb56d1f02c8a9a34e6a14f535a1bab5d7e",
+    "family_b_columns": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "orthogonality_error": 0.0,
+    "schema": "pointing-section-frame-v1"
+  },
+  "legacy_geometry": [
+    {
+      "geometry_sha256": "9453075965a6a82deab6d1c7787a08840de9b95036fe11f245369b2bc1c4ac3b",
+      "id": "B-full",
+      "output_sha256": "e3cb871b1dac9a61266b5925db0bc2a2bcd14ffe54d1420b318866101c342d13",
+      "reconstructed_geometry_sha256": "9453075965a6a82deab6d1c7787a08840de9b95036fe11f245369b2bc1c4ac3b",
+      "status": "UNCHANGED"
+    },
+    {
+      "geometry_sha256": "6668d272339731214a8129d1bcdd6f17792c4ef5804a5b153f0a5ee7c0f3cd69",
+      "id": "B-partial",
+      "output_sha256": "80daf3fb40d76b43e4ffa1d38a15ccc6865f8c0129a84c8c1fddc60f1af5135f",
+      "reconstructed_geometry_sha256": "6668d272339731214a8129d1bcdd6f17792c4ef5804a5b153f0a5ee7c0f3cd69",
+      "status": "UNCHANGED"
+    },
+    {
+      "geometry_sha256": "3ebcbf42cad7e630ebb1ca308d534380f46e27b046987c57e487c9800aec4f4f",
+      "id": "C-full",
+      "output_sha256": "614ad4451f8ee54e0644bb51793474ff003b5c40d943679fc26b16c31d032854",
+      "reconstructed_geometry_sha256": "3ebcbf42cad7e630ebb1ca308d534380f46e27b046987c57e487c9800aec4f4f",
+      "status": "UNCHANGED"
+    },
+    {
+      "geometry_sha256": "4a1d7688a8332eed33b97e9fd52f6df7996121421fefe69bd6f465c7e2c1814e",
+      "id": "C-partial",
+      "output_sha256": "035971443dd6c9a71af8d85a22127d2fbe1c946be4fc46552eb9ed5218109fa9",
+      "reconstructed_geometry_sha256": "4a1d7688a8332eed33b97e9fd52f6df7996121421fefe69bd6f465c7e2c1814e",
+      "status": "UNCHANGED"
+    },
+    {
+      "geometry_sha256": "4a38470e00dc25e02b5431cc8fc40e131c4ae0c8e90def87954f876aac95130b",
+      "id": "D-full",
+      "output_sha256": "3b2e3b677627a4bb2c0694f69a3c1399b6eec68b3655d0ddd0782a7bb63788f3",
+      "reconstructed_geometry_sha256": "4a38470e00dc25e02b5431cc8fc40e131c4ae0c8e90def87954f876aac95130b",
+      "status": "UNCHANGED"
+    },
+    {
+      "geometry_sha256": "bb4631df901dcf0189395a373f91bef01b12b2a1ac19c7e8a27fabdfff05b39c",
+      "id": "D-partial",
+      "output_sha256": "c3ae60096c6ebba79ba8c9915274fad67d1c225df66d3a17fcbc88d25d77cc28",
+      "reconstructed_geometry_sha256": "bb4631df901dcf0189395a373f91bef01b12b2a1ac19c7e8a27fabdfff05b39c",
+      "status": "UNCHANGED"
+    }
+  ],
+  "marked_records": [
+    {
+      "id": "terminal-crank",
+      "record": {
+        "G": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "b": 0.8,
+        "c": 0.3,
+        "contacts": [],
+        "designated_full": true,
+        "g": 0.7,
+        "inner_margin": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "inversion": "TERMINAL_CRANK",
+        "longest_roles": [
+          "a"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "planar_winding": 1,
+        "role_classifier_full": true,
+        "shortest_roles": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "ground-double-crank",
+      "record": {
+        "G": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "b": 0.8,
+        "c": 0.7,
+        "contacts": [],
+        "designated_full": true,
+        "g": 0.3,
+        "inner_margin": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "inversion": "GROUND_DOUBLE_CRANK",
+        "longest_roles": [
+          "a"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "planar_winding": 1,
+        "role_classifier_full": true,
+        "shortest_roles": [
+          "g"
+        ]
+      }
+    },
+    {
+      "id": "other-shortest-a",
+      "record": {
+        "G": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "a": 0.3,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "b": 0.8,
+        "c": 1.0,
+        "contacts": [],
+        "designated_full": false,
+        "g": 0.7,
+        "inner_margin": {
+          "decimal": -0.2,
+          "denominator": 5,
+          "numerator": -1
+        },
+        "inversion": "OTHER_SHORTEST_INVERSION",
+        "longest_roles": [
+          "c"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": -0.6,
+          "denominator": 5,
+          "numerator": -3
+        },
+        "planar_winding": null,
+        "role_classifier_full": false,
+        "shortest_roles": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "other-shortest-b",
+      "record": {
+        "G": {
+          "decimal": 0.2,
+          "denominator": 5,
+          "numerator": 1
+        },
+        "a": 0.8,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "b": 0.3,
+        "c": 1.0,
+        "contacts": [],
+        "designated_full": false,
+        "g": 0.7,
+        "inner_margin": {
+          "decimal": -0.2,
+          "denominator": 5,
+          "numerator": -1
+        },
+        "inversion": "OTHER_SHORTEST_INVERSION",
+        "longest_roles": [
+          "c"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": -0.6,
+          "denominator": 5,
+          "numerator": -3
+        },
+        "planar_winding": null,
+        "role_classifier_full": false,
+        "shortest_roles": [
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "shortest-tie",
+      "record": {
+        "G": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "a": 0.5,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 1.0,
+          "denominator": 1,
+          "numerator": 1
+        },
+        "b": 1.0,
+        "c": 1.0,
+        "contacts": [
+          "GRASHOF_CHANGE_POINT",
+          "INNER_WRIST",
+          "OUTER_WRIST",
+          "SHORTEST_TIE"
+        ],
+        "designated_full": true,
+        "g": 0.5,
+        "inner_margin": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "inversion": "GROUND_SHORTEST_TIE",
+        "longest_roles": [
+          "b",
+          "c"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "planar_winding": null,
+        "role_classifier_full": true,
+        "shortest_roles": [
+          "g",
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "inner-contact",
+      "record": {
+        "G": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.6,
+          "denominator": 5,
+          "numerator": 3
+        },
+        "b": 0.8,
+        "c": 0.3,
+        "contacts": [
+          "GRASHOF_CHANGE_POINT",
+          "INNER_WRIST"
+        ],
+        "designated_full": true,
+        "g": 0.5,
+        "inner_margin": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "inversion": "TERMINAL_CRANK",
+        "longest_roles": [
+          "a"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 1.0,
+          "denominator": 1,
+          "numerator": 1
+        },
+        "planar_winding": null,
+        "role_classifier_full": true,
+        "shortest_roles": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "outer-contact",
+      "record": {
+        "G": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.6,
+          "denominator": 5,
+          "numerator": 3
+        },
+        "b": 0.8,
+        "c": 0.3,
+        "contacts": [
+          "GRASHOF_CHANGE_POINT",
+          "OUTER_WRIST"
+        ],
+        "designated_full": true,
+        "g": 1.5,
+        "inner_margin": {
+          "decimal": 1.0,
+          "denominator": 1,
+          "numerator": 1
+        },
+        "inversion": "TERMINAL_CRANK",
+        "longest_roles": [
+          "g"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "planar_winding": null,
+        "role_classifier_full": true,
+        "shortest_roles": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "unassemblable",
+      "record": {
+        "G": {
+          "decimal": -2.8,
+          "denominator": 5,
+          "numerator": -14
+        },
+        "a": 3.0,
+        "assembly": false,
+        "assembly_margin": {
+          "decimal": -2.6,
+          "denominator": 5,
+          "numerator": -13
+        },
+        "b": 0.2,
+        "c": 0.1,
+        "contacts": [
+          "SHORTEST_TIE"
+        ],
+        "designated_full": false,
+        "g": 0.1,
+        "inner_margin": {
+          "decimal": -2.8,
+          "denominator": 5,
+          "numerator": -14
+        },
+        "inversion": "GROUND_TERMINAL_SHORTEST_TIE",
+        "longest_roles": [
+          "a"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 3.0,
+          "denominator": 1,
+          "numerator": 3
+        },
+        "planar_winding": null,
+        "role_classifier_full": false,
+        "shortest_roles": [
+          "g",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "zero-ground",
+      "record": {
+        "G": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "b": 1.0,
+        "c": 0.5,
+        "contacts": [
+          "ZERO_GROUND"
+        ],
+        "designated_full": true,
+        "g": 0.0,
+        "inner_margin": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "inversion": "NOT_APPLICABLE_ZERO_MEMBER",
+        "longest_roles": [
+          "a",
+          "b"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 1.5,
+          "denominator": 2,
+          "numerator": 3
+        },
+        "planar_winding": null,
+        "role_classifier_full": null,
+        "shortest_roles": [
+          "g"
+        ]
+      }
+    },
+    {
+      "id": "zero-terminal",
+      "record": {
+        "G": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "a": 1.0,
+        "assembly": true,
+        "assembly_margin": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "b": 1.0,
+        "c": 0.0,
+        "contacts": [
+          "ZERO_TERMINAL"
+        ],
+        "designated_full": true,
+        "g": 0.5,
+        "inner_margin": {
+          "decimal": 0.5,
+          "denominator": 2,
+          "numerator": 1
+        },
+        "inversion": "NOT_APPLICABLE_ZERO_MEMBER",
+        "longest_roles": [
+          "a",
+          "b"
+        ],
+        "numerical_return": "NOT_RUN",
+        "outer_margin": {
+          "decimal": 1.5,
+          "denominator": 2,
+          "numerator": 3
+        },
+        "planar_winding": null,
+        "role_classifier_full": null,
+        "shortest_roles": [
+          "c"
+        ]
+      }
+    }
+  ],
+  "planar_lift_contract": {
+    "elbow_signs": [
+      -1,
+      1
+    ],
+    "families": [
+      "A",
+      "B",
+      "C"
+    ],
+    "held_source_coordinates": {
+      "A": [
+        "q1=lambda",
+        "q4=0"
+      ],
+      "B": [
+        "q3=0",
+        "q5=0"
+      ],
+      "C": [
+        "q1=lambda",
+        "q3=0"
+      ]
+    }
+  },
+  "supplied_exhaustive_integer_controls": {
+    "domain": "integer lengths 1..12 in all four ordered roles",
+    "integer_quads": 20736,
+    "marked_full": 6084
+  }
+}

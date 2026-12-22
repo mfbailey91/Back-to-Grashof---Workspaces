@@ -57,9 +57,8 @@ async function main() {
       await set(page,"example",id,"change");
       const url = new URL(await page.locator("#open-lab").getAttribute("href"));
       const {lengths,pose} = await page.evaluate(key => WorkspaceGalleryData.cases.find(test => test.id === key),id);
-      const target = url.searchParams.get("target").split(",").map(Number);
-      const direction = url.searchParams.get("direction").split(",").map(Number);
-      assert.equal(url.searchParams.get("example"),id);
+      const {target,direction,geometry_id} = await page.evaluate(search=>UruRequest.fromSearch(search),url.search);
+      assert.equal(geometry_id,id);
       const read = await page.evaluate(({lengths,target,direction}) => PointingMath.pose(...lengths,target,direction),
         {lengths,target,direction});
       const source = await page.evaluate(({lengths,jointAngles}) => PointingMath.sourceFK(...lengths,jointAngles),
@@ -94,7 +93,8 @@ async function main() {
     await set(page,"rho-01","3.19","input");
     assert.match(await page.locator("#case-01 .query-label").innerText(),/Unreachable/);
     const pEdited = new URL(await page.locator("#case-01 .query a").getAttribute("href"));
-    assert.ok(Math.abs(Math.hypot(...pEdited.searchParams.get("target").split(",").map(Number))-3.19)<=1e-10);
+    const editedTarget=await page.evaluate(search=>UruRequest.fromSearch(search).target,pEdited.search);
+    assert.ok(Math.abs(Math.hypot(...editedTarget)-3.19)<=1e-10);
     await page.locator("#robot").uncheck();
     assert.equal(await page.locator("#case-01 .query a").getAttribute("href"),pEdited.href);
     await page.locator("#robot").check();
@@ -103,7 +103,7 @@ async function main() {
 
     await page.goto(artifact + "?example=09&target=0,0,0&direction=0,0,1");
     await page.waitForSelector("body[data-ready=true]");
-    assert.match(await page.locator("#case-09 .query-label").innerText(),/ρ 0.000 · Full pointing/);
+    assert.match(await page.locator("#case-09 .query-label").innerText(),/ρ 0.000 · Ideal Full pointing/);
     const exactDownload = page.waitForEvent("download");
     await set(page,"export","full_pointing","change");
     await page.locator("#download").click();

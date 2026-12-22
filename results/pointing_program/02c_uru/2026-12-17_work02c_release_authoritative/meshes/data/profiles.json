@@ -1,0 +1,88 @@
+{
+  "schema": "uru_02b_profiles_v1",
+  "degrees": {
+    "sector": [
+      [
+        -45,
+        45
+      ],
+      null,
+      [
+        15,
+        145
+      ],
+      null,
+      null
+    ],
+    "worked": [
+      [
+        -15,
+        15
+      ],
+      null,
+      [
+        80,
+        140
+      ],
+      null,
+      null
+    ],
+    "yaw": [
+      [
+        -45,
+        45
+      ],
+      null,
+      null,
+      null,
+      null
+    ],
+    "elbow": [
+      null,
+      null,
+      [
+        15,
+        145
+      ],
+      null,
+      null
+    ],
+    "five": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "free": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "model_version": "uru-02c-position-v3",
+  "joint_order": [
+    "q1_shoulder_yaw",
+    "q2_shoulder_pitch",
+    "q3_elbow",
+    "q4_wrist_yaw",
+    "q5_wrist_pitch"
+  ]
+}

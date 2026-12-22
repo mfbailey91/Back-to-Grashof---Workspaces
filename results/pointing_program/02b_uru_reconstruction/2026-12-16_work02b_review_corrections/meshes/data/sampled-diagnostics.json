@@ -1,0 +1,101 @@
+{
+  "schema": "uru_02b_sample_diagnostics_v1",
+  "records": [
+    {
+      "id": "01",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 43998,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "02",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 32721,
+      "all_tested_candidate_nodes": 27,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "03",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 40693,
+      "all_tested_candidate_nodes": 1,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "04",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 48222,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "05",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 48088,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "06",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 30415,
+      "all_tested_candidate_nodes": 22,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "07",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 43851,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "08",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 51057,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "09",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 43946,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "10",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 29070,
+      "all_tested_candidate_nodes": 260,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "W",
+      "n": 52,
+      "directions": 54,
+      "any_hit_nodes": 37002,
+      "all_tested_candidate_nodes": 1339,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    },
+    {
+      "id": "W",
+      "n": 52,
+      "directions": 126,
+      "any_hit_nodes": 37760,
+      "all_tested_candidate_nodes": 0,
+      "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+    }
+  ]
+}

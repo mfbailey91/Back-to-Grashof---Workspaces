@@ -1,0 +1,80 @@
+{
+  "schema": "uru_02b_locked_shell_v1",
+  "control": {
+    "lengths": [
+      1,
+      1,
+      0.25
+    ],
+    "limits": [
+      null,
+      null,
+      null,
+      null,
+      [
+        0,
+        0
+      ]
+    ],
+    "radii": [
+      0.25,
+      2.25
+    ],
+    "volume": 47.647488579445195,
+    "witness_position": [
+      1.25,
+      0,
+      -1
+    ],
+    "witness_q_degrees": [
+      0,
+      90,
+      -90,
+      0,
+      0
+    ]
+  },
+  "shell": {
+    "status": "EXACT",
+    "intervals": [
+      [
+        0.25,
+        2.25
+      ]
+    ],
+    "volume": 47.647488579445195,
+    "exact": true,
+    "retained_by_profile": true,
+    "proof": "q5=0 subfamily; q3 and q4 attain every squared radius in the closed shell"
+  },
+  "mesh_audit": {
+    "vertices": 10612,
+    "triangles": 21216,
+    "closed": true,
+    "finite": true,
+    "nondegenerate": true,
+    "opposing_incidence": true,
+    "signed_volume": 47.57506960718647,
+    "reported_volume": 47.57506960718647,
+    "area": 64.35368829303873,
+    "boundary_components": [
+      {
+        "faces": 10608,
+        "signed_volume": 47.640419977535835,
+        "winding": "OUTER"
+      },
+      {
+        "faces": 10608,
+        "signed_volume": -0.06535037033956037,
+        "winding": "CAVITY"
+      }
+    ],
+    "positive_boundary_components": 1,
+    "cavity_components": 1,
+    "triangle_radial_audit": "BOUNDED",
+    "max_radial_deviation": 0.0020515661827573695,
+    "max_ideal_containment_gap": 0,
+    "declared_chord_error_budget": 0.0046575,
+    "position_triangle_diagnostic": null
+  }
+}

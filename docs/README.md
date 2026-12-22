@@ -46,6 +46,7 @@ archive from integrated Git history. It does not change the L3–L7 scientific g
 
 | Document | Label | Role |
 |---|---|---|
+| [pointing_program/README.md](pointing_program/README.md) | ACTIVE RESEARCH PROGRAM | Eight numbered mechanism-change experiments; Work 01 records the reproducible URU reference without advancing reconstruction gates |
 | [methods/parameter_atlas/README.md](methods/parameter_atlas/README.md) | CURSOR / CODEX HANDOFF | Two repair patches; exact planar atlas and figures; restricted UURU dataset, neighbor assistance and prediction packets |
 | [theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md](theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md) | THEORY / PAPER NOTE | Normalized four-link space, exact task region, fixed-arm line, inverse-image formulation and 5R pointing scope |
 | [paper/PARAMETER_SPACE_PAPER_OUTLINE.md](paper/PARAMETER_SPACE_PAPER_OUTLINE.md) | PAPER OUTLINE | Contribution hierarchy, planned experiments and evidence boundaries |

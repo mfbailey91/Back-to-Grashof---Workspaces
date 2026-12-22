@@ -1,0 +1,2039 @@
+diff --git a/src/grashof_workspace/pointing_families/limited_a.py b/src/grashof_workspace/pointing_families/limited_a.py
+--- a/src/grashof_workspace/pointing_families/limited_a.py
++++ b/src/grashof_workspace/pointing_families/limited_a.py
+@@ -339,51 +339,97 @@
+     return required_touches_seam and available_touches_seam
+ 
+ 
+-def _exact_wrist_squared(point: Vector, c: float, direction: Vector) -> Fraction | None:
+-    """Return the authored binary64 wrist norm when the direction is exact-unit."""
+-
++def _exact_wrist_gaps(
++    lengths: Lengths, point: Vector, direction: Vector
++) -> tuple[Fraction, Fraction] | None:
++    """Signed inner/outer squared gaps for an exact-unit authored decimal direction."""
+     authored = tuple(Fraction(str(float(value))) for value in direction)
+     if sum(value * value for value in authored) != 1:
+         return None
+-    terminal = Fraction(str(c))
+-    return sum(
++    first, second, terminal = (Fraction(str(value)) for value in lengths)
++    squared = sum(
+         (
+-            (
+-                Fraction(str(float(coordinate))) - terminal * component
+-            )
+-            ** 2
+-            for coordinate, component in zip(point, authored, strict=True)
++            (Fraction(str(float(x))) - terminal * d) ** 2
++            for x, d in zip(point, authored, strict=True)
+         ),
+         Fraction(),
+     )
+-
+-
+-def _exact_shell_excludes(
+-    a: float, b: float, c: float, point: Vector, direction: Vector
+-) -> bool:
+-    squared = _exact_wrist_squared(point, c, direction)
+-    if squared is None:
+-        return False
++    return squared - (first - second) ** 2, (first + second) ** 2 - squared
++
++
++def _elbow_sincos(gaps: tuple[Fraction, Fraction]) -> tuple[float, float]:
++    """Positive elbow sheet from nonnegative gaps, with zeros only at contact."""
++    inner, outer = gaps
++    total = inner + outer
++    return (
++        2.0 * sqrt(float(inner / total)) * sqrt(float(outer / total)),
++        float((inner - outer) / total),
++    )
++
++
++def _radial_bounds(
++    lengths: Lengths, radial: tuple[ClosedInterval, ...]
++) -> tuple[tuple[Fraction, Fraction], ...]:
++    """Recover authored shell extrema without moving general trigonometric bounds.
++
++    A component can touch just one ideal endpoint, or reduce to that endpoint
++    for a locked joint. Outward-rounded trigonometric images remain numerical
++    enclosures. Clip them to the exact physical shell before comparing.
++    """
++    a, b, _ = lengths
+     first, second = Fraction(str(a)), Fraction(str(b))
+-    return squared < (first - second) ** 2 or squared > (first + second) ** 2
+-
+-
+-def _full_elbow_image(domain: object) -> bool:
+-    return any(interval.high - interval.low >= tau for interval in closed_intervals(domain))
+-
+-
+-def _exact_outer_sphere_contained(a: float, b: float, c: float, point: Vector) -> bool:
+-    """Exact binary64-input check of ``||p|| + c <= a + b``."""
+-
+-    outer_minus_tool = (
+-        Fraction(str(a)) + Fraction(str(b)) - Fraction(str(c))
+-    )
+-    if outer_minus_tool < 0:
+-        return False
+-    point_squared = sum(
+-        Fraction(str(float(value))) ** 2 for value in point
+-    )
+-    return point_squared <= outer_minus_tool**2
++    inner, outer = abs(first - second), first + second
++    result = []
++    for interval in radial:
++        low = inner if interval.low <= abs(a - b) else Fraction(interval.low)
++        high = outer if interval.high >= a + b else Fraction(interval.high)
++        if interval.low == interval.high:
++            if interval.low == abs(a - b):
++                high = inner
++            elif interval.low == a + b:
++                low = outer
++        result.append((low, high))
++    return tuple(result)
++
++
++def _has_angle(elbow: tuple[ClosedInterval, ...], value: float) -> bool:
++    """Exact contact requires the physical extremum even if its radius rounded in."""
++    return any(_contains_multiple(item.low, item.high, value) for item in elbow)
++
++
++def _radial_tests(
++    lengths: Lengths,
++    point: Vector,
++    radial: tuple[ClosedInterval, ...],
++    elbow: tuple[ClosedInterval, ...],
++) -> tuple[bool, bool]:
++    """Compare [abs(rho-c), rho+c] to the merged wrist image before rounding.
++
++    Containment needs a single connected interval. For overlap the target
++    must satisfy max(0, L-c, c-U) <= rho <= U+c for at least one interval.
++    """
++    first, second, terminal = (Fraction(str(value)) for value in lengths)
++    squared = sum((Fraction(str(float(x))) ** 2 for x in point), Fraction())
++    intersects = False
++    for low, high in _radial_bounds(lengths, radial):
++        outer_ok = terminal <= high and squared <= (high - terminal) ** 2
++        inner_ok = squared >= (terminal + low) ** 2 or (
++            terminal >= low and squared <= (terminal - low) ** 2
++        )
++        # An outward trigonometric enclosure can meet the ideal endpoint
++        # even if the physical angle interval stops just short of it.
++        if high == first + second and squared == (high - terminal) ** 2:
++            outer_ok = outer_ok and _has_angle(elbow, 0.0)
++        if low == abs(first - second) and squared in (
++            (terminal + low) ** 2, (terminal - low) ** 2
++        ):
++            inner_ok = inner_ok and _has_angle(elbow, pi)
++        if outer_ok and inner_ok:
++            return True, True
++        lower = max(Fraction(), low - terminal, terminal - high)
++        if lower**2 <= squared <= (high + terminal) ** 2:
++            intersects = True
++    return False, intersects
+ 
+ 
+ def _find_lift(angle: float, intervals: tuple[ClosedInterval, ...]) -> float | None:
+@@ -412,6 +458,7 @@
+     wrist: Vector,
+     yaw: tuple[ClosedInterval, ...],
+     elbow: tuple[ClosedInterval, ...],
++    gaps: tuple[Fraction, Fraction] | None,
+ ) -> tuple[tuple[float, float, float, float, float], float, float] | None:
+     a, b, _ = lengths
+     horizontal = hypot(float(wrist[0]), float(wrist[1]))
+@@ -425,9 +472,13 @@
+             lifted = _find_lift(angle, yaw)
+             if lifted is not None:
+                 q1_candidates.append((lifted, signed_horizontal))
+-    cosine = (radius * radius - a * a - b * b) / (2 * a * b)
+-    cosine = max(-1.0, min(1.0, cosine))
+-    principal = acos(cosine)
++    if gaps is None:
++        cosine = (radius * radius - a * a - b * b) / (2 * a * b)
++        cosine = max(-1.0, min(1.0, cosine))
++        principal = acos(cosine)
++    else:
++        sine, cosine = _elbow_sincos(gaps)
++        principal = atan2(sine, cosine)
+     q3_candidates: list[float] = []
+     for angle in (principal, -principal):
+         lifted = _find_lift(angle, elbow)
+@@ -486,11 +537,21 @@
+     radius_ok = any(interval.low <= radius <= interval.high for interval in radial)
+     bearing_ok = horizontal == 0.0 or bearing is not None and bearings.contains(bearing)
+     wrist_tuple = (float(wrist[0]), float(wrist[1]), float(wrist[2]))
+-    if _exact_shell_excludes(a, b, c, point, vector):
++    gaps = _exact_wrist_gaps(lengths, point, vector)
++    if gaps is not None and min(gaps) < 0:
+         return DirectionResult(
+             "NO", "exact authored wrist lies outside the ideal shell", wrist_tuple, radius,
+             bearing, radial, bearings.arcs,
+         )
++    if gaps is not None:
++        wrist_squared = gaps[0] + (Fraction(str(a)) - Fraction(str(b))) ** 2
++        radius_ok = any(
++            low**2 <= wrist_squared <= high**2 for low, high in _radial_bounds(lengths, radial)
++        )
++        if gaps[0] == 0:
++            radius_ok = radius_ok and _has_angle(elbow, pi)
++        if gaps[1] == 0:
++            radius_ok = radius_ok and _has_angle(elbow, 0.0)
+     if not radius_ok:
+         return DirectionResult(
+             "NO", "elbow radial image excludes the wrist", wrist_tuple, radius,
+@@ -501,7 +562,7 @@
+             "NO", "yaw sectors exclude the wrist bearing", wrist_tuple, radius,
+             bearing, radial, bearings.arcs,
+         )
+-    pose = _construct_pose(lengths, point, vector, wrist, yaw, elbow)
++    pose = _construct_pose(lengths, point, vector, wrist, yaw, elbow, gaps)
+     if pose is None:
+         return DirectionResult(
+             "UNKNOWN", "analytical membership passed but the physical lift did not verify",
+@@ -557,16 +618,13 @@
+     """
+     lengths, point, _ = _validate_geometry(lengths, target)
+     a, b, c = lengths
+-    radial = elbow_radius_intervals(a, b, elbow_domain)
++    elbow = closed_intervals(elbow_domain)
++    radial = elbow_radius_intervals(a, b, elbow)
+     bearings = yaw_bearing_set(yaw_domain)
+     rho = float(np.linalg.norm(point))
+     required_radial = ClosedInterval(abs(rho - c), rho + c)
+     required_bearings = bearing_requirement(point, c)
+-    radial_contained = _linear_subset(required_radial, radial)
+-    if _full_elbow_image(elbow_domain) and not _exact_outer_sphere_contained(
+-        a, b, c, point
+-    ):
+-        radial_contained = False
++    radial_contained, radial_intersects = _radial_tests(lengths, point, radial, elbow)
+     bearings_contained = _arcs_subset(required_bearings, bearings)
+     if radial_contained and bearings_contained:
+         return SphereResult(
+@@ -574,7 +632,7 @@
+             radial, required_bearings, bearings.arcs, radial_contained, bearings_contained,
+         )
+ 
+-    radial_disjoint = not _linear_intersects(required_radial, radial)
++    radial_disjoint = not radial_intersects
+     r = hypot(float(point[0]), float(point[1]))
+     bearing_disjoint = r > c and not _arcs_intersect(required_bearings, bearings)
+     if radial_disjoint:
+diff --git a/src/grashof_workspace/pointing_families/limited_a_inverse.py b/src/grashof_workspace/pointing_families/limited_a_inverse.py
+--- a/src/grashof_workspace/pointing_families/limited_a_inverse.py
++++ b/src/grashof_workspace/pointing_families/limited_a_inverse.py
+@@ -15,12 +15,12 @@
+ 
+ import math
+ from dataclasses import dataclass
+-from fractions import Fraction
+ from typing import Literal, TypeAlias
+ 
+ import numpy as np
+ from numpy.typing import ArrayLike, NDArray
+ 
++from .limited_a import _elbow_sincos, _exact_wrist_gaps
+ from .limits import AdmissibleLift, IntegerLiftRange, LimitProfile, LockedAngle, Unrestricted
+ from .source import fk
+ 
+@@ -115,24 +115,6 @@
+ def _profile(profile: LimitProfile) -> None:
+     if profile.family != "A" or len(profile.joints) != 5:
+         raise ValueError("Expected a five-joint Family A limit profile")
+-
+-
+-def _exact_shell_relation(
+-    lengths: Lengths, point: Vector, direction: Vector
+-) -> Literal["INSIDE", "OUTSIDE"] | None:
+-    """Classify the ideal shell using the authored binary64 inputs."""
+-
+-    authored = tuple(Fraction(str(float(value))) for value in direction)
+-    if sum(value * value for value in authored) != 1:
+-        return None
+-    first, second, terminal = (Fraction(str(value)) for value in lengths)
+-    wrist_squared = sum(
+-        (Fraction(str(float(value))) - terminal * component) ** 2
+-        for value, component in zip(point, authored, strict=True)
+-    )
+-    if wrist_squared < (first - second) ** 2 or wrist_squared > (first + second) ** 2:
+-        return "OUTSIDE"
+-    return "INSIDE"
+ 
+ 
+ def _any_source_angle(profile: LimitProfile, index: int) -> float | None:
+@@ -257,8 +239,8 @@
+     inner, outer = abs(a - b), a + b
+     length_tol = 64.0 * math.ulp(scale)
+ 
+-    exact_shell = _exact_shell_relation(geometry, point, requested)
+-    if exact_shell == "OUTSIDE":
++    gaps = _exact_wrist_gaps(geometry, point, requested)
++    if gaps is not None and min(gaps) < 0:
+         return DirectionDecision(
+             "NO",
+             "NO",
+@@ -270,7 +252,7 @@
+             exclusion="exact authored wrist lies outside the ideal proximal shell",
+         )
+ 
+-    if exact_shell is None and (radius < inner - length_tol or radius > outer + length_tol):
++    if gaps is None and (radius < inner - length_tol or radius > outer + length_tol):
+         return DirectionDecision(
+             "NO",
+             "NO",
+@@ -281,7 +263,7 @@
+             (),
+             exclusion=f"wrist radius {radius:.17g} lies outside [{inner:.17g},{outer:.17g}]",
+         )
+-    if exact_shell is None and (radius < inner or radius > outer):
++    if gaps is None and (radius < inner or radius > outer):
+         degeneracy = DegeneracyRecord(
+             "uncertain-proximal-contact",
+             0,
+@@ -331,7 +313,12 @@
+             (degeneracy,),
+         )
+ 
+-    cosine = (radius * radius - a * a - b * b) / (2.0 * a * b)
++    if gaps is None:
++        cosine = (radius * radius - a * a - b * b) / (2.0 * a * b)
++    else:
++        # A rounded wrist norm can move a locked elbow off an exact contact.
++        # Form both triangle coordinates from the same exact signed gaps.
++        sine_magnitude, cosine = _elbow_sincos(gaps)
+     if cosine < -1.0 - _ANGLE_TOL or cosine > 1.0 + _ANGLE_TOL:
+         degeneracy = DegeneracyRecord(
+             "uncertain-triangle-cosine",
+@@ -349,33 +336,35 @@
+             (degeneracy,),
+         )
+     cosine = max(-1.0, min(1.0, cosine))
+-    product = (
+-        (radius + a + b)
+-        * (radius + a - b)
+-        * (radius - a + b)
+-        * (-radius + a + b)
+-    )
+-    if product < -length_tol * scale**3:
+-        degeneracy = DegeneracyRecord(
+-            "uncertain-triangle-product",
+-            0,
+-            "UNKNOWN",
+-            "outward-rounded factored triangle product",
+-        )
+-        return DirectionDecision(
+-            "UNKNOWN",
+-            "UNKNOWN",
+-            "uncertain-shell-boundary",
+-            False,
+-            profile.digest,
+-            (),
+-            (degeneracy,),
+-        )
+-    sine_magnitude = math.sqrt(max(0.0, product)) / (2.0 * a * b)
+-    sine_magnitude = max(0.0, min(1.0, sine_magnitude))
++    if gaps is None:
++        product = (
++            (radius + a + b)
++            * (radius + a - b)
++            * (radius - a + b)
++            * (-radius + a + b)
++        )
++        if product < -length_tol * scale**3:
++            degeneracy = DegeneracyRecord(
++                "uncertain-triangle-product",
++                0,
++                "UNKNOWN",
++                "outward-rounded factored triangle product",
++            )
++            return DirectionDecision(
++                "UNKNOWN",
++                "UNKNOWN",
++                "uncertain-shell-boundary",
++                False,
++                profile.digest,
++                (),
++                (degeneracy,),
++            )
++        sine_magnitude = math.sqrt(max(0.0, product)) / (2.0 * a * b)
++        sine_magnitude = max(0.0, min(1.0, sine_magnitude))
+     contact = None
+     elbow_sines: tuple[tuple[int, float], ...]
+-    if sine_magnitude <= _ANGLE_TOL:
++    at_contact = min(gaps) == 0 if gaps is not None else sine_magnitude <= _ANGLE_TOL
++    if at_contact:
+         contact = "outer" if cosine >= 0.0 else "inner"
+         elbow_sines = ((1, 0.0),)
+     else:
+diff --git a/tests/test_uru_atlas_contacts.py b/tests/test_uru_atlas_contacts.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_uru_atlas_contacts.py
+@@ -0,0 +1,124 @@
++"""Independent decimal-contact controls for the ten-arm URU workspace atlas."""
++
++import json
++import math
++from pathlib import Path
++
++import pytest
++
++from grashof_workspace.pointing_families import limited_a, limited_a_inverse
++from grashof_workspace.pointing_families.limits import (
++    LimitProfile,
++    LockedAngle,
++    PhysicalJointLimit,
++    Unrestricted,
++)
++from grashof_workspace.pointing_families.source import fk
++
++FREE = (-math.pi, math.pi)
++HALF = (0.0, math.pi)
++X = (1.0, 0.0, 0.0)
++NEG_X = (-1.0, 0.0, 0.0)
++ATLAS = (
++    Path(__file__).resolve().parents[1] / "docs/paper/interactive/pointing_lab/workspace_cases.json"
++)
++
++
++@pytest.mark.parametrize("elbow", [FREE, HALF, (-math.pi, 0.0)])
++def test_exact_full_and_reachable_boundaries(elbow):
++    """A full-radius elbow image must preserve both endpoints of every shell."""
++    cases = json.loads(ATLAS.read_text(encoding="utf-8"))["cases"]
++    assert len(cases) == 10
++    for arm in cases:
++        lengths = tuple(map(float, arm["lengths_decimal"]))
++        for lo, hi in arm["full_pointing_intervals"]:
++            for radius in {lo, hi}:
++                p = (radius, 0.0, 0.0)
++                assert limited_a.classify(lengths, p, FREE, elbow).kind == "FULL", arm["id"]
++                for d in (X, NEG_X):
++                    result = limited_a.direction(lengths, p, d, FREE, elbow)
++                    assert result.decision == "YES", (arm["id"], p, d)
++                    assert elbow[0] <= result.q[2] <= elbow[1]
++        for lo, hi in arm["reachable_intervals"]:
++            for radius in {lo, hi}:
++                p = (radius, 0.0, 0.0)
++                assert limited_a.classify(lengths, p, FREE, elbow).kind in {"FULL", "PARTIAL"}
++
++
++@pytest.mark.parametrize("elbow", [FREE, HALF])
++@pytest.mark.parametrize(
++    ("lengths", "p", "omitted"),
++    [((1.0, 0.5, 2.0**-56), (0.5, 0, 0), X), ((1.0, 1.0, 2.0**-54), (2, 0, 0), NEG_X)],
++)
++def test_tiny_tool_perturbation_is_not_whole_sphere(lengths, p, omitted, elbow):
++    assert limited_a.classify(lengths, p, FREE, elbow).kind == "PARTIAL"
++    assert limited_a.direction(lengths, p, omitted, FREE, elbow).decision == "NO"
++
++
++@pytest.mark.parametrize(
++    ("x", "lock", "contact", "inside", "outside"),
++    [(3.0, 0.0, "outer", 0.0, 4.0), (0.6, math.pi, "inner", 1.0, 0.0)],
++)
++def test_locked_elbow_contact_and_both_neighbors(x, lock, contact, inside, outside):
++    lengths = (1.6, 1.2, 0.2)
++    joints = tuple(
++        PhysicalJointLimit(f"q{i}", i, LockedAngle(lock) if i == 3 else Unrestricted())
++        for i in range(1, 6)
++    )
++    profile = LimitProfile("locked-at-contact", "A", joints)
++    target = (x, 0.0, 0.0)
++    locked = (lock, lock)
++    assert limited_a.classify(lengths, target, FREE, locked).kind == "PARTIAL"
++    assert limited_a.direction(lengths, target, X, FREE, locked).decision == "YES"
++    result = limited_a_inverse.direction(lengths, target, X, profile)
++    assert result.decision == "YES"
++    assert len(result.branches) == 4
++    assert {b.contact for b in result.branches} == {contact}
++    q = result.witness.source_angles
++    assert profile.admits_literal(q) and q[2] == lock
++    pose = fk("A", lengths, q)
++    assert math.dist(target, pose.position) < 1e-14
++    assert math.dist(X, pose.direction) < 1e-14
++
++    for adjacent, expected in [(inside, "YES"), (outside, "NO")]:
++        p = (math.nextafter(x, adjacent), 0.0, 0.0)
++        assert limited_a.direction(lengths, p, X, FREE, locked).decision == "NO"
++        result = limited_a_inverse.direction(lengths, p, X, profile)
++        assert result.ideal_decision == expected
++        assert result.decision == "NO"
++        if expected == "YES":
++            assert len(result.branches) == 8
++            assert all(b.contact is None for b in result.branches)
++
++
++def test_near_fold_nonzero_distinct_elbows():
++    profile = LimitProfile.unrestricted_family_a()
++    result = limited_a_inverse.direction((1, 1, 0.25), (1e-12, 0, 0.25), (0, 0, 1), profile)
++    assert result.decision == "YES"
++    assert len(result.branches) == 8
++    assert all(b.contact is None for b in result.branches)
++
++
++@pytest.mark.parametrize(
++    ("radius", "elbow"),
++    [(0.6, (math.pi / 2, math.pi)), (2.6, (0.0, math.pi / 2))],
++)
++def test_partial_elbow_range_preserves_its_single_shell_contact(radius, elbow):
++    lengths = (1.6, 1.2, 0.2)
++    p = (radius, 0.0, 0.0)
++    assert limited_a.classify(lengths, p, FREE, elbow).kind == "FULL"
++    for d in (X, NEG_X):
++        assert limited_a.direction(lengths, p, d, FREE, elbow).decision == "YES"
++
++
++@pytest.mark.parametrize(
++    ("links", "radius", "d", "elbow"),
++    [
++        ((1, 1, 0.25), 1.75, NEG_X, (1e-9, math.pi)),
++        ((1, 0.5, 0.25), 0.75, X, (0.0, math.pi - 1e-9)),
++    ],
++)
++def test_numerical_radius_padding_cannot_admit_forbidden_extremum(links, radius, d, elbow):
++    p = (radius, 0, 0)
++    assert limited_a.direction(links, p, d, FREE, elbow).decision == "NO"
++    assert limited_a.classify(links, p, FREE, elbow).kind == "PARTIAL"
+diff --git a/docs/paper/interactive/pointing_lab/index.html b/docs/paper/interactive/pointing_lab/index.html
+--- a/docs/paper/interactive/pointing_lab/index.html
++++ b/docs/paper/interactive/pointing_lab/index.html
+@@ -21,6 +21,7 @@
+ </div>
+ <div class="v2input"><label for="workspaceExample">Change arm only</label><select id="workspaceExample"><option value="">Custom lengths</option></select></div>
+ <a id="workspaceGallery" class="gallery-link" href="workspace_atlas/index.html">Workspace atlas / Examples</a>
++<a id="uruCompare" class="gallery-link" href="uru.html">Joint limits · compare URU meshes</a>
+ <a id="uruMethodsExample" class="gallery-link" href="index.html?lab=v2&amp;lengths=1%2C0.8%2C0.3&amp;target=0.3%2C0%2C0&amp;mode=sweep&amp;lambda=0&amp;beta=90">URU methods · 8/9 sphere example</a>
+ <p class="footnote">The Cartesian target remains fixed when you change the physical link lengths.</p>
+ <div class="presets">
+@@ -66,10 +67,11 @@
+ <h2>4 · Recovered pointing workspace</h2>
+ <p class="sub">Atlas-line intersections pull back into balls and shells around the shoulder. The orange marker shows the tool target.</p>
+ <div class="workspace-controls">
+-  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option></select></label>
++  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option><option value="limited">Joint-limited URU</option></select></label>
+   <label>Regions <select id="workspaceGroup"><option value="combined">Combined overlay</option><option value="reachable">Reachable</option><option value="full_pointing">Full pointing</option></select></label>
+   <label><input type="checkbox" id="workspaceCutaway" checked> Cutaway</label>
+   <label><input type="checkbox" id="workspaceWire"> Mesh lines</label>
++  <a id="uruProfile" class="gallery-link" href="uru.html">Edit joint limits ↗</a>
+   <button id="generateWorkspaceMesh" hidden>Build sampled mesh</button>
+   <button id="downloadWorkspaceMesh">Export analytical OBJ</button>
+ </div>
+@@ -142,6 +144,10 @@
+ <script src="workspace_atlas/sampled_view.js"></script>
+ <script src="workspace_atlas/gallery_data.js"></script>
+ <script src="live_workspace_mesh.js"></script>
++<script src="uru_surface.js"></script>
++<script src="uru_inverse.js"></script>
++<script src="uru_model.js"></script>
++<script src="uru_view.js"></script>
+ <script src="lab_workspace_view.js"></script>
+ <script src="v2_direction_sphere.js"></script>
+ <script src="v2_pose.js"></script>
+diff --git a/docs/paper/interactive/pointing_lab/lab_workspace_view.js b/docs/paper/interactive/pointing_lab/lab_workspace_view.js
+--- a/docs/paper/interactive/pointing_lab/lab_workspace_view.js
++++ b/docs/paper/interactive/pointing_lab/lab_workspace_view.js
+@@ -58,7 +58,27 @@
+     const cutaway = lookup("workspaceCutaway"), wire = lookup("workspaceWire");
+     const generate = lookup("generateWorkspaceMesh"), download = lookup("downloadWorkspaceMesh");
+     const readout = lookup("workread"), canvas = lookup("workspace");
++    // This opt-in layer never changes the ideal presenter, trace or sphere.
++    const parameters=new URLSearchParams(location.search);
++    let stops=UruModel.profiles.sector,limitRecord=null,profileError="";
++    if(parameters.has("stops")){
++      try {const input=JSON.parse(parameters.get("stops"));UruModel.validate([1,1,0],input);stops=input;}
++      catch {profileError="Invalid joint limits. Specify a valid profile in the comparison view.";}
++    }
++    if(parameters.get("workspace")==="limited")route.value="limited";
+     const geometryKey = lengths => lengths.join(",");
++    function limitMesh(lengths){
++      const key=JSON.stringify([UruModel.version,lengths,stops,40,126]);
++      if(limitRecord?.key!==key){
++        limitRecord={key};
++        try {
++          if(profileError)throw Error(profileError);
++          limitRecord.model=UruModel.fields(lengths,stops);
++          limitRecord.mesh=UruModel.build(lengths,stops,40,126);
++        }catch(e){limitRecord.error=e.message;}
++      }
++      return limitRecord;
++    }
+     const preset = lengths => PointingCases.find(item => item.lengths_decimal.every(
+       (value,i) => Number(value)===lengths[i]));
+     const recordFor = lengths => cache.get(geometryKey(lengths));
+@@ -103,6 +123,15 @@
+       generate.disabled = Boolean(record?.pending);
+       generate.textContent = record?.pending ? "Building…" : "Build sampled mesh";
+       download.disabled = isSampled && !record?.mesh;
++      const fullOption=group.querySelector('[value="full_pointing"]');
++      const label=route.value==="limited"&&limitMesh(lengths).model?.requireIK?"All tested · candidate":"Full pointing";
++      if(fullOption.textContent!==label)fullOption.textContent=label;
++      if(route.value==="limited"){
++        const item=limitMesh(lengths);
++        download.disabled=!item.mesh;
++        download.textContent="Export limited OBJ";
++        return;
++      }
+       download.textContent = isSampled ? "Export sampled OBJ" : "Export analytical OBJ";
+     }
+ 
+@@ -110,6 +139,18 @@
+       const {lengths,target} = readState();
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const record = recordFor(lengths);
++      if(route.value==="limited"){
++        const rec=limitMesh(lengths);
++        if(!rec.mesh){readout.textContent=rec.error;return;}
++        const request=UruInverse.solve(lengths,target,readState().direction,stops);
++        const label=stops.map((t,i)=>"q"+(i+1)+" "+(t?t.join("…")+"°":"free")).join(" · ");
++        readout.textContent="Only this panel applies stops. "+label+". Target "+rec.model.classify(target)+
++          " · direction "+request.status+". "+(rec.model.requireIK?
++          "126 samples. Purple passes every tested direction, with no sphere certificate.":
++          "Blue denotes reach and teal full pointing. Analytical wrist test, 40 divisions.")+
++          " All other panels remain ideal.";
++        return;
++      }
+       const topology = full.some(([lo,hi]) => lo===hi)
+         ? " Isolated radii represent surfaces or the origin. They contribute zero volume." : "";
+       let method = route.value==="section" ? " Central xy section"
+@@ -130,7 +171,15 @@
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const mode = visibleLayer(), extent = 1.12*Math.max(lengths.reduce((a,b) => a+b),Math.hypot(...target));
+       const options = {extent,target,targetMarker,cutaway:cutaway.checked,wire:wire.checked};
+-      if (route.value==="section") {
++      if(route.value==="limited"){
++        const rec=limitMesh(lengths);
++        if(!rec.mesh){WorkspaceMeshView.label(g,w,h,rec.error);return;}
++        const direction=readState().direction;
++        // The existing Lab scales the canvas by the device pixel ratio.
++        const ratio=g.canvas.width/w;
++        UruView.render(g,g.canvas.width,g.canvas.height,rec.mesh,camera,{...options,direction,
++          mode,pose:UruInverse.solve(lengths,target,direction,stops),pixelRatio:ratio});
++      } else if (route.value==="section") {
+         section(g,w,h,reachable,full,options,mode);
+       } else if (route.value==="sampled") {
+         const record = recordFor(lengths);
+@@ -151,6 +200,14 @@
+     };
+     download.onclick = () => {
+       const {lengths} = readState(), mode = visibleLayer();
++      if(route.value==="limited"){
++        const rec=limitMesh(lengths);
++        if(!rec.mesh)return;
++        const url=URL.createObjectURL(new Blob([UruModel.obj(rec.mesh,mode)],{type:"text/plain"}));
++        const link=document.createElement("a");link.href=url;
++        link.download="URU-"+mode+(rec.model.requireIK?"-sampled":"-limited")+".obj";
++        link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);return;
++      }
+       const isSampled = route.value==="sampled";
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const layers = isSampled ? recordFor(lengths)?.mesh
+diff --git a/docs/paper/interactive/pointing_lab/enhancements.js b/docs/paper/interactive/pointing_lab/enhancements.js
+--- a/docs/paper/interactive/pointing_lab/enhancements.js
++++ b/docs/paper/interactive/pointing_lab/enhancements.js
+@@ -59,7 +59,7 @@
+   $('atlas').after(azlegend);
+   $('atlas').closest('.panel').querySelector('.sub').textContent='Colored behavior sectors, with an interactive gold cutting plane and its exact 2D cross-section below.';
+   const visualWorkspace = LabWorkspaceView.init(
+-    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render(),
++    () => ({lengths:[state.a,state.b,state.c],target:point(),direction:pointing()}), () => render(),
+     preview ? (g,position) => {
+       const query = atlas(state.a,state.b,state.c,norm(point()));
+       const sphereStatus=PointingMath.directionCoverage(state.a,state.b,state.c,point()).status;
+@@ -543,7 +543,11 @@
+     examples.value = current?.id || "";
+     const query = new URLSearchParams({target:point().join(","),direction:pointing().join(",")});
+     if (current) query.set("example",current.id);
++    const limitsQuery=new URLSearchParams(location.search);
++    if(limitsQuery.has("stops"))query.set("stops",limitsQuery.get("stops"));
+     $("workspaceGallery").href = "workspace_atlas/index.html?"+query;
++    query.set("lengths",[state.a,state.b,state.c].join(","));
++    $("uruCompare").href=$("uruProfile").href="uru.html?"+query;
+   }
+ 
+   function restoreReplay() {
+diff --git a/docs/paper/interactive/pointing_lab/workspace_atlas/index.html b/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
+--- a/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
++++ b/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
+@@ -17,6 +17,7 @@
+   <div class="control-group">
+     <label for="example">Inspect case</label>
+     <select id="example"></select>
++    <a id="open-limits" class="action" href="../uru.html?view=atlas">Joint-limited atlas</a>
+     <a id="open-lab" class="action" href="../index.html">Open this query in the lab</a>
+   </div>
+   <div class="control-group">
+diff --git a/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js b/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
+--- a/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
++++ b/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
+@@ -50,6 +50,12 @@
+     g.setLineDash([]);
+   }
+ 
++  function limitURL(state) {
++    const q=new URLSearchParams({view:"atlas",lengths:state.data.lengths.join(","),
++      target:state.target.join(","),direction:state.direction.join(",")});
++    if(queryParams.has("stops"))q.set("stops",queryParams.get("stops"));
++    return "../uru.html?"+q;
++  }
+   function link(state) {
+     const params = new URLSearchParams({
+       example: state.data.id,
+@@ -57,6 +63,7 @@
+       direction: state.direction.join(","),
+     });
+     const url = new URL("../index.html", location.href);
++    if(queryParams.has("stops"))params.set("stops",queryParams.get("stops"));
+     url.search = params;
+     return url;
+   }
+@@ -177,7 +184,10 @@
+     const source = reference ? "FK preset" : "Requested target";
+     queryLabel.textContent = `ρ ${rho.toFixed(3)} · ${coverage} · ${source}`;
+     open.href = link(state);
+-    if (active === state) $("open-lab").href = link(state);
++    if (active === state) {
++      $("open-lab").href = link(state);
++      $("open-limits").href=limitURL(state);
++    }
+   }
+ 
+   const camera = state => $("linked").checked ? linkedCamera : state.camera;
+@@ -195,6 +205,7 @@
+     selection.value = state.data.id;
+     $("zoom").value = camera(state).zoom;
+     $("open-lab").href = link(state);
++    $("open-limits").href=limitURL(state);
+   }
+ 
+   function startDrawing(canvas) {
+diff --git a/docs/paper/interactive/pointing_lab/uru.html b/docs/paper/interactive/pointing_lab/uru.html
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru.html
+@@ -0,0 +1,99 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>URU · Joint-limited pointing workspaces</title>
++<link rel="stylesheet" href="uru.css">
++</head>
++<body>
++<header>
++<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#cfdfed"/><path d="M7 28L16 9L30 23L24 28" fill="none" stroke="#65d8c1" stroke-width="3"/><g fill="white"><circle cx="7" cy="28" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="30" cy="23" r="3"/></g><circle cx="24" cy="28" r="3" fill="#ffad57"/></svg>
++<div><strong>Pointing Laboratory</strong><small>FAMILY A &nbsp; / &nbsp; URU &nbsp; · &nbsp; 5R</small></div></div>
++<nav><button id="workTab" aria-pressed="true">Reconstruction</button><button id="atlasTab" aria-pressed="false">Workspace atlas</button><a id="idealLink" href="index.html?lab=v2">Open in URU lab ↗</a></nav>
++</header>
++<main>
++<aside class="box">
++<form id="setup">
++<div class="over">01 &nbsp; Mechanism</div>
++<label for="case">Arm geometry</label><select id="case"></select>
++<div id="lengths" class="triple"></div>
++<div class="over">02 &nbsp; Joint travel · degrees</div>
++<label for="profile">Limit profile</label>
++<select id="profile">
++<option value="sector">Yaw + elbow · broad</option>
++<option value="worked">Work 02 · narrow sector</option>
++<option value="yaw">Shoulder yaw only</option>
++<option value="elbow">Elbow only</option>
++<option value="five">Five stops · sampled</option>
++<option value="free">All joints free</option>
++<option value="custom">Custom</option>
++</select>
++<div class="stop"><span>Enable</span><span>Lower</span><span>Upper</span></div>
++<div id="limits"></div>
++<p class="note">Unchecked joints rotate freely. Enter 170 to 190 for an interval crossing 180°. Equal ends lock a joint.</p>
++<div class="pair"><label>Resolution<select id="res"><option>32</option><option selected>52</option><option>76</option><option>100</option></select></label>
++<label>Directions<select id="count"><option>18</option><option>54</option><option selected>126</option><option>254</option></select></label></div>
++<button class="primary" id="apply">Rebuild meshes</button>
++<div id="status" role="status"></div>
++</form>
++<details><summary>Interpretation</summary>
++<p>The base is fixed at O. All lengths use the same arbitrary unit. We ask whether some assembly reaches a target, and whether every tool direction is possible there. These are static tests.</p>
++<p>With q₂, q₄ and q₅ free, the wrist occupies the intersection of a radial shell and the allowed yaw planes, including the opposite bearing. A target is reachable if its wrist sphere intersects this set. Full pointing requires the entire sphere to fit.</p>
++<p>Additional stops use inverse kinematics over a finite set of directions. A sampled miss can hide a singular posture or a narrow feasible region. Passing every sample still leaves untested directions.</p>
++<p>Meshes approximate solids. Thin regions, disconnected islands and zero-volume contacts can disappear. The point test runs independently. Orange marks the requested target. Arm lines show a verified posture projected over the surface.</p>
++<p>Profiles are examples. No collision, roll, load or continuous path constraints are modeled.</p>
++</details>
++</aside>
++<article>
++<div id="work">
++<div class="heading"><div><h1>Pointing workspace</h1><p id="summary"></p></div>
++<button id="download">↓ Limited OBJ</button></div>
++<div id="tools">
++<div class="switch" id="layers"><button data-mode="combined" aria-pressed="true">Both</button><button data-mode="reachable">Reachable</button><button data-mode="full_pointing">Full pointing</button></div>
++<label><input type="checkbox" id="cut" checked> Cutaway</label>
++<label><input type="checkbox" id="wire"> Edges</label>
++<label><input type="checkbox" id="arm" checked> Arm</label>
++<button id="top">Top</button><button id="reset">Reset view</button>
++</div>
++<div class="compare">
++<section class="box"><div class="top"><h2>Ideal</h2><span class="badge" id="istate"></span></div>
++<canvas id="ideal" aria-label="Ideal workspace mesh"></canvas>
++<div class="stats" id="istat"></div></section>
++<section class="box"><div class="top"><h2>Joint-limited</h2><span class="badge" id="lstate"></span></div>
++<canvas id="pruned" aria-label="Joint-limited workspace mesh"></canvas>
++<div class="stats" id="lstat"></div></section>
++</div>
++<div class="legend"><span><i></i><span id="reachKey">Reachable</span></span><span><i class="green"></i>Full pointing</span><span id="sampleKey" hidden><i class="purple"></i>All tested directions</span><span><i class="orange"></i>Target</span><span>Drag to orbit · scroll to zoom</span></div>
++<p id="caution"></p>
++<div class="details">
++<section class="box"><div class="top"><h2>Target section</h2><select aria-label="Cartesian section" id="plane"><option>XY</option><option>XZ</option><option>YZ</option></select></div><canvas id="slice" aria-label="Click to place a target on the plane"></canvas>
++<p id="sectionText"></p></section>
++<section class="box"><div class="top"><h2>Direction test</h2><span id="answer" class="badge"></span></div>
++<form id="probe">
++<div class="query"><span>Target</span><div id="target" class="triple"></div></div>
++<div class="query"><span>Direction</span><div id="direction" class="triple"></div></div>
++<div id="presets"><span>Move to</span><button type="button" data-to="1,0,0">+x</button><button type="button" data-to="0,1,0">+y</button><button type="button" data-to="-1,0,0">−x</button><button type="submit">Test request</button></div>
++</form>
++<p id="witness"></p><div id="angles"></div>
++</section>
++</div>
++</div>
++<div id="atlas" hidden>
++<div class="heading"><div><h1>Pointing Workspace Atlas</h1><p>Ten URU arms at the same scale. Select an arm to load its 3D meshes.</p></div>
++<button id="csv">↓ CSV</button></div>
++<p id="atlasMethod"></p>
++<div class="legend"><span><i></i>Reachable</span><span><i class="green"></i>Full pointing</span><span id="akey"><i class="purple"></i>All tested directions</span></div>
++<div id="cards"></div>
++</div>
++<footer>URU &nbsp; / &nbsp; Work 02 &nbsp; · &nbsp; Static joint limits only. Mesh volumes are numerical estimates in cubic length units. <button id="save">Save query JSON</button></footer>
++</article>
++</main>
++<script src="pointing_math.js"></script>
++<script src="workspace_cases.js"></script>
++<script src="uru_surface.js"></script>
++<script src="uru_inverse.js"></script>
++<script src="uru_model.js"></script>
++<script src="uru_view.js"></script>
++<script src="uru_ui.js"></script>
++</body></html>
+diff --git a/docs/paper/interactive/pointing_lab/uru.css b/docs/paper/interactive/pointing_lab/uru.css
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru.css
+@@ -0,0 +1,57 @@
++*{box-sizing:border-box}
++:root{--ink:#162e43;--soft:#53697b;--line:#d5dfe5;--accent:#066e65;--paper:#f3f6f8;--deep:#102a40;color:var(--ink);font:14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
++body,h1,h2,p{margin:0}header,.brand,nav,.heading,.top,#tools,.legend,#presets,.switch,footer,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
++header,.heading,.top,footer{justify-content:space-between}header{background:var(--deep);padding:14px max(3vw,18px);color:white}
++.brand strong{font-size:18px;letter-spacing:-.35px}.brand small{display:block;font-size:10px;color:#8fe2d5;letter-spacing:1.3px}
++button,select,input,nav a{font:inherit;color:inherit;background:white;border:1px solid #cad7df;border-radius:6px;padding:7px 10px;min-width:0}
++button,select,nav a,summary{cursor:pointer}button:hover,select:hover{border-color:var(--accent);background:#f4fbfa}
++button:disabled,input:disabled,select:disabled{opacity:.55;cursor:default}input:disabled,select:disabled{background:#e9eef1}
++button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid #e79437;outline-offset:1px}
++nav button,nav a{background:transparent;border:0;color:#c6d5e0;text-decoration:none;font-weight:500}nav button[aria-pressed=true],nav button:hover,nav a:hover{background:#28465e;color:#fff}
++main{max-width:1610px;margin:0 auto;padding:22px 3vw;display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:24px}
++article,section,aside{min-width:0}.box{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
++aside{padding:16px}.over{font-weight:750;text-transform:uppercase;letter-spacing:1.3px;font-size:11px;color:var(--accent);margin-bottom:12px}
++.over:not(:first-child),details{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}details p{margin-top:9px;font-size:13px}summary{font-weight:650;font-size:13px}
++label,.stop{font-size:12px;font-weight:550;display:flex;align-items:center;gap:5px}
++aside label,aside span,.query>span{color:var(--soft)}aside select,.triple input,.stop input[type=number]{width:100%;margin-top:3px;color:var(--ink);font-size:13px;padding:7px}
++.triple,.pair,.stop,.query,.compare,.details,.stats,#cards{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
++.pair,.compare,.details,.stats,#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
++.triple label,.pair label{display:block}#lengths,.pair{margin-top:10px}
++input[type=checkbox]{margin:0;accent-color:var(--accent)}
++.stop{grid-template-columns:1.45fr 1fr 1fr;gap:5px;align-items:center}.stop input[type=number]{padding:6px 4px}
++select+.stop{font-size:10px;text-transform:uppercase;margin:14px 0 2px}
++input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
++.note,#status,.details p,footer,.legend{font-size:12px;color:var(--soft)}.note,#status:not(:empty){margin-top:10px}
++#status.error{color:#aa3a28}
++.primary,#download,#presets button:last-child{background:var(--accent);color:white;border-color:var(--accent);font-weight:600}
++.primary{margin-top:15px;width:100%}.primary:hover,#download:hover,#presets button:last-child:hover{background:#00594e}
++h1{font-size:clamp(23px,2vw,32px);letter-spacing:-.9px}h2{font-size:17px;letter-spacing:-.35px}
++p{color:var(--soft);font-size:13px}.heading{margin:0 0 15px}.heading p{margin-top:2px}
++#tools{gap:14px;margin:0 0 12px}#tools button,.top select,#presets button,footer button{padding:5px 10px;font-size:12px}
++.switch{gap:0}.switch button{border-radius:0;border-right-width:0;padding:7px 11px!important}
++.switch button:first-child{border-radius:6px 0 0 6px}.switch button:last-child{border-radius:0 6px 6px 0;border-right-width:1px}
++.switch [aria-pressed=true]{background:#23455f;color:white;border-color:#23455f}
++.compare,.details,#cards{gap:14px}.top{padding:14px 16px 6px}
++.badge{font-weight:650;color:#156254;background:#ddf4ed;padding:4px 9px;border-radius:6px;font-size:11px}
++.badge[data-kind=NONE],.badge[data-kind=NO]{background:#fae6e0;color:#943e28}
++.badge[data-kind=PARTIAL],.badge[data-kind=UNKNOWN]{background:#fff1d2;color:#865911}
++canvas{display:block;width:100%}.compare canvas{height:clamp(260px,25vw,430px);cursor:grab;touch-action:none;background:radial-gradient(#f0f6fa,#fff 73%)}
++.compare canvas:active{cursor:grabbing}.stats{border-top:1px solid var(--line);padding:10px 16px;background:#fafcfd}
++.stats span{color:var(--soft);font-size:11px}.stats b{display:block;font-size:19px;letter-spacing:-.4px}
++.stats div+div{border-left:1px solid var(--line);padding-left:12px}.stats em{font-size:11px;font-style:normal;font-weight:500;margin-left:6px;color:var(--soft)}
++.legend{margin:12px 0;gap:16px}.legend>span{display:inline-flex;gap:5px;align-items:center}
++i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#859eb9}.green{background:#108e80}.purple{background:#8966bd}.orange{background:#f39836;border-radius:50%}
++#caution,#atlasMethod{margin:0 0 13px;border-left:3px solid #6d9aab;padding:5px 10px;font-size:12px}
++#caution.sample,#atlasMethod.sample{border-color:#9771c7;background:#eeeaf8;color:#47366f}
++.details p{margin:5px 16px 13px}#slice{height:186px;cursor:crosshair}
++#probe{padding:2px 16px 6px}.query{grid-template-columns:65px 1fr;align-items:end;font-size:12px;margin-bottom:7px}.query>span{padding-bottom:6px}
++.query label{font-size:10px}.query input{margin:0;padding:5px}#presets{gap:6px}#presets button:last-child{margin-left:auto}
++#angles{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 12px;font-size:12px}
++#angles span{display:grid;color:var(--soft)}#angles b{color:var(--ink)}
++#cards button{text-align:left;padding:13px}#cards canvas{height:160px}#cards strong{font-size:15px}#cards span{font-weight:600;color:var(--accent)}#cards p{font-size:12px;margin-top:4px}
++footer{margin-top:13px;gap:7px}#status:empty{display:none}
++[hidden]{display:none!important}
++@media(max-width:1120px){main{padding:16px;gap:14px;grid-template-columns:234px minmax(0,1fr)}aside{padding:12px}.details{grid-template-columns:1fr 1.3fr}.top{padding:12px}.stats{padding:9px}.stats b{font-size:16px}.stats em{display:block;margin:0}#tools{gap:9px}.query{grid-template-columns:56px 1fr}}
++@media(max-width:920px){main{display:flex;flex-direction:column}aside,article{width:100%}aside{order:2}#setup{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9px 16px}.over,#limits,.stop,.pair,#status,.primary,.note{grid-column:1/-1}.over:not(:first-child){margin-top:0}.over{margin:0}#lengths{margin:0}.details{grid-template-columns:1fr 1.4fr}}
++@media(max-width:640px){.details,.compare,#cards{grid-template-columns:1fr}nav{gap:0;font-size:12px}.heading{gap:6px}h1{font-size:24px}main{padding:10px}.compare canvas{height:230px}.stats em{display:inline;margin-left:5px}.legend{gap:9px}.top{padding-bottom:2px}.stats{padding:8px 15px}#setup{display:block}#lengths{margin-top:10px}.over:not(:first-child){margin-top:12px}}
++#presets span{font-size:12px;color:var(--soft)}
+diff --git a/docs/paper/interactive/pointing_lab/uru_model.js b/docs/paper/interactive/pointing_lab/uru_model.js
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru_model.js
+@@ -0,0 +1,279 @@
++/* URU pointwise kinematics, degrees at the UI boundary. No DOM or server. */
++(function(root, factory) {
++  "use strict";
++  if(typeof module==="object" && module.exports)
++    module.exports=factory(require("./pointing_math.js"),require("./uru_surface.js"),require("./uru_inverse.js"));
++  else root.UruModel=factory(PointingMath,root.UruSurface,root.UruInverse);
++})(globalThis,function(PM,Surface,IK) {
++  "use strict";
++  const rad=Math.PI/180, free=[null,null,null,null,null];
++  const profiles={
++    sector:[[-45,45],null,[15,145],null,null],
++    worked:[[-15,15],null,[80,140],null,null],
++    yaw:[[-45,45],null,null,null,null],
++    elbow:[null,null,[15,145],null,null],
++    five:[[-60,60],[-135,120],[15,145],[-165,165],[-165,165]],
++    free
++  };
++  const version="uru-02-static-v1";
++  function validate(l,s) {
++    if(!Array.isArray(l)||l.length!==3||!l.every(n=>Number.isFinite(n)&&n>=0&&n<=1000)||Math.min(l[0],l[1])<1e-6)
++      throw Error("Enter positive a and b, and nonnegative c (up to 1000).");
++    if(!Array.isArray(s)||s.length!==5||!s.every(t=>t===null||Array.isArray(t)&&t.length===2&&
++      t.every(v=>Number.isFinite(v)&&Math.abs(v)<=3600)&&t[0]<=t[1]))
++      throw Error("Use five closed intervals, lower ≤ upper, within ±3600°. Use 170 to 190 for a seam crossing.");
++  }
++  function radial(a,b,bounds) {
++    if(!bounds)return [Math.abs(a-b),a+b];
++    const [lo,hi]=bounds, hits=t=>Math.ceil((lo-t)/360)<=Math.floor((hi-t)/360);
++    const radius=t=>{
++      const angle=Math.abs(t-360*Math.round(t/360));
++      return Math.hypot(a-b,2*Math.sqrt(a*b)*Math.sin((180-angle)*rad/2));
++    };
++    const l=radius(lo),h=radius(hi);
++    return [hits(180)?Math.abs(a-b):Math.min(l,h),hits(0)?a+b:Math.max(l,h)];
++  }
++  function trig(x) {
++    if (x%90===0) return [0,1,0,-1][((x/90)%4+4)%4];
++    return Math.sin(x*rad);
++  }
++  // The union of available wrist meridians includes both poles and is connected.
++  // Each projected distance therefore occurs between its closest and farthest ends.
++  function fields(lengths,stops) {
++    validate(lengths,stops);
++    const [a,b,c]=lengths,[L,U]=radial(a,b,stops[2]),[lo,hi]=stops[0]||[-180,180];
++    const yawFree=hi-lo>=180,center=(hi+lo)/2,eta=(hi-lo)/2;
++    const cs=trig(90-center),sn=trig(center),se=trig(eta),ce=trig(90-eta);
++    const spans=t=>!stops[2] || Math.ceil((stops[2][0]-t)/360)<=Math.floor((stops[2][1]-t)/360);
++    const allRadial=spans(0)&&spans(180);
++    const reachMin=Math.max(0,L-c,c-U),reachMax=U+c;
++    const scale=a+b+c,eps=64*Number.EPSILON*scale;
++    const requireIK=[1,3,4].some(i=>stops[i]&&stops[i][1]-stops[i][0]<360);
++    const unconstrained=yawFree&&allRadial&&!requireIK;
++    function yawMargin(x,y) {
++      return yawFree?Infinity:Math.abs(x*cs+y*sn)*se-Math.abs(-x*sn+y*cs)*ce;
++    }
++    function reach(x,y,z) {
++      const rho=Math.sqrt(x*x+y*y+z*z);
++      const lateral=yawMargin(x,y);
++      const shell=Math.min(reachMax-rho,reachMin>0?rho-reachMin:Infinity);
++      if(yawFree)return shell;
++      if(lateral>=0)return Math.min(shell,lateral+c);
++      const h=Math.abs(x*cs+y*sn)*ce+Math.abs(-x*sn+y*cs)*se;
++      const H=Math.sqrt(z*z+h*h),delta=H-Math.min(U,Math.max(L,H));
++      return Math.min(shell,c-Math.sqrt(lateral*lateral+delta*delta),
++        Math.sqrt(lateral*lateral+(H+U)*(H+U))-c);
++    }
++    function full(x,y,z) {
++      const rho=Math.sqrt(x*x+y*y+z*z);
++      return Math.min(U-c-rho,L>0?Math.abs(rho-c)-L:Infinity,yawMargin(x,y)-c);
++    }
++    function classify(p) {
++      const ideal=PM.directionCoverage(...lengths,p).status.toUpperCase();
++      if(ideal==="NONE"||unconstrained)return ideal;
++      const r=reach(...p),f=full(...p);
++      if(r < -eps)return "NONE";
++      if(requireIK)return "UNKNOWN";
++      if(allRadial && ideal==="FULL" && yawMargin(p[0],p[1])-c>eps)return "FULL";
++      if(ideal==="FULL"&&f>eps)return "FULL";
++      if(r>eps && (f< -eps||ideal==="PARTIAL"))return "PARTIAL";
++      return "UNKNOWN"; // A floating edge is not a proof of equality.
++    }
++    return {lengths,stops,L,U,reach,full,classify,yawFree,requireIK,unconstrained,scale,eps};
++  }
++  // Integrate the area left on a disk by both eroded yaw sectors. This
++  // independent volume estimate resolves very thin lobes missed by the grid.
++  function fullVolume(model) {
++    if(model.requireIK)return null;
++    const {lengths:[,,c],L,U,stops,yawFree}=model;
++    const eta=yawFree?Math.PI/2:(stops[0][1]-stops[0][0])*rad/2;
++    if(!eta)return 0;
++    const d=c/Math.sin(eta);
++    function ball(R){
++      if(R<=0)return 0;
++      if(yawFree)return 4*Math.PI*R**3/3;
++      if(R<=d)return 0;
++      const h=Math.sqrt((R-d)*(R+d)),k=Math.sqrt(Math.max(0,d*d-c*c));
++      let sum=0;
++      const N=512;
++      for(let i=0;i<N;i++){
++        const z=h*i/N,r2=(R-z)*(R+z);
++        const area=2*(r2*(eta-Math.asin(Math.min(1,c/Math.sqrt(r2))))-c*(Math.sqrt(Math.max(0,r2-c*c))-k));
++        sum+=Math.max(0,area)*(i===0?1:i%2?4:2);
++      }
++      return 2*sum*h/(3*N);
++    }
++    const outer=U-c;
++    return ball(Math.min(c-L,outer)) + (outer>c+L?ball(outer)-ball(c+L):0);
++  }
++  function directions(count) {
++    const result=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
++    // Nested antipodal low-discrepancy sets include all six cardinal requests.
++    for(let i=1;result.length<count;i++){
++      let z=0,k=i,step=.5;
++      while(k){z+=(k&1)*step;step*=.5;k>>=1;}
++      const t=i*Math.PI*(3-Math.sqrt(5)),h=Math.sqrt(1-z*z);
++      const d=[h*Math.cos(t),h*Math.sin(t),z]; result.push(d,d.map(x=>-x));
++    }
++    return result;
++  }
++  function masks(m,count) {
++    const dirs=directions(count),probe=m.requireIK?IK.makeProbe(m.lengths,m.stops):null;
++    return function(x,y,z) {
++      if(m.reach(x,y,z)<0)return 0;
++      let all=m.full(x,y,z)>=0;
++      if(!probe)return all?3:1;
++      let any=false;
++      for(const d of dirs){
++        if(probe(x,y,z,d[0],d[1],d[2]))any=true;
++        else all=false;
++        if(any&&!all)return 1;
++      }
++      return all?3:any?1:0;
++    };
++  }
++  // For a proper yaw sector and c>0 the central full-pointing ball cannot
++  // survive. Along direction (phi,elevation) the wrist-disk fit is precisely
++  // radius*cos(elevation)*sin(eta-|phi|) >= c. Stitch the two radial graphs
++  // together where their thickness vanishes, without voxelizing thin lobes.
++  function lobes(m,n){
++    const {lengths:[,,c],L,U,stops}=m,[lo,hi]=stops[0];
++    const center=(lo+hi)*rad/2,eta=(hi-lo)*rad/2,outer=U-c,inner=c+L;
++    const vertices=[],faces=[];
++    if(outer-inner<=m.eps||outer*Math.sin(eta)-c<=m.eps)
++      return {vertices,faces,volume:0,area:0};
++    const phiMax=eta-Math.asin(c/outer);
++    for(const sign of [1,-1]){
++      let last=null;
++      for(let i=0;i<=n;i++){
++        const tip=i===0||i===n;
++        const phi=phiMax*Math.sin(Math.PI*(i/n-.5)),alpha=center+phi;
++        const offset=c/Math.sin(eta-Math.abs(phi));
++        const emax=tip?0:Math.acos(Math.min(1,offset/outer));
++        const here=[[],[]];
++        for(let j=0;j<=n;j++){
++          if(tip&&j){here[0].push(here[0][0]);here[1].push(here[0][0]);continue;}
++          const e=emax*(2*j/n-1),ce=Math.cos(e);
++          const point=r=>[sign*r*ce*Math.cos(alpha),sign*r*ce*Math.sin(alpha),r*Math.sin(e)];
++          const idx=vertices.push(point(outer))-1;
++          here[0].push(idx);
++          here[1].push(tip||!j||j===n ? idx : vertices.push(point(Math.max(inner,offset/ce)))-1);
++        }
++        if(last)for(let k=0;k<2;k++)for(let j=0;j<n;j++){
++          const a=last[k][j],b=here[k][j],d=last[k][j+1],t=here[k][j+1];
++          if(b!==t)faces.push(k?[a,t,b]:[a,b,t]);
++          if(a!==d)faces.push(k?[a,d,t]:[a,t,d]);
++        }
++        last=here;
++      }
++    }
++    return measure(vertices,faces);
++  }
++  function measure(vertices,faces){
++    let six=0,twice=0;
++    for(const [i,j,k] of faces){
++      const a=vertices[i],b=vertices[j],d=vertices[k];
++      const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2];
++      const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u;
++      six+=a[0]*X+a[1]*Y+a[2]*Z;
++      twice+=Math.hypot(X,Y,Z);
++    }
++    return {vertices,faces,volume:six/6,area:twice/2};
++  }
++  // A rotationally invariant profile retains exact radial bands, including
++  // separated shells thinner than a grid step and isolated contact radii.
++  function spherical(bands,n){
++    const vertices=[],faces=[],contacts=[];
++    function sphere(r,inner){
++      const m=2*n,top=vertices.push([0,0,r])-1;
++      const tri=(a,b,c)=>faces.push(inner?[a,c,b]:[a,b,c]);
++      for(let i=1;i<n;i++){
++        const theta=Math.PI*i/n,t=r*Math.sin(theta),z=r*Math.cos(theta);
++        for(let j=0;j<m;j++)vertices.push([t*Math.cos(j*Math.PI/n),t*Math.sin(j*Math.PI/n),z]);
++      }
++      const bottom=vertices.push([0,0,-r])-1;
++      for(let j=0;j<m;j++){
++        const next=(j+1)%m;
++        tri(top,top+1+j,top+1+next);
++        for(let i=0;i<n-2;i++){
++          const a=top+1+i*m+j,b=top+1+i*m+next;
++          tri(a,a+m,b+m);tri(a,b+m,b);
++        }
++        tri(bottom,bottom-m+next,bottom-m+j);
++      }
++    }
++    for(const [lo,hi] of bands){
++      if(lo===hi){contacts.push(lo);continue;}
++      sphere(hi,false);if(lo>0)sphere(lo,true);
++    }
++    return {...measure(vertices,faces),contacts};
++  }
++  function radialSets(m){
++    if(m.unconstrained)return PM.workspaceIntervals(...m.lengths);
++    const {L,U,lengths:[,,c]}=m,outer=U-c,full=[];
++    if(!L&&outer>=0)full.push([0,outer]);
++    if(L&&Math.min(outer,c-L)>=0)full.push([0,Math.min(outer,c-L)]);
++    if(L&&outer>=c+L)full.push([c+L,outer]);
++    return {reachable:[[Math.max(0,L-c,c-U),U+c]],full};
++  }
++  function build(lengths,stops,n=44,count=54) {
++    if(!Number.isInteger(n)||n<8||n>128||n%2||!Number.isInteger(count)||count<6||count>512||count%2)
++      throw Error("Expected even resolution 8–128 and even direction count 6–512.");
++    const m=fields(lengths,stops),extent=m.scale*1.035,step=2*extent/n,size=(n+1)**3;
++    const common={version,lengths,limits_degrees:stops,n,
++      scope:"Static, all assemblies. Independent lifted intervals, no collision or path constraints."};
++    if(m.yawFree&&!m.requireIK){
++      const bands=radialSets(m);
++      return {reachable:spherical(bands.reachable,n),full_pointing:spherical(bands.full,n),
++        meta:{...common,extent,directions:0,method:"radial bands, sphere tessellation",bands,
++          zero_measure:"Isolated radii are point or three great circle markers, separate from solid volume."}};
++    }
++    const A=new Float64Array(size),B=new Float64Array(size);
++    const mask=m.requireIK?masks(m,count):null;
++    let i=0;
++    for(let k=-n/2;k<=n/2;k++)for(let j=-n/2;j<=n/2;j++)for(let h=-n/2;h<=n/2;h++){
++      const x=h*step,y=j*step,z=k*step;
++      let r=m.reach(x,y,z),f=m.full(x,y,z);
++      if(mask && r>0) {
++        const bits=mask(x,y,z);
++        r=Math.min(r,bits&1?step/2:-step/2);
++        f=Math.min(f,bits&2?step/2:-step/2);
++      }
++      A[i]=r>m.eps?r:Math.min(r,0); B[i++]=f>m.eps?f:Math.min(f,0);
++    }
++    const traced=!mask&&!m.yawFree&&lengths[2]>0;
++    const result={reachable:Surface.extractGrid(A,extent,n),full_pointing:traced?lobes(m,n):Surface.extractGrid(B,extent,n)};
++    const meta={...common,extent,step,
++      method:mask?"sampled IK: any-hit and all-tested candidates only":"analytic two-stop fields, numerical boundary mesh",
++      full_mesher:traced?"angular graphs clipped by radial and yaw constraints":"Cartesian marching tetrahedra",
++      directions:mask?count:0,zero_measure:"Solid boundary only. Thin features and contacts may be absent."};
++    return {...result,meta};
++  }
++  function obj(bundle,mode="combined") {
++    const lines=["# URU pointing workspace","# "+JSON.stringify(bundle.meta)];
++    let offset=1;
++    for(const name of ["reachable","full_pointing"]){
++      if(mode!=="combined"&&mode!==name)continue;
++      const mesh=bundle[name];
++      const id=bundle.meta.directions?(name==="reachable"?"any_hit_sample":"all_tested_candidate"):name;
++      lines.push("g "+id);
++      for(const v of mesh.vertices)lines.push("v "+v.map(x=>Number(x.toPrecision(10))).join(" "));
++      for(const f of mesh.faces)lines.push("f "+(f[0]+offset)+" "+(f[1]+offset)+" "+(f[2]+offset));
++      offset+=mesh.vertices.length;
++      for(const radius of mesh.contacts||[]){
++        lines.push("g "+id+"_zero_volume_contact","# contact radius "+radius);
++        if(!radius){lines.push("v 0 0 0","p "+offset++);continue;}
++        for(let axis=0;axis<3;axis++){
++          const loop=[];
++          for(let j=0;j<128;j++){
++            const v=[0,0,0];v[axis]=radius*Math.cos(j*Math.PI/64);v[(axis+1)%3]=radius*Math.sin(j*Math.PI/64);
++            lines.push("v "+v.join(" "));loop.push(offset++);
++          }
++          lines.push("l "+loop.join(" ")+" "+loop[0]);
++        }
++      }
++    }
++    return lines.join("\n")+"\n";
++  }
++  return {profiles,version,validate,radial,fields,fullVolume,directions,masks,build,obj};
++});
+diff --git a/docs/paper/interactive/pointing_lab/uru_surface.js b/docs/paper/interactive/pointing_lab/uru_surface.js
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru_surface.js
+@@ -0,0 +1,131 @@
++/* Volumetric boundary of a sampled positive-inside field. No DOM or dependencies. */
++(function (root, factory) {
++  "use strict";
++  if (typeof module === "object" && module.exports) module.exports = factory();
++  else root.UruSurface = factory();
++})(typeof globalThis === "object" ? globalThis : this, function () {
++  "use strict";
++
++  // Freudenthal subdivision. The cube corner bits stand for x, y, z.
++  // All six tetrahedra [0, ring[i], ring[i+1], 7] are right handed.
++  // Every shared square is split along the same global diagonal on both sides.
++  const ring = [1, 3, 2, 6, 4, 5, 1];
++  // Edges AB, AC, AD, BC, BD, CD. Bits A..D are 1 for interior.
++  // Outward triangles for masks 0..7. Complement masks reverse winding.
++  const triangles = [
++    [], [0,1,2], [0,4,3], [1,2,4, 1,4,3],
++    [1,3,5], [2,0,3, 2,3,5], [0,5,1, 0,4,5], [2,4,5]
++  ];
++  function edgeCode(a, b) {
++    // Endpoints are comparable along each coordinate in this subdivision.
++    return (Math.min(a, b) << 3) | (a ^ b);
++  }
++  const cases = Array.from({length: 256}, (_, mask) => {
++    const out = [];
++    for (let i = 0; i < 6; ++i) {
++      const b = ring[i], c = ring[i+1];
++      const edges = [edgeCode(0,b), edgeCode(0,c), edgeCode(0,7),
++                     edgeCode(b,c), edgeCode(b,7), edgeCode(c,7)];
++      const bits = (mask & 1) | (((mask >> b) & 1) << 1) |
++                   (((mask >> c) & 1) << 2) | ((mask >> 4) & 8);
++      const t = triangles[bits < 8 ? bits : 15 - bits];
++      for (let j = 0; j < t.length; j += 3) {
++        out.push(edges[t[j]], edges[t[j + (bits < 8 ? 1 : 2)]],
++                 edges[t[j + (bits < 8 ? 2 : 1)]]);
++      }
++    }
++    return out;
++  });
++
++  function gridAxis(extent, n) {
++    if (!Number.isFinite(extent) || extent <= 0 || !Number.isSafeInteger(n)
++        || n < 2 || n % 2 || (n + 1) ** 3 > 0x7fffffff) {
++      throw new RangeError("Use a finite positive extent and an even subdivision count.");
++    }
++    return Float64Array.from({length:n+1}, (_, i) => ((i - n/2) / (n/2)) * extent);
++  }
++
++  function extract(field, extent, n) {
++    const axis = gridAxis(extent, n);
++    const data = new Float64Array((n+1) ** 3);
++    let index = 0;
++    for (let k = 0; k <= n; ++k)
++      for (let j = 0; j <= n; ++j)
++        for (let i = 0; i <= n; ++i)
++          data[index++] = field(axis[i], axis[j], axis[k]);
++    return extractGrid(data, extent, n);
++  }
++
++  // Layout values[x + (n+1) * (y + (n+1) * z)]. The box must enclose the solid.
++  // The closed analytic set may also have zero-volume components. Keep those in
++  // the analytical layer. Exact zero by itself does not seed a volume here.
++  function extractGrid(values, extent, n) {
++    const axis = gridAxis(extent, n);
++    const m = n + 1, plane = m * m;
++    if (!values || values.length !== m * plane) throw new RangeError("Grid length mismatch.");
++    for (let i = 0; i < values.length; ++i) {
++      if (!Number.isFinite(values[i])) throw new RangeError("Non-finite field at grid index " + i);
++      if (values[i] > 0 && (i < plane || i >= n*plane || i % m === 0 || i % m === n ||
++                           i % plane < m || i % plane >= n*m)) {
++        throw new RangeError("Positive field on grid boundary. Increase the sampling extent.");
++      }
++    }
++
++    const vertices = [], faces = [];
++    const corner = new Int32Array(8);
++    // Each edge belongs to its lower endpoint and one of 7 positive offsets.
++    // Two planes suffice for caching shared vertex indices, stored one-based.
++    const cache = new Int32Array(14 * plane);
++    function vertex(code) {
++      const delta = code & 7, lo = code >> 3;
++      const start = corner[lo], end = corner[lo | delta];
++      const key = (start % (2 * plane)) * 7 + delta - 1;
++      if (cache[key]) return cache[key] - 1;
++      const a = Math.abs(values[start]), b = Math.abs(values[end]);
++      const ratio = Number.isFinite(a+b) ? a / (a+b) : (a/2) / (a/2+b/2);
++      // Keep a contact at a grid node from collapsing incident triangles.
++      // The maximum displacement is 1e-4 of that edge, also after STL rounding
++      // at typical lab resolutions. This mesh is for display and quadrature.
++      const t = Math.max(1e-4, Math.min(1-1e-4, ratio));
++      const x = start % m, y = Math.floor(start / m) % m, z = Math.floor(start / plane);
++      const v = [
++        axis[x] + (delta & 1 ? t*(axis[x+1]-axis[x]) : 0),
++        axis[y] + (delta & 2 ? t*(axis[y+1]-axis[y]) : 0),
++        axis[z] + (delta & 4 ? t*(axis[z+1]-axis[z]) : 0)
++      ];
++      cache[key] = vertices.push(v);
++      return cache[key] - 1;
++    }
++
++    let volume6 = 0, area2 = 0;
++    for (let z = 0; z < n; ++z) {
++      const next = ((z+1) & 1) * 7 * plane;
++      cache.fill(0, next, next + 7 * plane);
++      for (let y = 0; y < n; ++y) {
++        for (let x = 0, i = z*plane + y*m; x < n; ++x, ++i) {
++          const j = i + plane;
++          const mask = (values[i] > 0) | ((values[i+1] > 0) << 1) |
++            ((values[i+m] > 0) << 2) | ((values[i+m+1] > 0) << 3) |
++            ((values[j] > 0) << 4) | ((values[j+1] > 0) << 5) |
++            ((values[j+m] > 0) << 6) | ((values[j+m+1] > 0) << 7);
++          if (mask === 0 || mask === 255) continue;
++          corner[0]=i; corner[1]=i+1; corner[2]=i+m; corner[3]=i+m+1;
++          corner[4]=j; corner[5]=j+1; corner[6]=j+m; corner[7]=j+m+1;
++          const t = cases[mask];
++          for (let q = 0; q < t.length; q += 3) {
++            const ia = vertex(t[q]), ib = vertex(t[q+1]), ic = vertex(t[q+2]);
++            faces.push([ia,ib,ic]);
++            const a = vertices[ia], b = vertices[ib], c = vertices[ic];
++            const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
++            const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
++            const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
++            volume6 += a[0]*nx + a[1]*ny + a[2]*nz;
++            area2 += Math.sqrt(nx*nx + ny*ny + nz*nz);
++          }
++        }
++      }
++    }
++    return {vertices, faces, volume:volume6/6, area:area2/2};
++  }
++  return Object.freeze({extract, extractGrid});
++});
+diff --git a/docs/paper/interactive/pointing_lab/uru_inverse.js b/docs/paper/interactive/pointing_lab/uru_inverse.js
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru_inverse.js
+@@ -0,0 +1,206 @@
++/* URU point requests. Coordinates are world XYZ, physical stops are closed
++ * unwrapped degrees, and the returned witness is in unwrapped radians.
++ * An admissible direction does not imply a continuous motion. */
++(function (root, factory) {
++  "use strict";
++  const api = factory();
++  if (typeof module !== "undefined" && module.exports) module.exports = api;
++  else root.UruInverse = api;
++})(typeof globalThis !== "undefined" ? globalThis : this, function () {
++  "use strict";
++  const PI = Math.PI, TAU = 2 * PI, DEG = PI / 180;
++  const eps = Number.EPSILON, trigGuard = 64 * eps;
++
++  function finite3(v) {
++    return v && v.length === 3 && Number.isFinite(v[0]) &&
++      Number.isFinite(v[1]) && Number.isFinite(v[2]);
++  }
++
++  // Exact decimal gaps for an authored unit vector at a nearly tangent
++  // proximal triangle. Preserve thin triangles by converting the differences
++  // to floating point only AFTER the sign test, including a tiny positive c.
++  function contactGaps(lengths, p, d) {
++    const parts = [...lengths, ...p, ...d].map(value => {
++      const [digits, exponent = "0"] = String(value).split("e");
++      return [BigInt(digits.replace(".", "")),
++        (digits.split(".")[1] || "").length - Number(exponent)];
++    });
++    const pow = Math.max(0, ...parts.map(item => item[1]));
++    const s = 10n ** BigInt(pow);
++    const [a,b,c,x,y,z,u,v,w] = parts.map(([n,k]) => n * 10n ** BigInt(pow-k));
++    if (u*u+v*v+w*w !== s*s && c !== 0n) return null;
++    const X=x*s-c*u, Y=y*s-c*v, Z=z*s-c*w, squared=X*X+Y*Y+Z*Z;
++    const inner=squared-(a-b)**2n*s*s, outer=(a+b)**2n*s*s-squared;
++    if (inner < 0n || outer < 0n) return {outside:true};
++    const gap = num => Number(num.toString() + "e-" + 4 * pow);
++    return {inner:gap(inner), outer:gap(outer), axis:X===0n && Y===0n};
++  }
++
++  // Direct composition of z,y,y,z,y rotations for an independent FK check.
++  function forward(lengths, q) {
++    let ex=[1,0,0], ey=[0,1,0], ez=[0,0,1];
++    const points=[[0,0,0]];
++    for (let i=0; i<5; i++) {
++      const co=Math.cos(q[i]), si=Math.sin(q[i]);
++      const zAxis = i===0 || i===3, tangent=zAxis ? ey : ez;
++      const sign=zAxis ? 1 : -1;
++      const nextX=ex.map((v,j)=>co*v+sign*si*tangent[j]);
++      const nextT=tangent.map((v,j)=>co*v-sign*si*ex[j]);
++      ex=nextX;
++      if (zAxis) ey=nextT; else ez=nextT;
++      if (i===1 || i===2 || i===4) {
++        const p=points[points.length-1];
++        points.push(p.map((v,j)=>v+lengths[points.length-1]*ex[j]));
++      }
++    }
++    return {points, direction:ex};
++  }
++
++  function failure(status, reason) {
++    return {status, q:null, points:null, residual:null,
++      positionError:null, directionError:null, reason};
++  }
++
++  function compile(lengths, limits, sample) {
++    if (!finite3(lengths) || lengths[0]<=0 || lengths[1]<=0 || lengths[2]<0 ||
++        !Number.isFinite(lengths[0]+lengths[1]+lengths[2])) {
++      throw new RangeError("Use finite lengths a,b > 0 and c >= 0.");
++    }
++    if (!Array.isArray(limits) || limits.length!==5) {
++      throw new RangeError("Specify five physical joint domains.");
++    }
++    const [a,b,c] = lengths, scale=a+b+c;
++    const lower=[], upper=[], free=[];
++    for (const pair of limits) {
++      if (pair !== null && (!Array.isArray(pair) || pair.length!==2 ||
++          !Number.isFinite(pair[0]) || !Number.isFinite(pair[1]) || pair[0]>pair[1])) {
++        throw new RangeError("Use null or a closed ordered interval in degrees.");
++      }
++      lower.push(pair===null ? -Infinity : pair[0]*DEG);
++      upper.push(pair===null ? Infinity : pair[1]*DEG);
++      free.push(pair===null || pair[1]-pair[0]>=360);
++    }
++    const inner2=(a-b)*(a-b), outer2=(a+b)*(a+b);
++    const guard=trigGuard*scale*scale;
++    let uncertain=false;
++
++    // No angular slack is added to a physical stop. A near miss can prevent
++    // a definitive exclusion but never widen an interval for acceptance.
++    function lift(angle, i) {
++      const lo=lower[i], hi=upper[i];
++      if ((sample && free[i]) || (angle>=lo && angle<=hi)) return angle;
++      const k=Math.round(((angle<lo ? lo : hi)-angle)/TAU);
++      const y=angle+TAU*k;
++      if (y>=lo && y<=hi) return y;
++      const z=y<lo ? y+TAU : y-TAU;
++      if (z>=lo && z<=hi) return z;
++      if (!sample && Math.min(Math.abs(y-lo), Math.abs(y-hi),
++          Math.abs(z-lo), Math.abs(z-hi)) <= trigGuard*(1+Math.abs(y))) uncertain=true;
++      return NaN;
++    }
++
++    function representative(i) {
++      return lower[i]<=0 && upper[i]>=0 ? 0 : 0.5*lower[i]+0.5*upper[i];
++    }
++
++    function finish(q, x,y,z, dx,dy,dz) {
++      const {points,direction}=forward(lengths, q);
++      const [X,Y,Z]=points[3], [u,v,w]=direction;
++      const pe=Math.hypot(X-x,Y-y,Z-z), de=Math.hypot(u-dx,v-dy,w-dz);
++      if (!(pe<=2e-10*scale && de<=2e-10) ||
++          !q.every((v,j)=>v>=lower[j] && v<=upper[j])) {
++        uncertain=true;
++        return null;
++      }
++      return {status:"YES", q, points, direction, positionError:pe, directionError:de,
++        residual:Math.max(pe,de), reason:"Physical lift verified by forward kinematics"};
++    }
++
++    // Use two shoulder sheets, both elbow signs, and two wrist sheets.
++    // The sample path is allocation free for regular points. It is only a
++    // mesh probe. A false probe can include a singular unresolved request.
++    return function probe(x,y,z, dx,dy,dz, authored) {
++      uncertain=false;
++      const X=x-c*dx, Y=y-c*dy, Z=z-c*dz;
++      const H2=X*X+Y*Y, R2=H2+Z*Z;
++      let inner=R2-inner2, outer=outer2-R2;
++      if (inner < -guard || outer < -guard) return sample ? false :
++        failure("NO","Wrist outside the ideal proximal shell");
++      const H=Math.sqrt(H2);
++      let axis=H===0;
++      if (sample) {
++        if (inner<0) inner=0;
++        if (outer<0) outer=0;
++      } else if (inner<=guard || outer<=guard || H<=trigGuard*scale) {
++        const exact=contactGaps(lengths, [x,y,z], authored);
++        if (exact && exact.outside) return failure("NO","Wrist outside the ideal proximal shell");
++        if (exact) {
++          inner=exact.inner;
++          outer=exact.outer;
++          axis=exact.axis;
++          if (!axis && H===0) return failure("UNKNOWN","Wrist bearing unresolved");
++        } else if (inner<=guard || outer<=guard) {
++          return failure("UNKNOWN","Rounded direction at a proximal contact");
++        }
++      }
++      if (!sample && (!Number.isFinite(inner+outer) || !(a*b>0))) {
++        return failure("UNKNOWN","Geometry outside numerical range");
++      }
++      const folded=axis && a===b && inner===0;
++      if (!sample && (axis || H<=trigGuard*scale || inner<=guard || outer<=guard)) uncertain=true;
++      const azimuth=axis ? representative(0) : Math.atan2(Y,X);
++      const cos3=(inner-outer)/(4*a*b);
++      const sin3=Math.sqrt(inner)*Math.sqrt(outer)/(2*a*b);
++      const elbow=Math.atan2(sin3,cos3);
++      const shoulderOffset=Math.atan2(b*sin3, (inner+(a-b)*(2*a))/(2*a));
++      for (let sheet=0; sheet<2; sheet++) {
++        const bearing=axis ? (sheet ? Math.atan2(dy,dx) : azimuth) : azimuth+sheet*PI;
++        const q1=lift(bearing,0);
++        if (!Number.isFinite(q1)) continue;
++        const h=sheet ? -H : H;
++        const ca=axis ? Math.cos(q1) : X/h, sa=axis ? Math.sin(q1) : Y/h;
++        const radial=ca*dx+sa*dy, tangent=-sa*dx+ca*dy;
++        const aim=Math.atan2(-Z,h);
++        for (let sign=1; sign>=-1; sign-=2) {
++          const e=sign*elbow;
++          const q3=lift(e,2);
++          if (!Number.isFinite(q3)) continue;
++          const pitch=folded ? representative(1) : aim-sign*shoulderOffset;
++          const q2=lift(pitch,1);
++          if (!Number.isFinite(q2)) continue;
++          if (sample && free[3] && free[4]) return true;
++          const cp=Math.cos(pitch+e), sp=Math.sin(pitch+e);
++          const vx=cp*radial-sp*dz, vz=sp*radial+cp*dz;
++          const horizontal=Math.sqrt(vx*vx+tangent*tangent);
++          const pole=horizontal<=trigGuard;
++          if (!sample && pole) uncertain=true;
++          const u=pole ? representative(3) : Math.atan2(tangent,vx);
++          const t=Math.atan2(-vz,horizontal);
++          for (let wrist=0; wrist<2; wrist++) {
++            const q4=lift(wrist ? u+PI : u,3);
++            if (!Number.isFinite(q4)) continue;
++            const q5=lift(wrist ? PI-t : t,4);
++            if (!Number.isFinite(q5)) continue;
++            if (sample) return true;
++            const result=finish([q1,q2,q3,q4,q5],x,y,z,dx,dy,dz);
++            if (result) return result;
++          }
++        }
++      }
++      if (sample) return false;
++      return uncertain ? failure("UNKNOWN","Singular branch or unresolved stop contact") :
++        failure("NO","Every regular inverse branch violates a physical stop");
++    };
++  }
++
++  function solve(lengths, p, d, limits) {
++    if (!finite3(p) || !finite3(d)) throw new RangeError("Expected finite target and direction");
++    const norm=Math.hypot(...d);
++    if (Math.abs(norm-1)>2e-12) throw new RangeError("Expected a unit direction");
++    return compile(lengths,limits,false)(p[0],p[1],p[2],d[0]/norm,d[1]/norm,d[2]/norm,d);
++  }
++  function makeProbe(lengths,limits) {
++    return compile(lengths,limits,true);
++  }
++  return Object.freeze({solve, makeProbe, forward});
++});
+diff --git a/docs/paper/interactive/pointing_lab/uru_view.js b/docs/paper/interactive/pointing_lab/uru_view.js
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru_view.js
+@@ -0,0 +1,125 @@
++/* Shared orthographic renderer for the offline lab, review plates and atlas.
++   A depth buffer keeps nonconvex/re-entrant surfaces visible in the right order. */
++(function(root,factory){
++  if(typeof module==="object" && module.exports)module.exports=factory();
++  else root.UruView=factory();
++})(globalThis,function(){
++  "use strict";
++  const normals=new WeakMap();
++  function unit(a,b,c){const k=1/(Math.hypot(a,b,c)||1);return [a*k,b*k,c*k];}
++  function normalData(m){
++    if(normals.has(m))return normals.get(m);
++    const v=m.vertices, nn=v.map(()=>[0,0,0]);
++    for(const f of m.faces){
++      const a=v[f[0]],b=v[f[1]],c=v[f[2]];
++      const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
++      const nx=y*k-z*j,ny=z*i-x*k,nz=x*j-y*i;
++      for(let t=0;t<3;t++){const q=nn[f[t]];q[0]+=nx;q[1]+=ny;q[2]+=nz;}
++    }
++    const result=nn.map(q=>unit(...q));normals.set(m,result);return result;
++  }
++  function render(g,w,h,mesh,camera,opt={}){
++    const {azimuth:az,elevation:el,zoom}=camera;
++    const radius=opt.extent||mesh.meta.extent;
++    const size=Math.min(w,h)*.46*zoom/radius;
++    const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
++    function project(x,y,z) {
++      const r=ca*x+sa*y;
++      return [w/2+size*(-sa*x+ca*y),h/2+size*(se*r-ce*z),ce*r+se*z];
++    }
++    const image=g.createImageData(w,h),pix=image.data,zbuf=new Float32Array(w*h).fill(-Infinity);
++    const layer=opt.mode||"combined",cut=opt.cutaway!==false;
++    const probe=!!mesh.meta.directions;
++    for(const name of ["reachable","full_pointing"]){
++      if(layer!=="combined"&&name!==layer)continue;
++      const m=mesh[name],green=name==="full_pointing";
++      if(!m.faces.length)continue;
++      const tone=green?(probe?[133,97,183]:[17,155,139]):[128,157,190];
++      const projected=m.vertices.map(v=>project(...v));
++      const nn=normalData(m);
++      // Eye-space key light, soft hemispheric fill.
++      for(let j=0;j<projected.length;j++){
++        const q=nn[j],p=projected[j],a=ca*q[0]+sa*q[1],u=-sa*q[0]+ca*q[1],v=q[2]*ce-se*a,t=ce*a+se*q[2];
++        p.push(-.41*u+.58*v+.70*t,t);
++      }
++      const slice=cut&&(!green||layer!=="combined");
++      for(const face of m.faces){
++        const A=projected[face[0]],B=projected[face[1]],C=projected[face[2]];
++        const bx=B[0]-A[0],by=B[1]-A[1],cx=C[0]-A[0],cy=C[1]-A[1],det=bx*cy-by*cx;
++        if(Math.abs(det)<1e-10)continue;
++        const x0=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0]))),x1=Math.min(w-1,Math.floor(Math.max(A[0],B[0],C[0])));
++        const y0=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1]))),y1=Math.min(h-1,Math.floor(Math.max(A[1],B[1],C[1])));
++        const back=det>0;
++        for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
++          const u=((x-A[0])*cy-(y-A[1])*cx)/det,v=(bx*(y-A[1])-by*(x-A[0]))/det,t=1-u-v;
++          if(u< -1e-7||v< -1e-7||t< -1e-7)continue;
++          const depth=A[2]*t+B[2]*u+C[2]*v;
++          // A camera-relative front cut removes the near shell, independent of orientation.
++          if(slice&&depth>(layer==="combined"?-.04:.18)*radius)continue;
++          const k=y*w+x;
++          if(zbuf[k]>depth+1e-7*radius)continue;
++          zbuf[k]=depth;
++          const light=(back?-1:1)*(A[3]*t+B[3]*u+C[3]*v),toward=Math.abs(A[4]*t+B[4]*u+C[4]*v);
++          let intensity=(back?.58:.68)+.44*Math.max(0,light);
++          let fill=(back?12:10)+Math.pow(Math.max(0,light),10)*25+16*(1-toward);
++          if(opt.wire && Math.min(u,v,t)*Math.sqrt(Math.abs(det))<.44){intensity*=.62;fill*=.6;}
++          for(let j=0;j<3;j++)pix[k*4+j]=tone[j]*intensity+fill;
++          pix[k*4+3]=255;
++        }
++      }
++    }
++    g.save();g.setTransform(1,0,0,1,0,0);g.putImageData(image,0,0);
++    const scale=opt.pixelRatio||1;
++    const line=(a,b,color,width)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=color;g.lineWidth=width*scale;g.stroke();};
++    const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r*scale,0,Math.PI*2);g.fill();};
++    g.save();g.lineCap="round";
++    for(const name of ["reachable","full_pointing"]){
++      if(layer!=="combined"&&name!==layer)continue;
++      for(const radius of mesh[name].contacts||[]){
++        if(!radius){dot(w/2,h/2,4,"#0a645c");continue;}
++        g.save();g.strokeStyle="#085c55";g.setLineDash([5*scale,4*scale]);g.lineWidth=1.5*scale;
++        for(let axis=0;axis<3;axis++){
++          g.beginPath();
++          for(let j=0;j<=128;j++){
++            const v=[0,0,0];v[axis]=radius*Math.cos(j*Math.PI/64);v[(axis+1)%3]=radius*Math.sin(j*Math.PI/64);
++            const xy=project(...v);g.lineTo(xy[0],xy[1]);
++          }
++          g.stroke();
++        }
++        g.restore();
++      }
++    }
++    if(opt.pose && opt.pose.points){
++      const points=opt.pose.points.map(p=>project(...p));
++      for(let i=1;i<4;i++){
++        line(points[i-1],points[i],"#fffefa",6);
++        line(points[i-1],points[i],i===3?"#ed8731":"#163352",3.5);
++      }
++      for(let i=0;i<3;i++){dot(...points[i].slice(0,2),5,"#fff");dot(...points[i].slice(0,2),3.5,"#183348");}
++    }
++    if(opt.target){
++      const p=project(...opt.target);
++      if(opt.direction){
++        const v=project(...opt.target.map((x,i)=>x+opt.direction[i]*radius*.17));
++        const theta=Math.atan2(v[1]-p[1],v[0]-p[0]);
++        line(p,v,"#fff",4);line(p,v,"#c86b10",2.4);
++        if(Math.hypot(p[0]-v[0],p[1]-v[1])>4*scale)for(const s of [-1,1])
++          line(v,[v[0]-scale*7*Math.cos(theta+s*.51),v[1]-scale*7*Math.sin(theta+s*.51)],"#c86b10",2.3);
++      }
++      dot(p[0],p[1],6,"white");dot(p[0],p[1],4.4,"#f28b24");
++    }
++    if(opt.axes!==false){
++      g.font="bold "+10*scale+"px sans-serif";g.textAlign="center";g.textBaseline="middle";
++      const o=[39*scale,h-37*scale];
++      for(let i=0;i<3;i++){
++        const p=project(...[0,1,2].map(j=>i===j?1:0)), dx=(p[0]-w/2)*scale/size,dy=(p[1]-h/2)*scale/size;
++        if(Math.hypot(dx,dy)<.15)continue;
++        const col=["#ab5037","#12786c","#375b93"][i];line(o,[o[0]+dx*22,o[1]+dy*22],col,1.6);
++        g.fillStyle=col;g.fillText("xyz"[i],o[0]+dx*31,o[1]+dy*31);
++      }
++      dot(...o,2.1,"#192e45");
++    }
++    g.restore();g.restore();
++  }
++  return {render};
++});
+diff --git a/docs/paper/interactive/pointing_lab/uru_ui.js b/docs/paper/interactive/pointing_lab/uru_ui.js
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/uru_ui.js
+@@ -0,0 +1,257 @@
++/* Work 02 explorer. All controls and state live in this document. */
++(()=>{
++  "use strict";
++  const $=id=>document.getElementById(id), M=UruModel, V=UruView, I=UruInverse;
++  const query=new URLSearchParams(location.search), profiles=M.profiles;
++  const names=["q₁ Yaw","q₂ Pitch","q₃ Elbow","q₄ Wrist Z","q₅ Wrist Y"];
++  const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(4)).toString():"—";
++  const labels={FULL:"Full pointing",NONE:"Unreachable",PARTIAL:"Partial",YES:"Feasible",NO:"Excluded",UNKNOWN:"Unresolved"};
++  const vec=(key,fallback)=>{
++    const v=(query.get(key)||"").split(",").map(Number);
++    return v.length===3&&v.every(Number.isFinite)?v:fallback;
++  };
++  const start=[1,1,.25],reset=()=>({azimuth:-1.19,elevation:.54,zoom:1});
++  let camera=reset(),mode="combined",atlas=query.get("view")==="atlas",serial=0,rows=[];
++  let L=vec("lengths",start),p=vec("target",[1,0,0]),d=vec("direction",[1,0,0]),s=profiles.sector;
++  try {if(query.has("stops"))s=JSON.parse(query.get("stops"));M.validate(L,s);}
++  catch {s=profiles.sector;L=start;}
++  if(!Math.hypot(...d))d=[1,0,0];
++  let n=52,count=126,ideal,limited,model,idealModel,pose,idealPose,hitMask;
++  const values=id=>Array.from($(id).querySelectorAll("input"),x=>x.valueAsNumber);
++  function fill(id,v){$(id).querySelectorAll("input").forEach((el,i)=>el.value=v[i]);}
++  function triple(id,labels,v) {
++    $(id).innerHTML=labels.map((label,i)=>'<label>'+label+'<input type="number" step="any" required value="'+v[i]+'"></label>').join("");
++  }
++  function notice(text,isError=false){$("status").textContent=text;$("status").className=isError?"error":"";}
++  function profileName(stops){return Object.keys(profiles).find(k=>JSON.stringify(profiles[k])===JSON.stringify(stops))||"custom";}
++  function setStops(v){
++    $("profile").value=profileName(v);
++    v.forEach((pair,i)=>{
++      $("enable"+i).checked=!!pair;
++      $("low"+i).value=pair?pair[0]:-180;$("high"+i).value=pair?pair[1]:180;
++    });
++    updateStops();
++  }
++  function readStops(){return names.map((_,i)=>$("enable"+i).checked?[$("low"+i).valueAsNumber,$("high"+i).valueAsNumber]:null);}
++  function updateStops(){
++    for(let i=0;i<5;i++)$("low"+i).disabled=$("high"+i).disabled=!$("enable"+i).checked;
++    $("count").disabled=![1,3,4].some(i=>$("enable"+i).checked&&$("high"+i).valueAsNumber-$("low"+i).valueAsNumber<360);
++  }
++  const findArm=l=>PointingCases.find(r=>r.lengths_decimal.every((a,i)=>Number(a)===l[i]))?.id||
++    (l.join()==start.join()?"W":"custom");
++  $("case").innerHTML='<option value="W">Work 02 · URU control</option>'+PointingCases.map(r=>'<option value="'+r.id+'">'+r.id+' · '+r.name+'</option>').join("")+'<option value="custom">Custom lengths</option>';
++  $("case").value=findArm(L);
++  triple("lengths",["a","b","c"],L);triple("target",["x","y","z"],p);triple("direction",["dx","dy","dz"],d);
++  $("limits").innerHTML=names.map((name,i)=>'<div class="stop"><label><input type="checkbox" id="enable'+i+'">'+name+'</label>'+
++    ["low","high"].map(end=>'<input id="'+end+i+'" type="number" step="any" required aria-label="'+name+' '+end+'">').join("")+'</div>').join("");
++  setStops(s);
++  if(["32","52","76","100"].includes(query.get("n")))$("res").value=query.get("n");
++  if(["18","54","126","254"].includes(query.get("count")))$("count").value=query.get("count");
++  function save(name,data,type="text/plain"){
++    const a=document.createElement("a");a.download=name;
++    a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
++  }
++  function params(){
++    return new URLSearchParams({lengths:L.join(),target:p.join(),direction:d.join(),stops:JSON.stringify(s),n,count});
++  }
++  function badge(id,key,override){
++    const el=$(id);el.dataset.kind=key;el.textContent=override||labels[key];
++  }
++  function canvas(el){
++    const scale=Math.min(2,window.devicePixelRatio||1);
++    const w=Math.max(1,Math.round(el.clientWidth*scale)),h=Math.max(1,Math.round(el.clientHeight*scale));
++    if(el.width!==w)el.width=w;
++    if(el.height!==h)el.height=h;
++    return [el.getContext("2d"),w,h,scale];
++  }
++  function drawMesh(){
++    if(atlas||!ideal)return;
++    for(const id of ["ideal","pruned"]){
++      const [g,w,h,ratio]=canvas($(id)),isIdeal=id==="ideal";
++      V.render(g,w,h,isIdeal?ideal:limited,camera,{mode,cutaway:$("cut").checked,wire:$("wire").checked,
++        target:p,direction:d,pose:$("arm").checked?(isIdeal?idealPose:pose):null,pixelRatio:ratio,
++        extent:Math.max(ideal.meta.extent,Math.hypot(...p)*1.08)});
++    }
++  }
++  const plane=()=>({XY:[0,1,2],XZ:[0,2,1],YZ:[1,2,0]})[$("plane").value];
++  function section(){
++    if(atlas||!model)return;
++    const [g,w,h,ratio]=canvas($("slice")),[i,j,k]=plane(),extent=model.scale*1.06;
++    const unit=Math.min(w,h)*.46/extent;
++    const size=Math.min(w,h),samples=Math.min(size,model.requireIK?158:288);
++    const off=document.createElement("canvas");off.width=off.height=samples;
++    const ctx=off.getContext("2d"),im=ctx.createImageData(samples,samples),q=p.slice();
++    for(let y=0;y<samples;y++)for(let x=0;x<samples;x++){
++      q[i]=(x+.5-samples/2)*size/(unit*samples);q[j]=(samples/2-y-.5)*size/(unit*samples);
++      if(idealModel.reach(...q)<0)continue;
++      const bits=hitMask(...q);
++      const col=bits&2?(model.requireIK?[135,98,183]:[20,150,135]):bits&1?[139,166,192]:[231,237,242];
++      im.data.set([...col,255],4*(y*samples+x));
++    }
++    ctx.putImageData(im,0,0);
++    g.clearRect(0,0,w,h);g.drawImage(off,(w-size)/2,(h-size)/2,size,size);
++    g.strokeStyle="#31496066";g.lineWidth=ratio;g.beginPath();
++    g.moveTo(w/2-unit*extent,h/2);g.lineTo(w/2+unit*extent,h/2);
++    g.moveTo(w/2,h/2-unit*extent);g.lineTo(w/2,h/2+unit*extent);g.stroke();
++    g.setLineDash([3*ratio,3*ratio]);g.strokeStyle="#547180";
++    for(const [lo,hi] of PointingMath.workspaceIntervals(...L).full){
++      for(const r of new Set([lo,hi])){
++        if(r<Math.abs(p[k])||(!r&&hi>0))continue;
++        g.beginPath();g.arc(w/2,h/2,Math.max(1.6*ratio,unit*Math.sqrt(Math.max(0,r*r-p[k]*p[k]))),0,Math.PI*2);g.stroke();
++      }
++    }
++    g.setLineDash([]);g.font="bold "+12*ratio+"px sans-serif";g.fillStyle="#1d3e55";
++    g.fillText("xyz"[i],w/2+unit*extent+4*ratio,h/2);g.fillText("xyz"[j],w/2+6*ratio,15*ratio);
++    g.beginPath();g.arc(w/2+unit*p[i],h/2-unit*p[j],4.5*ratio,0,Math.PI*2);
++    g.fillStyle="#ed8d27";g.fill();g.strokeStyle="white";g.stroke();
++    $("sectionText").textContent="Click to place a target at "+"xyz"[k]+" = "+fmt(p[k])+". Pale gray shows ideal reach. Dashed outlines show ideal full pointing.";
++  }
++  function pointTest(){
++    const mag=Math.hypot(...d);
++    if(!mag||!Number.isFinite(mag)||!p.every(Number.isFinite)||!Number.isFinite(Math.hypot(...p)))throw Error("Enter finite coordinates and a nonzero direction.");
++    if(Math.abs(mag-1)>2e-15)d=d.map(x=>x/mag);
++    pose=I.solve(L,p,d,s);idealPose=I.solve(L,p,d,profiles.free);
++    const decision=model.classify(p);
++    badge("istate",idealModel.classify(p));badge("lstate",decision,decision==="UNKNOWN"&&model.requireIK?"Sphere unverified":null);
++    badge("answer",pose.status);
++    $("witness").textContent=pose.reason+(pose.q?". Max residual "+pose.residual.toExponential(2)+".":"")+
++      " Ideal request "+idealPose.status+".";
++    $("angles").innerHTML=pose.q?pose.q.map((v,i)=>'<span>q'+(i+1)+'<b>'+fmt(v*180/Math.PI)+'°</b></span>').join(""):"";
++    $("idealLink").href="index.html?lab=v2&workspace=limited&"+params();
++    drawMesh();section();
++  }
++  function volume(x){return x>0?fmt(x):"0";}
++  function metrics(id,b,ref){
++    $(id).innerHTML=["reachable","full_pointing"].map((key,i)=>{
++      const val=b[key].volume,base=ref[key].volume,relative=base>0?' <em>'+fmt(100*val/base)+'% kept</em>':"";
++      const label=b.meta.directions?(i?"All tested · candidate":"Any hit · sampled"):(i?"Full pointing":"Reachable");
++      return '<div><span>'+label+' · u³</span><b>'+volume(val)+(b===ref?"":relative)+'</b></div>';
++    }).join("");
++  }
++  function reconstruct(){
++    if(!ideal||ideal.meta.lengths.join()!==L.join()||ideal.meta.n!==n)ideal=M.build(L,profiles.free,n);
++    limited=M.build(L,s,n,count);
++    model=M.fields(L,s);idealModel=M.fields(L,profiles.free);hitMask=M.masks(model,count);
++    const sampled=model.requireIK;
++    metrics("istat",ideal,ideal);metrics("lstat",limited,ideal);
++    $("sampleKey").hidden=!sampled;
++    $("reachKey").textContent=sampled?"Reachable / sampled hit":"Reachable";
++    $("layers").lastElementChild.textContent=sampled?"Full / all tested":"Full pointing";
++    $("summary").textContent="a, b, c = "+L.join(" · ")+"  ·  "+n+" divisions  ·  "+
++      (sampled?count+" directions":"Wrist radii "+fmt(model.L)+"–"+fmt(model.U));
++    const isolated=PointingMath.workspaceIntervals(...L).full.filter(([a,b])=>a===b);
++    const extra=isolated.length?" Ideal equality at ρ = "+isolated.map(x=>fmt(x[0])).join(", ")+" has zero volume. See dashed section.":"";
++    $("caution").className=sampled?"sample":"";
++    $("caution").textContent=(sampled?"Sampled joint limits. Purple passes all "+count+" tested directions. Untested directions and singular branches remain unresolved. Blank cells do not prove exclusion.":
++      "Analytical wrist test. Integrated full-pointing volume ≈ "+fmt(M.fullVolume(model))+" u³. The mesh can miss narrow features.")+extra;
++    pointTest();
++  }
++  function rebuild(){
++    try{
++      const l=values("lengths"),stops=readStops();M.validate(l,stops);
++      L=l;s=stops;n=+$("res").value;count=+$("count").value;
++      $("case").value=findArm(L);$("profile").value=profileName(s);notice("");
++      reconstruct();
++      if(atlas)showAtlas();
++    }catch(e){notice(e.message,true);}
++  }
++  $("setup").onsubmit=e=>{e.preventDefault();rebuild();};
++  $("case").onchange=()=>{
++    const val=$("case").value;
++    if(val==="custom")return;
++    fill("lengths",val==="W"?start:PointingCases.find(r=>r.id===val).lengths_decimal);
++    rebuild();
++  };
++  $("profile").onchange=()=>{const chosen=profiles[$("profile").value];if(chosen){setStops(chosen);rebuild();}};
++  $("setup").oninput=e=>{
++    if(e.target.tagName==="SELECT")return;
++    if($("lengths").contains(e.target))$("case").value="custom";
++    else {$("profile").value="custom";updateStops();}
++    notice("Pending changes. Rebuild to apply.");
++  };
++  $("res").onchange=$("count").onchange=rebuild;
++  $("probe").onsubmit=e=>{
++    e.preventDefault();
++    const target=values("target"),direction=values("direction");
++    if(!Math.hypot(...direction)||!Number.isFinite(Math.hypot(...direction))||!Number.isFinite(Math.hypot(...target))){
++      $("witness").textContent="Use a nonzero direction and finite coordinates. Previous query retained.";return;
++    }
++    p=target;d=direction;pointTest();fill("direction",d);
++  };
++  for(const b of $("presets").querySelectorAll("[data-to]"))b.onclick=()=>{fill("target",b.dataset.to.split(","));$("probe").requestSubmit();};
++  $("slice").onclick=e=>{
++    const box=$("slice").getBoundingClientRect(),[i,j]=plane();
++    const scale=model.scale*1.06/(Math.min(box.width,box.height)*.46);
++    p[i]=+(scale*(e.clientX-box.left-box.width/2)).toFixed(6);
++    p[j]=+(scale*(box.top+box.height/2-e.clientY)).toFixed(6);
++    fill("target",p);pointTest();
++  };
++  $("plane").onchange=section;
++  for(const b of $("layers").children)b.onclick=()=>{
++    mode=b.dataset.mode;
++    for(const x of $("layers").children)x.setAttribute("aria-pressed",String(x===b));
++    drawMesh();
++  };
++  $("cut").onchange=$("wire").onchange=$("arm").onchange=drawMesh;
++  $("top").onclick=()=>{camera={azimuth:-Math.PI/2,elevation:Math.PI/2,zoom:1};drawMesh();};
++  $("reset").onclick=()=>{camera=reset();drawMesh();};
++  let raf=0;
++  function redraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawMesh();});}
++  for(const c of [$("ideal"),$("pruned")]){
++    let drag;
++    c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,...camera};c.setPointerCapture(e.pointerId);};
++    c.onpointermove=e=>{
++      if(!drag)return;
++      camera.azimuth=drag.azimuth+(drag.x-e.clientX)*.011;
++      camera.elevation=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag.elevation+(e.clientY-drag.y)*.011));
++      redraw();
++    };
++    c.onlostpointercapture=c.onpointercancel=c.onpointerup=()=>drag=null;
++    c.addEventListener("wheel",e=>{e.preventDefault();camera.zoom=Math.min(4,Math.max(.5,camera.zoom*Math.exp(-.001*e.deltaY)));redraw();},{passive:false});
++  }
++  $("download").onclick=()=>save("URU_"+findArm(L)+"_"+profileName(s)+"_"+mode+(model.requireIK?"_sampled":"")+".obj",M.obj(limited,mode));
++  $("save").onclick=()=>save("URU_query.json",JSON.stringify({...limited.meta,target:p,direction:d,solution:pose,
++    ideal:idealModel.classify(p),limited:model.classify(p),integrated_full_volume:M.fullVolume(model),
++    mesh_volumes:{ideal:[ideal.reachable.volume,ideal.full_pointing.volume],limited:[limited.reachable.volume,limited.full_pointing.volume]}},null,2),"application/json");
++  async function showAtlas(){
++    const id=++serial;
++    $("cards").replaceChildren();rows=[];$("csv").disabled=true;
++    const sampled=model.requireIK;
++    $("akey").hidden=!sampled;$("atlasMethod").className=sampled?"sample":"";
++    const resolution=Math.min(n,40);
++    $("atlasMethod").textContent="Left · ideal. Right · limited. "+resolution+" divisions per preview. "+
++      (sampled?"Purple is a candidate from "+count+" directions. Full coverage is unverified.":"Two-stop containment, meshed in Cartesian coordinates.")+
++      " Volumes below are estimates for the limited solids.";
++    for(const item of PointingCases){
++      await new Promise(r=>requestAnimationFrame(r));
++      if(id!==serial)return;
++      const l=item.lengths_decimal.map(Number),a=M.build(l,profiles.free,resolution),b=M.build(l,s,resolution,count);
++      const card=document.createElement("button");
++      card.className="box";card.innerHTML='<span>'+item.id+' &nbsp;</span><strong>'+item.name+
++        '</strong><p>'+l.join(" / ")+'</p><canvas></canvas><p>'+(sampled?"Any hit ":"Reach ")+fmt(b.reachable.volume)+
++        (sampled?" · All tested ":" · Full ")+fmt(b.full_pointing.volume)+' u³'+(item.lower_dimensional_intervals.length?" · Ideal contact only":"")+'</p>';
++      card.onclick=()=>{fill("lengths",l);setTab(false);rebuild();window.scrollTo(0,0);};
++      $("cards").append(card);
++      const [g,w,h]=canvas(card.querySelector("canvas"));
++      for(const [idx,mesh] of [a,b].entries()){
++        const half=Math.floor(w/2),off=document.createElement("canvas");off.width=half;off.height=h;
++        V.render(off.getContext("2d"),half,h,mesh,reset(),{axes:false,cutaway:true});
++        g.drawImage(off,idx*half,0);
++      }
++      rows.push([item.id,...l,resolution,b.meta.directions,...s.flatMap(t=>t||["free","free"]),a.reachable.volume,a.full_pointing.volume,b.reachable.volume,b.full_pointing.volume]);
++    }
++    $("csv").disabled=false;
++  }
++  function setTab(active){
++    atlas=active;$("atlas").hidden=!active;$("work").hidden=active;
++    $("workTab").setAttribute("aria-pressed",String(!active));$("atlasTab").setAttribute("aria-pressed",String(active));
++    if(active)showAtlas();else{serial++;drawMesh();section();}
++  }
++  $("csv").onclick=()=>save("URU_atlas.csv",["case,a,b,c,cells_per_axis,directions,"+names.map((_,i)=>"q"+(i+1)+"_min_deg,q"+(i+1)+"_max_deg").join(",")+
++    ",ideal_reach,ideal_full,"+(model.requireIK?"sample_any_hit,sample_all_tested":"limited_reach,limited_full"),...rows.map(r=>r.join(","))].join("\n"),"text/csv");
++  $("workTab").onclick=()=>setTab(false);$("atlasTab").onclick=()=>setTab(true);
++  window.addEventListener("resize",()=>{if(!atlas){redraw();section();}});
++  if(atlas){$("work").hidden=true;$("atlas").hidden=false;}
++  rebuild();
++  $("workTab").setAttribute("aria-pressed",String(!atlas));$("atlasTab").setAttribute("aria-pressed",String(atlas));
++})();
+diff --git a/docs/paper/interactive/pointing_lab/check_uru_limits.cjs b/docs/paper/interactive/pointing_lab/check_uru_limits.cjs
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/check_uru_limits.cjs
+@@ -0,0 +1,87 @@
++"use strict";
++const assert=require("node:assert/strict"),fs=require("node:fs");
++const PM=require("./pointing_math"),I=require("./uru_inverse"),M=require("./uru_model");
++const {cases}=require("./workspace_cases.json"),l=[1,1,.25],P=M.profiles;
++const x=[1,0,0],y=[0,1,0],neg=[-1,0,0],w=M.fields(l,P.worked);
++assert.deepEqual([w.classify(x),w.classify(y),w.classify(neg)],["FULL","NONE","FULL"]);
++assert.equal(M.fields(l,[[-14,14],null,[80,140],null,null]).classify(x),"PARTIAL");
++assert.equal(w.classify([.45,.2,0]),"PARTIAL");
++assert.equal(w.classify([.35,.3,0]),"NONE");
++assert.equal(M.fields(l,[[165,195],null,[80,140],null,null]).classify(x),"FULL");
++const alt=I.solve(l,[1.25,0,0],x,[null,null,null,[170,190],[-130,-110]]);
++assert.equal(alt.status,"YES");assert(Math.abs(alt.q[3]-Math.PI)<1e-10);
++assert.notEqual(I.solve(l,[1.25,0,0],x,[[1e-10,30],null,null,null,null]).status,"YES");
++assert.equal(I.solve([1,1,2**-54],[2,0,0],neg,P.free).status,"NO");
++assert.equal(I.solve([1.6,1.2,.2],[3,0,0],x,[null,null,[0,0],null,null]).status,"YES");
++assert.equal(I.solve([1.6,1.2,.2],[.6,0,0],x,[null,null,[180,180],null,null]).status,"YES");
++assert.throws(()=>M.validate(l,[[20,-20],null,null,null,null]));
++assert.throws(()=>M.validate(l,[[NaN,40],null,null,null,null]));
++const measure=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
++let residual=0,hits=0,tests=0;
++function closed(m){
++  const edges=new Map(),n=m.vertices.length;
++  for(const [a,b,c] of m.faces){
++    assert(a!==b&&b!==c&&c!==a);
++    for(const [i,j] of [[a,b],[b,c],[c,a]]){
++      assert(i>=0&&i<n);
++      const key=Math.min(i,j)*n+Math.max(i,j);
++      edges.set(key,(edges.get(key)||0)+(i<j?1:3));
++    }
++  }
++  for(const total of edges.values())assert.equal(total,4);
++  assert(m.volume>=0&&Number.isFinite(m.area));
++}
++for(const a of cases){
++  const lens=a.lengths_decimal.map(Number),free=M.fields(lens,P.free);
++  assert(Math.abs(M.fullVolume(free)-a.full_pointing_volume)<1e-10);
++  for(const [lo,hi] of a.full_pointing_intervals)for(const r of new Set([lo,hi])){
++    assert.equal(free.classify([r,0,0]),"FULL");
++    for(const d of [x,neg])assert.equal(I.solve(lens,[r,0,0],d,P.free).status,"YES");
++  }
++  const base=M.build(lens,P.free,32),limited=M.build(lens,P.sector,32);
++  for(const layer of ["reachable","full_pointing"]){
++    closed(base[layer]);closed(limited[layer]);
++    assert(limited[layer].volume<=base[layer].volume+1e-10);
++  }
++  if(a.id==="09")assert.equal(base.full_pointing.faces.length,0);
++}
++let seed=21912;
++function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2**32;}
++for(let i=0;i<4000;i++){
++  const lens=[.2+rand(),.2+rand(),i%9?rand():0];
++  const q=Array.from({length:5},()=>rand()*15-7.5);
++  const stops=q.map(a=>[a*180/Math.PI-1,a*180/Math.PI+1]);
++  const {P:target,d}=PM.sourceFK(...lens,q),solution=I.solve(lens,target,d,stops);
++  assert.equal(solution.status,"YES");
++  const fk=PM.sourceFK(...lens,solution.q);
++  residual=Math.max(residual,measure(fk.P,target),measure(fk.d,d));
++  const subset=M.fields(lens,[stops[0],null,stops[2],null,null]);
++  assert(subset.reach(...target)>=-1e-12);
++}
++assert(residual<1e-11);
++for(const stops of [P.sector,P.worked,P.yaw,P.elbow,[[153,205],null,[138,224],null,null]]){
++  const model=M.fields(l,stops),probe=I.makeProbe(l,stops);
++  for(let i=0;i<650;i++){
++    const p=[rand()*4-2,rand()*4-2,rand()*4-2],r=model.reach(...p),f=model.full(...p);
++    const scale=M.fields([10,10,2.5],stops);
++    assert(Math.abs(r*10-scale.reach(...p.map(v=>10*v)))<1e-11);
++    assert(Math.abs(f*10-scale.full(...p.map(v=>10*v)))<1e-11);
++    for(const d of M.directions(54)){
++      const hit=probe(...p,...d);
++      if(hit){hits++;assert(r>=-1e-12);}
++      if(f>1e-12)assert(hit);
++      tests++;
++    }
++  }
++}
++const a=M.build(l,P.five,26,18),b=M.build(l,P.five,26,54);
++assert(b.reachable.volume>=a.reachable.volume-1e-10);
++assert(b.full_pointing.volume<=a.full_pointing.volume+1e-10);
++assert(M.obj(a).includes("all_tested_candidate"));
++assert.equal(M.fields(l,P.five).classify(x),"UNKNOWN");
++for(const p of [P.free,P.sector,P.worked]){
++  const volume=M.fullVolume(M.fields(l,p)),v1=M.build(l,p,32).full_pointing.volume,v2=M.build(l,p,84).full_pointing.volume;
++  assert(Math.abs(v2-volume)<Math.abs(v1-volume));
++}
++console.log("PASS 10 frozen arms, boundary requests, closed meshes, alternate wrist, scaling, nested sampling and refinement.");
++console.log({fkRoundTrips:4000,residual,tests,hits});
+diff --git a/docs/paper/interactive/pointing_lab/export_uru_limits.cjs b/docs/paper/interactive/pointing_lab/export_uru_limits.cjs
+new file mode 100644
+--- /dev/null
++++ b/docs/paper/interactive/pointing_lab/export_uru_limits.cjs
+@@ -0,0 +1,42 @@
++// Run with Node from the lab directory. Uses no packages or browser.
++"use strict";
++const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
++const M=require("./uru_model"),{cases}=require("./workspace_cases.json");
++const out=process.argv[2];if(!out)throw Error("Specify a fresh output directory");
++fs.mkdirSync(out);
++const table=["case,profile,a,b,c,resolution,directions,reachable_mesh_or_any_hit,full_mesh_or_all_tested,integrated_full,reachable_triangles,full_triangles"];
++function check(mesh){
++  const count=mesh.vertices.length,edges=new Map();
++  for(const [a,b,c] of mesh.faces){
++    assert(a!==b&&a!==c&&b!==c);
++    for(const [i,j] of [[a,b],[b,c],[c,a]]){
++      assert(i>=0&&i<count);
++      const k=Math.min(i,j)*count+Math.max(i,j);
++      const state=edges.get(k)||0;
++      if(state===0)edges.set(k,i<j?1:2);
++      else{assert.equal(state,i<j?2:1);edges.set(k,3);}
++    }
++  }
++  for(const v of edges.values())assert.equal(v,3);
++  assert(mesh.volume>=0&&Number.isFinite(mesh.area));
++}
++function record(id,l,name,n,count,write=true){
++  const limits=M.profiles[name],m=M.fields(l,limits),bundle=M.build(l,limits,n,count);
++  const {reachable:r,full_pointing:f}=bundle;
++  if(write){
++    check(r);check(f);
++    fs.writeFileSync(path.join(out,id+"_"+name+(m.requireIK?"_sampled":"")+".obj"),M.obj(bundle));
++  }
++  table.push([id,name,...l,n,bundle.meta.directions,r.volume,f.volume,M.fullVolume(m),r.faces.length,f.faces.length].join(","));
++}
++for(const arm of cases){
++  const l=arm.lengths_decimal.map(Number);
++  for(const name of ["free","sector","five"])record(arm.id,l,name,52,126);
++}
++for(const name of ["free","sector","worked"]){
++  for(const n of [32,52,76,100])record("W",[1,1,.25],name,n,54,n===76);
++}
++for(const count of [18,54,126,254])record("W",[1,1,.25],"five",52,count,count===126);
++fs.writeFileSync(path.join(out,"volumes.csv"),table.join("\n")+"\n");
++fs.writeFileSync(path.join(out,"profiles.json"),JSON.stringify({degrees:M.profiles,version:M.version,free:"null means unrestricted",lengths:"Common arbitrary units"},null,2)+"\n");
++console.log("34 paired-layer OBJ files validated, all exported triangle edges have two opposite incidences.");

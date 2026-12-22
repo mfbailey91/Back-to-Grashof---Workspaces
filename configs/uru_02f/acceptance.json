@@ -1,0 +1,152 @@
+{
+  "schema": "uru.02f.plan.v1",
+  "scope": "Family A, ZYYZY +X, static pin position, free heading",
+  "profile_five_deg": [
+    [
+      -60,
+      60
+    ],
+    [
+      -135,
+      120
+    ],
+    [
+      15,
+      145
+    ],
+    [
+      -165,
+      165
+    ],
+    [
+      -165,
+      165
+    ]
+  ],
+  "allowed_decisions": [
+    "YES",
+    "NO",
+    "OPEN",
+    "CONFLICT",
+    "INVALID"
+  ],
+  "fk_max_normalized_each": 1e-10,
+  "require_all_decisive_reopened": true,
+  "allow_wrong_decisive": 0,
+  "development": {
+    "rotated": {
+      "rows": 939,
+      "yes": 935,
+      "no": 4
+    },
+    "fresh": {
+      "rows": 3072,
+      "profiles": [
+        "five",
+        "shifted",
+        "narrow",
+        "wide"
+      ],
+      "per_profile": 768,
+      "open02E": 233,
+      "target_open": 0
+    },
+    "mixed": {
+      "rows": 5973,
+      "distinct": 5573,
+      "open02E": 730,
+      "distinct_open02E": 710,
+      "target_unexplained": 0,
+      "shell_disputes": [
+        4621,
+        4622,
+        4623,
+        4662,
+        4663,
+        4664,
+        4703,
+        4704,
+        4705,
+        4714
+      ],
+      "additional_dispute": 5575
+    },
+    "prior_generated": {
+      "rows": 2432,
+      "rule": "no false exclusion"
+    },
+    "historical_heading_audits": {
+      "rotated": 37,
+      "fresh": 9,
+      "affects_position_only_if_common_evidence_invalid": true
+    }
+  },
+  "blind": {
+    "labelled": {
+      "yes": 1024,
+      "no": 1024,
+      "per_sign_min_correct": 1014,
+      "per_block_n": 256,
+      "per_block_min_correct": 244
+    },
+    "unlabelled": {
+      "distinct": 4096,
+      "min_decided": 4056,
+      "blocks": 8,
+      "per_block": 512,
+      "per_block_min_decided": 502
+    },
+    "contacts": {
+      "sets": 128,
+      "variants": 3,
+      "aggregate_independently": true
+    },
+    "allow_conflicts": 0,
+    "allow_invalid": 0,
+    "seed": "after freeze, archive raw seed, deterministic generation and disjoint keys",
+    "rule": "Report attempted and checked strata, rule dependency, certificate kind, before and after fallback separately. Any invalid proof fails."
+  },
+  "results": {
+    "arms": [
+      "09",
+      "10",
+      "W"
+    ],
+    "baseline_n": 27,
+    "primary_n": 41,
+    "meridian_n": 121,
+    "axes": [
+      "xy",
+      "xz",
+      "yz"
+    ],
+    "accepted_sample_scope": "center",
+    "anchor_source": "preview/probes.json",
+    "anchor_states": {
+      "10": [
+        "YES"
+      ],
+      "09": [
+        "YES",
+        "NO",
+        "YES"
+      ],
+      "W": [
+        "NO",
+        "YES",
+        "NO",
+        "YES",
+        "NO"
+      ]
+    },
+    "extra": "09 gap detail, 10 pocket detail, W ray detail and 09-070, 09-253, second-seed W-019",
+    "require_real_browser": true,
+    "mesh": false
+  },
+  "gates": {
+    "research": "require identity checks, exact subfamilies, all-five event evidence with completeness scope, regression and blind replay",
+    "viewer": "require truthful offline artifacts and browser results",
+    "promotion": "separate review; keep 02C default",
+    "next": "02G planned separately, do not start"
+  }
+}

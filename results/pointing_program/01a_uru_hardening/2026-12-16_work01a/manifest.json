@@ -1,0 +1,12 @@
+{
+  "schema": "pointing_program_01a_runner_manifest_v1",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "branch": "codex/pointing-program-01",
+  "profile": "full",
+  "archive_mode": "present",
+  "gate_table": "gates.tsv",
+  "commands": "reproducible-commands.log",
+  "import_log": "logs/environment.log",
+  "history_actions": {"commit": false, "merge": false, "push": false},
+  "global_certificate_claimed": false
+}

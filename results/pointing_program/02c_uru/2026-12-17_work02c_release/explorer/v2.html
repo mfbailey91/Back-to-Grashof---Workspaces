@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointing Laboratory V2 preview</title>
+</head>
+<body>
+<p><a href="index.html?lab=v2">Open the V2 preview</a></p>
+<script>
+  const query = new URLSearchParams(location.search);
+  query.set("lab","v2");
+  location.replace("index.html?"+query+location.hash);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+PASS 01A fixed-radius rotation | ['full', 'full']
+PASS 01A rotated contact after copying | ['yes', 'yes']
+PASS 01A closed seam | [True, True]
+PASS 01A area enclosure | (0.0075125628140703515, 0.007512562814070352, 'exact 299/39800')
+PASS 01A rejects mismatched pose | C1 +x witness substituted for opening +y in memory
+PASS 02 closed yaw seam | ['PARTIAL', 'YES', 'NO']
+PASS 02 unrestricted recovery | {'01A': ['partial', 'no'], '02': ['PARTIAL', 'NO', 'NO']}
+PASS 02 literal yaw stop | ('NO', None, None)
+PASS 02 folded radial image | ('FULL', (ClosedInterval(low=1.0000013073871701e-10, high=2.0000002879454223e-09),))
+PASS 02 negative calibration | AdmissibleLift(source_angle=-1.0, physical_angle=1.0, turns=-1, component_index=0, active_lower=False, active_upper=True)
+PASS 02 rejects empty evidence | removed both case arrays in memory
+PASS 03 B isolated rings under unit scaling | {'Python': [[1.0, 7.0], [0.1, 0.7]], 'Node': [[1, 7], [0.1, 0.7]]}
+PASS 03 B strict interior rings, integer lengths 1..12 | {'Python found': 81, 'JS found': 81, 'expected': 81, 'irrational_misses': 0}
+PASS 03 B full set implies contact heading | ['FULL', 'YES']
+PASS 03 C outer exclusion | UNKNOWN
+PASS 03 C zero-tool vertical contact | FULL
+PASS 04 global reach upper bound | ['NONE', 'NO', 'NO']
+PASS 04 B distinct roots | {'decision': 'YES', 'q_rad': (1.2166747166629524e-08, -3.650024149988857e-08, 0, 2.4333494333259047e-08, 0), 'position_error': 3.7640938619934464e-24, 'direction_error': 1.1102230246251568e-16}
+PASS 04 C distinct roots | {'decision': 'YES', 'q_rad': (0, 1.2166747166629524e-08, 0, -3.650024149988857e-08, -1.5707963024614022), 'position_error': 2.7755575615628914e-17, 'direction_error': 1.255351202064677e-16}
+PASS 05 full-heading predicate | {'tested': 20736, 'full': 6084, 'disagreements': 0}
+PASS 05 inversion labels | {'false_crank_labels': 0, 'unassemblable': 0}
+PASS 05 local lifts do not imply a circuit | {'designated_full': False, 'record_winding': None, 'lift_windings': {'A': [None, None], 'B': [None, None], 'C': [None, None]}}
+PASS 05 tilted plane spans both sides | TiltedCircleInterval(minimum_wrist_squared=1.5624999998, maximum_wrist_squared=1.5625000002)
+PASS 05 just inside outer contact | [None, None]
+PASS 05 strict interior lifts | {'poses': 2166, 'max_position_or_direction_residual': 8.005932084973442e-16}
+Passed 25 of 25 targeted diagnostic groups.

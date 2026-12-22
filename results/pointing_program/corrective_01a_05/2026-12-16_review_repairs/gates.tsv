@@ -1,0 +1,10 @@
+gate	status	detail
+independent_review	PASS	25 of 25 targeted diagnostic groups
+python_targeted	PASS	389 tests with MPLBACKEND=Agg
+node_work01a	PASS	exact decisions and record controls
+node_work03	PASS	194250 comparisons plus 81 exceptional rings
+ruff	PASS	full src scripts tests
+mypy	PASS	strict over 170 source files and release scripts
+corrective_exports_02_05	PASS	fresh deterministic release directories
+offline_browser_corrective	BLOCKED	The approved browser surface rejected local file control; corrective Playwright replay and screenshot inspection were not run
+physical_motion	NOT_RUN	measured return categories remain separate

@@ -1,0 +1,16 @@
+{
+  "release": "02F.4A",
+  "branch": "codex/uru-02f4a-integrity",
+  "decision": "ACCEPTED_FOR_OPT_IN_RESEARCH_USE",
+  "physical_controls": "ACCEPTED",
+  "evidence_integrity": "ACCEPTED",
+  "analytical_parameter_atlas": "ACCEPTED_FOR_DECLARED_PROFILES",
+  "registered_workspace_results": "ACCEPTED_FOR_30_REGISTERED_LATTICES",
+  "live_original_v2": "ACCEPTED",
+  "offline_original_v2": "ACCEPTED_FOR_PACKAGED_REQUESTS",
+  "remaining_open": [
+    "C04 exact parameter singleton at the declared directed precision",
+    "General sphere cover at (517/500,1/20000,1/20000) with 8192 cells at depth 10"
+  ],
+  "sampled_counts_establish_global_claims": false
+}

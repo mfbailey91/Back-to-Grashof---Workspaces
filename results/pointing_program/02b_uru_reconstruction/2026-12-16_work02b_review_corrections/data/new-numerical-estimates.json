@@ -1,0 +1,20 @@
+{
+  "arms": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "W"
+  ],
+  "category": "new_numerical_estimates",
+  "claim_boundary": "Mesh convergence and finite controls are not a global five-joint certificate.",
+  "mesh_objects": 59,
+  "mesh_root": "../meshes",
+  "resolution_and_uncertainty": "See exporter CSV/JSON records; UNKNOWN cells remain separate."
+}

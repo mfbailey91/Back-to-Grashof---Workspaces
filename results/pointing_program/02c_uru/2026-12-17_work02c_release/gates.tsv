@@ -1,0 +1,11 @@
+gate	status	detail
+review_reference_checksums	PASS	2 immutable replay inputs verified
+selected_python_suite	PASS	446 selected tests with MPLBACKEND=Agg
+historical_replay	PASS	22349 YES; 136036 NO; 0 UNKNOWN
+center_sections	PASS	483228 samples; 0 open positions
+mixed_classification	UNKNOWN	601 deliberately unresolved classifications remain
+direction_solver	UNKNOWN	288 independently reconstructed headings remain UNKNOWN in the project solver
+limited_mesh_quantitative_promotion	BLOCKED	1858 serialized triangle centers are excluded
+offline_browser	PASS	arm 09 exact review-to-Lab round trip; arm 06 clean control; 0 network and console errors
+sampled_grid_global_certificate	BLOCKED	no finite grid or local trace is promoted globally
+physical_motion	NOT_RUN	static configurations only

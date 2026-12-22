@@ -1,0 +1,104 @@
+{
+  "schema": "pointing_measured_returns_v1",
+  "source": "docs/assets/parameter_space_bridge/planar_spatial_bridge.json",
+  "source_sha256": "8497944f72676fd3c18ad93e6c3fc5df7708a97dffed8b184d6b8eedffad4773",
+  "cases": [
+    {
+      "analytical": {
+        "arc_rad": 6.283185307179586,
+        "beta_endpoints": [],
+        "beta_intervals_mod_tau": [
+          [
+            0,
+            6.283185307179586
+          ]
+        ],
+        "circle": "FULL",
+        "circle_margins_m": [
+          1.0464485049569374,
+          0.005602051015836329
+        ],
+        "sphere": "PARTIAL",
+        "sphere_margins_m": [
+          1.0326026147468483,
+          -0.005602614746848422
+        ]
+      },
+      "comparison": {
+        "fine_refinement_delta_rad": 0,
+        "h4_discrepancy_rad": 0,
+        "status": "agrees"
+      },
+      "label": "T2",
+      "lambda_rad": 0.8343065114048661,
+      "parent_group": "transect-0.68-0.1665",
+      "r": 0.68,
+      "receipt": "6/receipt.json",
+      "receipt_sha256": "83d0c545c20abd0f1b393419736f51e25649237ae537417e57202dcdfa4bf285",
+      "sample_count": 585,
+      "saved_h4_span_proxy_rad": 6.283185307179586,
+      "saved_h4_unwrapped_span_rad": 6.286364841149795,
+      "signed_a_winding": -1,
+      "t": 0.1665,
+      "target_m": [
+        1.3673864677076053,
+        0.6519833126831223,
+        0.11333473449729314
+      ],
+      "sphere_boundary_t": 0.16351638696597215,
+      "section_boundary_t": 0.1695602301947777,
+      "maximum_pointing_plane_error": 1.2323475573339238e-14,
+      "maximum_unit_norm_error": 2.220446049250313e-16,
+      "minimum_saved_wrist_margin_m": 0.005602221864991153
+    },
+    {
+      "analytical": {
+        "arc_rad": 6.283185307179586,
+        "beta_endpoints": [],
+        "beta_intervals_mod_tau": [
+          [
+            0,
+            6.283185307179586
+          ]
+        ],
+        "circle": "FULL",
+        "circle_margins_m": [
+          1.581822557120146,
+          0.006382873048224047
+        ],
+        "sphere": "PARTIAL",
+        "sphere_margins_m": [
+          1.5650848339729422,
+          -0.00708483397294235
+        ]
+      },
+      "comparison": {
+        "fine_refinement_delta_rad": 0,
+        "h4_discrepancy_rad": 0,
+        "status": "agrees"
+      },
+      "label": "T5",
+      "lambda_rad": 0.8343065114048661,
+      "parent_group": "transect-0.98-0.2010",
+      "r": 0.98,
+      "receipt": "15/receipt.json",
+      "receipt_sha256": "9e66e33caad63821445db84faa00ed06e52ea890d4e818d9bff95f69c7583b5f",
+      "sample_count": 579,
+      "saved_h4_span_proxy_rad": 6.283185307179586,
+      "saved_h4_unwrapped_span_rad": 6.283967153303625,
+      "signed_a_winding": -1,
+      "t": 0.201,
+      "target_m": [
+        1.609861203123875,
+        0.7698046396411578,
+        -0.07646409361033313
+      ],
+      "sphere_boundary_t": 0.1972867411043836,
+      "section_boundary_t": 0.20442831324987193,
+      "maximum_pointing_plane_error": 5.67774993687209e-15,
+      "maximum_unit_norm_error": 2.220446049250313e-16,
+      "minimum_saved_wrist_margin_m": 0.006385145873922582
+    }
+  ],
+  "claim_boundary": "Saved returned rays are branch measurements, not global certificates."
+}

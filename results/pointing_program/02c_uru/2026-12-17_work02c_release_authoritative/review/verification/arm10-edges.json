@@ -1,0 +1,98 @@
+{
+  "id": "10",
+  "budget": 8192,
+  "refinement": {
+    "mode": "confirmed",
+    "iterations": 7,
+    "evaluations": 305160,
+    "unknown_probes": 3,
+    "unknown_edges": 3,
+    "guard_probes": 58,
+    "unverified_guard_vertices": 0,
+    "max_transition_width": 0.0016159909127107504,
+    "chord_passes": 4,
+    "moved_vertices": 2308,
+    "max_inset": 0.02423986369066119,
+    "centroid_audit": {
+      "yes": 64429,
+      "no": 11,
+      "unknown": 0
+    },
+    "scope": "Sampled edge transitions only. Continuous containment unresolved."
+  },
+  "diagnostic_budget": 65536,
+  "open": [
+    {
+      "p": [
+        -1.6159435096153842,
+        -0.7165384615384615,
+        2.269038461538461
+      ],
+      "retry": {
+        "decision": "NO",
+        "proof_status": "PROVED",
+        "sample_status": "NOT_USED",
+        "direction_count_used": 0,
+        "enclosure": {
+          "method": "integer_half_angle_boxes_v1",
+          "boxes": 11765,
+          "distance": 2582,
+          "wrist": 3301,
+          "depth": 46
+        },
+        "reason": "All shoulder boxes exclude distance closure or both wrist branches",
+        "production_position_error": null,
+        "independent_position_error": null,
+        "q": null
+      }
+    },
+    {
+      "p": [
+        -1.6159435096153842,
+        0.7165384615384615,
+        2.269038461538461
+      ],
+      "retry": {
+        "decision": "NO",
+        "proof_status": "PROVED",
+        "sample_status": "NOT_USED",
+        "direction_count_used": 0,
+        "enclosure": {
+          "method": "integer_half_angle_boxes_v1",
+          "boxes": 11765,
+          "distance": 2582,
+          "wrist": 3301,
+          "depth": 46
+        },
+        "reason": "All shoulder boxes exclude distance closure or both wrist branches",
+        "production_position_error": null,
+        "independent_position_error": null,
+        "q": null
+      }
+    },
+    {
+      "p": [
+        -0.9553846153846153,
+        1.365901442307692,
+        2.321286057692307
+      ],
+      "retry": {
+        "decision": "NO",
+        "proof_status": "PROVED",
+        "sample_status": "NOT_USED",
+        "direction_count_used": 0,
+        "enclosure": {
+          "method": "integer_half_angle_boxes_v1",
+          "boxes": 9623,
+          "distance": 2716,
+          "wrist": 2096,
+          "depth": 59
+        },
+        "reason": "All shoulder boxes exclude distance closure or both wrist branches",
+        "production_position_error": null,
+        "independent_position_error": null,
+        "q": null
+      }
+    }
+  ]
+}

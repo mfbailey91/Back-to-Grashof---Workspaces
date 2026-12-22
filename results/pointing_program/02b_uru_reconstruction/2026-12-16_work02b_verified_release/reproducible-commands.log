@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+REPO_ROOT="/Users/mikebailey/Documents/Back-to-Grashof-URU-02B"
+PYTHON="/Users/mikebailey/Documents/Back to Grashof - Workspaces/.venv/bin/python"
+PLAYWRIGHT_NODE_MODULES="/Users/mikebailey/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+KIT="/Users/mikebailey/Documents/Back to Grashof - Workspaces/outputs/Cursor_Work_02B"
+BASELINE="/Users/mikebailey/Documents/Back-to-Grashof-URU-02B/results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_verified_release/baseline/old-behavior.json"
+REHEARSAL="/private/tmp/URU 02B reproducibility rehearsal 2026-12-16"
+FINAL="/Users/mikebailey/Documents/Back-to-Grashof-URU-02B/results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_reproduced_release"
+test ! -e "$REHEARSAL"
+test ! -e "$FINAL"
+cd "$REPO_ROOT"
+env PA_POINTING_CHROME="$CHROME" NODE_PATH="$PLAYWRIGHT_NODE_MODULES" PYTHONPATH=src MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -B scripts/run_pointing_work02b.py "$REHEARSAL" --kit "$KIT" --baseline-json "$BASELINE"
+env PA_POINTING_CHROME="$CHROME" NODE_PATH="$PLAYWRIGHT_NODE_MODULES" PYTHONPATH=src MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -B scripts/run_pointing_work02b.py "$FINAL" --kit "$KIT" --baseline-json "$BASELINE" --compare-deterministic "$REHEARSAL"
+(cd "$FINAL" && shasum -a 256 -c DETERMINISTIC_SHA256SUMS)
+(cd "$FINAL" && shasum -a 256 -c SHA256SUMS)
+unzip -t "$FINAL/offline/Pointing_Lab_02B.zip"
+open "$FINAL/explorer/uru-02b.html"

@@ -1,0 +1,3646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URU · Joint-limited pointing workspaces · Work 02C</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e43;--soft:#53697b;--line:#d5dfe5;--accent:#066e65;--paper:#f3f6f8;--deep:#102a40;color:var(--ink);font:14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}header,.brand,nav,.heading,.top,#tools,.legend,#presets,.switch,footer,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.heading,.top,footer{justify-content:space-between}header{background:var(--deep);padding:14px max(3vw,18px);color:white}
+.brand strong{font-size:18px;letter-spacing:-.35px}.brand small{display:block;font-size:10px;color:#8fe2d5;letter-spacing:1.3px}
+button,select,input,nav a{font:inherit;color:inherit;background:white;border:1px solid #cad7df;border-radius:6px;padding:7px 10px;min-width:0}
+button,select,nav a,summary{cursor:pointer}button:hover,select:hover{border-color:var(--accent);background:#f4fbfa}
+button:disabled,input:disabled,select:disabled{opacity:.55;cursor:default}input:disabled,select:disabled{background:#e9eef1}
+button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid #e79437;outline-offset:1px}
+nav button,nav a{background:transparent;border:0;color:#c6d5e0;text-decoration:none;font-weight:500}nav button[aria-pressed=true],nav button:hover,nav a:hover{background:#28465e;color:#fff}
+main{max-width:1610px;margin:0 auto;padding:22px 3vw;display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:24px}
+article,section,aside{min-width:0}.box{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+aside{padding:16px}.over{font-weight:750;text-transform:uppercase;letter-spacing:1.3px;font-size:11px;color:var(--accent);margin-bottom:12px}
+.over:not(:first-child),details{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}details p{margin-top:9px;font-size:13px}summary{font-weight:650;font-size:13px}
+label,.stop{font-size:12px;font-weight:550;display:flex;align-items:center;gap:5px}
+aside label,aside span,.query>span{color:var(--soft)}aside select,.triple input,.stop input[type=number]{width:100%;margin-top:3px;color:var(--ink);font-size:13px;padding:7px}
+.triple,.pair,.stop,.query,.compare,.details,.stats,#cards{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair,.compare,.details,.stats,#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.triple label,.pair label{display:block}#lengths,.pair{margin-top:10px}
+input[type=checkbox]{margin:0;accent-color:var(--accent)}
+.stop{grid-template-columns:1.45fr 1fr 1fr;gap:5px;align-items:center}.stop input[type=number]{padding:6px 4px}
+select+.stop{font-size:10px;text-transform:uppercase;margin:14px 0 2px}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.note,#status,.details p,footer,.legend{font-size:12px;color:var(--soft)}.note,#status:not(:empty){margin-top:10px}
+#status.error{color:#aa3a28}
+.primary,#download,#presets button:last-child{background:var(--accent);color:white;border-color:var(--accent);font-weight:600}
+.primary{margin-top:15px;width:100%}.primary:hover,#download:hover,#presets button:last-child:hover{background:#00594e}
+h1{font-size:clamp(23px,2vw,32px);letter-spacing:-.9px}h2{font-size:17px;letter-spacing:-.35px}
+p{color:var(--soft);font-size:13px}.heading{margin:0 0 15px}.heading p{margin-top:2px}
+#tools{gap:14px;margin:0 0 12px}#tools button,.top select,#presets button,footer button{padding:5px 10px;font-size:12px}
+.switch{gap:0}.switch button{border-radius:0;border-right-width:0;padding:7px 11px!important}
+.switch button:first-child{border-radius:6px 0 0 6px}.switch button:last-child{border-radius:0 6px 6px 0;border-right-width:1px}
+.switch [aria-pressed=true]{background:#23455f;color:white;border-color:#23455f}
+.compare,.details,#cards{gap:14px}.top{padding:14px 16px 6px}
+.badge{font-weight:650;color:#156254;background:#ddf4ed;padding:4px 9px;border-radius:6px;font-size:11px}
+.badge[data-kind=NONE],.badge[data-kind=NO]{background:#fae6e0;color:#943e28}
+.badge[data-kind=PARTIAL]{background:#e3edf7;color:#244866}
+.badge[data-kind=UNKNOWN]{background:#fff1d2;color:#865911}
+canvas{display:block;width:100%}.compare canvas{height:clamp(260px,25vw,430px);cursor:grab;touch-action:none;background:radial-gradient(#f0f6fa,#fff 73%)}
+.compare canvas:active{cursor:grabbing}.stats{border-top:1px solid var(--line);padding:10px 16px;background:#fafcfd}
+.stats span{color:var(--soft);font-size:11px}.stats b{display:block;font-size:19px;letter-spacing:-.4px}
+.stats div+div{border-left:1px solid var(--line);padding-left:12px}.stats em{font-size:11px;font-style:normal;font-weight:500;margin-left:6px;color:var(--soft)}
+.legend{margin:12px 0;gap:16px}.legend>span{display:inline-flex;gap:5px;align-items:center}
+i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#859eb9}.green{background:#108e80}.purple{background:#8966bd}.orange{background:#f39836;border-radius:50%}
+#caution,#atlasMethod{margin:0 0 13px;border-left:3px solid #6d9aab;padding:5px 10px;font-size:12px}
+#caution.sample,#atlasMethod.sample{border-color:#9771c7;background:#eeeaf8;color:#47366f}
+.details p{margin:5px 16px 13px}#slice{height:186px;cursor:crosshair}
+#probe{padding:2px 16px 6px}.query{grid-template-columns:65px 1fr;align-items:end;font-size:12px;margin-bottom:7px}.query>span{padding-bottom:6px}
+.query label{font-size:10px}.query input{margin:0;padding:5px}#presets{gap:6px}#presets button:last-child{margin-left:auto}
+#angles{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 12px;font-size:12px}
+#angles span{display:grid;color:var(--soft)}#angles b{color:var(--ink)}
+#cards button{text-align:left;padding:13px}#cards canvas{height:160px}#cards strong{font-size:15px}#cards span{font-weight:600;color:var(--accent)}#cards p{font-size:12px;margin-top:4px}
+footer{margin-top:13px;gap:7px}#status:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:1120px){main{padding:16px;gap:14px;grid-template-columns:234px minmax(0,1fr)}aside{padding:12px}.details{grid-template-columns:1fr 1.3fr}.top{padding:12px}.stats{padding:9px}.stats b{font-size:16px}.stats em{display:block;margin:0}#tools{gap:9px}.query{grid-template-columns:56px 1fr}}
+@media(max-width:920px){main{display:flex;flex-direction:column}aside,article{width:100%}aside{order:2}#setup{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9px 16px}.over,#limits,.stop,.pair,#status,.primary,.note{grid-column:1/-1}.over:not(:first-child){margin-top:0}.over{margin:0}#lengths{margin:0}.details{grid-template-columns:1fr 1.4fr}}
+@media(max-width:640px){.details,.compare,#cards{grid-template-columns:1fr}nav{gap:0;font-size:12px}.heading{gap:6px}h1{font-size:24px}main{padding:10px}.compare canvas{height:230px}.stats em{display:inline;margin-left:5px}.legend{gap:9px}.top{padding-bottom:2px}.stats{padding:8px 15px}#setup{display:block}#lengths{margin-top:10px}.over:not(:first-child){margin-top:12px}}
+#presets span{font-size:12px;color:var(--soft)}
+
+#sectionKey,#sectionKey span,#sectionReadout{display:flex;align-items:center;gap:5px}
+#sectionKey,#sectionReadout{flex-wrap:wrap;margin:6px 16px 10px;gap:6px 14px;font-size:12px}
+#sectionKey .gray{background:#e7edf2;border:1px solid #d1dbe3}
+#sectionKey .amber{background:#e2a74a}
+#sectionKey .violet{background:#9677bf}
+#sectionReadout{border-top:1px solid var(--line);padding-top:8px;font-weight:600}
+#nextOpen{color:var(--accent);padding:4px 7px;font-size:12px}
+
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#cfdfed"/><path d="M7 28L16 9L30 23L24 28" fill="none" stroke="#65d8c1" stroke-width="3"/><g fill="white"><circle cx="7" cy="28" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="30" cy="23" r="3"/></g><circle cx="24" cy="28" r="3" fill="#ffad57"/></svg>
+<div><strong>Pointing Laboratory</strong><small>FAMILY A &nbsp; / &nbsp; URU &nbsp; · &nbsp; WORK 02C</small></div></div>
+<nav><button id="workTab" aria-pressed="true">Reconstruction</button><button id="atlasTab" aria-pressed="false">Workspace atlas</button><a style="display:none" id="idealLink" href="index.html?lab=v2">Open in URU lab ↗</a></nav>
+</header>
+<main>
+<aside class="box">
+<form id="setup">
+<div class="over">01 &nbsp; Mechanism</div>
+<label for="case">Arm geometry</label><select id="case"></select>
+<div id="lengths" class="triple"></div>
+<div class="over">02 &nbsp; Joint travel · degrees</div>
+<label for="profile">Limit profile</label>
+<select id="profile">
+<option value="sector">Yaw + elbow · broad</option>
+<option value="worked">Work 02 · narrow sector</option>
+<option value="yaw">Shoulder yaw only</option>
+<option value="elbow">Elbow only</option>
+<option value="five">Five stops · URU</option>
+<option value="free">All joints free</option>
+<option value="custom">Custom</option>
+</select>
+<div class="stop"><span>Enable</span><span>Lower</span><span>Upper</span></div>
+<div id="limits"></div>
+<p class="note">Unchecked joints rotate freely. Enter 170 to 190 for an interval crossing 180°. Equal ends lock a joint.</p>
+<div class="pair"><label>Resolution<select id="res"><option>32</option><option selected>52</option><option>76</option><option>100</option></select></label>
+<label>Directions<select id="count"><option>18</option><option>54</option><option selected>126</option><option>254</option></select></label></div>
+<button class="primary" id="apply">Rebuild meshes</button>
+<div id="status" role="status"></div>
+</form>
+<details><summary>Interpretation</summary>
+<p>The base is fixed at O. All lengths use the same arbitrary unit. We ask whether some assembly reaches a target, and whether every tool direction is possible there. These are static tests.</p>
+<p>With q₂, q₄ and q₅ free, the wrist occupies the intersection of a radial shell and the allowed yaw planes, including the opposite bearing. A target is reachable if its wrist sphere intersects this set. Full pointing requires the entire sphere to fit.</p>
+<p>The position solver checks the allowed joint configurations. Any verified pose establishes reach. One missing direction rules out full pointing. The five-stop preset has no full-pointing positions, even though many positions are reachable.</p>
+<p>Meshes approximate the sampled geometry. Thin regions and connections can be missed. Section counts refer to points inside ideal reach in the current plane. The direction test adds evidence only at the selected target. Orange marks the target.</p>
+<p>Profiles are examples. No collision, roll, load or continuous path constraints are modeled.</p>
+</details>
+</aside>
+<article>
+<div id="work">
+<div class="heading"><div><h1>Pointing workspace</h1><p id="summary"></p></div>
+<button id="download">↓ Limited OBJ</button></div>
+<div id="tools">
+<div class="switch" id="layers"><button data-mode="combined" aria-pressed="true">Both</button><button data-mode="reachable">Reachable</button><button data-mode="full_pointing">Full pointing</button></div>
+<label><input type="checkbox" id="cut" checked> Cutaway</label>
+<label><input type="checkbox" id="wire"> Edges</label>
+<label><input type="checkbox" id="arm" checked> Arm</label>
+<button id="top">Top</button><button id="reset">Reset view</button>
+</div>
+<div class="compare">
+<section class="box"><div class="top"><h2>Ideal</h2><span class="badge" id="istate"></span></div>
+<canvas id="ideal" aria-label="Ideal workspace mesh"></canvas>
+<div class="stats" id="istat"></div></section>
+<section class="box"><div class="top"><h2>Joint-limited</h2><span class="badge" id="lstate"></span></div>
+<canvas id="pruned" aria-label="Joint-limited workspace mesh"></canvas>
+<div class="stats" id="lstat"></div></section>
+</div>
+<div class="legend"><span><i></i><span id="reachKey">Reachable</span></span><span><i class="green"></i>Full pointing</span><span id="sampleKey" hidden><i class="purple"></i>All tested directions</span><span><i class="orange"></i>Target</span><span>Drag to orbit · scroll to zoom</span></div>
+<p id="caution"></p>
+<div class="details">
+<section class="box"><div class="top"><h2>Target section</h2><select aria-label="Cartesian section" id="plane"><option>XY</option><option>XZ</option><option>YZ</option></select></div><canvas id="slice" aria-label="Click to place a target on the plane"></canvas>
+<div id="sectionKey" aria-label="Section classification">
+<span><i class="green"></i>Full</span><span><i></i>Partial</span><span><i class="gray"></i>Unreachable</span>
+<span><i class="amber"></i>Reach unresolved</span><span><i class="violet"></i>Reachable, coverage open</span>
+</div>
+<div id="sectionReadout"><span id="sectionCounts" role="status"></span><button type="button" id="nextOpen" hidden>Inspect unresolved</button></div>
+<p id="sectionText"></p></section>
+<section class="box"><div class="top"><h2>Direction test</h2><span id="answer" class="badge"></span></div>
+<form id="probe">
+<div class="query"><span>Target</span><div id="target" class="triple"></div></div>
+<div class="query"><span>Direction</span><div id="direction" class="triple"></div></div>
+<div id="presets"><span>Move to</span><button type="button" data-to="1,0,0">+x</button><button type="button" data-to="0,1,0">+y</button><button type="button" data-to="-1,0,0">−x</button><button type="submit">Test request</button></div>
+</form>
+<p id="witness"></p><div id="angles"></div>
+</section>
+</div>
+</div>
+<div id="atlas" hidden>
+<div class="heading"><div><h1>Pointing Workspace Atlas</h1><p>Ten URU arms at the same scale. Select an arm to load its 3D meshes.</p></div>
+<button id="csv">↓ CSV</button></div>
+<p id="atlasMethod"></p>
+<div class="legend"><span><i></i>Reachable</span><span><i class="green"></i>Full pointing</span><span id="akey"><i class="purple"></i>All tested directions</span></div>
+<div id="cards"></div>
+</div>
+<footer>URU &nbsp; / &nbsp; Work 02C &nbsp; · &nbsp; Static joint limits only. Mesh volumes are numerical estimates in cubic length units. <button id="save">Save query JSON</button></footer>
+</article>
+</main>
+<script>
+/* inlined: pointing_math.js */
+/* Exact structured 5R shell and source-arm model. All analytical angles are radians. */
+"use strict";
+
+const PointingMath = (() => {
+  const TAU = 2 * Math.PI;
+  const EPS = 64 * Number.EPSILON;
+  const ROUND_EPS = 8 * Number.EPSILON;
+
+  // Decision inputs have explicit provenance. Strings are authored decimal
+  // values; binary64() retains the exact IEEE-754 payload used by nextafter
+  // fixtures. Bare numbers retain their shortest decimal spelling for legacy
+  // slider/source callers; bit-sensitive work must opt into binary64().
+  const binary64 = value => {
+    if (!Number.isFinite(value)) throw new RangeError("Expected a finite binary64 value");
+    const buffer = new ArrayBuffer(8), view = new DataView(buffer);
+    view.setFloat64(0,value,false);
+    return Object.freeze({kind:"binary64",value,bits:view.getBigUint64(0,false)
+      .toString(16).padStart(16,"0")});
+  };
+  const derived = (value, lower = value, upper = value, reason = "derived input") => {
+    if (![value,lower,upper].every(Number.isFinite) || lower > value || value > upper) {
+      throw new RangeError("Invalid derived-value enclosure");
+    }
+    return Object.freeze({kind:"derived",value,lower,upper,reason});
+  };
+  const cardinal = quarterTurns => {
+    if (!Number.isInteger(quarterTurns)) throw new RangeError("Cardinal angle needs integer quarter turns");
+    return Object.freeze({kind:"cardinal",quarterTurns:((quarterTurns%4)+4)%4,
+      value:quarterTurns*Math.PI/2});
+  };
+  const directionProvenance=new WeakMap();
+
+  const absBig = n => n < 0n ? -n : n;
+  function gcd(a,b) {
+    a=absBig(a); b=absBig(b);
+    while (b) [a,b]=[b,a%b];
+    return a || 1n;
+  }
+  function rat(n,d=1n) {
+    if (!d) throw new RangeError("Zero rational denominator");
+    if (d<0n) { n=-n; d=-d; }
+    if (!n) return {n:0n,d:1n};
+    const g=gcd(n,d);
+    return {n:n/g,d:d/g};
+  }
+  const rneg = x => ({n:-x.n,d:x.d});
+  const radd = (x,y) => rat(x.n*y.d+y.n*x.d,x.d*y.d);
+  const rsub = (x,y) => rat(x.n*y.d-y.n*x.d,x.d*y.d);
+  const rmul = (x,y) => rat(x.n*y.n,x.d*y.d);
+  const rdiv = (x,y) => {
+    if (!y.n) throw new RangeError("Zero rational divisor");
+    return rat(x.n*y.d,x.d*y.n);
+  };
+  const rsquare = x => rat(x.n*x.n,x.d*x.d);
+  const rcmp = (x,y) => {
+    const delta=x.n*y.d-y.n*x.d;
+    return delta<0n?-1:delta>0n?1:0;
+  };
+  const RZERO=rat(0n), RONE=rat(1n), RTWO=rat(2n), RFOUR=rat(4n);
+  const rationalText = x => x.d===1n ? String(x.n) : `${x.n}/${x.d}`;
+
+  function decimalRational(token) {
+    const match=String(token).trim().match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i);
+    if (!match) throw new RangeError("Expected a finite authored decimal token");
+    const sign=match[1]==="-"?-1n:1n;
+    const whole=match[2]||"0", fraction=match[3]??match[4]??"";
+    const exponent=Number(match[5]||0)-fraction.length;
+    if (!Number.isSafeInteger(exponent) || Math.abs(exponent)>4096) {
+      throw new RangeError("Authored decimal exponent is out of range");
+    }
+    let n=sign*BigInt(whole+fraction), d=1n;
+    if (exponent>=0) n*=10n**BigInt(exponent);
+    else d=10n**BigInt(-exponent);
+    return rat(n,d);
+  }
+
+  function binaryRational(value) {
+    const buffer=new ArrayBuffer(8), view=new DataView(buffer);
+    view.setFloat64(0,value,false);
+    const bits=view.getBigUint64(0,false);
+    const sign=bits>>63n?-1n:1n;
+    const exponent=Number((bits>>52n)&0x7ffn);
+    const fraction=bits&((1n<<52n)-1n);
+    if (exponent===0x7ff) throw new RangeError("Expected finite binary64 input");
+    if (!exponent && !fraction) return RZERO;
+    const significand=exponent ? (1n<<52n)|fraction : fraction;
+    const power=exponent ? exponent-1023-52 : -1074;
+    return power>=0 ? rat(sign*significand*(1n<<BigInt(power)))
+      : rat(sign*significand,1n<<BigInt(-power));
+  }
+
+  function scalarInfo(input) {
+    if (typeof input==="string") {
+      const value=Number(input);
+      if (!Number.isFinite(value)) throw new RangeError("Authored decimal is outside binary64 display range");
+      return {value,exact:decimalRational(input),kind:"decimal",token:input};
+    }
+    if (typeof input==="number") {
+      if (!Number.isFinite(input)) throw new RangeError("Expected finite numeric input");
+      // Compatibility callers originate in decimal controls and source
+      // literals. Treat their shortest round-trip spelling as the authored
+      // token; bit-sensitive fixtures must opt into binary64().
+      return {value:input,exact:decimalRational(String(input)),kind:"implicit-decimal",
+        token:String(input)};
+    }
+    if (input?.kind==="binary64") {
+      return {value:input.value,exact:binaryRational(input.value),kind:"binary64",bits:input.bits};
+    }
+    if (input?.kind==="derived") {
+      return {value:input.value,exact:null,kind:"derived",lower:input.lower,
+        upper:input.upper,reason:input.reason};
+    }
+    throw new TypeError("Expected decimal string, number, binary64(), or derived() scalar");
+  }
+  const scalarNumber = input => scalarInfo(input).value;
+
+  function pointScalarInfos(point) {
+    const infos=point.map(scalarInfo);
+    if (!point.every(value=>typeof value==="number")) return infos;
+    const scale=Math.max(...infos.map(item=>Math.abs(item.value)));
+    if (!scale) return infos;
+    return infos.map(item=>Math.abs(item.value)<=ROUND_EPS*scale
+      ? scalarInfo(0):item);
+  }
+
+  function cardinalIndex(input) {
+    if (input?.kind==="cardinal") return input.quarterTurns;
+    if (typeof input!=="number") return null;
+    if (Object.is(input,-0) || input===0 || input===TAU || input===-TAU) return 0;
+    if (input===Math.PI/2 || input===-3*Math.PI/2) return 1;
+    if (input===Math.PI || input===-Math.PI) return 2;
+    if (input===3*Math.PI/2 || input===-Math.PI/2) return 3;
+    return null;
+  }
+  const angleNumber = input => input?.kind==="cardinal"
+    ? input.quarterTurns*Math.PI/2 : scalarNumber(input);
+
+  function planeBasis(lambda) {
+    const q=cardinalIndex(lambda);
+    if (q!==null) {
+      const values=[[1,0],[0,1],[-1,0],[0,-1]][q];
+      return {cos:values[0],sin:values[1],cosExact:rat(BigInt(values[0])),
+        sinExact:rat(BigInt(values[1])),cardinal:q,uncertain:false};
+    }
+    const value=angleNumber(lambda), cos=Math.cos(value), sin=Math.sin(value);
+    const inputRadius=lambda?.kind==="derived"
+      ? Math.max(value-lambda.lower,lambda.upper-value):0;
+    const trigError=inputRadius+32*Number.EPSILON;
+    return {cos,sin,cosExact:binaryRational(cos),sinExact:binaryRational(sin),
+      cosBounds:[Math.max(-1,cos-trigError),Math.min(1,cos+trigError)],
+      sinBounds:[Math.max(-1,sin-trigError),Math.min(1,sin+trigError)],
+      cardinal:null,uncertain:true,
+      uncertaintyReason:lambda?.kind==="derived"?lambda.reason:"rounded trigonometric projection"};
+  }
+
+  function positiveRatioNumber(n,d) {
+    if (n<0n || d<=0n) throw new RangeError("Expected nonnegative rational ratio");
+    if (!n) return 0;
+    const nBits=n.toString(2).length, dBits=d.toString(2).length;
+    const ns=Math.max(0,nBits-54), ds=Math.max(0,dBits-54);
+    const leading=Number(n>>BigInt(ns))/Number(d>>BigInt(ds));
+    return leading*2**(ns-ds);
+  }
+  function positiveRatRatio(x,y) {
+    if (x.n<0n || y.n<=0n) throw new RangeError("Expected positive rational denominator");
+    return positiveRatioNumber(x.n*y.d,x.d*y.n);
+  }
+
+  function integerSqrt(value) {
+    if (value<0n) throw new RangeError("Expected a nonnegative integer");
+    if (value<2n) return value;
+    let estimate=1n<<BigInt(Math.ceil(value.toString(2).length/2));
+    while (true) {
+      const next=(estimate+value/estimate)>>1n;
+      if (next>=estimate) return estimate;
+      estimate=next;
+    }
+  }
+
+  function exactRationalSqrt(value) {
+    if (value.n<0n) return null;
+    const numerator=integerSqrt(value.n),denominator=integerSqrt(value.d);
+    return numerator*numerator===value.n&&denominator*denominator===value.d
+      ? rat(numerator,denominator):null;
+  }
+  function signedRootRatio(x,S) {
+    if (!S.n) return x.n===0n?0:(x.n<0n?-Infinity:Infinity);
+    const magnitude=Math.sqrt(positiveRatRatio(rsquare(x),S));
+    return x.n<0n?-magnitude:magnitude;
+  }
+  function cmpRoot(x,S) {
+    if (x.n<0n) return -1;
+    if (!x.n) return S.n? -1:0;
+    return rcmp(rsquare(x),S);
+  }
+  const cmpNegRoot = (x,S) => -cmpRoot(rneg(x),S);
+
+  function classifySet(lower,upper,S) {
+    if (!S.n) {
+      const feasible=rcmp(lower,RZERO)<=0&&rcmp(upper,RZERO)>=0;
+      return {status:feasible?"full":"none",constant:true,
+        boundaryKind:feasible
+          ? rcmp(lower,RZERO)===0?"all-turn-outer-contact"
+            :rcmp(upper,RZERO)===0?"all-turn-inner-contact":"constant-interior"
+          :rcmp(lower,RZERO)>0?"outside-outer":"inside-inner"};
+    }
+    if (cmpNegRoot(upper,S)<0) return {status:"none",constant:false,boundaryKind:"inside-inner"};
+    if (cmpRoot(lower,S)>0) return {status:"none",constant:false,boundaryKind:"outside-outer"};
+    if (cmpNegRoot(lower,S)<=0&&cmpRoot(upper,S)>=0) {
+      return {status:"full",constant:false,boundaryKind:"attainable-range-contained"};
+    }
+    const lowerActive=cmpNegRoot(lower,S)>0;
+    const upperActive=cmpRoot(upper,S)<0;
+    const singleton=cmpRoot(lower,S)===0||cmpNegRoot(upper,S)===0;
+    return {status:"partial",constant:false,boundaryKind:singleton
+      ? (cmpRoot(lower,S)===0?"outer-contact-singleton":"inner-contact-singleton")
+      :lowerActive&&upperActive?"outer-and-inner-limited"
+      :lowerActive?"outer-limited":"inner-limited"};
+  }
+
+  function exactTerms(aInfo,bInfo,cInfo,pInfo) {
+    const all=[aInfo,bInfo,cInfo,...pInfo];
+    if (all.some(item=>!item.exact)) return null;
+    const [a,b,c]=[aInfo.exact,bInfo.exact,cInfo.exact];
+    const p2=pInfo.map(item=>rsquare(item.exact)).reduce(radd,RZERO);
+    const A=radd(p2,rsquare(c));
+    const lower=rsub(A,rsquare(radd(a,b)));
+    const upper=rsub(A,rsquare(rsub(a,b)));
+    return {a,b,c,p:pInfo.map(item=>item.exact),p2,A,lower,upper};
+  }
+
+  function nextAfter(value,toward) {
+    if (value===toward) return toward;
+    if (value===0) return toward>0?Number.MIN_VALUE:-Number.MIN_VALUE;
+    const buffer=new ArrayBuffer(8), view=new DataView(buffer);
+    view.setFloat64(0,value,false);
+    let bits=view.getBigUint64(0,false);
+    bits+=((toward>value)===(value>0))?1n:-1n;
+    view.setBigUint64(0,bits,false);
+    return view.getFloat64(0,false);
+  }
+  const outwardUnit = value => Number.isFinite(value)
+    ? [Math.max(0,nextAfter(value,-Infinity)),Math.min(1,nextAfter(value,Infinity))]
+    : [0,1];
+
+  function expanded(value,steps=8) {
+    if (!Number.isFinite(value)) return [-Infinity,Infinity];
+    let lo=value,hi=value;
+    for (let i=0;i<steps;i++) {
+      lo=nextAfter(lo,-Infinity); hi=nextAfter(hi,Infinity);
+    }
+    return [lo,hi];
+  }
+  const intervalAdd = ([alo,ahi],[blo,bhi]) => [alo+blo,ahi+bhi];
+  const intervalMul = ([alo,ahi],[blo,bhi]) => {
+    const values=[alo*blo,alo*bhi,ahi*blo,ahi*bhi];
+    return [Math.min(...values),Math.max(...values)];
+  };
+  function squaredInterval([lo,hi]) {
+    const minimum=lo<=0&&hi>=0?0:Math.min(lo*lo,hi*hi);
+    return [minimum,Math.max(lo*lo,hi*hi)];
+  }
+  function rationalNumber(x) {
+    if (!x.n) return 0;
+    const value=positiveRatioNumber(absBig(x.n),x.d);
+    return x.n<0n?-value:value;
+  }
+  function enclosedSetStatus(lower,upper,qBounds) {
+    const [ll,lh]=expanded(rationalNumber(lower));
+    const [ul,uh]=expanded(rationalNumber(upper));
+    const [ql,qh]=qBounds;
+    if (uh < -qh || ll > qh) return "none";
+    if (lh <= -qh && ul >= qh) return "full";
+    const nonempty=ul >= -ql && lh <= ql;
+    const proper=ll > -ql || uh < ql;
+    return nonempty&&proper?"partial":"unknown";
+  }
+  const add = (a, b) => a.map((x, i) => x + b[i]);
+  const sub = (a, b) => a.map((x, i) => x - b[i]);
+  const mul = (a, s) => a.map(x => s * x);
+  const norm = a => Math.hypot(...a);
+  const wrap = a => {
+    const remainder=a%TAU;
+    return remainder<0?remainder+TAU:remainder;
+  };
+  const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
+
+  function direction(lambda, beta) {
+    const lq=cardinalIndex(lambda), bq=cardinalIndex(beta);
+    if (lq!==null&&bq!==null) {
+      if (bq===0) return [0,0,1];
+      if (bq===2) return [0,0,-1];
+      const basis=[[1,0],[0,1],[-1,0],[0,-1]][lq];
+      const sign=bq===1?1:-1;
+      return [sign*basis[0],sign*basis[1],0];
+    }
+    const lam=angleNumber(lambda), bet=angleNumber(beta), radial=Math.sin(bet);
+    const result=[Math.cos(lam)*radial,Math.sin(lam)*radial,Math.cos(bet)];
+    const lambdaRadius=lambda?.kind==="derived"
+      ? Math.max(lam-lambda.lower,lambda.upper-lam):0;
+    const betaRadius=beta?.kind==="derived"
+      ? Math.max(bet-beta.lower,beta.upper-bet):0;
+    const planarError=64*Number.EPSILON+2*(lambdaRadius+betaRadius);
+    const polarError=32*Number.EPSILON+betaRadius;
+    const decisionBounds=[
+      [result[0]-planarError,result[0]+planarError],
+      [result[1]-planarError,result[1]+planarError],
+      [result[2]-polarError,result[2]+polarError],
+    ];
+    const provenance={lambda,beta,decisionBounds,
+      uncertaintyReason:"rounded trigonometric direction"};
+    directionProvenance.set(result,provenance);
+    Object.defineProperty(result,"slice",{enumerable:false,configurable:false,
+      value:function(...args) {
+        const copy=Array.prototype.slice.apply(this,args);
+        if (copy.length===result.length&&copy.every((value,index)=>value===result[index])) {
+          directionProvenance.set(copy,provenance);
+          Object.defineProperty(copy,"slice",Object.getOwnPropertyDescriptor(result,"slice"));
+        }
+        return copy;
+      }});
+    return result;
+  }
+
+  function polar(d, previousAzimuth = 0) {
+    const projected = Math.hypot(d[0], d[1]);
+    return [Math.atan2(projected, d[2]),
+      projected <= EPS ? previousAzimuth : Math.atan2(d[1], d[0])];
+  }
+
+  function shell(a, b, c, p, d) {
+    const provenance=directionProvenance.get(d)||null;
+    const directionBounds=provenance?.decisionBounds||null;
+    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c);
+    const pInfo=pointScalarInfos(p),dInfo=d.map(scalarInfo);
+    const av=aInfo.value,bv=bInfo.value,cv=cInfo.value;
+    const pv=pInfo.map(item=>item.value),dv=dInfo.map(item=>item.value);
+    const W = sub(pv,mul(dv,cv));
+    const L = norm(W);
+    const inner = Math.abs(av-bv);
+    const outer = av+bv;
+    const scale = Math.max(outer,cv,norm(pv));
+    const tol = EPS*scale;
+    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo);
+    let decision="unknown",boundaryKind="unresolved",qExact=null,qBounds=null;
+    let constructedContact=false,circleCertificate=null;
+    if (terms&&provenance) {
+      const section=circleCoverage(a,b,c,p,provenance.lambda);
+      if (section.status!=="unknown") {
+        const beta=canonicalPhase(angleNumber(provenance.beta));
+        const inside=contains(section,provenance.beta);
+        const detail=section.contactDetails?.find(row=>row.beta===beta);
+        const closedEndpoint=beta!==0&&section.intervals.some(([lo,hi])=>beta===lo||beta===hi);
+        if (section.status==="full") {
+          decision="yes"; boundaryKind="interior";
+        } else if (section.status==="none") {
+          decision="no"; boundaryKind="excluded-by-circle";
+        } else if (inside&&(detail||closedEndpoint)) {
+          decision="yes"; constructedContact=true;
+          boundaryKind=detail?`${detail.boundary}-contact`:"constructed-shell-contact";
+        }
+        circleCertificate={status:section.status,beta,inside,
+          boundary:detail?.boundary||null};
+      }
+    }
+    if (decision==="unknown"&&terms&&directionBounds) {
+      const pBounds=terms.p.map(value=>expanded(rationalNumber(value)));
+      let dotBounds=[0,0];
+      for (let i=0;i<3;i++) {
+        dotBounds=intervalAdd(dotBounds,intervalMul(pBounds[i],directionBounds[i]));
+      }
+      qBounds=intervalMul([2,2],intervalMul(expanded(rationalNumber(terms.c)),dotBounds));
+      const [ll,lh]=expanded(rationalNumber(terms.lower));
+      const [ul,uh]=expanded(rationalNumber(terms.upper));
+      if (lh<=qBounds[0]&&qBounds[1]<=ul) {
+        decision="yes"; boundaryKind="interior";
+      } else if (qBounds[1]<ll) {
+        decision="no"; boundaryKind="outside-outer";
+      } else if (qBounds[0]>uh) {
+        decision="no"; boundaryKind="inside-inner";
+      }
+    } else if (decision==="unknown"&&terms&&dInfo.every(item=>item.exact)) {
+      const dot=terms.p.map((value,index)=>rmul(value,dInfo[index].exact)).reduce(radd,RZERO);
+      qExact=rmul(rmul(RTWO,terms.c),dot);
+      const lowerCmp=rcmp(qExact,terms.lower),upperCmp=rcmp(qExact,terms.upper);
+      decision=lowerCmp>=0&&upperCmp<=0?"yes":"no";
+      boundaryKind=decision==="yes"
+        ? lowerCmp===0&&upperCmp===0?"outer-and-inner-contact"
+          :lowerCmp===0?"outer-contact":upperCmp===0?"inner-contact":"interior"
+        :lowerCmp<0?"outside-outer":"inside-inner";
+    }
+    const p2=pv.reduce((sum,value)=>sum+value*value,0);
+    const A=p2+cv*cv;
+    const lowerScalar=A-outer*outer, upperScalar=A-inner*inner;
+    const directionScalar=2*cv*pv.reduce((sum,value,index)=>sum+value*dv[index],0);
+    const numericalFeasible=L>=inner-tol&&L<=outer+tol;
+    const exactContact=decision==="yes"&&(constructedContact||boundaryKind.includes("contact"));
+    // `contact` is the historical drawing/IK diagnostic. The authoritative
+    // equality is `referenceContact`/`exactContact`; never use the former to
+    // turn an excluded direction into a YES decision.
+    const numericalContact=Math.abs(L-inner)<=tol||Math.abs(L-outer)<=tol;
+    const support=terms&&qExact?{lower:rationalText(terms.lower),q:rationalText(qExact),
+      upper:rationalText(terms.upper),comparison:`${rationalText(terms.lower)} <= ${rationalText(qExact)} <= ${rationalText(terms.upper)}`}
+      :terms&&qBounds?{lower:rationalText(terms.lower),qBounds,upper:rationalText(terms.upper)}:null;
+    return {W,L,inner,outer,tol,referenceTol:0,contactSnapTol:0,
+      lowerScalar,upperScalar,directionScalar,support,boundaryKind,circleCertificate,
+      analyticalStatus:decision==="unknown"?null:decision,numericalStatus:numericalFeasible?"yes":"no",
+      uncertaintyReason:decision==="unknown"&&directionBounds
+        ? provenance?.uncertaintyReason||"derived direction":null,
+      undecidedInequality:decision==="unknown"&&directionBounds
+        ? "lower <= 2c(p dot d) <= upper":null,
+      referenceFeasible:decision==="yes",feasible:decision==="yes",
+      referenceDecision:decision,decision,referenceContact:exactContact,exactContact,
+      numericalContact,contact:numericalContact,
+      unitNormError:Math.abs(dv.reduce((sum,value)=>sum+value*value,0)-1)};
+  }
+
+  function radialCoverage(a, b, c, p) {
+    const av=scalarNumber(a),bv=scalarNumber(b),cv=scalarNumber(c);
+    const pv=p.map(scalarNumber);
+    const rho = norm(pv);
+    const min = Math.abs(rho-cv);
+    const max = rho+cv;
+    const inner = Math.abs(av-bv);
+    const outer = av+bv;
+    const tol = EPS * Math.max(outer, max);
+    if (min >= inner - tol && max <= outer + tol) return "full";
+    return max < inner - tol || min > outer + tol ? "none" : "partial";
+  }
+
+  function directionCoverage(a, b, c, p) {
+    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c),pInfo=pointScalarInfos(p);
+    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo);
+    const numericalStatus=radialCoverage(a,b,c,p);
+    if (!terms) return {status:"unknown",referenceStatus:null,numericalStatus,
+      analyticalStatus:null,cosineInterval:[],fraction:null,fractionInterval:[0,1],
+      areaSteradians:null,rawCosineBounds:null,rawCosineUncertaintyBound:null,
+      conditioningOverflow:false,constant:false,constantContact:false,
+      boundaryKind:"unresolved",uncertaintyReason:"derived sphere input",
+      undecidedInequality:"lower <= q <= upper"};
+    const S=rmul(rmul(RFOUR,rsquare(terms.c)),terms.p2);
+    const classification=classifySet(terms.lower,terms.upper,S);
+    let interval=[],fraction=0,raw=null;
+    if (classification.status==="full") { interval=[-1,1]; fraction=1; }
+    else if (classification.status==="partial") {
+      raw=[signedRootRatio(terms.lower,S),signedRootRatio(terms.upper,S)];
+      interval=[cmpNegRoot(terms.lower,S)<=0?-1:raw[0],
+        cmpRoot(terms.upper,S)>=0?1:raw[1]];
+      fraction=Math.max(0,(interval[1]-interval[0])/2);
+    } else if (S.n) raw=[signedRootRatio(terms.lower,S),signedRootRatio(terms.upper,S)];
+    let fractionExact=null;
+    let fractionInterval=[fraction,fraction];
+    if (classification.status==="partial") {
+      const root=exactRationalSqrt(S);
+      if (root) {
+        const lower=cmpNegRoot(terms.lower,S)<=0?rneg(RONE):rdiv(terms.lower,root);
+        const upper=cmpRoot(terms.upper,S)>=0?RONE:rdiv(terms.upper,root);
+        const exact=rdiv(rsub(upper,lower),RTWO);
+        fraction=rationalNumber(exact);
+        const rounded=binaryRational(fraction),comparison=rcmp(rounded,exact);
+        fractionInterval=comparison===0?[fraction,fraction]
+          :comparison<0?[fraction,nextAfter(fraction,Infinity)]
+          :[nextAfter(fraction,-Infinity),fraction];
+        fractionExact=rationalText(exact);
+      } else {
+        let lo=fraction,hi=fraction;
+        for (let step=0;step<16;step++) {
+          lo=nextAfter(lo,-Infinity); hi=nextAfter(hi,Infinity);
+        }
+        fractionInterval=[Math.max(0,lo),Math.min(1,hi)];
+      }
+    }
+    const constantContact=classification.status==="full"&&classification.constant
+      && (rcmp(terms.lower,RZERO)===0||rcmp(terms.upper,RZERO)===0);
+    return {status:classification.status,decisionStatus:classification.status,
+      analyticalStatus:classification.status,referenceStatus:classification.status,numericalStatus,
+      boundaryKind:classification.boundaryKind,cosineInterval:interval,fraction,fractionInterval,
+      fractionExact,
+      areaSteradians:4*Math.PI*fraction,rawCosineBounds:raw,
+      rawCosineUncertaintyBound:0,conditioningOverflow:false,
+      constant:classification.constant,constantContact,contactToleranceLength:0,
+      support:{lower:rationalText(terms.lower),upper:rationalText(terms.upper),
+        squaredAmplitude:rationalText(S)}};
+  }
+
+  function stableAcosRatio(x,S) {
+    const plus=cmpRoot(x,S),minus=cmpNegRoot(x,S);
+    if (plus===0) return 0;
+    if (minus===0) return Math.PI;
+    const square=rsquare(x),remainder=rsub(S,square);
+    if (remainder.n<0n) throw new Error("Boundary lies outside attainable scalar range");
+    const cosine=Math.sqrt(positiveRatRatio(square,S))*(x.n<0n?-1:1);
+    const sine=Math.sqrt(positiveRatRatio(remainder,S));
+    return Math.atan2(sine,cosine);
+  }
+
+  function phaseCenter(k,z) {
+    if (!k.n) return z.n<0n?Math.PI:0;
+    if (!z.n) return k.n<0n?3*Math.PI/2:Math.PI/2;
+    return wrap(Math.atan2(positiveRatioNumber(absBig(k.n)*z.d,k.d*absBig(z.n))
+      *(k.n<0n?-1:1),z.n<0n?-1:1));
+  }
+
+  function canonicalPhase(value) {
+    const result=wrap(value);
+    return Object.is(result,-0)||result===TAU?0:result;
+  }
+
+  function splitClosedArc(lo,hi) {
+    if (!(hi>=lo) || hi-lo>TAU) throw new Error("Invalid periodic arc");
+    const shift=Math.floor(lo/TAU);
+    lo-=shift*TAU; hi-=shift*TAU;
+    if (lo<0) { lo+=TAU; hi+=TAU; }
+    if (hi<=TAU) return [[lo,hi]];
+    return [[0,hi-TAU],[lo,TAU]];
+  }
+
+  function circleCoverage(a, b, c, p, lambda) {
+    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c),pInfo=pointScalarInfos(p);
+    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo),basis=planeBasis(lambda);
+    const av=aInfo.value,bv=bInfo.value,cv=cInfo.value,pv=pInfo.map(item=>item.value);
+    const kValue=pv[0]*basis.cos+pv[1]*basis.sin,zValue=pv[2];
+    const qAmplitude=2*Math.abs(cv)*Math.hypot(kValue,zValue);
+    const AValue=pv.reduce((sum,value)=>sum+value*value,0)+cv*cv;
+    const wristRange=[Math.sqrt(Math.max(0,AValue-qAmplitude)),
+      Math.sqrt(Math.max(0,AValue+qAmplitude))];
+    if (!terms) return {status:"unknown",decisionStatus:"unknown",referenceStatus:null,
+      analyticalStatus:null,numericalStatus:"unknown",intervals:[],closedIntervals:[],
+      contacts:[],contactDetails:[],singletons:[],measure:0,fraction:0,fractionInterval:[0,1],
+      uncertaintyReason:"derived circle input",undecidedInequality:"lower <= q(beta) <= upper",
+      boundaryKind:"unresolved",constantContact:false,wristRange};
+
+    const k=radd(rmul(terms.p[0],basis.cosExact),rmul(terms.p[1],basis.sinExact));
+    const R2=radd(rsquare(k),rsquare(terms.p[2]));
+    const S=rmul(rmul(RFOUR,rsquare(terms.c)),R2);
+    const classification=classifySet(terms.lower,terms.upper,S);
+    const numericalStatus=classification.status;
+    let projectionBounds=null,amplitudeBounds=null;
+    let status=classification.status;
+    if (basis.uncertain) {
+      const pxBounds=expanded(rationalNumber(terms.p[0]));
+      const pyBounds=expanded(rationalNumber(terms.p[1]));
+      projectionBounds=intervalAdd(intervalMul(pxBounds,basis.cosBounds),
+        intervalMul(pyBounds,basis.sinBounds));
+      const zBounds=expanded(rationalNumber(terms.p[2]));
+      const r2Bounds=intervalAdd(squaredInterval(projectionBounds),squaredInterval(zBounds));
+      const cBounds=expanded(Math.abs(rationalNumber(terms.c)));
+      const nominalBounds=[2*Math.max(0,cBounds[0])*Math.sqrt(Math.max(0,r2Bounds[0])),
+        2*cBounds[1]*Math.sqrt(Math.max(0,r2Bounds[1]))];
+      amplitudeBounds=[Math.max(0,nextAfter(nominalBounds[0],-Infinity)),
+        nextAfter(nominalBounds[1],Infinity)];
+      status=enclosedSetStatus(terms.lower,terms.upper,amplitudeBounds);
+    }
+    const uncertain=status==="unknown";
+    const center=S.n?phaseCenter(k,terms.p[2]):0;
+    let intervals=[],contacts=[],contactDetails=[],singletons=[],measure=0;
+    let alphaLo=null,alphaHi=null;
+
+    const contactRoots=(value,boundary) => {
+      if (cmpRoot(value,S)>0||cmpNegRoot(value,S)<0) return [];
+      const angle=stableAcosRatio(value,S);
+      const roots=angle===0||angle===Math.PI
+        ? [canonicalPhase(center+angle)]
+        : [canonicalPhase(center-angle),canonicalPhase(center+angle)].sort((x,y)=>x-y);
+      roots.forEach(beta=>contactDetails.push({beta,boundary,closed:true}));
+      return roots;
+    };
+
+    if (classification.status==="full") {
+      intervals=[[0,TAU]]; measure=TAU;
+      if (S.n) {
+        if (cmpNegRoot(terms.lower,S)>=0&&cmpRoot(terms.lower,S)<=0) {
+          contacts.push(...contactRoots(terms.lower,"outer"));
+        }
+        if (cmpNegRoot(terms.upper,S)>=0&&cmpRoot(terms.upper,S)<=0) {
+          contacts.push(...contactRoots(terms.upper,"inner"));
+        }
+      }
+    } else if (classification.status==="partial") {
+      const outerSingleton=cmpRoot(terms.lower,S)===0;
+      const innerSingleton=cmpNegRoot(terms.upper,S)===0;
+      if (outerSingleton||innerSingleton) {
+        const point=canonicalPhase(center+(innerSingleton?Math.PI:0));
+        singletons=[point]; contacts=[point];
+        contactDetails=[{beta:point,boundary:innerSingleton?"inner":"outer",closed:true}];
+      } else {
+        alphaLo=cmpRoot(terms.upper,S)>=0?0:stableAcosRatio(terms.upper,S);
+        alphaHi=cmpNegRoot(terms.lower,S)<=0?Math.PI:stableAcosRatio(terms.lower,S);
+        if (alphaLo===0) intervals=splitClosedArc(center-alphaHi,center+alphaHi);
+        else if (alphaHi===Math.PI) {
+          intervals=splitClosedArc(center+alphaLo,center+TAU-alphaLo);
+        } else {
+          intervals=[...splitClosedArc(center+alphaLo,center+alphaHi),
+            ...splitClosedArc(center-alphaHi,center-alphaLo)];
+        }
+        intervals.sort((left,right)=>left[0]-right[0]);
+        measure=2*(alphaHi-alphaLo);
+        if (cmpNegRoot(terms.lower,S)>=0&&cmpRoot(terms.lower,S)<=0) {
+          contacts.push(...contactRoots(terms.lower,"outer"));
+        }
+        if (cmpNegRoot(terms.upper,S)>=0&&cmpRoot(terms.upper,S)<=0) {
+          contacts.push(...contactRoots(terms.upper,"inner"));
+        }
+        contacts=[...new Set(contacts)].sort((x,y)=>x-y);
+      }
+    }
+    const fraction=measure/TAU;
+    const fractionInterval=uncertain||basis.uncertain&&status==="partial"?[0,1]
+      :classification.status==="partial"&&!singletons.length?outwardUnit(fraction):[fraction,fraction];
+    const constantContact=classification.status==="full"&&classification.constant
+      && (rcmp(terms.lower,RZERO)===0||rcmp(terms.upper,RZERO)===0);
+    return {status,decisionStatus:status,
+      referenceStatus:basis.cardinal!==null?classification.status:null,
+      analyticalStatus:basis.cardinal!==null?classification.status:null,numericalStatus,
+      intervals,closedIntervals:intervals.map(([lo,hi])=>({lo,hi,loClosed:true,hiClosed:true})),
+      contacts,contactDetails,singletons,measure,fraction,fractionInterval,
+      uncertaintyReason:uncertain?basis.uncertaintyReason:null,
+      inputUncertainty:basis.uncertain?basis.uncertaintyReason:null,
+      undecidedInequality:uncertain?"derived plane projection versus closed shell bounds":null,
+      boundaryKind:uncertain?"unresolved":classification.boundaryKind,constantContact,wristRange,
+      support:{lower:rationalText(terms.lower),upper:rationalText(terms.upper),
+        squaredAmplitude:rationalText(S),projection:rationalText(k),
+        projectionBounds,amplitudeBounds},
+      center,alphaLo,alphaHi};
+  }
+
+  function contains(result, beta) {
+    const b=canonicalPhase(angleNumber(beta));
+    const includes=value=>result.intervals.some(([lo,hi])=>value>=lo&&value<=hi)
+      ||result.singletons.some(point=>value===point);
+    return includes(b)||(b===0&&includes(TAU));
+  }
+
+  const ry = ([x,y,z], q) => [Math.cos(q)*x + Math.sin(q)*z, y, -Math.sin(q)*x + Math.cos(q)*z];
+  const rz = ([x,y,z], q) => [Math.cos(q)*x - Math.sin(q)*y, Math.sin(q)*x + Math.cos(q)*y, z];
+
+  function sourceKinematics(a, b, c, [q1,q2,q3,q4,q5], withFrames) {
+    // Same home axes as build_positive_control_arm: shoulder z/y, elbow y,
+    // wrist z/y, home pointing +x. Apply the local rotations right-to-left.
+    const proximal = v => rz(ry(v, q2+q3), q1);
+    const E = rz(ry([a,0,0], q2), q1);
+    const W = add(E, proximal([b,0,0]));
+    const d = proximal(rz(ry([1,0,0], q5), q4));
+    const result = { E, W, P: add(W, mul(d,c)), d };
+    if (withFrames) {
+      const O = [0,0,0];
+      const yaw = v => rz(v,q1);
+      const shoulder = v => yaw(ry(v,q2));
+      const wrist = v => proximal(rz(v,q4));
+      const frames = [v => v, yaw, shoulder, proximal, wrist, v => wrist(ry(v,q5))];
+      const world = [[1,0,0],[0,1,0],[0,0,1]];
+      const anchors = [O,O,E,W,W];
+      const homeAxis = [2,1,1,2,1];
+      result.joints = anchors.map((anchor,i) => ({
+        anchor, axis: frames[i](world[homeAxis[i]]),
+        upstreamBasis: world.map(frames[i]), basis: world.map(frames[i+1]),
+      }));
+    }
+    return result;
+  }
+
+  const sourceFK = (a,b,c,q) => sourceKinematics(a,b,c,q,false);
+  const sourceFrames = (a,b,c,q) => sourceKinematics(a,b,c,q,true);
+
+  function pose(a,b,c,p,d,elbowSign=1) {
+    if (elbowSign !== 1 && elbowSign !== -1) throw new RangeError("Elbow sign must be +1 or -1");
+    const candidate = shell(a,b,c,p,d);
+    if (candidate.decision!=="yes") return {...candidate, valid:false};
+    const av=scalarNumber(a),bv=scalarNumber(b),cv=scalarNumber(c);
+    const pv=p.map(scalarNumber),dv=d.map(scalarNumber);
+    const [x,y,z] = candidate.W;
+    const h = Math.hypot(x,y);
+    const R = candidate.L;
+    const q1 = h <= candidate.tol ? 0 : Math.atan2(y,x);
+    const s = av+bv;
+    const lo = Math.abs(av-bv);
+    const factor = [s-R,s+R,R-lo,R+lo].reduce((product,f) => product * Math.max(f,0), 1);
+    const q3 = Math.atan2(elbowSign*Math.sqrt(factor),R*R-av*av-bv*bv);
+    const folded = R <= candidate.tol && lo <= candidate.tol;
+    const q2 = folded ? 0 : Math.atan2(-z,h)-Math.atan2(bv*Math.sin(q3),av+bv*Math.cos(q3));
+    const local = ry(rz(dv,-q1),-q2-q3);
+    const wristProjection = Math.hypot(local[0],local[1]);
+    const q4 = wristProjection <= EPS ? 0 : Math.atan2(local[1],local[0]);
+    const q5 = Math.atan2(-local[2],wristProjection);
+    const jointAngles = [q1,q2,q3,q4,q5];
+    const fk = sourceFK(av,bv,cv,jointAngles);
+    const positionError = norm(sub(fk.P,pv));
+    const pointingError = norm(sub(fk.d,dv));
+    return {...candidate,...fk,jointAngles,positionError,pointingError,
+      singular: folded || candidate.contact || wristProjection <= EPS || h <= candidate.tol,
+      valid: positionError <= 1e-10*Math.max(s,cv,norm(pv)) && pointingError <= 1e-10 };
+  }
+
+  // These ordered contrasts use physical a,b,c and then virtual ground rho.
+  // The exact affine intersection uses the same forms with integer numerators.
+  const uForm = (a,b,c,r) => a+b-c-r;
+  const vForm = (a,b,c,r) => a-b+c-r;
+  const wForm = (a,b,c,r) => a-b-c+r;
+  function atlasMembership(a,b,c,r) {
+    const total = a+b+c+r;
+    if (!(a>0 && b>0 && c>=0 && r>=0 && Number.isFinite(total))) return 0;
+    if (Math.max(a,b,c,r)/total > .5+EPS) return 0;
+    const u = uForm(a,b,c,r)/total, v = vForm(a,b,c,r)/total, w = wForm(a,b,c,r)/total;
+    return u>=-EPS && Math.min(v,w)<=EPS && Math.max(v,w)>=-EPS ? 3 : 1;
+  }
+
+  function atlas(a,b,c,r) {
+    const total = a+b+c+r;
+    const x = [a,b,c,r].map(length => length/total);
+    const u = uForm(a,b,c,r)/total, v = vForm(a,b,c,r)/total, w = wForm(a,b,c,r)/total;
+    const membership = atlasMembership(a,b,c,r);
+    const assembly = Boolean(membership & 1), full = Boolean(membership & 2);
+    const ordered = [...x].sort((left,right) => left-right);
+    const grashofMargin = ordered[1]+ordered[2]-ordered[0]-ordered[3];
+    return {x,u,v,w,assembly,full,origin:r===0,
+      assemblyBoundary:assembly && Math.abs(ordered[3]-.5)<=EPS,
+      taskEquality:full && [u,v,w].some(value => Math.abs(value)<=EPS),
+      grashof:!assembly ? "unassemblable" : Math.abs(grashofMargin)<=EPS
+        ? "equality" : grashofMargin>0 ? "strict" : "non-grashof"};
+  }
+
+  function decimalParts(value) {
+    // Slider numbers use their shortest round-trip decimal representation.
+    // Frozen decimal strings go through without a binary conversion.
+    const match = String(value).match(/^(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i);
+    if (!match || !Number.isFinite(Number(value))) {
+      throw new RangeError("Expected finite nonnegative decimal lengths");
+    }
+    const fraction = match[2] || "";
+    return [BigInt(match[1]+fraction), Number(match[3] || 0)-fraction.length];
+  }
+
+  function workspaceIntervals(a,b,c) {
+    const parts = [a,b,c].map(decimalParts);
+    const power = Math.min(...parts.map(([,exp]) => exp));
+    const lengths = parts.map(([n,exp]) => n*10n**BigInt(exp-power));
+    const [A,B,C] = lengths, total = A+B+C;
+    if (A<=0n || B<=0n) throw new RangeError("Proximal lengths must be positive");
+    const home = [A,B,C,0n], end = [0n,0n,0n,total];
+    const // eta = n/d. Each form below is affine in eta.
+      assemblyPlanes = home.flatMap((_,i) => [
+        x => x[i], x => 2n*x[i]-total,
+      ]);
+    const forms = [...assemblyPlanes, ...[uForm,vForm,wForm].map(form => x => form(...x))];
+    const breaks = [[0n,1n],[1n,1n]];
+    for (const form of forms) {
+      let n = form(home), d = n-form(end);
+      if (d<0n) { n=-n; d=-d; }
+      if (n>0n && n<d) breaks.push([n,d]);
+    }
+    const compare = ([n,d],[m,e]) => n*e-m*d;
+    breaks.sort((left,right) => Math.sign(Number(compare(left,right))));
+    const knots = breaks.filter((value,i) => !i || compare(value,breaks[i-1])!==0n);
+    const membership = ([n,d]) => {
+      const r = total*n;
+      const x = lengths.map(value => value*(d-n)).concat(r);
+      if (x.some(value => value<0n || 2n*value>total*d)) return 0;
+      const u = uForm(...x), v = vForm(...x), w = wForm(...x);
+      return u>=0n && ((v<=0n && w>=0n) || (v>=0n && w<=0n)) ? 3 : 1;
+    };
+    const cells = [[],[]];
+    function accept(bits,lo,hi) {
+      cells.forEach((intervals,i) => {
+        if (!(bits & (1 << i))) return;
+        const previous = intervals[intervals.length-1];
+        if (previous && compare(previous[1],lo)===0n) previous[1] = hi;
+        else intervals.push([lo,hi]);
+      });
+    }
+    knots.forEach((left,i) => {
+      accept(membership(left),left,left);
+      const right = knots[i+1];
+      if (right) {
+        const [n,d] = left, [m,e] = right;
+        accept(membership([n*e+m*d,2n*d*e]),left,right);
+      }
+    });
+    // Invert eta and round the rational radius only at the API boundary.
+    function radius([n,d]) {
+      const a = total*n, b = d-n;
+      const whole = a/b, remainder = a%b;
+      if (!remainder) return Number(`${whole}e${power}`);
+      const digits = 24 + Math.max(0,b.toString().length-a.toString().length);
+      return Number(`${a*10n**BigInt(digits)/b}e${power-digits}`);
+    }
+    const [reachable,full] = cells.map(intervals => intervals.map(pair => pair.map(radius)));
+    return {reachable,full};
+  }
+
+  function radialIntervals(a,b,c) {
+    const maximum = a+b-c;
+    const gap = Math.abs(a-b);
+    const tol = EPS*Math.max(a+b,c);
+    if (maximum < -tol) return [];
+    const intervals = [];
+    const innerEnd = Math.min(c-gap,maximum);
+    if (innerEnd >= -tol) intervals.push([0,Math.max(0,innerEnd)]);
+    const outerStart = c+gap;
+    if (outerStart <= maximum+tol) intervals.push([outerStart,Math.max(outerStart,maximum)]);
+    if (intervals.length===2 && intervals[0][1]+tol>=intervals[1][0]) {
+      return [[0,intervals[1][1]]];
+    }
+    return intervals;
+  }
+
+  return { TAU, EPS, binary64, derived, cardinal, direction, polar, shell,
+    radialCoverage, directionCoverage,
+    circleCoverage, contains,
+    sourceFK, sourceFrames, pose, atlas, atlasMembership, workspaceIntervals, radialIntervals };
+})();
+
+if (typeof module !== "undefined") module.exports = PointingMath;
+
+</script>
+<script>
+/* inlined: workspace_cases.js */
+/* Generated from frozen workspace_cases.json. */
+const PointingCases = [
+  {
+    "id": "01",
+    "name": "Balanced proximal pair",
+    "lengths_decimal": [
+      "1.2",
+      "1.2",
+      "0.6"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        1.8
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 24.42902447431423,
+    "full_pointing_fraction": 0.216
+  },
+  {
+    "id": "02",
+    "name": "Short terminal link",
+    "lengths_decimal": [
+      "1.6",
+      "1.2",
+      "0.2"
+    ],
+    "reachable_intervals": [
+      [
+        0.2,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0.6,
+        2.6
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.06382520759426,
+    "full_pointing_volume": 72.71739795509174,
+    "full_pointing_fraction": 0.6431535269709543
+  },
+  {
+    "id": "03",
+    "name": "Central island + shell",
+    "lengths_decimal": [
+      "1.4",
+      "1.1",
+      "0.5"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        0.2
+      ],
+      [
+        0.8,
+        2
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 31.399171375078787,
+    "full_pointing_fraction": 0.27762962962962967
+  },
+  {
+    "id": "04",
+    "name": "Longer terminal link",
+    "lengths_decimal": [
+      "1.2",
+      "0.8",
+      "1.0"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        0.6
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 0.9047786842338603,
+    "full_pointing_fraction": 0.008
+  },
+  {
+    "id": "05",
+    "name": "Narrow internal gap",
+    "lengths_decimal": [
+      "1.1",
+      "1.0",
+      "0.9"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        0.8
+      ],
+      [
+        1,
+        1.2
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 5.194099853935124,
+    "full_pointing_fraction": 0.045925925925925926
+  },
+  {
+    "id": "06",
+    "name": "Unequal proximal pair",
+    "lengths_decimal": [
+      "1.9",
+      "0.9",
+      "0.2"
+    ],
+    "reachable_intervals": [
+      [
+        0.8,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        1.2,
+        2.6
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 110.95267494438191,
+    "full_pointing_volume": 66.38394716545471,
+    "full_pointing_fraction": 0.5983086680761099
+  },
+  {
+    "id": "07",
+    "name": "Competing limits",
+    "lengths_decimal": [
+      "1.6",
+      "0.6",
+      "0.8"
+    ],
+    "reachable_intervals": [
+      [
+        0.2,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.06382520759426,
+    "full_pointing_volume": 0,
+    "full_pointing_fraction": 0
+  },
+  {
+    "id": "08",
+    "name": "Terminal-dominated",
+    "lengths_decimal": [
+      "0.9",
+      "0.7",
+      "1.4"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        0.2
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 0.033510321638291124,
+    "full_pointing_fraction": 0.0002962962962962963
+  },
+  {
+    "id": "09",
+    "name": "Exact equality control",
+    "lengths_decimal": [
+      "1.5",
+      "0.75",
+      "0.75"
+    ],
+    "reachable_intervals": [
+      [
+        0,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0,
+        0
+      ],
+      [
+        1.5,
+        1.5
+      ]
+    ],
+    "lower_dimensional_intervals": [
+      [
+        0,
+        0
+      ],
+      [
+        1.5,
+        1.5
+      ]
+    ],
+    "reachable_volume": 113.09733552923254,
+    "full_pointing_volume": 0,
+    "full_pointing_fraction": 0
+  },
+  {
+    "id": "10",
+    "name": "Very short terminal link",
+    "lengths_decimal": [
+      "1.55",
+      "1.4",
+      "0.05"
+    ],
+    "reachable_intervals": [
+      [
+        0.1,
+        3
+      ]
+    ],
+    "full_pointing_intervals": [
+      [
+        0.2,
+        2.9
+      ]
+    ],
+    "lower_dimensional_intervals": [],
+    "reachable_volume": 113.09314673902776,
+    "full_pointing_volume": 102.12689398289699,
+    "full_pointing_fraction": 0.9030334456831735
+  }
+];
+
+</script>
+<script>
+/* inlined: uru_surface.js */
+/* Volumetric boundary of a sampled positive-inside field. No DOM or dependencies. */
+(function (root, factory) {
+  "use strict";
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.UruSurface = factory();
+})(typeof globalThis === "object" ? globalThis : this, function () {
+  "use strict";
+
+  // Freudenthal subdivision. The cube corner bits stand for x, y, z.
+  // All six tetrahedra [0, ring[i], ring[i+1], 7] are right handed.
+  // Every shared square is split along the same global diagonal on both sides.
+  const ring = [1, 3, 2, 6, 4, 5, 1];
+  // Edges AB, AC, AD, BC, BD, CD. Bits A..D are 1 for interior.
+  // Outward triangles for masks 0..7. Complement masks reverse winding.
+  const triangles = [
+    [], [0,1,2], [0,4,3], [1,2,4, 1,4,3],
+    [1,3,5], [2,0,3, 2,3,5], [0,5,1, 0,4,5], [2,4,5]
+  ];
+  function edgeCode(a, b) {
+    // Endpoints are comparable along each coordinate in this subdivision.
+    return (Math.min(a, b) << 3) | (a ^ b);
+  }
+  const cases = Array.from({length: 256}, (_, mask) => {
+    const out = [];
+    for (let i = 0; i < 6; ++i) {
+      const b = ring[i], c = ring[i+1];
+      const edges = [edgeCode(0,b), edgeCode(0,c), edgeCode(0,7),
+                     edgeCode(b,c), edgeCode(b,7), edgeCode(c,7)];
+      const bits = (mask & 1) | (((mask >> b) & 1) << 1) |
+                   (((mask >> c) & 1) << 2) | ((mask >> 4) & 8);
+      const t = triangles[bits < 8 ? bits : 15 - bits];
+      for (let j = 0; j < t.length; j += 3) {
+        out.push(edges[t[j]], edges[t[j + (bits < 8 ? 1 : 2)]],
+                 edges[t[j + (bits < 8 ? 2 : 1)]]);
+      }
+    }
+    return out;
+  });
+
+  function gridAxis(extent, n) {
+    if (!Number.isFinite(extent) || extent <= 0 || !Number.isSafeInteger(n)
+        || n < 2 || n % 2 || (n + 1) ** 3 > 0x7fffffff) {
+      throw new RangeError("Use a finite positive extent and an even subdivision count.");
+    }
+    return Float64Array.from({length:n+1}, (_, i) => ((i - n/2) / (n/2)) * extent);
+  }
+
+  function extract(field, extent, n) {
+    const axis = gridAxis(extent, n);
+    const data = new Float64Array((n+1) ** 3);
+    let index = 0;
+    for (let k = 0; k <= n; ++k)
+      for (let j = 0; j <= n; ++j)
+        for (let i = 0; i <= n; ++i)
+          data[index++] = field(axis[i], axis[j], axis[k]);
+    return extractGrid(data, extent, n);
+  }
+
+  // Layout values[x + (n+1) * (y + (n+1) * z)]. The box must enclose the solid.
+  // The closed analytic set may also have zero-volume components. Keep those in
+  // the analytical layer. Exact zero by itself does not seed a volume here.
+  function extractGrid(values, extent, n, options=null) {
+    // Optional pointwise bracket refinement. Callers supply a signed grid in
+    // which positive means YES for the confirmed envelope, YES or UNKNOWN for
+    // the possible envelope. Movement stays on shared tetrahedron edges.
+    // A bounded transition bracket is not a bound on the rest of an edge,
+    // on a triangle chord or on the continuous volume inside any grid cell.
+    const decide=options?.decide, iterations=options?.iterations??7,
+          mode=options?.mode??"confirmed";
+    const chordPasses=options?.chordPasses??(mode==="confirmed"?4:0);
+    if(options && (typeof decide!=="function"||!["possible","confirmed"].includes(mode)
+        ||!Number.isInteger(iterations)||iterations<1||iterations>12
+        ||!Number.isInteger(chordPasses)||chordPasses<0||chordPasses>4))
+      throw new RangeError("Expected a decision function, confirmed or possible mode and 1–12 iterations, and 0–4 chord passes.");
+    const refinement=options?{mode,iterations,evaluations:0,unknown_probes:0,
+      unknown_edges:0,guard_probes:0,unverified_guard_vertices:0,
+      max_transition_width:0,chord_passes:0,moved_vertices:0,max_inset:0,
+      centroid_audit:null,scope:"Sampled edge transitions only. Continuous containment unresolved."}:null;
+    const axis = gridAxis(extent, n);
+    const m = n + 1, plane = m * m;
+    if (!values || values.length !== m * plane) throw new RangeError("Grid length mismatch.");
+    for (let i = 0; i < values.length; ++i) {
+      if (!Number.isFinite(values[i])) throw new RangeError("Non-finite field at grid index " + i);
+      if (values[i] > 0 && (i < plane || i >= n*plane || i % m === 0 || i % m === n ||
+                           i % plane < m || i % plane >= n*m)) {
+        throw new RangeError("Positive field on grid boundary. Increase the sampling extent.");
+      }
+    }
+
+    const vertices = [], faces = [], innerNodes=[];
+    function admitted(x,y,z) {
+      const result=decide(x,y,z);
+      refinement.evaluations++;
+      if(result==="YES")return true;
+      if(result==="NO")return false;
+      if(result!=="UNKNOWN")throw new Error("Expected YES, NO or UNKNOWN.");
+      refinement.unknown_probes++;
+      return mode==="possible";
+    }
+    const corner = new Int32Array(8);
+    // Each edge belongs to its lower endpoint and one of 7 positive offsets.
+    // Two planes suffice for caching shared vertex indices, stored one-based.
+    const cache = new Int32Array(14 * plane);
+    function vertex(code) {
+      const delta = code & 7, lo = code >> 3;
+      const start = corner[lo], end = corner[lo | delta];
+      const key = (start % (2 * plane)) * 7 + delta - 1;
+      if (cache[key]) return cache[key] - 1;
+      const a = Math.abs(values[start]), b = Math.abs(values[end]);
+      const ratio = Number.isFinite(a+b) ? a / (a+b) : (a/2) / (a/2+b/2);
+      // Keep a contact at a grid node from collapsing incident triangles.
+      // The maximum displacement is 1e-4 of that edge, also after STL rounding
+      // at typical lab resolutions. This mesh is for display and quadrature.
+      let t = Math.max(1e-4, Math.min(1-1e-4, ratio));
+      const x = start % m, y = Math.floor(start / m) % m, z = Math.floor(start / plane);
+      const dx=delta&1?axis[x+1]-axis[x]:0,dy=delta&2?axis[y+1]-axis[y]:0,
+            dz=delta&4?axis[z+1]-axis[z]:0;
+      if(refinement){
+        const before=refinement.unknown_probes;
+        const inside=u=>admitted(axis[x]+u*dx,axis[y]+u*dy,axis[z]+u*dz);
+        if(chordPasses)innerNodes.push(values[start]>0?start:end);
+        let hit=values[start]>0?0:1,miss=1-hit;
+        for(let k=0;k<iterations;k++){
+          const u=(hit+miss)/2;
+          if(inside(u))hit=u;else miss=u;
+        }
+        // Place the vertex on the admitted side of the transition. If all
+        // probes missed, retain a distinct vertex even at a nodal contact
+        // and report any remaining unverified offset explicitly.
+        t=hit;
+        if(hit===0||hit===1){
+          t=hit===0?1e-4:1-1e-4;
+          refinement.guard_probes++;
+          if(!inside(t))refinement.unverified_guard_vertices++;
+        }
+        if(before!==refinement.unknown_probes)refinement.unknown_edges++;
+        refinement.max_transition_width=Math.max(refinement.max_transition_width,
+          Math.hypot(dx,dy,dz)*Math.abs(hit-miss));
+      }
+      const v = [axis[x]+t*dx,axis[y]+t*dy,axis[z]+t*dz];
+      cache[key] = vertices.push(v);
+      return cache[key] - 1;
+    }
+
+
+    for (let z = 0; z < n; ++z) {
+      const next = ((z+1) & 1) * 7 * plane;
+      cache.fill(0, next, next + 7 * plane);
+      for (let y = 0; y < n; ++y) {
+        for (let x = 0, i = z*plane + y*m; x < n; ++x, ++i) {
+          const j = i + plane;
+          const mask = (values[i] > 0) | ((values[i+1] > 0) << 1) |
+            ((values[i+m] > 0) << 2) | ((values[i+m+1] > 0) << 3) |
+            ((values[j] > 0) << 4) | ((values[j+1] > 0) << 5) |
+            ((values[j+m] > 0) << 6) | ((values[j+m+1] > 0) << 7);
+          if (mask === 0 || mask === 255) continue;
+          corner[0]=i; corner[1]=i+1; corner[2]=i+m; corner[3]=i+m+1;
+          corner[4]=j; corner[5]=j+1; corner[6]=j+m; corner[7]=j+m+1;
+          const t = cases[mask];
+          for (let q = 0; q < t.length; q += 3) {
+            const ia = vertex(t[q]), ib = vertex(t[q+1]), ic = vertex(t[q+2]);
+            faces.push([ia,ib,ic]);
+          }
+        }
+      }
+    }
+    if(refinement&&chordPasses) {
+      // An edge hit does not imply that chords across concave regions lie in
+      // the workspace. Pull only failed faces' vertices toward their incident
+      // inside nodes, by at most 15/128 edge lengths. Require each new vertex
+      // to be admitted. Recheck all touched faces, including their neighbors.
+      const initial=vertices.slice(),dirty=new Uint8Array(vertices.length).fill(1),
+        flags=new Uint8Array(faces.length);
+      const spacing=extent/(n/2);
+      for(let pass=0;pass<=chordPasses;pass++){
+        let no=0,unknown=0;
+        const marked=new Set();
+        for(let index=0;index<faces.length;index++){
+          const [i,j,k]=faces[index];
+          if(dirty[i]||dirty[j]||dirty[k]){
+            const a=vertices[i],b=vertices[j],c=vertices[k];
+            const prior=refinement.unknown_probes;
+            const hit=admitted((a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3);
+            flags[index]=prior!==refinement.unknown_probes?2:(hit?0:1);
+          }
+          if(flags[index]===2)unknown++;
+          else if(flags[index]===1)no++;
+          if(flags[index]===1||(mode==="confirmed"&&flags[index]===2)){
+            marked.add(i);marked.add(j);marked.add(k);
+          }
+        }
+        refinement.centroid_audit={yes:faces.length-no-unknown,no,unknown};
+        if(!marked.size||pass===chordPasses)break;
+        refinement.chord_passes++;
+        dirty.fill(0);
+        for(const i of marked){
+          const idx=innerNodes[i],p=initial[i],anchor=[axis[idx%m],
+            axis[Math.floor(idx/m)%m],axis[Math.floor(idx/plane)]];
+          const d=p.map((x,j)=>x-anchor[j]),len=Math.max(...d.map(Math.abs));
+          const fraction=Math.min(spacing*((2**(pass+1)-1)/128),len-1e-4*spacing)/len;
+          if(!(fraction>0))continue;
+          const next=p.map((x,j)=>x-fraction*d[j]);
+          if(!admitted(...next))continue;
+          if(vertices[i]===p)refinement.moved_vertices++;
+          vertices[i]=next;dirty[i]=1;
+          refinement.max_inset=Math.max(refinement.max_inset,Math.hypot(...d)*fraction);
+        }
+      }
+    }
+    let volume6=0,area2=0;
+    for(const [ia,ib,ic] of faces){
+      const a=vertices[ia],b=vertices[ib],c=vertices[ic];
+      const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+      const vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      volume6+=a[0]*nx+a[1]*ny+a[2]*nz;
+      area2+=Math.sqrt(nx*nx+ny*ny+nz*nz);
+    }
+    const mesh={vertices, faces, volume:volume6/6, area:area2/2};
+    if(refinement)mesh.refinement=refinement;
+    return mesh;
+  }
+  return Object.freeze({extract, extractGrid});
+});
+
+</script>
+<script>
+/* inlined: uru_inverse.js */
+/* URU point requests. Coordinates are world XYZ, physical stops are closed
+ * unwrapped degrees, and the returned witness is in unwrapped radians.
+ * An admissible direction does not imply a continuous motion. */
+(function (root, factory) {
+  "use strict";
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.UruInverse = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const PI = Math.PI, TAU = 2 * PI, DEG = PI / 180;
+  const eps = Number.EPSILON, trigGuard = 64 * eps;
+
+  function finite3(v) {
+    return v && v.length === 3 && Number.isFinite(v[0]) &&
+      Number.isFinite(v[1]) && Number.isFinite(v[2]);
+  }
+
+  // Exact decimal gaps for an authored unit vector at a nearly tangent
+  // proximal triangle. Preserve thin triangles by converting the differences
+  // to floating point only AFTER the sign test, including a tiny positive c.
+  function contactGaps(lengths, p, d) {
+    const parts = [...lengths, ...p, ...d].map(value => {
+      const [digits, exponent = "0"] = String(value).split("e");
+      return [BigInt(digits.replace(".", "")),
+        (digits.split(".")[1] || "").length - Number(exponent)];
+    });
+    const pow = Math.max(0, ...parts.map(item => item[1]));
+    const s = 10n ** BigInt(pow);
+    const [a,b,c,x,y,z,u,v,w] = parts.map(([n,k]) => n * 10n ** BigInt(pow-k));
+    if (u*u+v*v+w*w !== s*s && c !== 0n) return null;
+    const X=x*s-c*u, Y=y*s-c*v, Z=z*s-c*w, squared=X*X+Y*Y+Z*Z;
+    const inner=squared-(a-b)**2n*s*s, outer=(a+b)**2n*s*s-squared;
+    if (inner < 0n || outer < 0n) return {outside:true};
+    const gap = num => Number(num.toString() + "e-" + 4 * pow);
+    return {inner:gap(inner), outer:gap(outer), axis:X===0n && Y===0n};
+  }
+
+  function exactWristXY(c, p, d) {
+    const parts=[c,p[0],p[1],d[0],d[1]].map(value=>{
+      const [digits,exponent="0"]=String(value).split("e");
+      return [BigInt(digits.replace(".","")),
+        (digits.split(".")[1]||"").length-Number(exponent)];
+    });
+    const power=Math.max(0,...parts.map(item=>item[1])),scale=10n**BigInt(power);
+    const [C,X,Y,U,V]=parts.map(([n,k])=>n*10n**BigInt(power-k));
+    return {x:X*scale-C*U,y:Y*scale-C*V};
+  }
+
+  // The reviewed authored-decimal control has a closed ±45° yaw sector.
+  // Compare its bearing before binary64 subtraction and force the exact
+  // endpoint angle at equality.  No angular allowance is introduced.
+  function authoredYaw45(pair, sheet, wrist) {
+    if (!pair || pair[1]-pair[0]!==90) return null;
+    const turns=Math.round((pair[0]+45)/360);
+    if (pair[0]!==360*turns-45 || pair[1]!==360*turns+45) return null;
+    const x=sheet ? -wrist.x : wrist.x, y=sheet ? -wrist.y : wrist.y;
+    if (x<0n || y>x || y< -x) return {admissible:false,angle:null};
+    if (y===x) return {admissible:true,angle:pair[1]*DEG};
+    if (y===-x) return {admissible:true,angle:pair[0]*DEG};
+    return {admissible:true,angle:null};
+  }
+
+  // Direct composition of z,y,y,z,y rotations for an independent FK check.
+  function forward(lengths, q) {
+    let ex=[1,0,0], ey=[0,1,0], ez=[0,0,1];
+    const points=[[0,0,0]];
+    for (let i=0; i<5; i++) {
+      const co=Math.cos(q[i]), si=Math.sin(q[i]);
+      const zAxis = i===0 || i===3, tangent=zAxis ? ey : ez;
+      const sign=zAxis ? 1 : -1;
+      const nextX=ex.map((v,j)=>co*v+sign*si*tangent[j]);
+      const nextT=tangent.map((v,j)=>co*v-sign*si*ex[j]);
+      ex=nextX;
+      if (zAxis) ey=nextT; else ez=nextT;
+      if (i===1 || i===2 || i===4) {
+        const p=points[points.length-1];
+        points.push(p.map((v,j)=>v+lengths[points.length-1]*ex[j]));
+      }
+    }
+    return {points, direction:ex};
+  }
+
+  function failure(status, reason) {
+    return {status, q:null, points:null, residual:null,
+      positionError:null, directionError:null, reason};
+  }
+
+  function compile(lengths, limits, sample, options={}) {
+    if (!finite3(lengths) || lengths[0]<=0 || lengths[1]<=0 || lengths[2]<0 ||
+        !Number.isFinite(lengths[0]+lengths[1]+lengths[2])) {
+      throw new RangeError("Use finite lengths a,b > 0 and c >= 0.");
+    }
+    if (!Array.isArray(limits) || limits.length!==5) {
+      throw new RangeError("Specify five physical joint domains.");
+    }
+    const [a,b,c] = lengths, scale=a+b+c;
+    const lower=[], upper=[], free=[];
+    for (const pair of limits) {
+      if (pair !== null && (!Array.isArray(pair) || pair.length!==2 ||
+          !Number.isFinite(pair[0]) || !Number.isFinite(pair[1]) || pair[0]>pair[1])) {
+        throw new RangeError("Use null or a closed ordered interval in degrees.");
+      }
+      lower.push(pair===null ? -Infinity : pair[0]*DEG);
+      upper.push(pair===null ? Infinity : pair[1]*DEG);
+      free.push(pair===null || pair[1]-pair[0]>=360);
+    }
+    const inner2=(a-b)*(a-b), outer2=(a+b)*(a+b);
+    const guard=trigGuard*scale*scale;
+    let uncertain=false;
+
+    // No angular slack is added to a physical stop. A near miss can prevent
+    // a definitive exclusion but never widen an interval for acceptance.
+    function lift(angle, i) {
+      const lo=lower[i], hi=upper[i];
+      if ((sample && free[i]) || (angle>=lo && angle<=hi)) return angle;
+      const k=Math.round(((angle<lo ? lo : hi)-angle)/TAU);
+      const y=angle+TAU*k;
+      if (y>=lo && y<=hi) return y;
+      const z=y<lo ? y+TAU : y-TAU;
+      if (z>=lo && z<=hi) return z;
+      if (!sample && Math.min(Math.abs(y-lo), Math.abs(y-hi),
+          Math.abs(z-lo), Math.abs(z-hi)) <= trigGuard*(1+Math.abs(y))) uncertain=true;
+      return NaN;
+    }
+
+    function representative(i) {
+      return lower[i]<=0 && upper[i]>=0 ? 0 : 0.5*lower[i]+0.5*upper[i];
+    }
+
+    function finish(q, x,y,z, dx,dy,dz) {
+      const {points,direction}=forward(lengths, q);
+      const [X,Y,Z]=points[3], [u,v,w]=direction;
+      const pe=Math.hypot(X-x,Y-y,Z-z), de=Math.hypot(u-dx,v-dy,w-dz);
+      if (!(pe<=2e-10*scale && de<=2e-10) ||
+          !q.every((v,j)=>v>=lower[j] && v<=upper[j])) {
+        uncertain=true;
+        return null;
+      }
+      return {status:"YES", q, points, direction, positionError:pe, directionError:de,
+        residual:Math.max(pe,de), reason:"Physical lift verified by forward kinematics"};
+    }
+
+    // Use two shoulder sheets, both elbow signs, and two wrist sheets.
+    // The sample path is allocation free for regular points. It is only a
+    // mesh probe. A false probe can include a singular unresolved request.
+    return function probe(x,y,z, dx,dy,dz, authored) {
+      uncertain=false;
+      const X=x-c*dx, Y=y-c*dy, Z=z-c*dz;
+      const H2=X*X+Y*Y, R2=H2+Z*Z;
+      let inner=R2-inner2, outer=outer2-R2;
+      if (inner < -guard || outer < -guard) return sample ? false :
+        failure("NO","Wrist outside the ideal proximal shell");
+      const H=Math.sqrt(H2);
+      let axis=H===0;
+      if (sample) {
+        if (inner<0) inner=0;
+        if (outer<0) outer=0;
+      } else if (inner<=guard || outer<=guard || H<=trigGuard*scale) {
+        const exact=contactGaps(lengths, [x,y,z], authored?.d||authored);
+        if (exact && exact.outside) return failure("NO","Wrist outside the ideal proximal shell");
+        if (exact) {
+          inner=exact.inner;
+          outer=exact.outer;
+          axis=exact.axis;
+          if (!axis && H===0) return failure("UNKNOWN","Wrist bearing unresolved");
+        } else if (inner<=guard || outer<=guard) {
+          return failure("UNKNOWN","Rounded direction at a proximal contact");
+        }
+      }
+      if (!sample && (!Number.isFinite(inner+outer) || !(a*b>0))) {
+        return failure("UNKNOWN","Geometry outside numerical range");
+      }
+      const folded=axis && a===b && inner===0;
+      if (!sample && (axis || H<=trigGuard*scale || inner<=guard || outer<=guard)) uncertain=true;
+      const azimuth=axis ? representative(0) : Math.atan2(Y,X);
+      const cos3=(inner-outer)/(4*a*b);
+      const sin3=Math.sqrt(inner)*Math.sqrt(outer)/(2*a*b);
+      const elbow=Math.atan2(sin3,cos3);
+      const shoulderOffset=Math.atan2(b*sin3, (inner+(a-b)*(2*a))/(2*a));
+      const exactBearing=options.inputProvenance==="authored-decimal"&&authored?.p
+        ? exactWristXY(c,authored.p,authored.d) : null;
+      for (let sheet=0; sheet<2; sheet++) {
+        let bearing=axis ? (sheet ? Math.atan2(dy,dx) : azimuth) : azimuth+sheet*PI;
+        const yawAdmission=exactBearing&&!axis
+          ? authoredYaw45(limits[0],sheet,exactBearing) : null;
+        if (yawAdmission&&!yawAdmission.admissible) continue;
+        if (yawAdmission?.angle!==null&&yawAdmission?.angle!==undefined)
+          bearing=yawAdmission.angle;
+        const q1=lift(bearing,0);
+        if (!Number.isFinite(q1)) continue;
+        const h=sheet ? -H : H;
+        const ca=axis ? Math.cos(q1) : X/h, sa=axis ? Math.sin(q1) : Y/h;
+        const radial=ca*dx+sa*dy, tangent=-sa*dx+ca*dy;
+        const aim=Math.atan2(-Z,h);
+        for (let sign=1; sign>=-1; sign-=2) {
+          const e=sign*elbow;
+          const q3=lift(e,2);
+          if (!Number.isFinite(q3)) continue;
+          const pitch=folded ? representative(1) : aim-sign*shoulderOffset;
+          const q2=lift(pitch,1);
+          if (!Number.isFinite(q2)) continue;
+          if (sample && free[3] && free[4]) return true;
+          const cp=Math.cos(pitch+e), sp=Math.sin(pitch+e);
+          const vx=cp*radial-sp*dz, vz=sp*radial+cp*dz;
+          const horizontal=Math.sqrt(vx*vx+tangent*tangent);
+          const pole=horizontal<=trigGuard;
+          if (!sample && pole) uncertain=true;
+          const u=pole ? representative(3) : Math.atan2(tangent,vx);
+          const t=Math.atan2(-vz,horizontal);
+          for (let wrist=0; wrist<2; wrist++) {
+            const q4=lift(wrist ? u+PI : u,3);
+            if (!Number.isFinite(q4)) continue;
+            const q5=lift(wrist ? PI-t : t,4);
+            if (!Number.isFinite(q5)) continue;
+            if (sample) return true;
+            const result=finish([q1,q2,q3,q4,q5],x,y,z,dx,dy,dz);
+            if (result) return result;
+          }
+        }
+      }
+      if (sample) return false;
+      return uncertain ? failure("UNKNOWN","Singular branch or unresolved stop contact") :
+        failure("NO","Every regular inverse branch violates a physical stop");
+    };
+  }
+
+  function solve(lengths, p, d, limits, options={}) {
+    if (!finite3(p) || !finite3(d)) throw new RangeError("Expected finite target and direction");
+    const norm=Math.hypot(...d);
+    if (Math.abs(norm-1)>2e-12) throw new RangeError("Expected a unit direction");
+    const target=options.inputProvenance==="derived-cardinal"
+      ? p.map(value=>Math.abs(value)<=64*eps*Math.max(1,...p.map(Math.abs))?0:value)
+      : p;
+    const direction=d.map(value=>value/norm);
+    return compile(lengths,limits,false,options)(
+      target[0],target[1],target[2],direction[0],direction[1],direction[2],
+      {p:target,d:direction});
+  }
+  function makeProbe(lengths,limits) {
+    return compile(lengths,limits,true);
+  }
+  return Object.freeze({solve, makeProbe, forward});
+});
+
+</script>
+<script>
+/* inlined: uru_position.js */
+/* Position-only URU decisions.  No tool-direction sampling is used here.
+ *
+ * Coordinates are world XYZ.  Joint domains are closed, lifted intervals in
+ * degrees and follow the physical z,y,y,z,y source order.  A numerical wrist
+ * search can establish YES; only analytical outer bounds establish NO.
+ */
+(function(root,factory) {
+  "use strict";
+  const api=factory(typeof module==="object"&&module.exports
+    ? require("./uru_inverse.js") : root.UruInverse);
+  if(typeof module==="object"&&module.exports)module.exports=api;
+  else root.UruPosition=api;
+})(globalThis,function(IK) {
+  "use strict";
+  const PI=Math.PI,TAU=2*PI,DEG=PI/180;
+  const finite3=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
+  const unrestricted=pair=>pair===null||pair[1]-pair[0]>=360;
+  const intervalContains=(pair,angle)=>{
+    if(pair===null)return true;
+    const lo=pair[0]*DEG,hi=pair[1]*DEG;
+    const first=Math.ceil((lo-angle)/TAU);
+    return angle+TAU*first<=hi;
+  };
+  function validate(lengths,limits) {
+    if(!finite3(lengths)||lengths[0]<=0||lengths[1]<=0||lengths[2]<0)
+      throw new RangeError("Use finite lengths a,b > 0 and c >= 0.");
+    if(!Array.isArray(limits)||limits.length!==5||!limits.every(pair=>pair===null||
+      Array.isArray(pair)&&pair.length===2&&pair.every(Number.isFinite)&&pair[0]<=pair[1]))
+      throw new RangeError("Use five closed lifted intervals or null.");
+  }
+  function sphereVolume(intervals) {
+    return 4*PI/3*intervals.reduce((sum,[lo,hi])=>sum+hi**3-lo**3,0);
+  }
+
+  // With free q1..q4, the two choices q4=0,pi give planar bands for
+  // effective second-link lengths b+c and |b-c|. If these bands do not
+  // meet, a radial range alone cannot describe the missing axial region.
+  function radialShell(lengths,limits) {
+    validate(lengths,limits);
+    const [a,b,c]=lengths,q5=limits[4];
+    if([0,1,2,3].every(i=>unrestricted(limits[i]))&&intervalContains(q5,0)){
+      const A=b+c,B=Math.abs(b-c);
+      const lower=Math.min(Math.abs(a-A),Math.abs(a-B)),upper=a+b+c;
+      const locked=q5!==null&&q5[0]===q5[1]&&q5[0]%360===0;
+      const solid=a>=Math.min(b,c);
+      const intervals=solid?[[lower,upper]]:[[Math.abs(a-B),a+B],[Math.abs(a-A),upper]];
+      return Object.freeze({status:solid?"EXACT":"LOWER_BOUND",intervals,volume:sphereVolume(intervals),
+        exact:locked&&solid,retained_by_profile:true,
+        proof:solid?"Overlapping q4=0 and pi bands cover the q5=0 radial image":
+          "Disjoint q4 bands require a horizontal projection test between them"});
+    }
+    return Object.freeze({status:"UNKNOWN",intervals:[],volume:null,exact:false,
+      retained_by_profile:false,proof:null});
+  }
+
+  // Restricting q5 to zero with free shoulder yaw and pitch leaves a
+  // bilinear radius equation in X=cos(q3), Y=cos(q4). The allowed Y must
+  // also satisfy c²(1-Y²) <= px²+py². This test retains the polar holes.
+  function lockedPitchPosition(l,p,s){
+    const [a,b,c]=l,[x,y,z]=p;
+    if(!c||!unrestricted(s[0])||!unrestricted(s[1])||!s[4]||
+       s[4][0]!==s[4][1]||s[4][0]%360!==0)return null;
+    const bounds=pair=>{
+      if(unrestricted(pair))return [-1,1];
+      const [u,v]=pair.map(t=>Math.cos(t*DEG));
+      return [intervalContains(pair,PI)?-1:Math.min(u,v),intervalContains(pair,0)?1:Math.max(u,v)];
+    };
+    const [x0,x1]=bounds(s[2]),[y0,y1]=bounds(s[3]);
+    const h=Math.hypot(x,y),lambda=Math.sqrt(Math.max(0,(c-h)*(c+h)))/c;
+    const r2=x*x+y*y+z*z,eps=512*Number.EPSILON*Math.max(1,(a+b+c)**2);
+    const f=(X,Y)=>a*a+b*b+c*c+2*a*b*X+2*c*(b+a*X)*Y-r2;
+    let near=false;
+    for(const [u,v] of [[y0,Math.min(-lambda,y1)],[Math.max(lambda,y0),y1]]){
+      if(u>v){if(u-v<1e-12)near=true;continue;}
+      const candidates=[u,v];
+      for(const X of [x0,x1]){
+        const slope=2*c*(b+a*X);
+        if(slope)candidates.push(-f(X,0)/slope);
+      }
+      const corners=[f(x0,u),f(x1,u),f(x0,v),f(x1,v)];
+      if(Math.min(...corners)>eps||Math.max(...corners)<-eps)continue;
+      near=true;
+      for(const Y of candidates){
+        if(Y<u-1e-12||Y>v+1e-12)continue;
+        const angle=Math.acos(Math.min(1,Math.max(-1,Y)));
+        for(const q of [angle,-angle]){
+          const hits=fixedWristCandidates(l,p,s,q,0);
+          if(hits.length)return {decision:"YES",q:hits[0].q,proof_status:"PROVED",
+            production_position_error:hits[0].productionError,
+            independent_position_error:hits[0].independentError,
+            sample_status:"NOT_USED",direction_count_used:0,reason:"Locked-pitch bilinear witness"};
+        }
+      }
+    }
+    return near?null:{decision:"NO",q:null,proof_status:"PROVED",sample_status:"NOT_USED",
+      direction_count_used:0,production_position_error:null,independent_position_error:null,
+      reason:"Locked-pitch radius and horizontal projection are incompatible"};
+  }
+
+  // For equal proximal links and free q1..4, the minimum reach for
+  // symmetric pitch [-A,A] (0<=A<=90, c<=a) follows at q4=pi. Fixed
+  // q5 gives a concave minimum squared radius as a function of cos(q4).
+  function pitchBand(l,s){
+    const [a,b,c]=l,pair=s[4];
+    if(!pair||!c||c>a||a!==b||!s.slice(0,4).every(unrestricted))return null;
+    // (q1+pi,pi-q2,-q3,-q4,-q5) gives the same position and tool
+    // pointing, so a one-sided pitch range is enough when q1..4 are free.
+    const zero=360*Math.ceil(pair[0]/360);
+    if(zero>pair[1])return null;
+    const sign=zero-pair[0]>pair[1]-zero?-1:1;
+    const alpha=Math.max(zero-pair[0],pair[1]-zero);
+    if(alpha<=0||alpha>=90)return null;
+    const B=Math.hypot(a-c,2*Math.sqrt(a*c)*Math.sin(alpha*DEG/2));
+    return {alpha,sign,lower:Math.max(0,a-B),upper:a+b+c};
+  }
+  function widerPitchWitness(l,p,s,band){
+    const [a,,c]=l,r=Math.hypot(...p);
+    if(r<band.lower-1e-12*band.upper)return {decision:"NO",q:null,proof_status:"PROVED",
+      sample_status:"NOT_USED",direction_count_used:0,production_position_error:null,
+      independent_position_error:null,reason:"Below the symmetric pitch minimum radius"};
+    if(r>=c)return null;
+    // Choose an effective forearm length strictly inside the triangle
+    // interval where possible. At r=0 take the exact length a.
+    const B=(a-r+Math.min(a+r,Math.hypot(a-c,2*Math.sqrt(a*c)*Math.sin(band.alpha*DEG/2))))/2;
+    const pitch=Math.acos(Math.min(1,Math.max(-1,(a*a+c*c-B*B)/(2*a*c))));
+    for(const q5 of [pitch,band.alpha*DEG]){
+      const hit=fixedWristCandidates(l,p,s,PI,band.sign*q5)[0];
+      if(hit)return {decision:"YES",q:hit.q,reason:"Symmetric pitch planar witness",proof_status:"PROVED",
+        sample_status:"NOT_USED",direction_count_used:0,production_position_error:hit.productionError,
+        independent_position_error:hit.independentError};
+    }
+    return null;
+  }
+
+  function lift(angle,pair) {
+    if(pair===null)return angle;
+    const lo=pair[0]*DEG,hi=pair[1]*DEG;
+    if(angle>=lo&&angle<=hi)return angle;
+    // Return the literal endpoint when the inverse loses a few ulps.
+    // A candidate must still pass both forward checks.
+    for(const stop of [lo,hi]){
+      const equivalent=angle+TAU*Math.round((stop-angle)/TAU);
+      if(Math.abs(equivalent-stop)<=64*Number.EPSILON*Math.max(1,Math.abs(stop),Math.abs(angle)))return stop;
+    }
+    const first=Math.ceil((lo-angle)/TAU),value=angle+TAU*first;
+    return value>=lo&&value<=hi?value:null;
+  }
+  function wristValues(pair) {
+    if(pair===null||pair[1]-pair[0]>=360)
+      return [-PI,-3*PI/4,-PI/2,-PI/4,0,PI/4,PI/2,3*PI/4,PI];
+    const lo=pair[0]*DEG,hi=pair[1]*DEG,values=[];
+    for(let i=0;i<=8;i++)values.push(lo+(hi-lo)*i/8);
+    for(const special of [-PI,-PI/2,0,PI/2,PI])
+      if(special>=lo&&special<=hi)values.push(special);
+    return [...new Set(values)].sort((x,y)=>x-y);
+  }
+  function representatives(pair,critical=[0]) {
+    if(pair===null||pair[1]-pair[0]>=360)return critical;
+    const lo=pair[0]*DEG,hi=pair[1]*DEG,values=[lo,(lo+hi)/2,hi];
+    for(const angle of critical){
+      const first=Math.ceil((lo-angle)/TAU),last=Math.floor((hi-angle)/TAU);
+      for(let turn=first;turn<=last;turn++)values.push(angle+turn*TAU);
+    }
+    return [...new Set(values)];
+  }
+  function independentPosition(lengths,q) {
+    const [a,b,c]=lengths,[q1,q2,q3,q4,q5]=q;
+    const c1=Math.cos(q1),s1=Math.sin(q1),c2=Math.cos(q2),s2=Math.sin(q2);
+    const c23=Math.cos(q2+q3),s23=Math.sin(q2+q3);
+    // Product Rz(q1)Ry(q2)Ry(q3)Rz(q4)Ry(q5)e_x, evaluated independently
+    // from uru_inverse.forward.
+    const local=[Math.cos(q4)*Math.cos(q5),Math.sin(q4)*Math.cos(q5),-Math.sin(q5)];
+    const afterElbow=[
+      c23*local[0]+s23*local[2],
+      local[1],
+      -s23*local[0]+c23*local[2],
+    ];
+    return [
+      c1*(a*c2+b*c23+c*afterElbow[0])-s1*c*afterElbow[1],
+      s1*(a*c2+b*c23+c*afterElbow[0])+c1*c*afterElbow[1],
+      -a*s2-b*s23+c*afterElbow[2],
+    ];
+  }
+  const error=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+
+  function fixedWristCandidates(lengths,p,limits,q4,q5) {
+    const [a,b,c]=lengths,[x,y,z]=p;
+    q4=lift(q4,limits[3]);q5=lift(q5,limits[4]);
+    if(q4===null||q5===null)return [];
+    const v=[b+c*Math.cos(q4)*Math.cos(q5),
+      c*Math.sin(q4)*Math.cos(q5),-c*Math.sin(q5)];
+    const A=Math.hypot(v[0],v[2]),v2=v[0]**2+v[1]**2+v[2]**2;
+    const D=(x*x+y*y+z*z-a*a-v2)/(2*a);
+    const result=[];
+    const singularTolerance=64*Number.EPSILON*Math.max(1,a,b,c);
+    let q3Values;
+    if(A<=singularTolerance){
+      if(Math.abs(D)>singularTolerance)return result;
+      q3Values=representatives(limits[2],[0,PI,-PI]);
+    }else{
+      const ratio=D/A,guard=128*Number.EPSILON;
+      if(ratio < -1-guard || ratio > 1+guard)return result;
+      const delta=Math.acos(Math.max(-1,Math.min(1,ratio))),phase=Math.atan2(v[2],v[0]);
+      const raw=[phase+delta,phase-delta,...representatives(limits[2],[0,PI,-PI])];
+      const equationGuard=256*Number.EPSILON*Math.max(1,Math.abs(D),A);
+      q3Values=raw.filter((value,index)=>
+        Math.abs(A*Math.cos(value-phase)-D)<=equationGuard&&
+        !raw.slice(0,index).some(old=>Math.abs(value-old)<=64*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(old))));
+    }
+    for(const q3raw of q3Values){
+      const q3=lift(q3raw,limits[2]);if(q3===null)continue;
+      const co=Math.cos(q3),si=Math.sin(q3);
+      const u=[a+co*v[0]+si*v[2],v[1],-si*v[0]+co*v[2]];
+      const horizontal2=x*x+y*y-u[1]*u[1],scale=Math.max(1,a+b+c);
+      if(horizontal2 < -128*Number.EPSILON*scale*scale)continue;
+      const h0=Math.sqrt(Math.max(0,horizontal2));
+      for(const h of new Set([h0,-h0])){
+        const q1Values=Math.hypot(x,y)<=singularTolerance&&Math.abs(u[1])<=singularTolerance
+          ?representatives(limits[0],[0])
+          :[Math.atan2(y,x)-Math.atan2(u[1],h)];
+        const q2Values=Math.hypot(u[0],u[2])<=singularTolerance&&Math.hypot(z,h)<=singularTolerance
+          ?representatives(limits[1],[0])
+          :[Math.atan2(u[2],u[0])-Math.atan2(z,h)];
+        for(const q1raw of q1Values)for(const q2raw of q2Values){
+          const q1=lift(q1raw,limits[0]),q2=lift(q2raw,limits[1]);
+          if(q1===null||q2===null)continue;
+          const q=[q1,q2,q3,q4,q5],source=IK.forward(lengths,q).points[3];
+          const independent=independentPosition(lengths,q);
+          const productionError=error(source,p),independentError=error(independent,p);
+          if(productionError<=3e-10*scale&&independentError<=3e-10*scale)
+            result.push({q,productionError,independentError});
+        }
+      }
+    }
+    return result;
+  }
+
+  function exactShellWitness(lengths,p,limits) {
+    const shell=radialShell(lengths,limits);
+    if(shell.status!=="EXACT")return null;
+    const rho=Math.hypot(...p),[lo,hi]=shell.intervals[0],scale=hi;
+    if(rho<lo||rho>hi)return null;
+    const [a,b,c]=lengths,B=b+c,H=Math.hypot(p[0],p[1]);
+    if(!rho&&lo===0)return null;
+    const cos3=Math.max(-1,Math.min(1,(rho*rho-a*a-B*B)/(2*a*B)));
+    for(const sign of [1,-1]){
+      const q3=sign*Math.acos(cos3);
+      const q1=H?Math.atan2(p[1],p[0]):0;
+      const q2=Math.atan2(-p[2],H)-Math.atan2(B*Math.sin(q3),a+B*Math.cos(q3));
+      const q=[q1,q2,q3,0,0];
+      if(q.every((value,i)=>lift(value,limits[i])!==null)){
+        const lifted=q.map((value,i)=>lift(value,limits[i]));
+        const source=IK.forward(lengths,lifted).points[3],independent=independentPosition(lengths,lifted);
+        const productionError=error(source,p),independentError=error(independent,p);
+        if(productionError<=3e-10*scale&&independentError<=3e-10*scale)
+          return {q:lifted,productionError,independentError};
+      }
+    }
+    return null;
+  }
+
+  function verifiedWitness(lengths,p,limits,raw) {
+    const q=raw.map((value,index)=>lift(value,limits[index]));
+    if(q.some(value=>value===null))return null;
+    const source=IK.forward(lengths,q).points[3],independent=independentPosition(lengths,q);
+    const scale=Math.max(1,...lengths,Math.hypot(...p));
+    const productionError=error(source,p),independentError=error(independent,p);
+    return productionError<=3e-10*scale&&independentError<=3e-10*scale
+      ?{q,productionError,independentError}:null;
+  }
+  function liftRange(angle,lo,hi) {
+    const value=angle+TAU*Math.ceil((lo-angle)/TAU);
+    return value<=hi?value:null;
+  }
+  function proximalDistanceRange(lengths,p,rlo,rhi,slo,shi,elo,ehi) {
+    const [a,b]=lengths,[x,y,z]=p;
+    let min=Infinity,max=-Infinity,minq=null,maxq=null;
+    const bearing=Math.atan2(y,x),rset=[rlo,rhi,liftRange(bearing,rlo,rhi),
+      liftRange(bearing+PI,rlo,rhi)];
+    for(const r of rset){
+      if(r===null)continue;
+      const X=x*Math.cos(r)+y*Math.sin(r),Y=-z;
+      const add=(s,e)=>{
+        if(s===null||e===null)return;
+        const w=a*Math.cos(s)+b*Math.cos(s+e),Z=a*Math.sin(s)+b*Math.sin(s+e);
+        const value=(x-w*Math.cos(r))**2+(y-w*Math.sin(r))**2+(Y-Z)**2;
+        if(value<min){min=value;minq=[r,s,e]}
+        if(value>max){max=value;maxq=[r,s,e]}
+      };
+      for(const e of [elo,ehi,liftRange(0,elo,ehi),liftRange(PI,elo,ehi)]){
+        if(e===null)continue;
+        const s=Math.atan2(Y,X)-Math.atan2(b*Math.sin(e),a+b*Math.cos(e));
+        add(slo,e);add(shi,e);add(liftRange(s,slo,shi),e);add(liftRange(s+PI,slo,shi),e);
+      }
+      for(const s of [slo,shi]){
+        const e=Math.atan2(Y-a*Math.sin(s),X-a*Math.cos(s))-s;
+        add(s,liftRange(e,elo,ehi));add(s,liftRange(e+PI,elo,ehi));
+      }
+      const cosine=(X*X+Y*Y-a*a-b*b)/(2*a*b);
+      if(Math.abs(cosine)<=1){
+        for(const angle of [Math.acos(cosine),-Math.acos(cosine)]){
+          const e=liftRange(angle,elo,ehi);
+          if(e!==null)add(liftRange(Math.atan2(Y,X)-Math.atan2(b*Math.sin(e),a+b*Math.cos(e)),slo,shi),e);
+        }
+      }
+    }
+    if(!minq||!maxq)throw Error("Reviewed proximal box produced no extrema.");
+    return {min:Math.sqrt(min),max:Math.sqrt(max),minq,maxq};
+  }
+  function proximalCrossing(lengths,p,limits,lower,upper) {
+    const [a,b,c]=lengths;
+    const radius=([r,s,e])=>{
+      const h=a*Math.cos(s)+b*Math.cos(s+e);
+      return Math.hypot(p[0]-h*Math.cos(r),p[1]-h*Math.sin(r),
+        p[2]+a*Math.sin(s)+b*Math.sin(s+e));
+    };
+    if(radius(lower)>c||radius(upper)<c)return null;
+    let lo=0,hi=1,angles=lower,d=[0,0,0];
+    for(let index=0;index<60;index++){
+      const value=.5*(lo+hi);
+      angles=lower.map((start,j)=>start+value*(upper[j]-start));
+      const [r,s,e]=angles,h=a*Math.cos(s)+b*Math.cos(s+e);
+      const wristZ=-a*Math.sin(s)-b*Math.sin(s+e);
+      d=[p[0]-h*Math.cos(r),p[1]-h*Math.sin(r),p[2]-wristZ];
+      if(Math.hypot(...d)<c)lo=value;else hi=value;
+    }
+    return recoverWrist(lengths,p,limits,angles,d);
+  }
+  function recoverWrist(lengths,p,limits,angles,d){
+    const norm=Math.hypot(...d);if(!norm)return null;
+    const axis=d.map(value=>value/norm),[r,s,e]=angles,t=s+e;
+    const X=Math.cos(r)*axis[0]+Math.sin(r)*axis[1];
+    const Y=-Math.sin(r)*axis[0]+Math.cos(r)*axis[1];
+    const wx=X*Math.cos(t)-axis[2]*Math.sin(t),wy=Y,wz=X*Math.sin(t)+axis[2]*Math.cos(t);
+    const u=Math.atan2(wy,wx),v=Math.atan2(-wz,Math.hypot(wx,wy));
+    for(const pair of [[u,v],[u+PI,PI-v]]){
+      const hit=verifiedWitness(lengths,p,limits,[r,s,e,...pair]);
+      if(hit)return hit;
+    }
+    return null;
+  }
+  function proximalPosition(lengths,p,limits) {
+    // Free shoulder pitch and wrist are handled by the analytical two-stop model.
+    if(!lengths[2]||[1,3,4].every(i=>unrestricted(limits[i])))return null;
+    const rangeOf=pair=>unrestricted(pair)?[-PI,PI]:[pair[0]*DEG,pair[1]*DEG];
+    const [rlo,rhi]=rangeOf(limits[0]),[slo,shi]=rangeOf(limits[1]),[elo,ehi]=rangeOf(limits[2]);
+    const range=proximalDistanceRange(lengths,p,rlo,rhi,slo,shi,elo,ehi);
+    const scale=Math.max(1,...lengths,Math.hypot(...p)),guard=1e-9*scale,c=lengths[2];
+    if(range.min>c+guard||range.max<c-guard)return {decision:"NO",proof_status:"PROVED",
+      sample_status:"NOT_USED",direction_count_used:0,
+      reason:"Guarded proximal wrist-center distance exclusion",q:null,
+      production_position_error:null,independent_position_error:null};
+    let hit=proximalCrossing(lengths,p,limits,range.minq,range.maxq);
+    if(!hit){
+      const middle=(lo,hi)=>liftRange(0,lo,hi)??(lo+hi)/2;
+      outer:for(const r of [rlo,middle(rlo,rhi),rhi])for(const s of [slo,middle(slo,shi),shi])
+        for(const e of [elo,(elo+ehi)/2,ehi]){
+          hit=proximalCrossing(lengths,p,limits,range.minq,[r,s,e]);
+          if(hit)break outer;
+        }
+    }
+    return hit?{decision:"YES",proof_status:"PROVED",sample_status:"NOT_USED",
+      direction_count_used:0,reason:"Reviewed proximal distance crossing with dual FK verification",
+      q:hit.q,production_position_error:hit.productionError,
+      independent_position_error:hit.independentError}:null;
+  }
+
+  // A sufficient exclusion for the five-stop profile and subsets. H is the
+  // signed horizontal projection of p; t=tan(q2/2), u=tan(q3/2).
+  // All bounds below are outward. Coordinates are binary64 inputs, scaled
+  // exactly to integers or left unresolved. Work in units of 10^-12 for
+  // the half angle tangents. See docs/pointing_program/02C_URU.md.
+  const U=1000000000000n, E0=131652497587n, E1=3171594802364n;
+  const minI=(x,y)=>x<y?x:y,maxI=(x,y)=>x>y?x:y;
+  function sqrtI(v){
+    if(!v)return 0n;
+    let x=1n<<BigInt(Math.ceil(v.toString(2).length/2));
+    while(true){const y=(x+v/x)>>1n;if(y>=x)return x;x=y;}
+  }
+  function elbowSign(a,b,c){
+    // A*u²+2B*u+C is strictly of one sign iff neither endpoint nor
+    // an interior turning point can change that sign.
+    const v=(a*E0+2n*b*U)*E0+c*U*U,w=(a*E1+2n*b*U)*E1+c*U*U;
+    if(v>0n&&w>0n)return a*E0< -b*U&&-b*U<a*E1&&a*c<=b*b?0:1;
+    if(v<0n&&w<0n)return a*E1< -b*U&&-b*U<a*E0&&a*c<=b*b?0:-1;
+    return 0;
+  }
+  // For a surviving box take an interior (H,t), recover both yaw
+  // lifts, then solve the elbow circle exactly. Only verified source
+  // angles contribute positive evidence. A failed probe proves nothing.
+  function boxWitness(l,p,s,H,t){
+    const [a,b,c]=l,[x,y,z]=p,R=Math.hypot(x,y);
+    const phi=Math.atan2(y,x),delta=R?Math.acos(Math.max(-1,Math.min(1,H/R))):0;
+    const q2=lift(2*Math.atan(t),s[1]);if(q2===null)return null;
+    for(const yaw of R?[phi+delta,phi-delta]:representatives(s[0])){
+      const q1=lift(yaw,s[0]);if(q1===null)continue;
+      const cr=Math.cos(q1),sr=Math.sin(q1);
+      const X=x*cr+y*sr-a*Math.cos(q2),Y=-x*sr+y*cr,Z=-z-a*Math.sin(q2);
+      const D=Math.hypot(X,Z);
+      if(!D)continue;
+      const cosine=(D*D+Y*Y+b*b-c*c)/(2*b*D);
+      if(Math.abs(cosine)>1+1e-12)continue;
+      const alpha=Math.atan2(Z,X)-q2,beta=Math.acos(Math.max(-1,Math.min(1,cosine)));
+      for(const raw of [alpha+beta,alpha-beta]){
+        const q3=lift(raw,s[2]);if(q3===null)continue;
+        const h=a*Math.cos(q2)+b*Math.cos(q2+q3);
+        const d=[x-cr*h,y-sr*h,z+a*Math.sin(q2)+b*Math.sin(q2+q3)];
+        const hit=recoverWrist(l,p,s,[q1,q2,q3],d);
+        if(hit)return hit;
+      }
+    }
+    return null;
+  }
+  function excludeFiveBoxes(lengths,p,limits,budget=8192,probe=null){
+    if(!fiveStopApplicable(lengths,limits)||!finite3(p))return null;
+    const scaled=[...lengths,...p].map(x=>x*2**120);
+    if(!scaled.every(Number.isInteger))return null;
+    const [a,b,c,x,y,z]=scaled.map(BigInt),rho=x*x+y*y,P=rho+z*z;
+    const maxProjection=X=>X>=0n&&3n*X*X>=y*y?sqrtI(rho)+1n:
+      (X+sqrtI(3n*y*y)+2n)>>1n;
+    const pad=(maxI(x,-x)+maxI(y,-y)+U-1n)/U;
+    const stack=[[-maxProjection(-x)-pad,maxProjection(x)+pad,-2414213562374n,1732050807569n,0]];
+    let boxes=0,distance=0,wrist=0,depth=0;
+    while(stack.length&&boxes<budget){
+      const [h0,h1,t0,t1,d]=stack.pop();boxes++;depth=Math.max(d,depth);
+      const low=maxI(0n,rho-maxI(h0*h0,h1*h1));
+      const high=rho-(h0<=0n&&h1>=0n?0n:minI(h0*h0,h1*h1));
+      if(low>c*c){distance++;continue;}
+      let pos=true,neg=true,cap=true;
+      // The distance polynomial is affine in H. Its three Bernstein
+      // coefficients in t each have a quadratic dependence on u.
+      for(const [l,r] of [[t0,t0],[t0,t1],[t1,t1]]){
+        const D=U*U+l*r,C=U*U-l*r,S=U*(l+r);
+        for(const h of [h0,h1]){
+          const g=C*h-S*z,j=-S*h-C*z;
+          const k=(P+a*a+b*b-c*c)*D-2n*a*g,m=2n*b*(a*D-g);
+          const sign=elbowSign(k-m,-2n*b*j,k+m);
+          pos=pos&&sign===1;neg=neg&&sign===-1;
+          // -c*axis_x = N/B. Positive denominator coefficients make
+          // the ratios a convex enclosure on the whole pitch interval.
+          if(cap){
+            const N=2n*b*b*D-k,B=2n*b*D;
+            cap=N>0n&&B>0n&&high*B*B*U<N*N*71796769724n&&
+              (low*B*B+N*N)*U>c*c*B*B*933012701893n;
+          }
+        }
+      }
+      if(pos||neg){distance++;continue;}
+      if(cap){wrist++;continue;}
+      if(probe&&d%2===0&&probe(Number(h0+h1)/2**121,Number(t0+t1)/(2*Number(U))))return null;
+      if((h1-h0<=1n&&t1-t0<=1n)||d>=70)return null;
+      if(h1-h0>1n&&(t1-t0<=1n||(h1-h0)*U>(t1-t0)*a)){
+        const mid=(h0+h1)>>1n;stack.push([h0,mid,t0,t1,d+1],[mid,h1,t0,t1,d+1]);
+      }else{
+        const mid=(t0+t1)>>1n;stack.push([h0,h1,t0,mid,d+1],[h0,h1,mid,t1,d+1]);
+      }
+    }
+    if(stack.length||2*(distance+wrist)!==boxes+1)return null;
+    return {method:"integer_half_angle_boxes_v1",boxes,distance,wrist,depth};
+  }
+
+
+  // Use the published decimal coordinates for an authored radial contact.
+  // This resolves both a rounded-off equality and the adjacent outside value.
+  function radialOutside(lengths,p,r,lo,hi,locked){
+    if(Math.min(Math.abs(r-lo),Math.abs(r-hi))>32*Number.EPSILON*hi)return r<lo||r>hi;
+    const parts=[...lengths,...p].map(n=>{
+      const [d,e="0"]=String(n).split("e");
+      return [BigInt(d.replace(".","")),(d.split(".")[1]||"").length-Number(e)];
+    });
+    const k=Math.max(0,...parts.map(v=>v[1])),abs=n=>n<0n?-n:n;
+    const [a,b,c,x,y,z]=parts.map(([n,j])=>n*10n**BigInt(k-j));
+    const lower=locked?minI(abs(a-b-c),abs(a-abs(b-c))):
+      maxI(0n,2n*maxI(a,maxI(b,c))-(a+b+c));
+    const s=x*x+y*y+z*z;
+    return s<lower*lower||s>(a+b+c)**2n;
+  }
+
+  // If sin(q3) and sin(q5) have the same sign, the cross term is
+  // nonpositive. The remaining upper bound is convex in cos(q3).
+  // Opposite signs analogously give a concave lower bound.
+  function signedElbowExclusion([a,b,c],limits,rho){
+    const side=v=>!v?0:v[0]>=180*Math.floor(v[0]/180)&&
+      v[1]<=180*(Math.floor(v[0]/180)+1)?(Math.floor(v[0]/180)%2===0?1:-1):0;
+    const sign=side(limits[2])*side(limits[4]);
+    if(!sign||!c)return false;
+    const [u,v]=limits[2];
+    const bound=q=>{
+      const x=Math.cos(q*DEG);
+      return a*a+b*b+c*c+2*a*b*x+sign*2*c*Math.abs(b+a*x);
+    };
+    const margin=2048*Number.EPSILON*(a+b+c)**2;
+    return sign>0?rho*rho>Math.max(bound(u),bound(v))+margin:
+      rho*rho<Math.min(bound(u),bound(v))-margin;
+  }
+
+  // With q5 fixed at zero and free shoulder pitch, a feasible q4
+  // interval can end at a wrist stop, an elbow radial contact, or a
+  // shoulder-yaw projection extremum. Probe these events as witnesses.
+  function zeroPitchWitness(l,p,s){
+    const [a,b,c]=l,[x,y,z]=p;
+    if(!c||!unrestricted(s[1])||!s[4]||s[4][0]!==s[4][1]||s[4][0]%360!==0)return null;
+    const knots=representatives(s[3],[0,PI,-PI]),bearing=Math.atan2(y,x);
+    for(const q of representatives(s[0],[bearing-PI/2,bearing+PI/2])){
+      const t=Math.asin(Math.max(-1,Math.min(1,(y*Math.cos(q)-x*Math.sin(q))/c)));
+      knots.push(t,PI-t);
+    }
+    for(const q of representatives(s[2],[0,PI,-PI])){
+      const X=Math.cos(q),den=2*c*(b+a*X);
+      if(!den)continue;
+      const Y=(x*x+y*y+z*z-a*a-b*b-c*c-2*a*b*X)/den;
+      const t=Math.acos(Math.max(-1,Math.min(1,Y)));
+      knots.push(t,-t);
+    }
+    // Midpoints handle a nearly tangent event rounded just beyond a stop.
+    const angles=[...new Set(knots.map(q=>(q%TAU+TAU)%TAU))].sort((x,y)=>x-y);
+    for(let i=0;i<angles.length;i++)knots.push((angles[i]+(angles[i+1]??angles[0]+TAU))/2);
+    for(const q of knots){
+      const hit=fixedWristCandidates(l,p,s,q,0)[0];
+      if(hit)return hit;
+    }
+    return null;
+  }
+  function supplementalWitness(l,p,s){
+    if(s[4]&&s[4][0]===s[4][1]&&s[4][0]%360===0)return zeroPitchWitness(l,p,s);
+    if(!l[2]||[1,3,4].every(i=>unrestricted(s[i])))return null;
+    // A deterministic sweep only proposes elbow roots. It cannot exclude
+    // any target. The full source checks are applied to each candidate.
+    const [x,y,z]=p,[a,b,c]=l,span=s.slice(0,3).map(pair=>pair||[-180,180]);
+    const angle=(i,k)=>(span[i][0]+(span[i][1]-span[i][0])*k)*DEG;
+    for(let j=0;j<=8;j++){
+      const r=angle(0,j/8),H=x*Math.cos(r)+y*Math.sin(r);
+      for(let k=0;k<=8;k++){
+        const hit=boxWitness(l,p,s,H,Math.tan(angle(1,k/8)/2));
+        if(hit)return hit;
+        // Complement narrow shoulder intervals by fixing the elbow
+        // and solving the shoulder circle about the yaw plane.
+        const e=angle(2,k/8),u=a+b*Math.cos(e),v=b*Math.sin(e);
+        const w=Math.hypot(u,v),R=Math.hypot(H,z);
+        if(!w||!R)continue;
+        const cos=(x*x+y*y+z*z+w*w-c*c)/(2*w*R);
+        if(Math.abs(cos)>1+1e-12)continue;
+        const beta=Math.acos(Math.max(-1,Math.min(1,cos)));
+        const mid=Math.atan2(-z,H)-Math.atan2(v,u);
+        for(const raw of [mid-beta,mid+beta]){
+          const q=lift(raw,s[1]);if(q===null)continue;
+          const h=a*Math.cos(q)+b*Math.cos(q+e);
+          const d=[x-h*Math.cos(r),y-h*Math.sin(r),z+a*Math.sin(q)+b*Math.sin(q+e)];
+          const result=recoverWrist(l,p,s,[r,q,e],d);
+          if(result)return result;
+        }
+      }
+    }
+    return null;
+  }
+  function decide(lengths,p,limits,options={}) {
+    validate(lengths,limits);
+    if(!finite3(p))throw new RangeError("Expected a finite target position.");
+    const directionCount=options.directionCount??0; // recorded only to prove it is unused
+    void directionCount;
+    if(limits.every(pair=>pair!==null&&pair[0]===pair[1])){
+      const hit=verifiedWitness(lengths,p,limits,limits.map(pair=>pair[0]*DEG));
+      if(hit)return Object.freeze({decision:"YES",proof_status:"PROVED",
+        sample_status:"NOT_USED",direction_count_used:0,
+        reason:"Literal all-lock source state with dual FK verification",q:hit.q,
+        production_position_error:hit.productionError,
+        independent_position_error:hit.independentError});
+      return Object.freeze({decision:"NO",proof_status:"PROVED",sample_status:"NOT_USED",
+        direction_count_used:0,reason:"Literal all-lock source state excludes the target",q:null,
+        production_position_error:null,independent_position_error:null});
+    }
+    const shell=radialShell(lengths,limits),rho=Math.hypot(...p);
+    // A computed FK point may lie a few ulps across an exact contact.
+    // Authored decimals still get the strict adjacent-outside exclusion.
+    const outside=(lo,hi,locked)=>options.inputProvenance==="computed"
+      ?rho<lo-64*Number.EPSILON*hi||rho>hi+64*Number.EPSILON*hi
+      :radialOutside(lengths,p,rho,lo,hi,locked);
+    if(shell.status==="EXACT"){
+      const [lo,hi]=shell.intervals[0];
+      if(outside(lo,hi,true)){
+        if(shell.exact)return Object.freeze({decision:"NO",
+          proof_status:"PROVED",sample_status:"NOT_USED",direction_count_used:0,
+          reason:"Target radius lies outside the exact locked-wrist shell",
+          production_position_error:null,independent_position_error:null,q:null});
+      }else{
+        const hit=exactShellWitness(lengths,p,limits);
+        if(hit)return Object.freeze({decision:"YES",proof_status:"PROVED",
+          sample_status:"NOT_USED",direction_count_used:0,
+          reason:shell.exact?"Exact locked-wrist shell witness":
+            "Witness in the exact q5=0 subfamily retained by the wider profile",q:hit.q,
+          production_position_error:hit.productionError,
+          independent_position_error:hit.independentError});
+      }
+    }
+    const lock=lockedPitchPosition(lengths,p,limits);
+    if(lock)return Object.freeze(lock);
+    const band=pitchBand(lengths,limits);
+    if(band){
+      const result=widerPitchWitness(lengths,p,limits,band);
+      if(result)return Object.freeze(result);
+    }
+    const outer=lengths[0]+lengths[1]+lengths[2];
+    const inner=Math.max(0,2*Math.max(...lengths)-outer);
+    if(outside(inner,outer,false))return Object.freeze({decision:"NO",proof_status:"PROVED",
+      sample_status:"NOT_USED",direction_count_used:0,reason:"Outside ideal reach",
+      q:null,production_position_error:null,independent_position_error:null});
+    if(signedElbowExclusion(lengths,limits,rho))return Object.freeze({
+      decision:"NO",proof_status:"PROVED",sample_status:"NOT_USED",direction_count_used:0,
+      reason:"Elbow and pitch signs exclude this radius",q:null,
+      production_position_error:null,independent_position_error:null});
+    const reviewed=proximalPosition(lengths,p,limits);
+    if(reviewed)return Object.freeze(reviewed);
+    for(const q4 of wristValues(limits[3]))for(const q5 of wristValues(limits[4])){
+      const hits=fixedWristCandidates(lengths,p,limits,q4,q5);
+      if(hits.length){
+        const hit=hits[0];
+        return Object.freeze({decision:"YES",proof_status:"NOT_PROVED",
+          sample_status:"OBSERVED",direction_count_used:0,
+          reason:"Position witness from deterministic wrist-pair reduction",q:hit.q,
+          production_position_error:hit.productionError,
+          independent_position_error:hit.independentError});
+      }
+    }
+    let candidate=null;
+    const enclosure=excludeFiveBoxes(lengths,p,limits,options.maxBoxes??8192,
+      (H,t)=>(candidate=boxWitness(lengths,p,limits,H,t)));
+    if(candidate)return Object.freeze({decision:"YES",q:candidate.q,proof_status:"PROVED",
+      production_position_error:candidate.productionError,independent_position_error:candidate.independentError,
+      sample_status:"NOT_USED",direction_count_used:0,reason:"Verified elbow root inside a surviving shoulder box"});
+    if(enclosure)return Object.freeze({decision:"NO",proof_status:"PROVED",
+      sample_status:"NOT_USED",direction_count_used:0,enclosure,
+      reason:"All shoulder boxes exclude distance closure or both wrist branches",
+      production_position_error:null,independent_position_error:null,q:null});
+    const extra=supplementalWitness(lengths,p,limits);
+    if(extra)return Object.freeze({decision:"YES",q:extra.q,proof_status:"NOT_PROVED",
+      production_position_error:extra.productionError,independent_position_error:extra.independentError,
+      sample_status:"OBSERVED",direction_count_used:0,reason:"Verified joint-domain witness"});
+    return Object.freeze({decision:"UNKNOWN",proof_status:"NOT_PROVED",
+      sample_status:"OBSERVED",direction_count_used:0,
+      reason:"No wrist-pair witness found; continuous wrist boxes are unresolved",
+      unresolved_reason:"continuous_wrist_interval_search_incomplete",q:null,
+      production_position_error:null,independent_position_error:null});
+  }
+
+  function fiveStopApplicable(lengths,limits) {
+    validate(lengths,limits);
+    const expected=[[-60,60],[-135,120],[15,145],[-165,165],[-165,165]];
+    return lengths.every(value=>value>0)&&limits.every((pair,index)=>
+      Array.isArray(pair)&&Math.ceil((pair[1]-expected[index][1])/360)<=
+        Math.floor((pair[0]-expected[index][0])/360));
+  }
+  function fiveStopFullExclusion(lengths,limits,p) {
+    const applicable=fiveStopApplicable(lengths,limits);
+    if(!applicable)return Object.freeze({applicable:false,full_pointing:"UNKNOWN",
+      missing_direction:null,reason:"Profile does not satisfy the structural exclusion hypotheses"});
+    if(!finite3(p))return Object.freeze({applicable:true,full_pointing:"NO",
+      missing_direction:null,reason:"Global structural proof: every target misses a direction"});
+    const reflected=p[0]<0,point=reflected?p.map(value=>-value):p;
+    const [a,b,c]=lengths,B=b-c,rho=Math.hypot(...point);
+    if(!(B>0&&rho>Math.abs(a-B)&&rho<a+B))
+      return Object.freeze({applicable:true,full_pointing:"NO",missing_direction:null,
+        reason:"Necessary full-pointing inequalities fail before wrist exclusion"});
+    const H=Math.hypot(point[0],point[1]),q1=H?Math.atan2(point[1],point[0]):0;
+    if(H<=c || (Math.sqrt(3)*point[0]-Math.abs(point[1]))/2<c)
+      return Object.freeze({applicable:true,full_pointing:"NO",missing_direction:null,
+        reason:"The required wrist disk extends outside the available yaw sectors"});
+    const cos3=Math.max(-1,Math.min(1,(rho*rho-a*a-B*B)/(2*a*B)));
+    const q3=Math.acos(cos3);
+    const q2=Math.atan2(-point[2],H)-Math.atan2(B*Math.sin(q3),a+B*Math.cos(q3));
+    const t=q2+q3;
+    let direction=[-Math.cos(q1)*Math.cos(t),-Math.sin(q1)*Math.cos(t),Math.sin(t)];
+    if(reflected)direction=direction.map(value=>-value);
+    return Object.freeze({applicable:true,full_pointing:"NO",missing_direction:direction,
+      reason:"Constructed heading requires local wrist -x; both half-turn lifts violate the stops"});
+  }
+  function makeProbe(lengths,limits) {
+    return (x,y,z)=>decide(lengths,[x,y,z],limits).decision==="YES";
+  }
+  return Object.freeze({radialShell,pitchBand,excludeFiveBoxes,decide,makeProbe,fixedWristCandidates,
+    fiveStopApplicable,fiveStopFullExclusion,independentPosition});
+});
+
+</script>
+<script>
+/* inlined: uru_request.js */
+/* Canonical Work 02C query shared by the standalone explorer, Lab and atlas. */
+(function(root,factory){
+  "use strict";
+  const api=factory();
+  if(typeof module==="object"&&module.exports)module.exports=api;
+  else root.UruRequest=api;
+})(globalThis,function(){
+  "use strict";
+  const VERSION="uru-02b-query-v1";
+  // Preserve the query format and URL key while invalidating legacy solver evidence.
+  const SOLVER_VERSION="uru-02c-direct-position-v3";
+
+  function finiteVector(value,length,name){
+    if(!Array.isArray(value)||value.length!==length||!value.every(Number.isFinite))
+      throw new RangeError(`${name} must contain ${length} finite numbers`);
+    return value.map(Number);
+  }
+  function text(value,name){
+    if(typeof value!=="string"||!value.trim())throw new RangeError(`${name} must be nonempty`);
+    return value;
+  }
+  function limits(value){
+    if(!Array.isArray(value)||value.length!==5)throw new RangeError("limits must contain five domains");
+    return value.map((domain,index)=>{
+      if(domain===null)return null;
+      if(!Array.isArray(domain)||domain.length!==2||!domain.every(Number.isFinite)||domain[0]>domain[1])
+        throw new RangeError(`limits[${index}] must be null or a closed lifted interval`);
+      return [Number(domain[0]),Number(domain[1])];
+    });
+  }
+  function evenInteger(value,low,high,name){
+    if(!Number.isInteger(value)||value<low||value>high||value%2)
+      throw new RangeError(`${name} must be an even integer from ${low} through ${high}`);
+    return value;
+  }
+  function stable(value){
+    if(Array.isArray(value))return `[${value.map(stable).join(",")}]`;
+    if(value&&typeof value==="object")return `{${Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+stable(value[k])).join(",")}}`;
+    return JSON.stringify(value);
+  }
+  function fnv(value){
+    let hash=0x811c9dc5;
+    for(const byte of new TextEncoder().encode(value)){
+      hash^=byte;hash=Math.imul(hash,0x01000193)>>>0;
+    }
+    return hash.toString(16).padStart(8,"0");
+  }
+  function create(input){
+    if(!input||typeof input!=="object")throw new TypeError("request must be an object");
+    const lengths=finiteVector(input.lengths,3,"lengths");
+    if(lengths[0]<=0||lengths[1]<=0||lengths[2]<0)throw new RangeError("require a,b > 0 and c >= 0");
+    const direction=finiteVector(input.direction,3,"direction"),norm=Math.hypot(...direction);
+    if(Math.abs(norm-1)>2e-12)throw new RangeError("direction must be unit length");
+    const domains=limits(input.limits);
+    const request={
+      schema:VERSION,
+      geometry_id:text(input.geometry_id||"custom","geometry_id"),
+      lengths,
+      target:finiteVector(input.target,3,"target"),
+      direction,
+      target_provenance:text(input.target_provenance||"authored-decimal","target_provenance"),
+      direction_provenance:text(input.direction_provenance||"authored-decimal","direction_provenance"),
+      profile:text(input.profile||"custom","profile"),
+      limits:domains,
+      profile_digest:typeof input.profile_digest==="string"&&input.profile_digest
+        ?input.profile_digest:fnv(stable(domains)),
+      frame:text(input.frame||"base_xyz","frame"),
+      units:text(input.units||"common_length_and_degrees","units"),
+      resolution:evenInteger(input.resolution??52,8,128,"resolution"),
+      direction_count:evenInteger(input.direction_count??54,6,512,"direction_count"),
+      solver_version:text(input.solver_version||SOLVER_VERSION,"solver_version"),
+      evidence_id:text(input.evidence_id||"interactive-unsaved","evidence_id")
+    };
+    return Object.freeze(request);
+  }
+  function encode(request){return stable(create(request));}
+  function decode(value){
+    if(typeof value!=="string")throw new TypeError("encoded request must be a string");
+    return create(JSON.parse(value));
+  }
+  function geometryKey(request){
+    const q=create(request);
+    return stable({schema:q.schema,lengths:q.lengths,limits:q.limits,profile_digest:q.profile_digest,
+      frame:q.frame,units:q.units,resolution:q.resolution,solver_version:q.solver_version});
+  }
+  function decisionKey(request){
+    const q=create(request);
+    return stable({geometry:geometryKey(q),target:q.target,direction:q.direction,
+      target_provenance:q.target_provenance,direction_provenance:q.direction_provenance,
+      direction_count:q.direction_count});
+  }
+  function reconstructionKey(request){
+    const q=create(request);
+    return stable({geometry:geometryKey(q),direction_count:q.direction_count});
+  }
+  function toSearch(request){
+    return "?uru02b="+encodeURIComponent(encode(request));
+  }
+  function fromSearch(search){
+    const params=new URLSearchParams(String(search).replace(/^.*\?/,"")),value=params.get("uru02b");
+    if(!value)throw new RangeError("missing uru02b request");
+    return decode(value);
+  }
+  // Exact authored contacts must reach the inverse solver with their decimal
+  // provenance intact.  Keep this policy in the request contract so the
+  // standalone explorer and integrated Lab cannot silently diverge.
+  function solverOptions(request){
+    const q=create(request),authored=new Set(["authored-decimal","authored-cardinal"]);
+    if(authored.has(q.target_provenance)&&authored.has(q.direction_provenance))
+      return Object.freeze({inputProvenance:"authored-decimal"});
+    if(q.target_provenance==="derived-cardinal")
+      return Object.freeze({inputProvenance:"derived-cardinal"});
+    return Object.freeze({});
+  }
+  // Count positions actually sent to the solver. The ledger excludes grid
+  // nodes outside the relaxed screen and is independent of section pixels.
+  function meshReadout(meta){
+    const a=meta.position_ledger;
+    if(!a)return "";
+    const total=a.yes+a.no+a.unknown;
+    return "3D reach grid · "+a.unknown.toLocaleString("en-US")+" unresolved of "+
+      total.toLocaleString("en-US")+" screened positions. ";
+  }
+  function enclosureReadout(position){
+    const e=position?.enclosure;
+    if(!e)return "";
+    return "Shoulder regions excluded by distance "+e.distance+" and by wrist limits "+e.wrist+". ";
+  }
+  function unresolvedReadout(evidence){
+    if(evidence.conflict)return "Evidence conflict. Check the position and direction witnesses. ";
+    if(evidence.classification!=="UNKNOWN")return "";
+    if(evidence.position.decision==="YES")
+      return "Reach confirmed. Full-sphere coverage is unresolved. ";
+    return "Reach unresolved. "+(evidence.position.direct_reason||"No verified position decision.")+" ";
+  }
+  return Object.freeze({VERSION,SOLVER_VERSION,meshReadout,enclosureReadout,unresolvedReadout,create,encode,decode,geometryKey,reconstructionKey,
+    decisionKey,toSearch,fromSearch,solverOptions});
+});
+
+</script>
+<script>
+/* inlined: uru_model.js */
+/* URU pointwise kinematics, degrees at the UI boundary. No DOM or server. */
+(function(root, factory) {
+  "use strict";
+  if(typeof module==="object" && module.exports)
+    module.exports=factory(require("./pointing_math.js"),require("./uru_surface.js"),
+      require("./uru_inverse.js"),require("./uru_position.js"));
+  else root.UruModel=factory(PointingMath,root.UruSurface,root.UruInverse,root.UruPosition);
+})(globalThis,function(PM,Surface,IK,Position) {
+  "use strict";
+  const rad=Math.PI/180, free=[null,null,null,null,null];
+  const profiles={
+    sector:[[-45,45],null,[15,145],null,null],
+    worked:[[-15,15],null,[80,140],null,null],
+    yaw:[[-45,45],null,null,null,null],
+    elbow:[null,null,[15,145],null,null],
+    five:[[-60,60],[-135,120],[15,145],[-165,165],[-165,165]],
+    free
+  };
+  const version="uru-02c-position-v3";
+  const intervalSpan=pair=>pair===null?Infinity:pair[1]-pair[0];
+  const unrestricted=pair=>intervalSpan(pair)>=360;
+  const lockedModulo=(pair,angle)=>pair!==null&&pair[0]===pair[1]&&(pair[0]-angle)%360===0;
+  const spansAngle=(pair,a)=>!pair||Math.ceil((pair[0]-a)/360)<=Math.floor((pair[1]-a)/360);
+  function reviewedLockedPitchExclusion([a,b,c],stops) {
+    // In a vertical meridian an in-plane tool heading requires q4=0 or pi.
+    // If p!=0 and b!=c, the two equations for p dot d have finite solutions.
+    // At p=0 require a!=|b±c|, allowing for equality rounding.
+    const guard=1e-12*(a+b+c);
+    return c>0&&Math.abs(b-c)>guard&&Math.abs(a-(b+c))>guard&&
+      Math.abs(a-Math.abs(b-c))>guard&&lockedModulo(stops[4],0);
+  }
+  const cardinals=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  function validate(l,s) {
+    if(!Array.isArray(l)||l.length!==3||!l.every(n=>Number.isFinite(n)&&n>=0&&n<=1000)||Math.min(l[0],l[1])<1e-6)
+      throw Error("Enter positive a and b, and nonnegative c (up to 1000).");
+    if(!Array.isArray(s)||s.length!==5||!s.every(t=>t===null||Array.isArray(t)&&t.length===2&&
+      t.every(v=>Number.isFinite(v)&&Math.abs(v)<=3600)&&t[0]<=t[1]))
+      throw Error("Use five closed intervals, lower ≤ upper, within ±3600°. Use 170 to 190 for a seam crossing.");
+  }
+  function radial(a,b,bounds) {
+    if(!bounds)return [Math.abs(a-b),a+b];
+    const [lo,hi]=bounds, hits=t=>Math.ceil((lo-t)/360)<=Math.floor((hi-t)/360);
+    const radius=t=>{
+      const angle=Math.abs(t-360*Math.round(t/360));
+      return Math.hypot(a-b,2*Math.sqrt(a*b)*Math.sin((180-angle)*rad/2));
+    };
+    const l=radius(lo),h=radius(hi);
+    return [hits(180)?Math.abs(a-b):Math.min(l,h),hits(0)?a+b:Math.max(l,h)];
+  }
+  function trig(x) {
+    if (x%90===0) return [0,1,0,-1][((x/90)%4+4)%4];
+    return Math.sin(x*rad);
+  }
+  // The union of available wrist meridians includes both poles and is connected.
+  // Each projected distance therefore occurs between its closest and farthest ends.
+  function fields(lengths,stops) {
+    validate(lengths,stops);
+    const [a,b,c]=lengths,[L,U]=radial(a,b,stops[2]),[lo,hi]=stops[0]||[-180,180];
+    const yawFree=hi-lo>=180,center=(hi+lo)/2,eta=(hi-lo)/2;
+    const cs=trig(90-center),sn=trig(center),se=trig(eta),ce=trig(90-eta);
+    const spans=t=>!stops[2] || Math.ceil((stops[2][0]-t)/360)<=Math.floor((stops[2][1]-t)/360);
+    const allRadial=spans(0)&&spans(180);
+    const reachMin=Math.max(0,L-c,c-U),reachMax=U+c;
+    const scale=a+b+c,eps=64*Number.EPSILON*scale;
+    // A pitch interval must actually reach both poles. With a full pitch
+    // turn only half a yaw turn is needed, since both azimuth lifts exist.
+    const wristSphereComplete=(unrestricted(stops[3])&&spansAngle(stops[4],90)&&spansAngle(stops[4],-90))||
+      (unrestricted(stops[4])&&intervalSpan(stops[3])>=180);
+    const pitch=Position.pitchBand(lengths,stops);
+    // Exact closed radial bands when the transverse bound is inactive
+    // throughout the ideal full-pointing ball. Keep the folded contact.
+    let pitchBands=null;
+    if(pitch&&c<=a/2&&2*a-c<2*a*Math.sin(pitch.alpha*rad)-eps){
+      const T=2*a*Math.cos(pitch.alpha*rad),outer=2*a-c;
+      const full=[];
+      if(c>=T)full.push([0,c-T]);
+      if(2*c>=T)full.push([c,c]);
+      if(c+T<=outer)full.push([c+T,outer]);
+      pitchBands={reachable:[[pitch.lower,pitch.upper]],full};
+    }
+    // Reflecting a free elbow and yaw about a vertical meridian gives
+    // (q1+pi, pi-q2, -q3) with the same wrist center. This shortcut
+    // also requires a complete local wrist sphere.
+    const shoulderComplete=unrestricted(stops[1])||(unrestricted(stops[0])&&
+      unrestricted(stops[2])&&spansAngle(stops[1],90)&&spansAngle(stops[1],-90));
+    const requireIK=!shoulderComplete||!wristSphereComplete;
+    const unconstrained=yawFree&&allRadial&&!requireIK;
+    const fiveStopExclusion=Position.fiveStopApplicable(lengths,stops);
+    const lockedPitchExclusion=reviewedLockedPitchExclusion(lengths,stops);
+    const fullExclusion=fiveStopExclusion||lockedPitchExclusion;
+    function yawMargin(x,y) {
+      return yawFree?Infinity:Math.abs(x*cs+y*sn)*se-Math.abs(-x*sn+y*cs)*ce;
+    }
+    function reach(x,y,z) {
+      const rho=Math.sqrt(x*x+y*y+z*z);
+      const lateral=yawMargin(x,y);
+      const shell=Math.min(reachMax-rho,reachMin>0?rho-reachMin:Infinity);
+      if(yawFree)return shell;
+      if(lateral>=0)return Math.min(shell,lateral+c);
+      const h=Math.abs(x*cs+y*sn)*ce+Math.abs(-x*sn+y*cs)*se;
+      const H=Math.sqrt(z*z+h*h),delta=H-Math.min(U,Math.max(L,H));
+      return Math.min(shell,c-Math.sqrt(lateral*lateral+delta*delta),
+        Math.sqrt(lateral*lateral+(H+U)*(H+U))-c);
+    }
+    function full(x,y,z) {
+      const rho=Math.sqrt(x*x+y*y+z*z);
+      return Math.min(U-c-rho,L>0?Math.abs(rho-c)-L:Infinity,yawMargin(x,y)-c);
+    }
+    function classify(p,knownPosition) {
+      const ideal=PM.directionCoverage(...lengths,p).status.toUpperCase();
+      if(ideal==="NONE"||unconstrained)return ideal;
+      const r=reach(...p),f=full(...p);
+      if(r < -eps)return "NONE";
+      if(requireIK) {
+        const position=knownPosition||Position.decide(lengths,p,stops);
+        if(position.decision==="NO")return "NONE";
+        let any=position.decision==="YES",missing=fullExclusion||f< -eps||ideal==="PARTIAL";
+        if(any&&missing)return "PARTIAL";
+        if(pitch&&ideal==="FULL"){
+          // R is the two-link diameter. Either elbow may furnish a solution.
+          // The smaller required |sin(q5)| is bounded by the larger of
+          // sin(delta)*|d.wHat| and |p cross d|/R. See 02C derivation.
+          const rho=Math.hypot(...p),R=2*a,lo=Math.abs(rho-c);
+          const upper=R*Math.sin(pitch.alpha*rad),lower=R*Math.cos(pitch.alpha*rad);
+          if(lo>lower+eps&&rho<upper-eps&&rho+c<R-eps)return "FULL";
+          if(pitchBands&&p.filter(x=>x===0).length===2&&rho===c&&2*c>lower+eps)return "FULL";
+          if(lo>eps&&lo<lower-eps)missing=true;
+          if(any&&missing)return "PARTIAL";
+        }
+        // Only a checked inverse YES/NO contributes. A finite all-pass set
+        // never establishes full pointing, and an empty sample never NONE.
+        for(const d of cardinals){
+          const status=IK.solve(lengths,p,d,stops).status;
+          if(status==="YES")any=true;
+          if(status==="NO")missing=true;
+          if(any&&missing)return "PARTIAL";
+        }
+        return "UNKNOWN";
+      }
+      if(allRadial && ideal==="FULL" && yawMargin(p[0],p[1])-c>eps)return "FULL";
+      if(ideal==="FULL"&&f>eps)return "FULL";
+      if(r>eps && (f< -eps||ideal==="PARTIAL"))return "PARTIAL";
+      return "UNKNOWN"; // A floating edge is not a proof of equality.
+    }
+    return {lengths,stops,L,U,reach,full,classify,yawFree,requireIK,unconstrained,
+      pitchBands,wristSphereComplete,fiveStopExclusion,lockedPitchExclusion,fullExclusion,scale,eps};
+  }
+  // Integrate the area left on a disk by both eroded yaw sectors. This
+  // independent volume estimate resolves very thin lobes missed by the grid.
+  function fullVolume(model) {
+    if(model.pitchBands)return model.pitchBands.full.reduce((v,[l,h])=>v+4*Math.PI/3*(h**3-l**3),0);
+    if(model.requireIK)return null;
+    const {lengths:[,,c],L,U,stops,yawFree}=model;
+    const eta=yawFree?Math.PI/2:(stops[0][1]-stops[0][0])*rad/2;
+    if(!eta)return 0;
+    const d=c/Math.sin(eta);
+    function ball(R){
+      if(R<=0)return 0;
+      if(yawFree)return 4*Math.PI*R**3/3;
+      if(R<=d)return 0;
+      const h=Math.sqrt((R-d)*(R+d)),k=Math.sqrt(Math.max(0,d*d-c*c));
+      let sum=0;
+      const N=512;
+      for(let i=0;i<N;i++){
+        const z=h*i/N,r2=(R-z)*(R+z);
+        const area=2*(r2*(eta-Math.asin(Math.min(1,c/Math.sqrt(r2))))-c*(Math.sqrt(Math.max(0,r2-c*c))-k));
+        sum+=Math.max(0,area)*(i===0?1:i%2?4:2);
+      }
+      return 2*sum*h/(3*N);
+    }
+    const outer=U-c;
+    return ball(Math.min(c-L,outer)) + (outer>c+L?ball(outer)-ball(c+L):0);
+  }
+  function directions(count) {
+    const result=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    // Nested antipodal low-discrepancy sets include all six cardinal requests.
+    for(let i=1;result.length<count;i++){
+      let z=0,k=i,step=.5;
+      while(k){z+=(k&1)*step;step*=.5;k>>=1;}
+      const t=i*Math.PI*(3-Math.sqrt(5)),h=Math.sqrt(1-z*z);
+      const d=[h*Math.cos(t),h*Math.sin(t),z]; result.push(d,d.map(x=>-x));
+    }
+    return result;
+  }
+  function masks(m,count) {
+    const dirs=directions(count),probe=m.requireIK?IK.makeProbe(m.lengths,m.stops):null;
+    return function(x,y,z) {
+      if(m.reach(x,y,z)<0)return 0;
+      let all=m.full(x,y,z)>=0;
+      if(!probe)return all?3:1;
+      let any=false;
+      for(const d of dirs){
+        if(probe(x,y,z,d[0],d[1],d[2]))any=true;
+        else all=false;
+        if(any&&!all)return 1;
+      }
+      return all?3:any?1:0;
+    };
+  }
+  // Merge independent evidence without allowing an incomplete wrist search to
+  // erase an analytical two-stop decision.  In particular, a direct position
+  // UNKNOWN is absence of a witness, not counter-evidence to an exact NONE.
+  function targetEvidence(classification,position,proof,direction) {
+    const direct=position?.decision||"UNKNOWN";
+    const requested=direction?.status||direction?.decision||"UNKNOWN";
+    const conflict=direct==="NO"&&requested==="YES";
+    const reachKnown=direct==="YES"||requested==="YES"||
+      ["FULL","PARTIAL"].includes(classification);
+    const excluded=direct==="NO"||classification==="NONE";
+    const notFull=proof?.full_pointing==="NO"||requested==="NO"||
+      classification==="PARTIAL";
+    let combined="UNKNOWN";
+    if(excluded&&!conflict&&direct!=="YES"&&requested!=="YES")combined="NONE";
+    else if(classification==="FULL"&&!notFull)combined="FULL";
+    else if(reachKnown&&notFull)combined="PARTIAL";
+    let effective=direct,basis="direct_position_solver";
+    if(requested==="YES"&&direct!=="YES"){
+      effective="YES";basis="verified_direction_witness";
+    }else if(direct==="UNKNOWN"&&combined==="NONE"){
+      effective="NO";basis="analytical_position_exclusion";
+    }else if(direct==="UNKNOWN"&&["FULL","PARTIAL"].includes(combined)){
+      effective="YES";basis="analytical_position_classification";
+    }else if(direct==="UNKNOWN")basis="unresolved_position_search";
+    return {classification:combined,position:{decision:effective,basis,
+      direct_decision:direct,direct_reason:position?.reason||null},
+      direction:{decision:requested,reason:direction?.reason||null},
+      conflict:conflict?"verified direction contradicts direct position exclusion":null};
+  }
+  function combineTargetEvidence(classification,position,proof,direction) {
+    return targetEvidence(classification,position,proof,direction).classification;
+  }
+  // For a proper yaw sector and c>0 the central full-pointing ball cannot
+  // survive. Along direction (phi,elevation) the wrist-disk fit is precisely
+  // radius*cos(elevation)*sin(eta-|phi|) >= c. Stitch the two radial graphs
+  // together where their thickness vanishes, without voxelizing thin lobes.
+  function lobes(m,n){
+    const {lengths:[,,c],L,U,stops}=m,[lo,hi]=stops[0];
+    const center=(lo+hi)*rad/2,eta=(hi-lo)*rad/2,outer=U-c,inner=c+L;
+    const vertices=[],faces=[];
+    if(outer-inner<=m.eps||outer*Math.sin(eta)-c<=m.eps)
+      return {vertices,faces,volume:0,area:0};
+    const elevationMax=Math.acos(c/(outer*Math.sin(eta)));
+    for(const sign of [1,-1]){
+      let last=null;
+      for(let i=0;i<=n;i++){
+        const tip=i===0||i===n;
+        const elevation=elevationMax*(2*i/n-1),ce=Math.cos(elevation);
+        const phiMax=tip?0:eta-Math.asin(c/(outer*ce));
+        const here=[[],[]];
+        for(let j=0;j<=n;j++){
+          if(tip&&j){here[0].push(here[0][0]);here[1].push(here[0][0]);continue;}
+          const phi=phiMax*(2*j/n-1),alpha=center+phi;
+          const point=r=>[sign*r*ce*Math.cos(alpha),sign*r*ce*Math.sin(alpha),
+            r*Math.sin(elevation)];
+          const idx=vertices.push(point(outer))-1;
+          here[0].push(idx);
+          const radial=c/(Math.sin(eta-Math.abs(phi))*ce);
+          here[1].push(tip||!j||j===n ? idx :
+            vertices.push(point(Math.max(inner,radial)))-1);
+        }
+        if(last)for(let k=0;k<2;k++)for(let j=0;j<n;j++){
+          const a=last[k][j],b=here[k][j],d=last[k][j+1],t=here[k][j+1];
+          if(b!==t)faces.push(k?[a,b,t]:[a,t,b]);
+          if(a!==d)faces.push(k?[a,t,d]:[a,d,t]);
+        }
+        last=here;
+      }
+    }
+    return measure(vertices,faces);
+  }
+  function measure(vertices,faces){
+    let six=0,twice=0;
+    for(const [i,j,k] of faces){
+      const a=vertices[i],b=vertices[j],d=vertices[k];
+      const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2];
+      const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u;
+      six+=a[0]*X+a[1]*Y+a[2]*Z;
+      twice+=Math.hypot(X,Y,Z);
+    }
+    return {vertices,faces,volume:six/6,area:twice/2};
+  }
+  // A rotationally invariant profile retains exact radial bands, including
+  // separated shells thinner than a grid step and isolated contact radii.
+  function spherical(bands,n){
+    const vertices=[],faces=[],contacts=[];
+    function sphere(r,inner){
+      const m=2*n,top=vertices.push([0,0,r])-1;
+      const tri=(a,b,c)=>faces.push(inner?[a,c,b]:[a,b,c]);
+      for(let i=1;i<n;i++){
+        const theta=Math.PI*i/n,t=r*Math.sin(theta),z=r*Math.cos(theta);
+        for(let j=0;j<m;j++)vertices.push([t*Math.cos(j*Math.PI/n),t*Math.sin(j*Math.PI/n),z]);
+      }
+      const bottom=vertices.push([0,0,-r])-1;
+      for(let j=0;j<m;j++){
+        const next=(j+1)%m;
+        tri(top,top+1+j,top+1+next);
+        for(let i=0;i<n-2;i++){
+          const a=top+1+i*m+j,b=top+1+i*m+next;
+          tri(a,a+m,b+m);tri(a,b+m,b);
+        }
+        tri(bottom,bottom-m+next,bottom-m+j);
+      }
+    }
+    for(const [lo,hi] of bands){
+      if(lo===hi){contacts.push(lo);continue;}
+      sphere(hi,false);if(lo>0)sphere(lo,true);
+    }
+    return {...measure(vertices,faces),contacts};
+  }
+  // A certified subset obtained by pointing the free wrist exactly along or
+  // against the proximal radial direction.  Two yaw wedges are present because
+  // a full shoulder-pitch turn reaches both signed radial sheets.  This is a
+  // lower bound only; it is never substituted for the complete reach set.
+  function wedgeShell(bands,center,halfWidth,n){
+    const vertices=[],faces=[];
+    const tri=(a,b,c)=>{if(a!==b&&b!==c&&a!==c)faces.push([a,b,c]);};
+    for(const [lo,hi] of bands)for(const sector of [center,center+Math.PI]){
+      const origin=lo===0?vertices.push([0,0,0])-1:null,rings=[];
+      for(let i=0;i<=n;i++){
+        const elevation=Math.PI*(i/n-.5),ce=Math.cos(elevation),
+          se=Math.sin(elevation),tip=i===0||i===n,here=[[],[]];
+        for(let layer=0;layer<2;layer++){
+          const radius=layer?hi:lo;
+          if(!radius){here[layer]=Array(n+1).fill(origin);continue;}
+          if(tip){
+            const point=vertices.push([0,0,radius*se])-1;
+            here[layer]=Array(n+1).fill(point);
+            continue;
+          }
+          for(let j=0;j<=n;j++){
+            const azimuth=sector-halfWidth+2*halfWidth*j/n;
+            here[layer].push(vertices.push([radius*ce*Math.cos(azimuth),
+              radius*ce*Math.sin(azimuth),radius*se])-1);
+          }
+        }
+        rings.push(here);
+      }
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let layer=0;layer<2;layer++){
+        const a=rings[i][layer][j],b=rings[i+1][layer][j],
+          d=rings[i][layer][j+1],t=rings[i+1][layer][j+1];
+        if(layer){tri(a,d,t);tri(a,t,b);}
+        else {tri(a,t,d);tri(a,b,t);}
+      }
+      for(let i=0;i<n;i++){
+        let a=rings[i][0][0],b=rings[i][1][0],
+          d=rings[i+1][0][0],t=rings[i+1][1][0];
+        tri(a,b,t);tri(a,t,d);
+        a=rings[i][0][n];b=rings[i][1][n];
+        d=rings[i+1][0][n];t=rings[i+1][1][n];
+        tri(a,d,t);tri(a,t,b);
+      }
+    }
+    return measure(vertices,faces);
+  }
+  function radialHeadingLowerBound(m,n){
+    const [yaw,pitch,,wristYaw,wristPitch]=m.stops,[,,c]=m.lengths;
+    if(!yaw||pitch||wristYaw||wristPitch||!c)return null;
+    const width=(yaw[1]-yaw[0])*rad;
+    // The inward and outward radial images overlap only under this guard.
+    // Wider yaw sectors would make the two signed wedges overlap in volume.
+    if(!(width>0&&width<Math.PI&&m.U-m.L>=2*c&&m.L>=c))return null;
+    const bands=[[m.L-c,m.U+c]],center=(yaw[0]+yaw[1])*rad/2;
+    const mesh=wedgeShell(bands,center,width/2,n);
+    const exactVolume=4*width/3*((m.U+c)**3-(m.L-c)**3);
+    return {mesh,bands,exact_volume:exactVolume,
+      declared_error_budget:.002*Math.max(1,m.scale),
+      evidence:"radial-heading subset with free q2, q4 and q5",
+      scope:"established lower bound; omitted directions and positions remain unresolved"};
+  }
+  function radialSets(m){
+    if(m.unconstrained)return PM.workspaceIntervals(...m.lengths);
+    const {L,U,lengths:[,,c]}=m,outer=U-c,full=[];
+    if(!L&&outer>=0)full.push([0,outer]);
+    if(L&&Math.min(outer,c-L)>=0)full.push([0,Math.min(outer,c-L)]);
+    if(L&&outer>=c+L)full.push([c+L,outer]);
+    return {reachable:[[Math.max(0,L-c,c-U),U+c]],full};
+  }
+  function build(lengths,stops,n=44,count=54,options={}) {
+    if(!Number.isInteger(n)||n<8||n>128||n%2||!Number.isInteger(count)||count<6||count>512||count%2)
+      throw Error("Expected even resolution 8–128 and even direction count 6–512.");
+    const m=fields(lengths,stops),extent=m.scale*1.035,step=2*extent/n,size=(n+1)**3;
+    const common={version,lengths,limits_degrees:stops,n,
+      scope:"Static, all assemblies. Independent lifted intervals, no collision or path constraints."};
+    const lockedReason=lengths[0]===1&&lengths[1]===1&&lengths[2]===.25?
+      "Reviewed W q5=0 meridian proof excludes full pointing":
+      "The q5=0 meridian condition excludes full pointing for these lengths";
+    const exactPosition=Position.radialShell(lengths,stops);
+    if(exactPosition.status==="EXACT"&&exactPosition.exact){
+      const reachable=spherical(exactPosition.intervals,n);
+      return {reachable,full_pointing:{vertices:[],faces:[],volume:0,area:0},
+        diagnostics:{sample_masks:null},
+        meta:{...common,extent,directions:0,position_solver:"exact locked-wrist radial shell",
+          position_status:"EXACT",position_intervals:exactPosition.intervals,
+          full_status:m.lockedPitchExclusion?"PROVED_EMPTY":"UNKNOWN",
+          full_exclusion:m.lockedPitchExclusion?lockedReason:null,
+          method:m.lockedPitchExclusion?
+            "position-only radial shell; reviewed locked-pitch full exclusion":
+            "position-only radial shell; full pointing unresolved",
+          zero_measure:"Closed radial contacts are retained separately."}};
+    }
+    if(m.pitchBands){
+      const bands=m.pitchBands;
+      return {reachable:spherical(bands.reachable,n),full_pointing:spherical(bands.full,n),
+        meta:{...common,extent,directions:0,position_solver:"equal-link pitch bands",
+          position_status:"EXACT",full_status:"ANALYTICAL",method:"closed pitch bands, sphere tessellation",bands,
+          zero_measure:"The folded wrist contact at radius c is recorded separately when present."}};
+    }
+    if(m.yawFree&&!m.requireIK){
+      const bands=radialSets(m);
+      return {reachable:spherical(bands.reachable,n),full_pointing:spherical(bands.full,n),
+        meta:{...common,extent,directions:0,position_solver:"analytical radial bands",
+          position_status:"EXACT",method:"radial bands, sphere tessellation",bands,
+          zero_measure:"Isolated radii are point or three great circle markers, separate from solid volume."}};
+    }
+    const A=new Float64Array(size),B=new Float64Array(size);
+    const mask=m.requireIK?masks(m,count):null;
+    const possible=mask?new Float64Array(size):null;
+    const positionLedger={yes:0,no:0,unknown:0};
+    let i=0;
+    for(let k=-n/2;k<=n/2;k++)for(let j=-n/2;j<=n/2;j++)for(let h=-n/2;h<=n/2;h++){
+      const x=h*step,y=j*step,z=k*step;
+      let r=m.reach(x,y,z),f=m.full(x,y,z);
+      if(mask && r>0) {
+        const bits=mask(x,y,z);
+        const position=Position.decide(lengths,[x,y,z],stops);
+        positionLedger[position.decision.toLowerCase()]++;
+        // Position is solved independently.  Direction samples are retained
+        // only as a diagnostic unless a separate proof settles full pointing.
+        // UNKNOWN remains distinct: the confirmed envelope excludes it while
+        // the possible envelope retains it. Neither is a continuous-cell proof.
+        const admitted=Math.min(r,step/2);
+        possible[i]=position.decision==="NO"?-step/2:admitted;
+        r=position.decision==="YES"?admitted:-step/2;
+        f=m.fullExclusion?-step/2:Math.min(f,bits&2?step/2:-step/2);
+      }else if(possible)possible[i]=r;
+      if(possible)possible[i]=possible[i]>m.eps?possible[i]:Math.min(possible[i],0);
+      A[i]=r>m.eps?r:Math.min(r,0);B[i]=f>m.eps?f:Math.min(f,0);i++;
+    }
+    const traced=!mask&&!m.yawFree&&lengths[2]>0;
+    // Offline refinement places boundary vertices using the direct solver.
+    // Keep the fast interactive grid distinct from the exported refined mesh.
+    const refine=mask&&options.refine===true;
+    const decide=(x,y,z)=>m.reach(x,y,z)< -m.eps?"NO":
+      Position.decide(lengths,[x,y,z],stops,{maxBoxes:65536}).decision;
+    const confirmedReach=Surface.extractGrid(A,extent,n,refine?
+      {decide,iterations:7,mode:"confirmed",chordPasses:4}:undefined);
+    const identical=positionLedger.unknown===0&&!confirmedReach.refinement?.unknown_probes;
+    const possibleReach=!possible?null:identical?confirmedReach:
+      Surface.extractGrid(possible,extent,n,refine?
+        {decide,iterations:7,mode:"possible",chordPasses:0}:undefined);
+    let reachable=confirmedReach;
+    const fullPointing=m.fullExclusion?{vertices:[],faces:[],volume:0,area:0}
+      :traced?lobes(m,n):Surface.extractGrid(B,extent,n);
+    let positionStatus=m.requireIK?"NUMERICAL_WITNESS_RECONSTRUCTION":"APPROXIMATE_BOUNDARY";
+    let unresolvedPosition=m.requireIK&&positionLedger.unknown>0
+      ?"continuous wrist boxes without a witness remain UNKNOWN":null;
+    let rawReach=null,establishedLowerBound=null;
+    // A thin Cartesian grid is not repaired by relabeling the full-pointing
+    // mesh as reach.  Preserve the raw candidate and, where possible, replace
+    // it with a separately derived radial-heading lower-bound solid.
+    if(!m.requireIK&&reachable.volume+1e-12<fullPointing.volume){
+      rawReach=reachable;
+      establishedLowerBound=radialHeadingLowerBound(m,n);
+      if(establishedLowerBound)reachable=establishedLowerBound.mesh;
+      positionStatus="ESTABLISHED_LOWER_BOUND";
+      unresolvedPosition=establishedLowerBound?
+        "complete reach exceeds the established radial-heading subset":
+        "partial-only reach boundary was thinner than the Cartesian grid";
+    }
+    const blockers=mask?["CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+      "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED"]:
+      establishedLowerBound?["COMPLETE_REACH_NOT_ESTABLISHED"]:
+      ["SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED"];
+    if(mask&&(positionLedger.unknown||confirmedReach.refinement?.unknown_probes))blockers.push("UNKNOWN_ENVELOPE_DIFFERENCE");
+    if(confirmedReach.refinement?.centroid_audit?.no)blockers.push("DIRECT_CENTROID_EXCLUSION");
+    if(confirmedReach.refinement?.centroid_audit?.unknown)blockers.push("UNRESOLVED_CENTROID");
+    const result={reachable,full_pointing:fullPointing,
+      diagnostics:{sample_masks:mask?{directions:count}:null,raw_reach_mesh:rawReach,
+        established_reach_lower_bound:establishedLowerBound,
+        position_envelopes:mask?{confirmed:confirmedReach,possible:possibleReach,
+          volume_gap:possibleReach.volume-confirmedReach.volume}:null}};
+    const meta={...common,extent,step,
+      position_solver:m.requireIK?"proximal distance and verified wrist solutions (no direction samples)":
+        "analytic two-stop position field",
+      position_status:positionStatus,position_unresolved:unresolvedPosition,
+      position_ledger:m.requireIK?positionLedger:null,
+      boundary_refinement:confirmedReach.refinement||null,
+      reach_quantitative_status:mask?"BLOCKED":
+        establishedLowerBound?"LOWER_BOUND_ONLY":"ESTIMATE_ONLY",
+      reach_quantitative_blockers:blockers,
+      full_status:m.fullExclusion?"PROVED_EMPTY":
+        mask?"SAMPLED_CANDIDATE":"ANALYTICAL",
+      full_exclusion:m.fiveStopExclusion?
+        "Every target has a constructed heading requiring a forbidden wrist half-turn":
+        m.lockedPitchExclusion?lockedReason:null,
+      method:mask?"direct position witnesses; direction samples retained separately":
+        "analytic two-stop fields, numerical boundary mesh",
+      full_mesher:traced?"angular graphs clipped by radial and yaw constraints":"Cartesian marching tetrahedra",
+      directions:mask?count:0,zero_measure:"Solid boundary only. Thin features and contacts may be absent."};
+    return {...result,meta};
+  }
+  function obj(bundle,mode="combined") {
+    const lines=["# URU pointing workspace","# "+JSON.stringify(bundle.meta)];
+    let offset=1;
+    for(const name of ["reachable","full_pointing"]){
+      if(mode!=="combined"&&mode!==name)continue;
+      const mesh=bundle[name];
+      const id=bundle.meta.directions?(name==="reachable"?"any_hit_sample":"all_tested_candidate"):name;
+      lines.push("g "+id);
+      for(const v of mesh.vertices)lines.push("v "+v.map(x=>Number(x.toPrecision(10))).join(" "));
+      for(const f of mesh.faces)lines.push("f "+(f[0]+offset)+" "+(f[1]+offset)+" "+(f[2]+offset));
+      offset+=mesh.vertices.length;
+      for(const radius of mesh.contacts||[]){
+        lines.push("g "+id+"_zero_volume_contact","# contact radius "+radius);
+        if(!radius){lines.push("v 0 0 0","p "+offset++);continue;}
+        for(let axis=0;axis<3;axis++){
+          const loop=[];
+          for(let j=0;j<128;j++){
+            const v=[0,0,0];v[axis]=radius*Math.cos(j*Math.PI/64);v[(axis+1)%3]=radius*Math.sin(j*Math.PI/64);
+            lines.push("v "+v.join(" "));loop.push(offset++);
+          }
+          lines.push("l "+loop.join(" ")+" "+loop[0]);
+        }
+      }
+    }
+    return lines.join("\n")+"\n";
+  }
+  return {profiles,version,validate,radial,fields,fullVolume,directions,masks,
+    targetEvidence,combineTargetEvidence,build,obj};
+});
+
+</script>
+<script>
+/* inlined: uru_view.js */
+/* Shared orthographic renderer for the offline lab, review plates and atlas.
+   A depth buffer keeps nonconvex/re-entrant surfaces visible in the right order. */
+(function(root,factory){
+  if(typeof module==="object" && module.exports)module.exports=factory();
+  else root.UruView=factory();
+})(globalThis,function(){
+  "use strict";
+  const normals=new WeakMap();
+  function unit(a,b,c){const k=1/(Math.hypot(a,b,c)||1);return [a*k,b*k,c*k];}
+  function normalData(m){
+    if(normals.has(m))return normals.get(m);
+    const v=m.vertices, nn=v.map(()=>[0,0,0]);
+    for(const f of m.faces){
+      const a=v[f[0]],b=v[f[1]],c=v[f[2]];
+      const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
+      const nx=y*k-z*j,ny=z*i-x*k,nz=x*j-y*i;
+      for(let t=0;t<3;t++){const q=nn[f[t]];q[0]+=nx;q[1]+=ny;q[2]+=nz;}
+    }
+    const result=nn.map(q=>unit(...q));normals.set(m,result);return result;
+  }
+  function render(g,w,h,mesh,camera,opt={}){
+    const {azimuth:az,elevation:el,zoom}=camera;
+    const radius=opt.extent||mesh.meta.extent;
+    const size=Math.min(w,h)*.46*zoom/radius;
+    const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+    function project(x,y,z) {
+      const r=ca*x+sa*y;
+      return [w/2+size*(-sa*x+ca*y),h/2+size*(se*r-ce*z),ce*r+se*z];
+    }
+    const image=g.createImageData(w,h),pix=image.data,zbuf=new Float32Array(w*h).fill(-Infinity);
+    const layer=opt.mode||"combined",cut=opt.cutaway!==false,transparent=opt.transparent===true;
+    const probe=!!mesh.meta.directions;
+    const layers=transparent&&layer==="combined"?["full_pointing","reachable"]:
+      ["reachable","full_pointing"];
+    for(const name of layers){
+      if(layer!=="combined"&&name!==layer)continue;
+      const m=mesh[name],green=name==="full_pointing";
+      if(!m.faces.length)continue;
+      const tone=green?(probe?[133,97,183]:[9,120,109]):[120,139,159];
+      const opacity=transparent?(layer==="combined"?(green ? .95 : .20):(green ? .98 : .94)):1;
+      const projected=m.vertices.map(v=>project(...v));
+      const nn=normalData(m);
+      // Eye-space key light, soft hemispheric fill.
+      for(let j=0;j<projected.length;j++){
+        const q=nn[j],p=projected[j],a=ca*q[0]+sa*q[1],u=-sa*q[0]+ca*q[1],v=q[2]*ce-se*a,t=ce*a+se*q[2];
+        p.push(-.41*u+.58*v+.70*t,t);
+      }
+      const slice=cut&&(!green||layer!=="combined");
+      for(const face of m.faces){
+        const A=projected[face[0]],B=projected[face[1]],C=projected[face[2]];
+        const bx=B[0]-A[0],by=B[1]-A[1],cx=C[0]-A[0],cy=C[1]-A[1],det=bx*cy-by*cx;
+        if(Math.abs(det)<1e-10)continue;
+        const x0=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0]))),x1=Math.min(w-1,Math.floor(Math.max(A[0],B[0],C[0])));
+        const y0=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1]))),y1=Math.min(h-1,Math.floor(Math.max(A[1],B[1],C[1])));
+        const back=det>0;
+        for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+          const u=((x-A[0])*cy-(y-A[1])*cx)/det,v=(bx*(y-A[1])-by*(x-A[0]))/det,t=1-u-v;
+          if(u< -1e-7||v< -1e-7||t< -1e-7)continue;
+          const depth=A[2]*t+B[2]*u+C[2]*v;
+          // A camera-relative front cut removes the near shell, independent of orientation.
+          if(slice&&depth>(layer==="combined"?-.04:.18)*radius)continue;
+          const k=y*w+x;
+          if(zbuf[k]>=depth-1e-7*radius)continue;
+          zbuf[k]=depth;
+          const light=(back?-1:1)*(A[3]*t+B[3]*u+C[3]*v),toward=Math.abs(A[4]*t+B[4]*u+C[4]*v);
+          let intensity=(back?.58:.68)+.44*Math.max(0,light);
+          let fill=(back?12:10)+Math.pow(Math.max(0,light),10)*25+16*(1-toward);
+          if(opt.wire && Math.min(u,v,t)*Math.sqrt(Math.abs(det))<.44){intensity*=.62;fill*=.6;}
+          const source=tone.map(value=>Math.min(255,value*intensity+fill));
+          if(opacity===1){
+            for(let j=0;j<3;j++)pix[k*4+j]=source[j];
+            pix[k*4+3]=255;
+          }else{
+            const destinationAlpha=pix[k*4+3]/255;
+            const outputAlpha=opacity+destinationAlpha*(1-opacity);
+            for(let j=0;j<3;j++)pix[k*4+j]=outputAlpha?
+              (source[j]*opacity+pix[k*4+j]*destinationAlpha*(1-opacity))/outputAlpha:0;
+            pix[k*4+3]=255*outputAlpha;
+          }
+        }
+      }
+    }
+    g.save();g.setTransform(1,0,0,1,0,0);g.putImageData(image,0,0);
+    const scale=opt.pixelRatio||1;
+    const line=(a,b,color,width)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=color;g.lineWidth=width*scale;g.stroke();};
+    const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r*scale,0,Math.PI*2);g.fill();};
+    g.save();g.lineCap="round";
+    for(const name of ["reachable","full_pointing"]){
+      if(layer!=="combined"&&name!==layer)continue;
+      for(const radius of mesh[name].contacts||[]){
+        if(!radius){dot(w/2,h/2,4,"#0a645c");continue;}
+        g.save();g.strokeStyle="#085c55";g.setLineDash([5*scale,4*scale]);g.lineWidth=1.5*scale;
+        for(let axis=0;axis<3;axis++){
+          g.beginPath();
+          for(let j=0;j<=128;j++){
+            const v=[0,0,0];v[axis]=radius*Math.cos(j*Math.PI/64);v[(axis+1)%3]=radius*Math.sin(j*Math.PI/64);
+            const xy=project(...v);g.lineTo(xy[0],xy[1]);
+          }
+          g.stroke();
+        }
+        g.restore();
+      }
+    }
+    if(opt.pose && opt.pose.points){
+      const points=opt.pose.points.map(p=>project(...p));
+      for(let i=1;i<4;i++){
+        line(points[i-1],points[i],"#fffefa",6);
+        line(points[i-1],points[i],i===3?"#ed8731":"#163352",3.5);
+      }
+      for(let i=0;i<3;i++){dot(...points[i].slice(0,2),5,"#fff");dot(...points[i].slice(0,2),3.5,"#183348");}
+    }
+    if(opt.target){
+      const p=project(...opt.target);
+      if(opt.direction){
+        const v=project(...opt.target.map((x,i)=>x+opt.direction[i]*radius*.17));
+        const theta=Math.atan2(v[1]-p[1],v[0]-p[0]);
+        line(p,v,"#fff",4);line(p,v,"#c86b10",2.4);
+        if(Math.hypot(p[0]-v[0],p[1]-v[1])>4*scale)for(const s of [-1,1])
+          line(v,[v[0]-scale*7*Math.cos(theta+s*.51),v[1]-scale*7*Math.sin(theta+s*.51)],"#c86b10",2.3);
+      }
+      dot(p[0],p[1],6,"white");dot(p[0],p[1],4.4,"#f28b24");
+    }
+    if(opt.axes!==false){
+      g.font="bold "+10*scale+"px sans-serif";g.textAlign="center";g.textBaseline="middle";
+      const o=[39*scale,h-37*scale];
+      for(let i=0;i<3;i++){
+        const p=project(...[0,1,2].map(j=>i===j?1:0)), dx=(p[0]-w/2)*scale/size,dy=(p[1]-h/2)*scale/size;
+        if(Math.hypot(dx,dy)<.15)continue;
+        const col=["#ab5037","#12786c","#375b93"][i];line(o,[o[0]+dx*22,o[1]+dy*22],col,1.6);
+        g.fillStyle=col;g.fillText("xyz"[i],o[0]+dx*31,o[1]+dy*31);
+      }
+      dot(...o,2.1,"#192e45");
+    }
+    g.restore();g.restore();
+  }
+  return {render};
+});
+
+</script>
+<script>
+/* inlined: uru_ui.js */
+/* Work 02C explorer. All controls and state live in this document. */
+(()=>{
+  "use strict";
+  const $=id=>document.getElementById(id), M=UruModel, V=UruView, I=UruInverse,
+    R=UruRequest, P=globalThis.UruPosition;
+  const query=new URLSearchParams(location.search), profiles=M.profiles;
+  let linkedRequest=null;
+  try {if(query.has("uru02b"))linkedRequest=R.fromSearch(location.search);}
+  catch {linkedRequest=null;}
+  const names=["q₁ Yaw","q₂ Pitch","q₃ Elbow","q₄ Wrist Z","q₅ Wrist Y"];
+  const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(4)).toString():"—";
+  const labels={FULL:"Full pointing",NONE:"Unreachable",PARTIAL:"Partial",YES:"Feasible",NO:"Excluded",UNKNOWN:"Unresolved"};
+  const vec=(key,fallback)=>{
+    const v=(query.get(key)||"").split(",").map(Number);
+    return v.length===3&&v.every(Number.isFinite)?v:fallback;
+  };
+  const start=[1,1,.25],reset=()=>({azimuth:-1.19,elevation:.54,zoom:1});
+  let camera=reset(),mode="combined",atlas=query.get("view")==="atlas",serial=0,rows=[];
+  let L=linkedRequest?.lengths||vec("lengths",start),p=linkedRequest?.target||vec("target",[1,0,0]),
+    d=linkedRequest?.direction||vec("direction",[1,0,0]),s=linkedRequest?.limits||profiles.five;
+  try {if(!linkedRequest&&query.has("stops"))s=JSON.parse(query.get("stops"));M.validate(L,s);}
+  catch {s=profiles.sector;L=start;}
+  if(!Math.hypot(...d))d=[1,0,0];
+  let n=linkedRequest?.resolution||52,count=linkedRequest?.direction_count||126,
+    ideal,limited,model,idealModel,pose,idealPose,committedRequest=null,pending=false,
+    evidenceDirty=false,targetProvenance=linkedRequest?.target_provenance||"authored-decimal",
+    directionProvenance=linkedRequest?.direction_provenance||"authored-decimal";
+  const values=id=>Array.from($(id).querySelectorAll("input"),x=>x.valueAsNumber);
+  function fill(id,v){$(id).querySelectorAll("input").forEach((el,i)=>el.value=v[i]);}
+  function triple(id,labels,v) {
+    $(id).innerHTML=labels.map((label,i)=>'<label>'+label+'<input type="number" step="any" required value="'+v[i]+'"></label>').join("");
+  }
+  function notice(text,isError=false){$("status").textContent=text;$("status").className=isError?"error":"";}
+  function profileName(stops){return Object.keys(profiles).find(k=>JSON.stringify(profiles[k])===JSON.stringify(stops))||"custom";}
+  function setStops(v){
+    $("profile").value=profileName(v);
+    v.forEach((pair,i)=>{
+      $("enable"+i).checked=!!pair;
+      $("low"+i).value=pair?pair[0]:-180;$("high"+i).value=pair?pair[1]:180;
+    });
+    updateStops();
+  }
+  function readStops(){return names.map((_,i)=>$("enable"+i).checked?[$("low"+i).valueAsNumber,$("high"+i).valueAsNumber]:null);}
+  function updateStops(){
+    for(let i=0;i<5;i++)$("low"+i).disabled=$("high"+i).disabled=!$("enable"+i).checked;
+    $("count").disabled=![1,3,4].some(i=>$("enable"+i).checked&&$("high"+i).valueAsNumber-$("low"+i).valueAsNumber<360);
+  }
+  const findArm=l=>PointingCases.find(r=>r.lengths_decimal.every((a,i)=>Number(a)===l[i]))?.id||
+    (l.join()==start.join()?"W":"custom");
+  $("case").innerHTML='<option value="W">Work 02 · URU control</option>'+PointingCases.map(r=>'<option value="'+r.id+'">'+r.id+' · '+r.name+'</option>').join("")+'<option value="custom">Custom lengths</option>';
+  $("case").value=findArm(L);
+  triple("lengths",["a","b","c"],L);triple("target",["x","y","z"],p);triple("direction",["dx","dy","dz"],d);
+  $("limits").innerHTML=names.map((name,i)=>'<div class="stop"><label><input type="checkbox" id="enable'+i+'">'+name+'</label>'+
+    ["low","high"].map(end=>'<input id="'+end+i+'" type="number" step="any" required aria-label="'+name+' '+end+'">').join("")+'</div>').join("");
+  setStops(s);
+  function ensureChoice(id,value){
+    if(!Array.from($(id).options).some(option=>+option.value===value))
+      $(id).append(new Option(String(value),String(value)));
+  }
+  ensureChoice("res",n);ensureChoice("count",count);
+  $("res").value=String(n);$("count").value=String(count);
+  if(!linkedRequest&&["32","52","76","100"].includes(query.get("n")))$("res").value=query.get("n");
+  if(!linkedRequest&&["18","54","126","254"].includes(query.get("count")))$("count").value=query.get("count");
+  function save(name,data,type="text/plain"){
+    const a=document.createElement("a");a.download=name;
+    a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }
+  function setPending(value,message="Pending changes. Rebuild to apply."){
+    pending=value;
+    $("nextOpen").disabled=value;
+    for(const id of ["download","save","csv"]){const el=$(id);if(el)el.disabled=value;}
+    if(value)notice(message);
+  }
+  function requestFromControls(){
+    const lengths=values("lengths"),target=values("target"),rawDirection=values("direction");
+    const magnitude=Math.hypot(...rawDirection);
+    if(!magnitude||!Number.isFinite(magnitude)||!target.every(Number.isFinite))
+      throw Error("Enter finite coordinates and a nonzero direction.");
+    const direction=rawDirection.map(value=>value/magnitude),stops=readStops();
+    M.validate(lengths,stops);
+    return R.create({geometry_id:findArm(lengths),lengths,target,direction,
+      target_provenance:targetProvenance,
+      direction_provenance:directionProvenance!=="authored-decimal"?directionProvenance:
+        direction.filter(value=>Math.abs(value)===1).length===1&&
+        direction.filter(value=>value===0).length===2?"authored-cardinal":"authored-decimal",
+      profile:profileName(stops),limits:stops,frame:linkedRequest?.frame||"base_xyz",
+      units:linkedRequest?.units||"common_length_and_degrees",resolution:+$("res").value,
+      direction_count:+$("count").value,solver_version:R.SOLVER_VERSION,
+      evidence_id:!evidenceDirty&&linkedRequest?.solver_version===R.SOLVER_VERSION&&
+        linkedRequest?.evidence_id||"explorer-live-request"});
+  }
+  function badge(id,key,override){
+    const el=$(id);el.dataset.kind=key;el.textContent=override||labels[key];
+  }
+  function canvas(el){
+    const scale=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.max(1,Math.round(el.clientWidth*scale)),h=Math.max(1,Math.round(el.clientHeight*scale));
+    if(el.width!==w)el.width=w;
+    if(el.height!==h)el.height=h;
+    return [el.getContext("2d"),w,h,scale];
+  }
+  function drawMesh(){
+    if(atlas||!ideal)return;
+    for(const id of ["ideal","pruned"]){
+      const [g,w,h,ratio]=canvas($(id)),isIdeal=id==="ideal";
+      V.render(g,w,h,isIdeal?ideal:limited,camera,{mode,cutaway:$("cut").checked,wire:$("wire").checked,
+        target:p,direction:d,pose:$("arm").checked?(isIdeal?idealPose:pose):null,pixelRatio:ratio,
+        extent:Math.max(ideal.meta.extent,Math.hypot(...p)*1.08),transparent:true});
+    }
+  }
+  const plane=()=>({XY:[0,1,2],XZ:[0,2,1],YZ:[1,2,0]})[$("plane").value];
+  // The section is a separate position census through the target. A change
+  // in direction does not change the plane or justify resampling its points.
+  let sliceCache=null;
+  const number=x=>x.toLocaleString("en-US");
+  function sectionSamples(i,j,k,extent){
+    const name=$("plane").value,fixed=p[k];
+    if(sliceCache?.model===model&&sliceCache.name===name&&sliceCache.fixed===fixed)
+      return sliceCache;
+    const samples=model.requireIK?158:288,spacing=extent/(.46*samples);
+    const off=document.createElement("canvas");off.width=off.height=samples;
+    const ctx=off.getContext("2d"),im=ctx.createImageData(samples,samples),q=p.slice();
+    const open=[],summary={plane:name,axis:"xyz"[k],fixed,samples_per_axis:samples,
+      spacing,inside_ideal:0,full:0,partial:0,unreachable:0,reach_unknown:0,coverage_unknown:0};
+    const colors={full:[20,150,135,255],partial:[139,166,192,255],unreachable:[231,237,242,255],
+      reach_unknown:[226,167,74,255],coverage_unknown:[150,119,191,255]};
+    for(let y=0;y<samples;y++)for(let x=0;x<samples;x++){
+      q[i]=(x+.5-samples/2)*spacing;q[j]=(samples/2-y-.5)*spacing;
+      if(idealModel.reach(...q)<0)continue;
+      summary.inside_ideal++;
+      const status=limitedTargetStatus(q);
+      const bucket=status.classification==="FULL"?"full":status.classification==="PARTIAL"?"partial":
+        status.classification==="NONE"?"unreachable":
+        status.position.decision==="YES"?"coverage_unknown":"reach_unknown";
+      if(status.classification==="UNKNOWN")open.push(q.slice());
+      summary[bucket]++;
+      im.data.set(colors[bucket],4*(y*samples+x));
+    }
+    ctx.putImageData(im,0,0);
+    sliceCache={model,name,fixed,off,summary,open,cursor:0};
+    return sliceCache;
+  }
+  function section(){
+    if(atlas||!model)return;
+    const [g,w,h,ratio]=canvas($("slice")),[i,j,k]=plane(),extent=model.scale*1.06;
+    const size=Math.min(w,h),unit=size*.46/extent;
+    const {off,summary,open}=sectionSamples(i,j,k,extent);
+    g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
+    g.drawImage(off,(w-size)/2,(h-size)/2,size,size);
+    g.strokeStyle="#31496066";g.lineWidth=ratio;g.beginPath();
+    g.moveTo(w/2-unit*extent,h/2);g.lineTo(w/2+unit*extent,h/2);
+    g.moveTo(w/2,h/2-unit*extent);g.lineTo(w/2,h/2+unit*extent);g.stroke();
+    g.setLineDash([3*ratio,3*ratio]);g.strokeStyle="#547180";
+    for(const [lo,hi] of PointingMath.workspaceIntervals(...L).full){
+      for(const r of new Set([lo,hi])){
+        if(r<Math.abs(p[k])||(!r&&hi>0))continue;
+        g.beginPath();g.arc(w/2,h/2,Math.max(1.6*ratio,unit*Math.sqrt(Math.max(0,r*r-p[k]*p[k]))),0,Math.PI*2);g.stroke();
+      }
+    }
+    g.setLineDash([]);g.font="bold "+12*ratio+"px sans-serif";g.fillStyle="#1d3e55";
+    g.fillText("xyz"[i],w/2+unit*extent+4*ratio,h/2);g.fillText("xyz"[j],w/2+6*ratio,15*ratio);
+    g.beginPath();g.arc(w/2+unit*p[i],h/2-unit*p[j],4.5*ratio,0,Math.PI*2);
+    g.fillStyle="#ed8d27";g.fill();g.strokeStyle="white";g.stroke();
+    $("sectionCounts").textContent=number(summary.inside_ideal)+" section points · "+
+      number(summary.reach_unknown)+" reach unresolved · "+number(summary.coverage_unknown)+" coverage open";
+    $("nextOpen").hidden=!open.length;
+    $("sectionText").textContent="Click to place a target at "+"xyz"[k]+" = "+fmt(p[k])+
+      ". Dashes mark ideal full pointing. The direction test can add evidence at the target.";
+  }
+  $("nextOpen").onclick=()=>{
+    if(pending||!sliceCache?.open.length)return;
+    const row=sliceCache.open[sliceCache.cursor++%sliceCache.open.length];
+    evidenceDirty=true;targetProvenance="derived-section";fill("target",row);rebuild();
+  };
+  function limitedTargetStatus(target,directionEvidence=null){
+    // An exact two-stop class or the relaxed outer bound is sufficient for
+    // an entire section sample. The selected request still records both paths.
+    if(!directionEvidence){
+      if(model.reach(...target)<-model.eps)
+        return {classification:"NONE",position:{decision:"NO"}};
+      if(!model.requireIK){
+        const classification=model.classify(target);
+        if(classification!=="UNKNOWN")return {classification,position:{
+          decision:classification==="NONE"?"NO":"YES"}};
+      }
+    }
+    const rawPosition=P?.decide?P.decide(L,target,s,{directionCount:count,inputProvenance:directionEvidence&&targetProvenance==="authored-decimal"?"authored-decimal":"computed"}):
+      {decision:"UNKNOWN",reason:"Direct position solver unavailable"};
+    let proof=null;
+    if(model.fiveStopExclusion&&P?.fiveStopFullExclusion){try{proof=P.fiveStopFullExclusion(L,s,target);}catch{proof=null;}}
+    const evidence=M.targetEvidence(model.classify(target,rawPosition),rawPosition,proof,directionEvidence);
+    return {rawPosition,proof,...evidence};
+  }
+  function pointTest(){
+    const mag=Math.hypot(...d);
+    if(!mag||!Number.isFinite(mag)||!p.every(Number.isFinite)||!Number.isFinite(Math.hypot(...p)))throw Error("Enter finite coordinates and a nonzero direction.");
+    if(Math.abs(mag-1)>2e-15)d=d.map(x=>x/mag);
+    const solverOptions=R.solverOptions(committedRequest);
+    pose=I.solve(L,p,d,s,solverOptions);idealPose=I.solve(L,p,d,profiles.free,solverOptions);
+    const evidence=limitedTargetStatus(p,pose);
+    const {position,proof,classification:decision}=evidence;
+    badge("istate",idealModel.classify(p));
+    badge("lstate",decision,decision==="UNKNOWN"?
+      (position.decision==="YES"?"Reachable · coverage open":"Reach unresolved"):
+      decision==="PARTIAL"&&proof?.full_pointing==="NO"?"Full pointing excluded":null);
+    badge("answer",pose.status);
+    $("witness").textContent=pose.reason+(pose.q?". Max residual "+pose.residual.toExponential(2)+".":"")+
+      " Position "+position.decision+" ("+position.basis.replaceAll("_"," ")+
+      (position.direct_decision!==position.decision?", direct search "+position.direct_decision:"")+"). "+
+      R.enclosureReadout(evidence.rawPosition)+R.unresolvedReadout(evidence)+(proof?.full_pointing==="NO"?
+        "Exact five-stop proof excludes full pointing. ":"")+"Ideal request "+idealPose.status+".";
+    $("angles").innerHTML=pose.q?pose.q.map((v,i)=>'<span>q'+(i+1)+'<b>'+fmt(v*180/Math.PI)+'°</b></span>').join(""):"";
+    $("idealLink").href="index.html"+R.toSearch(committedRequest)+"&lab=v2&workspace=limited";
+    drawMesh();section();
+  }
+  function volume(x){return x>0?fmt(x):"0";}
+  function metrics(id,b,ref){
+    $(id).innerHTML=["reachable","full_pointing"].map((key,i)=>{
+      const val=b[key].volume,base=ref[key].volume,relative=base>0?' <em>'+fmt(100*val/base)+'% kept</em>':"";
+      const direct=b.meta.position_solver&&b.meta.position_solver!=="direction-sampling";
+      const label=i
+        ? b.meta.full_status==="PROVED_EMPTY"?"Full pointing · proved empty":
+          ["UNKNOWN","SAMPLED_CANDIDATE"].includes(b.meta.full_status)?"Full pointing · unresolved":
+          b.meta.directions?"Direction bounds":"Full pointing"
+        : direct?"Reachable · direct position":"Reachable";
+      return '<div><span>'+label+' · u³</span><b>'+volume(val)+(b===ref?"":relative)+'</b></div>';
+    }).join("");
+  }
+  function reconstruct(){
+    if(!ideal||ideal.meta.lengths.join()!==L.join()||ideal.meta.n!==n)ideal=M.build(L,profiles.free,n);
+    limited=M.build(L,s,n,count);
+    model=M.fields(L,s);idealModel=M.fields(L,profiles.free);
+    const sampled=limited.meta.position_solver==="direction-sampling";
+    const direct=limited.meta.position_solver&&limited.meta.position_solver!=="direction-sampling";
+    metrics("istat",ideal,ideal);metrics("lstat",limited,ideal);
+    $("sampleKey").hidden=!sampled;
+    $("reachKey").textContent=direct?"Reachable / direct position":sampled?"Reachable / sampled hit":"Reachable";
+    $("layers").lastElementChild.textContent=limited.meta.full_status==="PROVED_EMPTY"
+      ?"Full / proved empty":["UNKNOWN","SAMPLED_CANDIDATE"].includes(limited.meta.full_status)
+        ?"Full / unresolved":"Full pointing";
+    $("summary").textContent="a, b, c = "+L.join(" · ")+"  ·  "+n+" divisions  ·  "+
+      (sampled?count+" directions":"Wrist radii "+fmt(model.L)+"–"+fmt(model.U));
+    const isolated=PointingMath.workspaceIntervals(...L).full.filter(([a,b])=>a===b);
+    const contacts=limited.full_pointing.contacts||[];
+    const extra=(contacts.length?" Limited full pointing includes zero-volume contact at radius "+contacts.map(fmt).join(", ")+".":"")+(isolated.length?" Ideal equality at ρ = "+isolated.map(x=>fmt(x[0])).join(", ")+" has zero volume. See dashed section.":"");
+    $("caution").className=sampled||["UNKNOWN","SAMPLED_CANDIDATE"].includes(limited.meta.full_status)?"sample":"";
+    $("caution").textContent=R.meshReadout(limited.meta)+(direct?"Position reach uses the direct joint-domain solver and is independent of direction count. ":"")+
+      (limited.meta.full_status==="PROVED_EMPTY"?
+        (limited.meta.full_exclusion||"An exact profile-scoped missing-direction proof excludes full pointing")+". ":
+      ["UNKNOWN","SAMPLED_CANDIDATE"].includes(limited.meta.full_status)?"Full pointing remains unresolved where branch-complete patch evidence is absent. ":
+      sampled?"Finite direction controls are diagnostic only and do not certify the sphere. ":
+      "Analytical wrist test. Integrated full-pointing volume ≈ "+fmt(M.fullVolume(model))+" u³. ")+
+      (limited.meta.reach_quantitative_status==="LOWER_BOUND_ONLY"?
+        "Reach shows the radial-heading subset. The complete boundary is unresolved.":
+        "Mesh volumes are estimates. Thin connections may be missed.")+extra;
+    pointTest();
+  }
+  function rebuild(){
+    try{
+      const next=requestFromControls(),sameGeometry=committedRequest&&
+        R.reconstructionKey(next)===R.reconstructionKey(committedRequest);
+      committedRequest=next;L=next.lengths.slice();p=next.target.slice();d=next.direction.slice();
+      s=next.limits.map(value=>value&&value.slice());n=next.resolution;count=next.direction_count;
+      $("case").value=findArm(L);$("profile").value=profileName(s);
+      fill("target",p);fill("direction",d);setPending(false);notice("");
+      if(sameGeometry&&model)pointTest();else reconstruct();
+      if(atlas)showAtlas();
+    }catch(e){
+      // A failed render can leave new controls over old geometry.
+      committedRequest=null;setPending(true);notice(e.message,true);
+    }
+  }
+  $("setup").onsubmit=e=>{e.preventDefault();rebuild();};
+  $("case").onchange=()=>{
+    const val=$("case").value;
+    if(val==="custom")return;
+    evidenceDirty=true;
+    fill("lengths",val==="W"?start:PointingCases.find(r=>r.id===val).lengths_decimal);
+    rebuild();
+  };
+  $("profile").onchange=()=>{const chosen=profiles[$("profile").value];if(chosen){evidenceDirty=true;setStops(chosen);rebuild();}};
+  $("setup").oninput=e=>{
+    if(e.target.tagName==="SELECT")return;
+    if($("lengths").contains(e.target))$("case").value="custom";
+    else {$("profile").value="custom";updateStops();}
+    evidenceDirty=true;
+    setPending(true);
+  };
+  $("res").onchange=$("count").onchange=()=>{evidenceDirty=true;rebuild();};
+  $("probe").oninput=e=>{
+    evidenceDirty=true;
+    if($("target").contains(e.target))targetProvenance="authored-decimal";
+    if($("direction").contains(e.target))directionProvenance="authored-decimal";
+    setPending(true,"Pending target or direction. Rebuild or Test request to apply every visible field.");
+  };
+  $("probe").onsubmit=e=>{
+    e.preventDefault();
+    rebuild();
+  };
+  for(const b of $("presets").querySelectorAll("[data-to]"))b.onclick=()=>{
+    evidenceDirty=true;targetProvenance="preset-control";
+    fill("target",b.dataset.to.split(","));$("probe").requestSubmit();
+  };
+  $("slice").onclick=e=>{
+    const box=$("slice").getBoundingClientRect(),[i,j]=plane();
+    const scale=model.scale*1.06/(Math.min(box.width,box.height)*.46);
+    const target=p.slice();
+    target[i]=+(scale*(e.clientX-box.left-box.width/2)).toFixed(6);
+    target[j]=+(scale*(box.top+box.height/2-e.clientY)).toFixed(6);
+    evidenceDirty=true;targetProvenance="derived-canvas";fill("target",target);rebuild();
+  };
+  $("plane").onchange=section;
+  for(const b of $("layers").children)b.onclick=()=>{
+    mode=b.dataset.mode;
+    for(const x of $("layers").children)x.setAttribute("aria-pressed",String(x===b));
+    drawMesh();
+  };
+  $("cut").onchange=$("wire").onchange=$("arm").onchange=drawMesh;
+  $("top").onclick=()=>{camera={azimuth:-Math.PI/2,elevation:Math.PI/2,zoom:1};drawMesh();};
+  $("reset").onclick=()=>{camera=reset();drawMesh();};
+  let raf=0;
+  function redraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawMesh();});}
+  for(const c of [$("ideal"),$("pruned")]){
+    let drag;
+    c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,...camera};c.setPointerCapture(e.pointerId);};
+    c.onpointermove=e=>{
+      if(!drag)return;
+      camera.azimuth=drag.azimuth+(drag.x-e.clientX)*.011;
+      camera.elevation=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag.elevation+(e.clientY-drag.y)*.011));
+      redraw();
+    };
+    c.onlostpointercapture=c.onpointercancel=c.onpointerup=()=>drag=null;
+    c.addEventListener("wheel",e=>{e.preventDefault();camera.zoom=Math.min(4,Math.max(.5,camera.zoom*Math.exp(-.001*e.deltaY)));redraw();},{passive:false});
+  }
+  $("download").onclick=()=>{
+    if(pending){notice("Rebuild before exporting; stale meshes are blocked.",true);return;}
+    save("URU_"+findArm(L)+"_"+profileName(s)+"_"+mode+"_limited.obj",M.obj(limited,mode));
+  };
+  $("save").onclick=()=>{
+    if(pending){notice("Rebuild before saving; stale query evidence is blocked.",true);return;}
+    const evidence=limitedTargetStatus(p,pose);
+    save("URU_query.json",JSON.stringify({request:committedRequest,...limited.meta,target:p,direction:d,solution:pose,
+    section_samples:!atlas&&sliceCache?.model===model?sliceCache.summary:null,
+    evidence_conflict:evidence.conflict||null,position_evidence:evidence.position,
+    direct_position_result:evidence.rawPosition,direction_evidence:{decision:pose.status,
+      reason:pose.reason,residual:pose.residual},full_pointing_proof:evidence.proof,
+    ideal:idealModel.classify(p),limited:evidence.classification,integrated_full_volume:M.fullVolume(model),
+    mesh_volumes:{ideal:[ideal.reachable.volume,ideal.full_pointing.volume],limited:[limited.reachable.volume,limited.full_pointing.volume]}},null,2),"application/json");
+  };
+  async function showAtlas(){
+    const id=++serial;
+    $("cards").replaceChildren();rows=[];$("csv").disabled=true;
+    const sampled=limited.meta.position_solver==="direction-sampling";
+    $("akey").hidden=!sampled;$("atlasMethod").className=sampled?"sample":"";
+    const resolution=Math.min(n,40);
+    $("atlasMethod").textContent="Left · ideal. Right · limited. Requested "+n+
+      " divisions. Preview uses "+resolution+". Linked request "+n+" / "+count+". "+
+      "Each card reports its own pointing status and unresolved reach count where available. "+
+      "Preview volumes are numerical estimates.";
+    for(const item of PointingCases){
+      await new Promise(r=>requestAnimationFrame(r));
+      if(id!==serial)return;
+      const l=item.lengths_decimal.map(Number),a=M.build(l,profiles.free,resolution),b=M.build(l,s,resolution,count);
+      const card=document.createElement("button");
+      const direct=b.meta.position_solver&&b.meta.position_solver!=="direction-sampling";
+      card.className="box";card.innerHTML='<span>'+item.id+' &nbsp;</span><strong>'+item.name+
+        '</strong><p>'+l.join(" / ")+'</p><canvas></canvas><p>'+(direct?"Direct reach ":sampled?"Any hit ":"Reach ")+fmt(b.reachable.volume)+
+        (b.meta.full_status==="PROVED_EMPTY"?" · Full proof-empty ":
+          ["UNKNOWN","SAMPLED_CANDIDATE"].includes(b.meta.full_status)?" · Full unresolved ":" · Full ")+fmt(b.full_pointing.volume)+' u³'+
+        (item.lower_dimensional_intervals.length?" · Ideal contact only":"")+'</p>'+
+        (b.meta.position_ledger?'<p>'+R.meshReadout(b.meta)+'</p>':'');
+      card.onclick=()=>{evidenceDirty=true;fill("lengths",l);setTab(false);rebuild();window.scrollTo(0,0);};
+      $("cards").append(card);
+      const [g,w,h]=canvas(card.querySelector("canvas"));
+      for(const [idx,mesh] of [a,b].entries()){
+        const half=Math.floor(w/2),off=document.createElement("canvas");off.width=half;off.height=h;
+        V.render(off.getContext("2d"),half,h,mesh,reset(),{axes:false,cutaway:true});
+        g.drawImage(off,idx*half,0);
+      }
+      rows.push([item.id,...l,n,resolution,count,b.meta.directions,...s.flatMap(t=>t||["free","free"]),a.reachable.volume,a.full_pointing.volume,b.reachable.volume,b.full_pointing.volume,
+        b.meta.position_ledger?.yes??"",b.meta.position_ledger?.no??"",b.meta.position_ledger?.unknown??"",
+        b.meta.full_status||"ANALYTICAL",b.meta.reach_quantitative_status||"ESTIMATE_ONLY",R.SOLVER_VERSION]);
+    }
+    $("csv").disabled=pending;
+  }
+  function setTab(active){
+    atlas=active;$("atlas").hidden=!active;$("work").hidden=active;
+    $("workTab").setAttribute("aria-pressed",String(!active));$("atlasTab").setAttribute("aria-pressed",String(active));
+    if(active)showAtlas();else{serial++;drawMesh();section();}
+  }
+  $("csv").onclick=()=>{
+    if(pending){notice("Rebuild before exporting the atlas; stale settings are blocked.",true);return;}
+    save("URU_atlas.csv",["case,a,b,c,requested_cells,preview_cells,requested_directions,effective_directions,"+names.map((_,i)=>"q"+(i+1)+"_min_deg,q"+(i+1)+"_max_deg").join(",")+
+    ",ideal_reach,ideal_full,limited_reach_mesh_estimate,limited_full_mesh_estimate,position_yes,position_no,position_unknown,full_status,reach_status,solver_version",...rows.map(r=>r.join(","))].join("\n"),"text/csv");
+  };
+  $("workTab").onclick=()=>setTab(false);$("atlasTab").onclick=()=>setTab(true);
+  window.addEventListener("resize",()=>{if(!atlas){redraw();section();}});
+  if(atlas){$("work").hidden=true;$("atlas").hidden=false;}
+  rebuild();
+  window.addEventListener("pageshow",()=>{
+    if(!committedRequest)return;
+    try{
+      if(R.decisionKey(requestFromControls())!==R.decisionKey(committedRequest))
+        setPending(true,"Restored browser controls differ from the rendered request. Rebuild to apply them.");
+    }catch{
+      setPending(true,"Restored browser controls are invalid. Correct them and rebuild before exporting.");
+    }
+  });
+  $("workTab").setAttribute("aria-pressed",String(!atlas));$("atlasTab").setAttribute("aria-pressed",String(atlas));
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+{
+  "base": "7224bb72973600aa3d7a95a44724583a48551c7e",
+  "base_files": {
+    "docs/paper/interactive/pointing_lab/articulated_robot.js": "08670a0632e1dcc462be0462094579901c89a6e53d35adbe200bf91c5df3fbd6",
+    "docs/paper/interactive/pointing_lab/pointing_math.js": "5066d75da6fcfe37246ca5798afe96f09361c32c9325e9fda9abde60d0b119b2",
+    "docs/paper/interactive/pointing_lab/workspace_atlas/mesh_view.js": "a2778e3fbc4d572b49ebaa5a87cf539714dc6163ac11cd689fb1862fcb96be23",
+    "docs/paper/interactive/pointing_lab/workspace_cases.json": "e235e5450e60aa46fbbc9596473cf4a6719aa1e43bd4da09585d1efec1de4013",
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2"
+  },
+  "canonical_exports": {
+    "atlas-data.js": "3adddb1add7feedb3d177c99ca4405d9bfceaf6763629966486cfa94993c5dc0",
+    "data.json": "2d57c2cd9b223b0a5e1fc0d4d7e3c20c9ab59103651884910b2229b7e998bc79",
+    "proof-register.json": "b967de754d7c43e5dc32449589ca96235f43233e0331a82fddc417823bf83da4",
+    "verification.json": "989880fa6359e3f75d6348f9bfb0f76d571fb77534a5d767c1b88a36850fdcf5"
+  },
+  "overlay_files": {
+    "configs/uru_01b/controls.json": "046e3b03ef58d5279a9a84d1f088c1991d6df371fec66ea00deae4f2d821ae5b",
+    "configs/uru_01b/fixture_replay.json": "8902a3934970e6e53b1ae38e57aff3ca87fa38c9a6054a65fc67e9707e140784",
+    "configs/uru_01b/replay_controls.py": "224b1424c5f438ddae947cb0ccba461904e5c21f095c6e26011e7c2aae3d4acb",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/atlas.css": "d5cb5da09de827b3a08c05105e244f72929175a790acfbc747b9c519f64cb616",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/atlas.js": "b12180d7252c355895a9ad1a29282c30df93350b7619ea7536d2ae82519b179f",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/atlas_views.js": "a6f26fd6c3cf73659c666d0c26cef38f79e18322351dc28803c7c35a708fd224",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/check_atlas.cjs": "744792bc86b67faf5928ecb71823e9941e4d3ff93f6f3025942be30b31b92bda",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/ideal_math.js": "db01e453af20909b8b1e648e14dcd3341c66b8c6415b942f1f779f913f594ce4",
+    "docs/paper/interactive/pointing_lab/ideal_joint_atlas/index.html": "845e0efd4ee83b3a5fd4f05683a21a71889025de61bb864eb47038b6bdd6e40c",
+    "docs/pointing_program/01B_URU_JOINT_ROTATABILITY.md": "b956c6ad485aa97e049d2c02cfdc68510743f0a92ae17e476ee3e9458e71088b",
+    "scripts/attest_uru_01b.py": "31a9c59985e8b8e9b7050ea1be4fc31eae2b8bf4a1704d9792f5f400b23130a4",
+    "scripts/run_uru_01b.py": "b3955036196c9612f0161917db7500a03c7c313e8cdb19762615692e2abc657b",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/__init__.py": "bba688b019e3110dcc30139e295a041bda5a3ffc87be563e118a0a6df8fb51ac",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/arm.py": "3efe1ae8dc4b5b263705c468678da4683a2dceb1d934830d3132d45182a86f60",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/atlas.py": "9ed8d3c2d42236e8914acb942d926ee22ee999da14748f64d9df53aaf32680e8",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/circular.py": "b307934c964e3b9c3d44afb8a4239ebc0e5242a8c1e0ce7941ab9de9e434cd92",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/model.py": "5166affd65d56169017ddaf53491c261d97ad5fe369e1eb68c15517bf7f9872c",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/motion.py": "28575ee8068226e2a729e288699850f4c3065f95d6dfd44bc9269e11e97db5fc",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/verification.py": "7a971cbe799b939e68ed7f8b3aa3ef2b7faea1023c87420557d38d08e61370ab",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/wrist.py": "293046eb3a7e290147ccf288983a95eb8f41987d0e2742658383d445109f2aab",
+    "src/grashof_workspace/pointing_families/uru_ideal_atlas/wrist_motion.py": "8fe17a276b83754610137b584c4858971cfdef8b6f1038d9482356f8bde164a2",
+    "tests/test_uru_01b_arm.py": "3a4dcab0e82bc818f41407ae9216369ea431a05c455884228c671982b7e47c98",
+    "tests/test_uru_01b_foundation.py": "a91028c41e66d851fa46e9b07bc7ca906c2127ac4287000914bdef61270ce7ae",
+    "tests/test_uru_01b_motion.py": "a112996f546773261992dd6120acd2b3784e8a8ab3f9644881b79b9331c283b9",
+    "tests/test_uru_01b_wrist.py": "3e9548b6f53d39f5c8bbafc94c561ad80b092240e9fd5fd29fce88cc77079643"
+  },
+  "review": "2026-12-18_work01b_review",
+  "source_branch": "research/uru-01b-ideal"
+}

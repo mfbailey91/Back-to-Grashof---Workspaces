@@ -1,0 +1,2 @@
+git apply --check passed against the corrected 02B working tree.
+All 28 changed files matched SHA-256 after a scratch application.

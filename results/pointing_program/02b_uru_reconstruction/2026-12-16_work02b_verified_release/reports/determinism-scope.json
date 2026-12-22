@@ -1,0 +1,11 @@
+{
+  "deterministic_browser_record": "../browser/browser-semantic-record.json",
+  "full_run_browser_record": "../browser/browser-record.json",
+  "policy": "Semantic browser decisions are deterministic. PNG raster bytes and their per-run hashes remain in SHA256SUMS but are excluded from DETERMINISTIC_SHA256SUMS because Chrome rasterization can differ by a few antialiasing pixels without changing the physical configuration.",
+  "run_specific_visual_evidence": [
+    "../browser/uru-02b-narrow-side-by-side.png",
+    "../browser/uru-02b-locked-reach-shell.png",
+    "../browser/uru-02b-case03-rejected-heading.png"
+  ],
+  "schema": "pointing_02b_determinism_scope_v1"
+}
