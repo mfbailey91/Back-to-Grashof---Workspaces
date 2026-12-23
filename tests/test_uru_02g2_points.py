@@ -110,3 +110,90 @@ def test_archived_asymmetric_zero_work_open_rejected():
     # for OPEN. The isolated disk verifier still rejects the false exhaustion.
     assert not point_evidence.verify_disk(transfer.auxiliary(physical, last["width"]), tuple(map(Q, tip)),
                                           last["disk"], budget=transfer.BUDGET, depth=transfer.DEPTH)
+
+
+def test_contact_heading_search_finds_valid_nonreview_vector():
+    from grashof_workspace.pointing_families.uru_02f3.directions import heading, verify_heading
+    from grashof_workspace.pointing_families.uru_02g2 import point_search
+
+    model = admits(profile(ARMS["10"], (170, "179.9", 165)))
+    tip = tuple(map(Q, ("-0.978050360568", "-0.014741759382", "1.044024154246")))
+    packet = point_search.find(model, tip)
+    assert packet["grade"] == "NO" and packet["ray"] != [996,15,92]
+    assert packet["brackets"] and point_search.verify(model, tip, packet)
+    reference = heading(model.query(tip), [996,15,92])
+    assert reference["strict_status"] == "NO" and verify_heading(model.query(tip), [996,15,92], reference)
+
+
+def test_tangent_cone_proves_reflection_and_rejects_reverse_omission():
+    from grashof_workspace.pointing_families.uru_02g2 import point_transfer
+
+    tips = ("-1.028363663217", "0", "0.70043864794")
+    positive = deepcopy(PHYSICAL)
+    positive["stops_deg"][1] = ["-172", "168"]
+    negative = deepcopy(PHYSICAL)
+    negative["stops_deg"][1] = ["-168", "172"]
+    reflection = tips[:2]+(str(-Q(tips[-1])),)
+    for physical, tip in ((positive, tips), (negative, reflection)):
+        proof = point_transfer.produce(physical, tip)
+        assert point_transfer.verify(physical, tip, proof)
+        assert proof["grade"] == "YES"
+        assert proof["attempts"][-1]["disk"]["examined"] == 73
+        assert Q(proof["attempts"][-1]["bound"]["strict_margin_lower"]) > Q("0.07626")
+        assert not point_transfer.verify(physical, reflection if tip==tips else tips, proof)
+    _,location,((_,outer),arc)=point_transfer._record(positive, reflection)
+    assert point_transfer.tangent_margin(outer,location,arc) is None
+    assert not point_transfer.independent_arc(outer,location,arc)
+    _,location,((_,outer),arc)=point_transfer._record(positive, (tips[0],"0","0.2"))
+    assert point_transfer.tangent_margin(outer,location,arc) is None
+
+
+def test_same_packet_agreement_receives_no_independent_credit():
+    from grashof_workspace.pointing_families.uru_02g2 import point_stage
+
+    physical,tip=PHYSICAL,("5/4","0","0")
+    candidate=points.solve((physical,tip))
+    independent=point_stage._comparison((physical,tip))
+    assert candidate["combined"]=="YES" and independent["disk"]["grade"]=="YES"
+    assert point_stage._same_dependencies(candidate,independent)=="shared-variable-disk"
+
+
+def test_uru_02g2_m12_timing_cannot_drop_preparation_or_move_the_trial():
+    from grashof_workspace.pointing_families.uru_02g2 import point_timing
+
+    measurement={"mode":"table","trial":1,"startup_s":.001,"preparation":{},
+                 "peak_rss_platform_units":1,"batches":[]}
+    physical_schedule=[("initial18",[None]*400)]
+    with pytest.raises(ValueError,match="preparation schedule"):
+        point_timing.validate_measurement(measurement,"table",1,physical_schedule,{},"table",(None,)*4)
+    with pytest.raises(ValueError,match="wrong timing mode or trial"):
+        point_timing.validate_measurement(measurement,"table",2,physical_schedule,{},"table",(None,)*4)
+
+
+def test_uru_02g2_m13_omitting_a_verified_shoulder_attempt_does_not_transfer():
+    from grashof_workspace.pointing_families.uru_02g2 import point_transfer, records
+
+    physical=deepcopy(PHYSICAL)
+    physical["stops_deg"][1]=["-172","168"]
+    tip=("-1.028363663217","0","0.70043864794")
+    genuine=point_transfer.produce(physical,tip)
+    assert len(genuine["attempts"])==2 and point_transfer.verify(physical,tip,genuine)
+    copied={key:value for key,value in genuine.items() if key!="sha256"}
+    forged=records.sealed({**copied,"attempts":copied["attempts"][1:]})
+    assert not point_transfer.verify(physical,tip,forged)
+    mirror=tip[:2]+(str(-Q(tip[2])),)
+    assert not point_transfer.verify(physical,mirror,genuine)
+
+
+def test_strict_candidate_and_heading_reopen_after_json_round_trip():
+    from json import loads
+    from grashof_workspace.pointing_families.uru_02g2 import point_search
+
+    model = admits(profile(ARMS["10"],(170,"179.9",165)))
+    tip = tuple(map(Q,("-0.978050360568","-0.014741759382","1.044024154246")))
+    strict = point_search.find(model,tip)
+    assert point_search.verify(model,tip,loads(encoded(strict)))
+    exterior=("-2","0","0")
+    arm=profile(ARMS["02"],BASE)
+    packet=point_stage.independent((arm,exterior))
+    assert point_evidence.read_archived_blind((arm,exterior),loads(encoded(packet)))=="NO"

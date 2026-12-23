@@ -44,7 +44,7 @@ def verify_heading_channel(model, tip, observation):
                 return False
         else:
             return False
-        return observation == headings.search(model, tip)
+        return encoded(observation) == encoded(headings.search(model, tip))
     except (ArithmeticError, AttributeError, IndexError, KeyError, TypeError, ValueError):
         return False
 
