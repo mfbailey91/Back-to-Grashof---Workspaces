@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU 02H.0 · Point evidence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p>Back to Grashof · URU 02H.0</p>
+  <h1>Fixed-tip evidence inspector</h1>
+</header>
+<main>
+  <article>
+    <h2>Arm 02 · Typical90</h2>
+    <p>Shoulder XYZ · model units</p>
+    <canvas id="robot" width="520" height="300" aria-label="URU linkage at the displayed joint angles"></canvas>
+    <p id="pose"></p>
+    <table>
+      <caption>Physical joint limits (degrees)</caption>
+      <thead><tr><th>Joint</th><th>Axis</th><th>Closed interval</th></tr></thead>
+      <tbody id="stops"></tbody>
+    </table>
+  </article>
+  <article>
+    <h2>Tip position</h2>
+    <form id="tip-form">
+      <label>X <input name="x" value="-1.4" required></label>
+      <label>Y <input name="y" value="0" required></label>
+      <label>Z <input name="z" value="1.6" required></label>
+      <button type="submit">Check tip</button>
+    </form>
+    <div id="verdict" role="status" aria-live="polite"></div>
+    <button id="download" type="button" disabled>Download point JSON</button>
+    <p class="note">Reach asks for one legal assembly. Full pointing asks for a legal assembly for every tool direction at this same tip. Roll is free for the pointing task.</p>
+  </article>
+</main>
+<script src="render.js"></script>
+<script src="uru_inverse.js"></script>
+<script src="analysis.js"></script>
+<script src="point.js"></script>
+<script src="model.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
