@@ -296,17 +296,26 @@
     position=p;selectedRay=item?.ray||null;let reach=item?.reach||"OPEN",full=item?.full||"OPEN",source=item?"independent direction packet":"outside a recorded exact query";
     const remembered=row.positions.find(record=>record.p.every((v,j)=>cmp(exact(v),exact(xyz[j]))===0));
     reach="OPEN";full="OPEN";
-    for(const key of ["RL","FL"])if(row.layers[key].intervals&&
-        ["analytic","lower-dimensional"].includes(row.layers[key].qualification)){
-      const grade=radial(xyz,row.layers[key].intervals);
+    const combine=(a,b)=>a==="OPEN"?b:b==="OPEN"||a===b?a:"CONFLICT";
+    const sources=new Set();
+    for(const key of ["RL","FL"]){
+      const layer=row.layers[key];
+      if(layer.physical_id!==row.physical_id||layer.task!==(key==="RL"?"reach":"full-pointing"))continue;
+      let grade="OPEN";
+      if(layer.qualification==="exact-empty"){
+        grade="NO";sources.add("verified empty "+key);
+      }else if(layer.intervals&&["analytic","lower-dimensional"].includes(layer.qualification)){
+        grade=radial(xyz,layer.intervals);
+        sources.add("closed radial intervals");
+      }
       if(key==="RL")reach=grade;else full=grade;
-      source="closed radial intervals";
     }
     if(remembered){
-      if(remembered.reach!=="OPEN")reach=remembered.reach;
-      if(remembered.full!=="OPEN")full=remembered.full;
-      source="verified exact-tip evidence";
+      reach=combine(reach,remembered.reach);
+      full=combine(full,remembered.full);
+      sources.add("verified exact-tip evidence");
     }
+    if(sources.size)source=[...sources].join(" + ");
     if(!selected||selected.case!==row.case||tick!==queryEpoch)return;
     for(const [i,name] of ["x","y","z"].entries())$("tip-form").elements[name].value=xyz[i];
     const direction=item?.ray?` · Ray (${item.ray.join(", ")}) ${item.direction}`:"";

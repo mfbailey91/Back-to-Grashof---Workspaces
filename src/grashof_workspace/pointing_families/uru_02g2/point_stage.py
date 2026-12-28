@@ -146,6 +146,11 @@ def _read_narrow(payload):
     if (set(record)!={"task","candidate","event_search","grade"} or record["task"]!=subject
             or not points.verify(*job,base)):
         raise ValueError("detached narrow candidate proof")
+    # A true certificate for the same point does not prove it was obtained
+    # through the scheduled channels. Reopen the order, budget and work too.
+    if records.encoded([base["first"], base["supplemental"]]) != records.encoded(
+            points.compare(model, tip, base["analytical"])):
+        raise ValueError("candidate channel order, budget or work differs from policy")
     if base["combined"]=="OPEN":
         if event is None or not point_search.verify(model,tip,event):
             raise ValueError("unverified contact-ray search")
@@ -166,6 +171,9 @@ def _read_shoulder(payload):
     reference=SimpleNamespace(q=shoulder_request(physical,tip),reason=None)
     if not campaign.verify_reference(reference,comparison):
         raise ValueError("failed independent shoulder outcome")
+    if (comparison["grade"] == "OPEN" and "retry" not in comparison or
+            records.encoded(comparison) != records.encoded(campaign.independent_reference(reference))):
+        raise ValueError("shoulder comparison did not replay its registered retries")
     return packet["grade"],comparison["grade"]
 
 

@@ -2,6 +2,7 @@
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
+from math import fsum, isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -160,9 +161,22 @@ def science(trials,jobs):
             "proof_conflicts":timings.report(trials)["proof_conflict"],"default":"direct"}
 
 
+def require_serial_cost(raw):
+    """Hybrid preparation happens inside the triggering batch. Cold table prep is separate."""
+    for batch in raw["batches"]:
+        prep = raw["preparation"].get(batch["name"]) if raw["mode"] == "hybrid" else None
+        rows = batch["samples"] + ([prep] if prep is not None else [])
+        wall = batch["wall_s"]
+        costs = [r[k] for r in rows for k in ("producer_s", "readback_s")]
+        if (not isfinite(wall) or any(not isfinite(v) or v < 0 for v in costs)
+                or wall + 1e-9 < fsum(costs)):
+            raise ValueError("serial wall time omits setup or service")
+
+
 def validate_measurement(raw, mode, trial, jobs, tables, table_id, states):
     """Retain upstream schedule checks and re-check every actual typed channel."""
     timings.verify_run(raw, mode, trial, jobs, tables, table_id, states)
+    require_serial_cost(raw)
     if raw["startup_s"] <= 0 or any(row[key] <= 0 for row in raw["preparation"].values()
                                     for key in ("producer_s","readback_s")):
         raise ValueError("measured setup omitted from timing cost")

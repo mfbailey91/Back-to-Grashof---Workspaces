@@ -41,3 +41,5 @@ URU02G2_TEST_RUN="$PREVIOUS" URU02G2_TEST_KIT="$KIT" \
 run separately. `--resume` reopens written receipts before continuing.
 The input source, kit and read-only 02G.2 stage packets are pinned in the
 manifest. The 02G.3 meshes are generated outside Git.
+
+The subsequent analytical integration and its replay commands are in [INTEGRATION.md](INTEGRATION.md).

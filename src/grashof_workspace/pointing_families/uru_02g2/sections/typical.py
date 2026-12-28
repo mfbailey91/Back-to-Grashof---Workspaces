@@ -118,6 +118,12 @@ def float_prediction(chart,ticks,denominator):
     abc=np.asarray(chart.lengths,float)
     a,b,c=abc
     q=np.asarray(ticks,dtype=np.int64)
+    if denominator <= 0:
+        raise ValueError("positive grid denominator required")
+    # Keep the integer sum of squares exact even on finer grids.
+    if np.any(q > 1753413056) or np.any(q < -1753413056):
+        return np.asarray([ord(classify(chart,tuple(Q(int(k),denominator) for k in row))[0])
+                           for row in q], dtype=np.uint8)
     q2=np.einsum("ij,ij->i",q,q)
     near_lo=chart.lower.square()
     threshold0=-((-near_lo.lo*denominator**2)//1)
@@ -133,7 +139,18 @@ def float_prediction(chart,ticks,denominator):
     d=s*x+C*np.abs(y)
     candidate=(p<=0)|(u>=c)|((d>0)&(d*d+np.maximum(0,u)**2>=c*c))|((x==0)&(y==0))
     output=np.where((q2>=threshold1)&(q2<=maximum)&candidate,ord("Y"),ord("N")).astype(np.uint8)
-    amb=(q2>=threshold0)&(q2<threshold1)
+    # Only use this roundoff band to select exact replay. It never expands a
+    # physical interval. Include lateral, front, cap and joint equality seams.
+    scale = np.maximum(np.sqrt(r2), a+b+c)
+    eps = 128*np.finfo(float).eps
+    angular_err = eps*scale
+    height_err = eps*scale**2/b
+    residual = d*d + np.maximum(0,u)**2 - c*c
+    mixed_err = ((2*np.abs(d)+angular_err)*angular_err
+                 + (2*np.abs(u)+height_err)*height_err + eps*c*c)
+    switches = ((np.abs(p)<=angular_err) | (np.abs(d)<=angular_err)
+                | (np.abs(u-c)<=height_err) | (np.abs(residual)<=mixed_err))
+    amb = ((q2>=threshold0)&(q2<threshold1)) | ((q2>=threshold1)&(q2<=maximum)&switches)
     for idx in np.flatnonzero(amb):
         value=classify(chart,tuple(Q(int(k),denominator) for k in q[idx]))
         output[idx]=ord({"YES":"Y","NO":"N","OPEN":"O"}[value])

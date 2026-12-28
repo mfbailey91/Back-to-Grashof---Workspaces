@@ -20,7 +20,7 @@ from ..uru_02f5e.model import solve_chain
 from ..uru_02f5e.registry import legal, physical_id
 from ..uru_02g1.archives import entries, recover
 from ..uru_02g1.gallery import js_args
-from . import records, triangles
+from . import records, triangles, download_checks
 from .geometry_readback import path_for
 
 
@@ -411,10 +411,12 @@ def checked_browser(directory, atlas):
     pivots,axis=solve_chain(exact["physical"]["abc"],pose["q_deg"])
     if not legal(exact["physical"]["stops_deg"],pose["q_deg"]) or not np.allclose(pivots[-1],pose["tip"],rtol=0,atol=1e-7) or not np.allclose(axis,pose["tool_axis"],rtol=0,atol=1e-7):
         raise ValueError("downloaded viewpoint fails independent FK")
+    download_checks.point_target(exact,point,pivots[-1],axis)
     section=records.read(wire/"section.json")
     if (section["physical_id"]!=exact["physical_id"] or section["plane"]!="XY" or Q(section["exact_offset"])!=Q(7,5)
         or {k:v["task"] for k,v in section["sections"].items()}!={k:v["task"] for k,v in exact["layers"].items()}):
         raise ValueError("downloaded exact section offset or tasks differ")
+    download_checks.section_target(wire,atlas,exact,section)
     proof=records.unseal(records.read(wire/"workspace.json"))
     if proof["physical_id"]!=exact["physical_id"] or proof["obj"]!=scanned["workspace.obj"] or proof["mtl"]!=scanned["workspace.mtl"]:
         raise ValueError("downloaded engineering asset provenance differs")

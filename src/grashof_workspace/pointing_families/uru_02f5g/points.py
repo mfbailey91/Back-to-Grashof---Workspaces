@@ -64,12 +64,15 @@ def verify_analytic(model,tip,item):
 
 def proposals(tip):
     q=tuple(map(Q,tip))
-    ray=baseline.outward(q)
     x,y,_=q
     cy,sy=domain.dimensions(ARMS["06"])[2:4]
     scale=10**10
     yaw=[round(sy.lo*scale)*(1 if x>=0 else -1),
          round(cy.lo*scale)*(-1 if y>=0 else 1),0]
+    if not any(q):
+        # The origin has no radial direction. The signed yaw exclusion still applies.
+        return [yaw]
+    ray=baseline.outward(q)
     return [ray,[-i for i in ray],yaw]
 
 
