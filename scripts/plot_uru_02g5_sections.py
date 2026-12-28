@@ -36,9 +36,11 @@ def plot_components(source, output):
             if y:
                 raise ValueError("component diagram expects witnesses in the shoulder XZ plane")
             ax.scatter(float(x), float(z), s=68, color="#007d71", zorder=3)
-            offset = (8, -14) if z < 0 else (8, 8)
+            horizontal = -7 if x > 1 else 8
+            offset = (horizontal, -13 if z < 0 else 8)
             ax.annotate(row["band"].replace("-", " "), (float(x), float(z)),
-                        xytext=offset, textcoords="offset points", fontsize=9, color="#173348")
+                        xytext=offset, textcoords="offset points", ha="right" if x > 1 else "left",
+                        fontsize=9, color="#173348")
         ax.set_title(packet["profile"], loc="left", color="#173348", fontweight="bold")
         ax.set(xlim=(-1.8, 1.8), ylim=(-1.55, 1.55), xlabel="Shoulder X (model units)",
                aspect="equal")
@@ -49,9 +51,9 @@ def plot_components(source, output):
     axes[0].set_ylabel("Shoulder Z (model units)")
     fig.suptitle("Four components · independently verified witnesses", x=.075, ha="left", fontsize=16,
                  fontweight="bold", color="#173348")
-    fig.text(.075, .045, "Each marker is a different verified component. Shown in the Y = 0 slice.",
+    fig.text(.075, .024, "Each marker is a different verified component. Shown in the Y = 0 slice.",
              fontsize=9, color="#445c70")
-    fig.tight_layout(rect=(.04, .08, .98, .91))
+    fig.tight_layout(rect=(.04, .12, .98, .91))
     fig.savefig(output, dpi=160)
     plt.close(fig)
 
