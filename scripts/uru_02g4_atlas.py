@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from grashof_workspace.pointing_families.uru_02f._predicate_math import trig
 from grashof_workspace.pointing_families.uru_02f1.request import physical_input
-from grashof_workspace.pointing_families.uru_02f3.directions import heading, verify_heading
+from grashof_workspace.pointing_families.uru_02f3.directions import heading, parse_ray, verify_heading
 from grashof_workspace.pointing_families.uru_02f5d.balanced import five_axis
 from grashof_workspace.pointing_families.uru_02f5e import typical_verify
 from grashof_workspace.pointing_families.uru_02f5e.registry import physical_id
@@ -332,6 +332,20 @@ def verify_downloaded_pose(physical, tip, witness):
         raise ValueError("downloaded pose or heading failed independent FK")
 
 
+def verify_downloaded_heading(physical, tip, sample):
+    """Restore the display vector's float encoding after browser JSON round trips."""
+    proof = sample["proof"]
+    received = proof["normalized"]
+    _, _, expected = parse_ray(sample["ray"])
+    if (proof["strict_status"] != "NO" or type(received) is not list
+            or any(type(value) not in (int, float) for value in received)
+            or tuple(received) != tuple(expected)):
+        return False
+    typed = {**proof, "normalized": list(map(float, expected))}
+    request = physical_input({**five_axis(physical), "p": tip})
+    return verify_heading(request, sample["ray"], typed)
+
+
 def review_browser(folder, model):
     receipt = records.read(folder / "browser.json")
     if (receipt["status"] != "PASS" or receipt["external_attempts"] or receipt["errors"]
@@ -351,8 +365,7 @@ def review_browser(folder, model):
     if (excluded["physical_id"] != row["physical_id"] or excluded["missing_heading"] != sample
             or excluded["tip"] != sample["tip"] or excluded["reach"] != "YES" or excluded["full_pointing"] != "NO"):
         raise ValueError("downloaded directional exclusion differs from the certified query")
-    request = physical_input({**five_axis(physical), "p": excluded["tip"]})
-    if not verify_heading(request, sample["ray"], excluded["missing_heading"]["proof"]):
+    if not verify_downloaded_heading(physical, excluded["tip"], excluded["missing_heading"]):
         raise ValueError("actual exported exclusion did not independently reopen")
     verify_downloaded_pose(physical, excluded["tip"], excluded["position_witness"])
     section = records.read(folder / "section.json")

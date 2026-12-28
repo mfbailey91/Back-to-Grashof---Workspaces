@@ -114,11 +114,7 @@ def evaluate_cut(physical, case, stratum, key, cut, saved=None):
 def analytical_study(study, out, create):
     cases = {case: physical for _, case, physical, _ in study.units}
     descriptors = {case: boundary.describe(physical) for case, physical in cases.items()}
-    path = out / "boundary-patches.json"
-    if create:
-        records.write(path, descriptors)
-    elif records.read(path) != descriptors:
-        raise ValueError("boundary domains or shared features changed")
+    records_wire(out / "boundary-patches.json", descriptors, create)
     path = out / "boundary-cuts.jsonl"
     checked = {}
     mode = "xb" if create else "rb"

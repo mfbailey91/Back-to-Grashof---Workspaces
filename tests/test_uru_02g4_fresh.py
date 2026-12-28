@@ -24,3 +24,15 @@ def test_fresh_physical_probes_have_both_reflections_and_exclude_prior_identity(
     clash = {entries[0]["edge_id"]}
     with pytest.raises(ValueError, match="repeats a prior physical request"):
         fresh.roster(ARM02, "02-typical90", {"JS": "test", "OBJ": "test"}, clash)
+
+
+def test_patch_registry_readback_uses_canonical_json(tmp_path):
+    from grashof_workspace.pointing_families.uru_02g4 import boundary, study
+
+    path = tmp_path / "patches.json"
+    registry = boundary.describe(ARM02)
+    study.records_wire(path, registry, create=True)
+    study.records_wire(path, registry, create=False)
+    registry["physical_id"] = "unrelated-mechanism"
+    with pytest.raises(ValueError, match="semantic readback differs"):
+        study.records_wire(path, registry, create=False)

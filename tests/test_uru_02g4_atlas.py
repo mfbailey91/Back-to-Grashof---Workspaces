@@ -14,7 +14,7 @@ from grashof_workspace.pointing_families.uru_02f5e.typical_verify import read_po
 from grashof_workspace.pointing_families.uru_02f5g.scope import ARMS, profile
 from grashof_workspace.pointing_families.uru_02g2.sections import positive
 from grashof_workspace.pointing_families.uru_02g3 import arm02_family, reach
-from uru_02g4_atlas import chart_config
+from uru_02g4_atlas import blocked_sample, chart_config, verify_downloaded_heading
 
 ROOT = Path(__file__).resolve().parents[1]
 READER = ROOT / "docs/paper/interactive/uru_joint_workspace_atlas_02g4/analysis.js"
@@ -88,3 +88,15 @@ def test_atlas_does_not_admit_unproved_swivel_transfer():
     original = arm02_family.propose((170, 150, 165))
     with pytest.raises(ValueError, match="guards|swivel widening|out of calibrated scope"):
         chart_config("02-narrow", profile(ARMS["02"], (170, 165, 150)), original)
+
+
+def test_browser_integer_display_ray_reopens_without_accepting_substitutions():
+    physical = make_profile(ARMS["02"], CLASSES["typical90"])
+    sample = blocked_sample(physical)
+    assert all(type(value) is float for value in sample["proof"]["normalized"])
+    def downloaded(values):
+        return {**sample, "proof": {**sample["proof"], "normalized": values}}
+
+    assert verify_downloaded_heading(physical, sample["tip"], downloaded([1, 0, 0]))
+    assert not verify_downloaded_heading(physical, sample["tip"], downloaded([True, 0, 0]))
+    assert not verify_downloaded_heading(physical, sample["tip"], downloaded([-1, 0, 0]))
