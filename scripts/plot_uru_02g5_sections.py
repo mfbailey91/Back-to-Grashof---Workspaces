@@ -15,11 +15,57 @@ from grashof_workspace.pointing_families.uru_02g2 import records
 from grashof_workspace.pointing_families.uru_02g5 import boundary, boundary_reader
 
 
+def plot_components(source, output):
+    summary = records.unseal(records.read(source / "summary.json"))
+    scopes = {"G-06-170-150-150", "G-10-170-150-150"}
+    packets = []
+    for identity in summary["scopes"]:
+        body = records.unseal(records.read(source / f"{identity}.json"))
+        if body["profile"] in scopes:
+            if body["components"] != 4 or body["physical_id"] != identity:
+                raise ValueError("component diagram requires a verified four-component profile")
+            packets.append(body)
+    if {packet["profile"] for packet in packets} != scopes:
+        raise ValueError("component diagram source roster changed")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.9), sharex=True, sharey=True)
+    for ax, packet in zip(axes, sorted(packets, key=lambda row: row["profile"]), strict=True):
+        for row in packet["witnesses"]["disks"]:
+            if row["disk"]["grade"] != "YES" or row["disk"]["physical_id"] != packet["physical_id"]:
+                raise ValueError("component witness identity differs from the admitted profile")
+            x, y, z = map(Q, row["tip"])
+            if y:
+                raise ValueError("component diagram expects witnesses in the shoulder XZ plane")
+            ax.scatter(float(x), float(z), s=68, color="#007d71", zorder=3)
+            offset = (8, -14) if z < 0 else (8, 8)
+            ax.annotate(row["band"].replace("-", " "), (float(x), float(z)),
+                        xytext=offset, textcoords="offset points", fontsize=9, color="#173348")
+        ax.set_title(packet["profile"], loc="left", color="#173348", fontweight="bold")
+        ax.set(xlim=(-1.8, 1.8), ylim=(-1.55, 1.55), xlabel="Shoulder X (model units)",
+               aspect="equal")
+        ax.axhline(0, color="#c6d1db", linewidth=.8)
+        ax.axvline(0, color="#c6d1db", linewidth=.8)
+        ax.grid(color="#e1e7eb", linewidth=.6)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("Shoulder Z (model units)")
+    fig.suptitle("Four components · independently verified witnesses", x=.075, ha="left", fontsize=16,
+                 fontweight="bold", color="#173348")
+    fig.text(.075, .045, "Each marker is a different verified component. Shown in the Y = 0 slice.",
+             fontsize=9, color="#445c70")
+    fig.tight_layout(rect=(.04, .08, .98, .91))
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline-plane", required=True, type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--baseline-plane", type=Path)
+    inputs.add_argument("--topology", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if args.topology:
+        plot_components(args.topology, args.output)
+        return
     physical = make_profile(("8/5", "6/5", "1/5"), CLASSES["typical90"])
     measured = records.read(args.baseline_plane)["L3-OBJ"]["intersections"]
     controls = [
