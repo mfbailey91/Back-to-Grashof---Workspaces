@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU Research Atlas · 02G.5</title>
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<header><div class="wrap"><p class="project">Back to Grashof · URU 02G.5</p>
+<h1>Joint-limit research atlas</h1>
+<p>Inspect where a fixed tip can point in every direction under simultaneous joint limits.</p></div></header>
+<main class="wrap">
+<nav aria-label="Research atlas pages"><a href="topology.csv">02G.5 topology ledger</a><a href="mesh-atlas.html">All 40 workspace cases</a><a href="study.html">02G.2 parameter study</a><a href="reviewed-topology.csv">02G.3 topology ledger</a><a href="plates.html">Section plates</a></nav>
+<div class="tools">
+<label>Mechanism <select id="case"><option value="02-typical90">Arm 02 · Typical90</option><option value="02-narrow">Arm 02 · Narrow</option><option value="10-narrow">Arm 10 · Narrow</option></select></label>
+<label>Section <select id="plane"><option value="XZ">XZ · fixed Y</option><option value="XY">XY · fixed Z</option><option value="YZ">YZ · fixed X</option></select></label>
+<label>Offset <input id="offset" value="0" inputmode="decimal"></label>
+<button type="button" id="apply-offset">Apply</button>
+<label class="toggle"><input id="reach" type="checkbox" checked> Reach</label>
+<label class="toggle"><input id="full" type="checkbox" checked> Full pointing</label>
+<label class="toggle"><input id="diagnostic" type="checkbox"> Diagnostic contour</label>
+<label>Mesh <select id="variant"><option value="control">Frozen control</option><option value="refined">02G.5 RL</option></select></label>
+<label>Wire <select id="wire"><option value="JS">JS</option><option value="OBJ">OBJ</option></select></label>
+<label class="toggle"><input id="uncertainty" type="checkbox" checked> OPEN shading</label>
+<label class="toggle"><input id="contacts" type="checkbox" checked> Exact contacts</label>
+<label class="toggle"><input id="trace" type="checkbox" checked> Analytical trace</label>
+</div>
+<div class="panes">
+<article class="section-pane">
+<div class="section-head"><h2 id="section-title">Workspace section</h2><span id="scale">Shoulder XYZ · model units</span></div>
+<canvas id="section" width="660" height="540" aria-label="Pick an exact query tip in the displayed section"></canvas>
+<div class="legend"><span><i class="reach"></i> Reach</span><span><i class="full"></i> Full pointing</span><span><i class="open"></i> OPEN</span><span><i class="diag"></i> Diagnostic mesh</span><span><i class="endpoint"></i> Interval endpoint</span><span><i class="point"></i> Exact contact</span></div>
+<p class="caption" id="display-status" role="status">Section pixels sample admitted analytical predicates.</p>
+</article>
+<aside>
+<article class="mechanism-pane"><h2>Mechanism and joint stops</h2>
+<canvas id="robot" width="380" height="200" aria-label="Articulated URU mechanism at the displayed pose"></canvas>
+<p class="caption" id="pose-caption">Reference pose</p><dl id="stops"></dl></article>
+<article><h2>Exact tip</h2><form id="point-form">
+<label>X <input name="x" value="-1" inputmode="decimal" required></label>
+<label>Y <input name="y" value="0" inputmode="decimal" required></label>
+<label>Z <input name="z" value="8/5" inputmode="decimal" required></label>
+<button type="submit">Check tip</button></form>
+<div id="verdict" role="status"></div>
+<div id="witness"></div><button id="point-json" type="button" disabled>Download point JSON</button></article>
+</aside>
+</div>
+<div class="bottom">
+<article><h2>Analytical section line</h2>
+<label>Saved line <select id="cut-choice"></select></label>
+<div id="cut-result" role="status"></div><button id="section-json" type="button" disabled>Download section JSON</button>
+<button id="section-csv" type="button" disabled>Download section CSV</button></article>
+<article><h2>Read the evidence</h2><p>Shading samples the analytical readers. A picked tip uses outward bounds. The dashed contour comes from the held triangles.</p>
+<p>Reach needs one legal pose. Full pointing needs some legal pose for every direction. Roll is free.</p>
+<p id="section-links"></p>
+<p><a id="mesh-view" href="mesh-atlas.html#case=02-typical90">Open this mechanism in the mesh atlas</a></p></article>
+</div>
+</main>
+<script src="render.js"></script>
+<script src="uru_inverse.js"></script>
+<script src="analysis.js"></script>
+<script src="research.js"></script>
+<script src="research-data.js"></script>
+</body>
+</html>
