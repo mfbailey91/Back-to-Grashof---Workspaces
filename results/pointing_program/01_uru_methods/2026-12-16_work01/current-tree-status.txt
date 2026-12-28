@@ -1,0 +1,39 @@
+c48dfd9ef38c2e7bb345f313b107a472b17e2d2a
+codex/pointing-program-01
+## codex/pointing-program-01
+ M docs/README.md
+ M docs/ROADMAP.md
+ M docs/paper/interactive/pointing_lab/FAMILIES.md
+ M docs/paper/interactive/pointing_lab/README.md
+ M docs/paper/interactive/pointing_lab/check_browser.cjs
+ M docs/paper/interactive/pointing_lab/enhancements.js
+ M docs/paper/interactive/pointing_lab/great_circle_view.js
+ M docs/paper/interactive/pointing_lab/index.html
+ M docs/paper/interactive/pointing_lab/pointing.css
+ M docs/paper/interactive/pointing_lab/pointing_math.js
+ M docs/paper/interactive/pointing_lab/v2_direction_sphere.js
+ M docs/paper/interactive/pointing_lab/v2_preview.css
+ M docs/paper/interactive/pointing_lab/v2_preview.js
+ M docs/paper/interactive/pointing_lab/v3_base.js
+ M tests/test_pointing_families_source.py
+?? docs/paper/interactive/pointing_lab/check_uru_methods.cjs
+?? docs/pointing_program/
+?? results/pointing_program/
+?? src/grashof_workspace/pointing_program/
+?? tests/test_pointing_program_records.py
+ docs/README.md                                     |   1 +
+ docs/ROADMAP.md                                    |  21 ++++
+ docs/paper/interactive/pointing_lab/FAMILIES.md    |   5 +-
+ docs/paper/interactive/pointing_lab/README.md      |  18 +++-
+ .../interactive/pointing_lab/check_browser.cjs     |  85 +++++++++++++++
+ .../paper/interactive/pointing_lab/enhancements.js |  90 ++++++++++++----
+ .../interactive/pointing_lab/great_circle_view.js  |   9 +-
+ docs/paper/interactive/pointing_lab/index.html     |   4 +-
+ docs/paper/interactive/pointing_lab/pointing.css   |   1 +
+ .../interactive/pointing_lab/pointing_math.js      | 119 +++++++++++++++++++--
+ .../pointing_lab/v2_direction_sphere.js            |  12 ++-
+ docs/paper/interactive/pointing_lab/v2_preview.css |   2 +
+ docs/paper/interactive/pointing_lab/v2_preview.js  |  15 ++-
+ docs/paper/interactive/pointing_lab/v3_base.js     |   6 +-
+ tests/test_pointing_families_source.py             |  73 +++++++++++++
+ 15 files changed, 412 insertions(+), 49 deletions(-)

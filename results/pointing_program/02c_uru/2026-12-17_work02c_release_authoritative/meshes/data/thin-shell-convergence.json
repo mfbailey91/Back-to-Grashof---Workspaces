@@ -1,0 +1,65 @@
+{
+  "schema": "uru_02b_thin_convergence_v1",
+  "rows": [
+    {
+      "resolution": 32,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.18648265378500603,
+      "established_reach_exact_lower_bound": 0.18700781225300797,
+      "established_reach_relative_tessellation_error": 0.002808216735306434,
+      "full_pointing_volume": 0.09780604790802228,
+      "full_relative_error": 0.035462948131637466,
+      "raw_cartesian_reach_volume": 0.0006486379967605688,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "complete reach exceeds the established radial-heading subset"
+    },
+    {
+      "resolution": 52,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.1868088059029754,
+      "established_reach_exact_lower_bound": 0.18700781225300797,
+      "established_reach_relative_tessellation_error": 0.0010641606232113926,
+      "full_pointing_volume": 0.09928932587173267,
+      "full_relative_error": 0.020835258077501414,
+      "raw_cartesian_reach_volume": 0.0009468147677144773,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "complete reach exceeds the established radial-heading subset"
+    },
+    {
+      "resolution": 76,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.1869146289128382,
+      "established_reach_exact_lower_bound": 0.18700781225300797,
+      "established_reach_relative_tessellation_error": 0.0004982858151599979,
+      "full_pointing_volume": 0.09999191287875035,
+      "full_relative_error": 0.013906533168105825,
+      "raw_cartesian_reach_volume": 0.0024258231006545916,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "complete reach exceeds the established radial-heading subset"
+    },
+    {
+      "resolution": 100,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.1869539853239488,
+      "established_reach_exact_lower_bound": 0.18700781225300797,
+      "established_reach_relative_tessellation_error": 0.0002878325157151501,
+      "full_pointing_volume": 0.10034450257146747,
+      "full_relative_error": 0.010429388042557322,
+      "raw_cartesian_reach_volume": 0.0052562791150605965,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "complete reach exceeds the established radial-heading subset"
+    },
+    {
+      "resolution": 128,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.1869749575265086,
+      "established_reach_exact_lower_bound": 0.18700781225300797,
+      "established_reach_relative_tessellation_error": 0.00017568638498860915,
+      "full_pointing_volume": 0.10058356059466889,
+      "full_relative_error": 0.008071861837828043,
+      "raw_cartesian_reach_volume": 0.0114635512231967,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "complete reach exceeds the established radial-heading subset"
+    }
+  ]
+}

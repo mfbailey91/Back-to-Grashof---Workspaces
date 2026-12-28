@@ -1,0 +1,30 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> docs/pointing_program/c_polar_probe.py:20:1
+   |
+18 |   """
+19 |
+20 | / from dataclasses import dataclass
+21 | | from math import hypot, sqrt
+22 | |
+23 | | import numpy as np
+24 | | from grashof_workspace.pointing_families.c import direction
+25 | | from numpy.polynomial import Polynomial
+26 | | from scipy.optimize import minimize_scalar
+   | |__________________________________________^
+27 |
+28 |   SEED = 914
+   |
+help: Organize imports
+   |
+23 | import numpy as np
+   - from grashof_workspace.pointing_families.c import direction
+24 | from numpy.polynomial import Polynomial
+25 | from scipy.optimize import minimize_scalar
+26 |
+27 + from grashof_workspace.pointing_families.c import direction
+28 +
+29 | SEED = 914
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

@@ -1,0 +1,8 @@
+gate	status	detail
+work05_1_marked_role_records	PASS	20736 actual records; 6084 full; zero contradictory crank/winding labels
+work05_2_oriented_frames_and_lifts	PASS	A/B/C both-sign lifts and frame-bound identity
+legacy_geometry_artifacts	PASS	six saved B/C/D geometry and output hashes unchanged
+work05_3_parameter_plot_ui	SKIP	Pointing Lab presentation unchanged
+work05_4_yoke_offset_experiment	SKIP	physical continuation and reconstruction NOT_RUN
+work05_5_source_counterexamples	PASS	A tilted plane, B off-plane, A rank loss, C exclusion
+universal_length_only_criterion	SKIP	explicitly remains open

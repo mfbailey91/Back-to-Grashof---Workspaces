@@ -1,0 +1,41 @@
+{
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "baseline_old_behavior": "data/baseline-old-behavior.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "profiles": "data/profiles.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "04.1",
+    "04.2"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_04_source_release_manifest_v1",
+  "skipped_steps": {
+    "04.3": "Pointing Lab unchanged; no profile-aware cache contract yet",
+    "04.4": "D/F/G comparison study not run"
+  },
+  "smallest_unresolved": {
+    "B": "axial wrist whose representative free q1 fails downstream stops",
+    "B_evidence_needed": "complete coupled interval solve over the free-q1 set",
+    "C": "regular non-special compatibility roots with no admitted witness",
+    "C_evidence_needed": "validated enclosures for every g root and outward h bounds at those roots"
+  },
+  "source_sha256": {
+    "scripts/run_pointing_work04.py": "be869fcdc16a8bc76cf16d7658e9bd6e81dc3eec355209b7123c151a2fd6a432",
+    "src/grashof_workspace/pointing_families/b_atlas.py": "8d0af83b0238d7ac42492a3b2f321530f8252b3b36127411b62c908778ee5383",
+    "src/grashof_workspace/pointing_families/limited_b.py": "2ce34438623173bc4db92bfea1c0b99cfdf4bac8fd42bf437c69a662c3d9422c",
+    "src/grashof_workspace/pointing_families/limited_c.py": "23cbc8513c8d25c19f990b4a45cfa335da8eb6ce47f5f701bef8981d0f1c78a3",
+    "src/grashof_workspace/pointing_families/limits.py": "383ac1cdb43d3c96d0d5fff85b937dfee6183c145a7f46016a99995f4a4325db",
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2"
+  }
+}

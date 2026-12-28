@@ -1,0 +1,126 @@
+{
+  "schema": "pl_abcd_measured_section_comparison_v1",
+  "scope": "Both saved rays against the direct oracle at the identical fixed-lambda section. Proximity bins are a display-resolution comparison and can straddle a boundary. Exact sampled false positives are counted separately; no all-components inference.",
+  "results": [
+    {
+      "id": "B-full",
+      "class": "FULL",
+      "displayed_samples": 146,
+      "checked_source_samples": 292,
+      "maximum_physical_position_error": 4.415098245101922e-11,
+      "maximum_pointing_error": 2.1902053109138274e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.0330734271693105
+      }
+    },
+    {
+      "id": "B-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 4.555616837727749e-11,
+      "maximum_pointing_error": 6.282952519695091e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 235,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 4,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.02706197013954492
+      }
+    },
+    {
+      "id": "C-full",
+      "class": "FULL",
+      "displayed_samples": 175,
+      "checked_source_samples": 350,
+      "maximum_physical_position_error": 1.0695446381185561e-11,
+      "maximum_pointing_error": 5.4241167541743066e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.03056614364559287
+      }
+    },
+    {
+      "id": "C-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 7.497104527133751e-11,
+      "maximum_pointing_error": 4.124744399245902e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 339,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 124,
+        "finite_set_hausdorff_rad": 1.1239564960107569
+      }
+    },
+    {
+      "id": "D-full",
+      "class": "FULL",
+      "displayed_samples": 114,
+      "checked_source_samples": 228,
+      "maximum_physical_position_error": 6.969599776495312e-11,
+      "maximum_pointing_error": 3.6292516899087446e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.029856390378219858
+      }
+    },
+    {
+      "id": "D-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 3.691416115076149e-11,
+      "maximum_pointing_error": 4.390961748933859e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 245,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 6,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.01614026903996058
+      }
+    }
+  ]
+}

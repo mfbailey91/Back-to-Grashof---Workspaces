@@ -1,0 +1,639 @@
+{
+  "closed_oriented_solid_groups": true,
+  "finite_vertices": true,
+  "nondegenerate_triangles": true,
+  "object_count": 48,
+  "objects": [
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/01_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 72216,
+      "groups": [
+        {
+          "edges": 108324,
+          "faces": 72216,
+          "name": "01_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 73.65891625281199
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/01_five_reachable.obj",
+      "points": 0,
+      "vertices": 36088
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "01_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 24.39189502849804
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/01_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "01_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/01_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/02_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 64832,
+      "groups": [
+        {
+          "edges": 97248,
+          "faces": 64832,
+          "name": "02_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 55.36367747643539
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/02_five_reachable.obj",
+      "points": 0,
+      "vertices": 32410
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "02_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 72.60687546205743
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/02_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "02_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.89198055713295
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/02_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/03_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 69876,
+      "groups": [
+        {
+          "edges": 104814,
+          "faces": 69876,
+          "name": "03_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 68.23603441859207
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/03_five_reachable.obj",
+      "points": 0,
+      "vertices": 34926
+    },
+    {
+      "faces": 31824,
+      "groups": [
+        {
+          "edges": 47736,
+          "faces": 31824,
+          "name": "03_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 31.35144806817873
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/03_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 15918
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "03_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/03_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/04_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 77100,
+      "groups": [
+        {
+          "edges": 115650,
+          "faces": 77100,
+          "name": "04_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 82.78867501719883
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/04_five_reachable.obj",
+      "points": 0,
+      "vertices": 38566
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "04_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 0.9034035195740101
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/04_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "04_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/04_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/05_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 79920,
+      "groups": [
+        {
+          "edges": 119880,
+          "faces": 79920,
+          "name": "05_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 81.45615322435519
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/05_five_reachable.obj",
+      "points": 0,
+      "vertices": 39838
+    },
+    {
+      "faces": 31824,
+      "groups": [
+        {
+          "edges": 47736,
+          "faces": 31824,
+          "name": "05_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 5.186205390147063
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/05_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 15918
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "05_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/05_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/06_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 63576,
+      "groups": [
+        {
+          "edges": 95364,
+          "faces": 63576,
+          "name": "06_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 51.37172733795757
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/06_five_reachable.obj",
+      "points": 0,
+      "vertices": 31790
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "06_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 66.28305082504372
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/06_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "06_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 110.78403901146032
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/06_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/07_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 74916,
+      "groups": [
+        {
+          "edges": 112374,
+          "faces": 74916,
+          "name": "07_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 74.51765627153189
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/07_five_reachable.obj",
+      "points": 0,
+      "vertices": 37378
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/07_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "07_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.89198055713295
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/07_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/08_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 79424,
+      "groups": [
+        {
+          "edges": 119136,
+          "faces": 79424,
+          "name": "08_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 90.96681437309103
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/08_five_reachable.obj",
+      "points": 0,
+      "vertices": 39600
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "08_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 0.033459389613852336
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/08_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "08_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/08_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/09_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 75860,
+      "groups": [
+        {
+          "edges": 113790,
+          "faces": 75860,
+          "name": "09_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 73.88097583419896
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/09_five_reachable.obj",
+      "points": 0,
+      "vertices": 37874
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/09_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "09_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.92543994675115
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/09_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/10_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 64052,
+      "groups": [
+        {
+          "edges": 96078,
+          "faces": 64052,
+          "name": "10_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 49.235415523947786
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/10_five_reachable.obj",
+      "points": 0,
+      "vertices": 32028
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "10_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 101.97167227191234
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/10_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "10_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 112.9212575230514
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/10_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 0,
+      "groups": [],
+      "lines": 0,
+      "path": "meshes/W_five_full_pointing.obj",
+      "points": 0,
+      "vertices": 0
+    },
+    {
+      "faces": 69472,
+      "groups": [
+        {
+          "edges": 104208,
+          "faces": 69472,
+          "name": "W_five_reachable_NUMERICAL_WITNESS_RECONSTRUCTION",
+          "signed_volume": 26.931167971688236
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/W_five_reachable.obj",
+      "points": 0,
+      "vertices": 34734
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "W_ideal_full_pointing_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 22.41517702646725
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/W_ideal_full_pointing.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 10608,
+      "groups": [
+        {
+          "edges": 15912,
+          "faces": 10608,
+          "name": "W_ideal_reachable_NUMERICAL_TESSELLATION_OF_EXACT_RADIAL_SET",
+          "signed_volume": 47.640419977536176
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/W_ideal_reachable.obj",
+      "points": 0,
+      "vertices": 5306
+    },
+    {
+      "faces": 21216,
+      "groups": [
+        {
+          "edges": 31824,
+          "faces": 21216,
+          "name": "W_q5_locked_zero_reachable_NUMERICAL_TESSELLATION_OF_EXACT_POSITION_SHELL",
+          "signed_volume": 47.575069607197925
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/W_q5_locked_zero_reachable.obj",
+      "points": 0,
+      "vertices": 10612
+    },
+    {
+      "faces": 79200,
+      "groups": [
+        {
+          "edges": 118800,
+          "faces": 79200,
+          "name": "thin_two_stop_full_pointing_NUMERICAL_TESSELLATION_OF_ANALYTICAL_SET",
+          "signed_volume": 0.10132941491445353
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/thin_two_stop_full_pointing.obj",
+      "points": 0,
+      "vertices": 39604
+    },
+    {
+      "faces": 58480,
+      "groups": [
+        {
+          "edges": 87720,
+          "faces": 58480,
+          "name": "thin_two_stop_raw_cartesian_reach_sample_REJECTED_UNDERRESOLVED_SAMPLE",
+          "signed_volume": 0.005256279115061299
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/thin_two_stop_raw_cartesian_reach_sample.obj",
+      "points": 0,
+      "vertices": 31684
+    },
+    {
+      "faces": 79200,
+      "groups": [
+        {
+          "edges": 118800,
+          "faces": 79200,
+          "name": "thin_two_stop_reachable_established_ESTABLISHED_LOWER_BOUND",
+          "signed_volume": 0.10132941491445353
+        }
+      ],
+      "lines": 0,
+      "path": "meshes/thin_two_stop_reachable_established.obj",
+      "points": 0,
+      "vertices": 39604
+    }
+  ],
+  "schema": "pointing_02b_mesh_integrity_v1",
+  "zero_measure_records_preserved_separately": true
+}

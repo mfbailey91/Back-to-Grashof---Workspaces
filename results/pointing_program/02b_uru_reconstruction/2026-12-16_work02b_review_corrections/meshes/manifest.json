@@ -1,0 +1,482 @@
+{
+  "schema": "uru_02b_dom_free_export_v1",
+  "model_version": "uru-02b-position-v2",
+  "deterministic_payload": true,
+  "timing_metadata_included": false,
+  "arms": [
+    {
+      "id": "01",
+      "name": "Balanced proximal pair",
+      "lengths": [
+        1.2,
+        1.2,
+        0.6
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Short terminal link",
+      "lengths": [
+        1.6,
+        1.2,
+        0.2
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Central island + shell",
+      "lengths": [
+        1.4,
+        1.1,
+        0.5
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Longer terminal link",
+      "lengths": [
+        1.2,
+        0.8,
+        1
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Narrow internal gap",
+      "lengths": [
+        1.1,
+        1,
+        0.9
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Unequal proximal pair",
+      "lengths": [
+        1.9,
+        0.9,
+        0.2
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Competing limits",
+      "lengths": [
+        1.6,
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Terminal-dominated",
+      "lengths": [
+        0.9,
+        0.7,
+        1.4
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Exact equality control",
+      "lengths": [
+        1.5,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Very short terminal link",
+      "lengths": [
+        1.55,
+        1.4,
+        0.05
+      ]
+    },
+    {
+      "id": "W",
+      "name": "Work 02 control",
+      "lengths": [
+        1,
+        1,
+        0.25
+      ]
+    }
+  ],
+  "profiles": [
+    "ideal",
+    "five"
+  ],
+  "resolution": 52,
+  "direction_diagnostic_count": 126,
+  "locked_wrist_shell": "data/locked-wrist-shell.json",
+  "thin_shell_convergence": "data/thin-shell-convergence.json",
+  "proof_records": "data/proof-records.json",
+  "mesh_audit": "data/mesh-audit.json",
+  "sampled_diagnostics": "data/sampled-diagnostics.json",
+  "evidence_boundaries": {
+    "general_five_stop_position_certificate": false,
+    "full_pointing_empty_for_five_profile": true,
+    "sampled_grid_global_certificate": false,
+    "quantitative_limited_mesh_promoted": false,
+    "confirmed_possible_envelopes_recorded": true,
+    "all_vertex_and_centroid_reach_audits": true,
+    "shifted_refined_convergence_established": false,
+    "continuous_motion_claimed": false
+  },
+  "artifacts": [
+    {
+      "path": "meshes/01_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "5d73268703250143b883933fce834f26a652d811d460ecbcd5f88935a40bef9d"
+    },
+    {
+      "path": "meshes/01_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "7f3d09280a7a97dc26c8a2ece2c6363eabbfe75557bcabbcf613b03151fe6c0e"
+    },
+    {
+      "path": "meshes/01_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "5f5d91f529e12eb47137d2a748566edd5d9c703ada66f577a6cdd9c16b7149e2"
+    },
+    {
+      "path": "meshes/01_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "16bd97aa0071bd969923acaab84512391f8f6659bc7a5887993ab2ef5f428622"
+    },
+    {
+      "path": "meshes/01_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "2eb8ab47b7519ba6058c682462ce104a4d1dfc45f94c4a15c02d2966f01d144f"
+    },
+    {
+      "path": "meshes/02_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "d30453f3270cb76b28428d60811fc80348bc4b67be22cec1319fa77ca506c9a8"
+    },
+    {
+      "path": "meshes/02_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "f51731a77d88ac7b60283b32ab052b9d64e23f0e0865b34cdb361b1991323d05"
+    },
+    {
+      "path": "meshes/02_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "3914fba1518d725a8283f7d87e4722aac5d63a74e02e7564c735ba8d86f31f9f"
+    },
+    {
+      "path": "meshes/02_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "c75588299799027468aa1a39354dd16d4309333a8926f67ae5dfcc34d816fd63"
+    },
+    {
+      "path": "meshes/02_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "8b1028cb970502cec3b5baa72e7c425cd47cd2dde4eacfe381393e9dff8f8589"
+    },
+    {
+      "path": "meshes/03_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "af7f5a77a8018fec28a34cd5b9b03b80e34c5684c483f9e4fc54aa1f629ec902"
+    },
+    {
+      "path": "meshes/03_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "733036d42a92822bff7d6cc923b2c3680cc28ca149a730119c7782c87580c4d4"
+    },
+    {
+      "path": "meshes/03_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "65b9e4f1de0a52b62b17d521b64a8e7d4f633463a64513f6a31902b708753920"
+    },
+    {
+      "path": "meshes/03_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "b9cdbb1f29022f1ceed3a93188f0fb6d59bbbc4cbbe14d7fcd193539912839d2"
+    },
+    {
+      "path": "meshes/03_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "9d8286d98541f8829704e5fd26fb0f665b5a5860dec10f42319be2d7989cf6c9"
+    },
+    {
+      "path": "meshes/04_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "6824a1c98387c6604dc3455d9fdfde30867f4d5d7ce2388aaa877c41d72ff19b"
+    },
+    {
+      "path": "meshes/04_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "e56513616fbdb9c685e228977c7d231d811bb1472b06b0f5b23b23c481f61646"
+    },
+    {
+      "path": "meshes/04_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "cfc467ff2293ab94cebb7ca9e4d79a94e86c36232f49df03b02adec9b6d4d5cb"
+    },
+    {
+      "path": "meshes/04_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "04b90a8a4827dd9f605cd593b0ef289cdffc9daed890030b73c4f5bd53e9448b"
+    },
+    {
+      "path": "meshes/04_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "341292550059b79150750fae6e9547f9183c7cf91efb4dd12b65f22a26c2b523"
+    },
+    {
+      "path": "meshes/05_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "98ef0cc3a28a72ff16343161a5244e2bc851eda18d47749e12aa88192d028b40"
+    },
+    {
+      "path": "meshes/05_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "e1f9e482087dd45f8172fcd53b23e5ea2b1d03cf9bf7495304db0c2acd05518e"
+    },
+    {
+      "path": "meshes/05_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "40218505b7ede1078d672a93c6c4f71859d197c3c1f9a7203c8679f8bd1dc469"
+    },
+    {
+      "path": "meshes/05_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "50113eccaa3e75aa9f5a16e34c488696249637a8a72045101deefeaa2a1826b4"
+    },
+    {
+      "path": "meshes/05_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "37e23498041b03fb792229d804f00f25e6c1ea14174dfd49b5fad321d2f822c6"
+    },
+    {
+      "path": "meshes/06_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "290becc3ebbf37de4efaf5bf702f577355e9c02ec501aab8234c92352c94afe0"
+    },
+    {
+      "path": "meshes/06_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "62a443107fef7f176c70c183d065a43035b71db205a7aa16599de8ba2a1e0786"
+    },
+    {
+      "path": "meshes/06_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "1d9776a7f0abc6823a41d1cf6486a754b42b3e6cb37006c9568050446deaa388"
+    },
+    {
+      "path": "meshes/06_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "c1cf82105f83f37e5ef21f7dbf11d0ee47fa9b2d061f3667df8c8910ce21a6dd"
+    },
+    {
+      "path": "meshes/06_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "3ef2e3cb944919b49fa5e55ee7a2db9b99772224f7dbf146f9d070503b2fa263"
+    },
+    {
+      "path": "meshes/07_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "231bbadbf2d78f6145f5c17a42eb4d52aac4a083cdc4f667f36ee2a1c0ae0a0b"
+    },
+    {
+      "path": "meshes/07_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "4a2570f1d1246af906059d9ce0ecde3ece6a9ef847b8ed0d0ce8aabc9f3fd5a8"
+    },
+    {
+      "path": "meshes/07_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "e5389782c7e3d53e438aa0151b9f088b910f5d5099498618c6026049867d6727"
+    },
+    {
+      "path": "meshes/07_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "c005ca616e023c50aef6e55e03d43fb21f01d0686f42869f36f326a1741b8b7a"
+    },
+    {
+      "path": "meshes/07_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "4e86e5a5b038ae5fa4d3c21189dba9261738bca2d1387b6cfdb84fbe1d7df55d"
+    },
+    {
+      "path": "meshes/08_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "309a9e6bcb26d8e8bf050dc0f0297a3bc0174213305fd506e788cdf311140fdf"
+    },
+    {
+      "path": "meshes/08_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "d700e0eb9da224804967ad8a78dfea1137b1c849849ddabb54b5b5d3b0df642d"
+    },
+    {
+      "path": "meshes/08_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "d043ae8cb4000dae277c5729f6a9adcfe2a5854c81792651e20d20ae946da57c"
+    },
+    {
+      "path": "meshes/08_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "3807f51e2f5aa100c9eba3a48184626ce31cd627f6036070cf589ec1749e23e7"
+    },
+    {
+      "path": "meshes/08_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "ab2b7d3f826482eba07d26a04b661f34fbfc9d2f8714f2732285d0c52b6a5fcf"
+    },
+    {
+      "path": "meshes/09_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "0de714193c2e442cdebff1c40cbc1163819850dfdabdb304b14ae8ffc4f8fab0"
+    },
+    {
+      "path": "meshes/09_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "97b5d8e0aeb338dbb1234ff4bfebe77af5e6c3a7f95bb6a0ed2502fa8d2a1434"
+    },
+    {
+      "path": "meshes/09_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "c22043f134a7624fade6c580dd0dcb8b140ab9cdc4e8bac080129ea0a1c37227"
+    },
+    {
+      "path": "meshes/09_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "799b0faa388f858e5e30a9e9ab57cb467c80440ae88d3368bf03ab43b5eda203"
+    },
+    {
+      "path": "meshes/09_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "d117e7322c6b45655e6d753f135ce144c8ae68bff1f636876bde16fe7b6ff229"
+    },
+    {
+      "path": "meshes/10_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "f11bf8f1b7e4be7058df7eca07a5ba47728d31f051b3afc6c69e99f9ccf0852d"
+    },
+    {
+      "path": "meshes/10_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "fd0b642c8e0c61582101f59cd3ffd7ee96ddc417277fbebd0cab7cb7539e5029"
+    },
+    {
+      "path": "meshes/10_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "4d30cffea8e669b17f82dd780fc6823c1cd0c821ddf8047b99e23e5aeb791a15"
+    },
+    {
+      "path": "meshes/10_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "d7b26f99d32eb8161bedbb560737481a0fd198c62713f91bbd61cb4eb775e433"
+    },
+    {
+      "path": "meshes/10_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "197662f5d69bf3522009c91eb177a5d3dd4be7be6832fef8194b2d1a1fcb3e6d"
+    },
+    {
+      "path": "meshes/W_ideal_reachable.obj",
+      "kind": "mesh",
+      "sha256": "28280306b0ca822bb403cc8be6b1414307408c479f48d6cd6a02ae3327da63f3"
+    },
+    {
+      "path": "meshes/W_ideal_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "c4c7aeeaaf547a4031434f3d0d3b7d689545bfb59dd2d4804f0715dfa5ea8f0e"
+    },
+    {
+      "path": "meshes/W_five_reachable.obj",
+      "kind": "mesh",
+      "sha256": "ecb8d5508abc95498072cabaa3ef59e920047b763cfd72a7ba2cdb78fffaec41"
+    },
+    {
+      "path": "meshes/W_five_reachable_possible.obj",
+      "kind": "mesh",
+      "sha256": "6991d0ac9053d664dd8582f7159aed478b6b6489a26ce02b9584a3f135830d9d"
+    },
+    {
+      "path": "meshes/W_five_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "f7609c69dd5afd50c141b80b471e6fd97457544241c73c160786812c8e68503b"
+    },
+    {
+      "path": "meshes/W_q5_locked_zero_reachable.obj",
+      "kind": "mesh",
+      "sha256": "2c7b6f37e4e269f1ffdb7865da3edd80019c73e1a1b54858a85e43588f5f5cf9"
+    },
+    {
+      "path": "meshes/thin_two_stop_reachable_established.obj",
+      "kind": "mesh",
+      "sha256": "8cf2de1201c58160c2cfa735836e424894299666772892604361236aaa16bf2c"
+    },
+    {
+      "path": "meshes/thin_two_stop_full_pointing.obj",
+      "kind": "mesh",
+      "sha256": "55739a29b5f541629ec40ba03bfba17686aa55eb1ee06bd2c3c2174ceb2fba3e"
+    },
+    {
+      "path": "meshes/thin_two_stop_raw_cartesian_reach_sample.obj",
+      "kind": "mesh",
+      "sha256": "87adae78f1435a8b835ec09dfdacb37850a32c0e7c4d19ff69921729bbf3ea93"
+    },
+    {
+      "path": "data/atlas-records.json",
+      "kind": "data",
+      "sha256": "f5c93c089eaa5765de30a0267d7bdfecab6b3e2bb9c95c23be3f73ae4720d932"
+    },
+    {
+      "path": "data/mesh-audit.json",
+      "kind": "data",
+      "sha256": "a703d42ed58c56e44ff892502858395856c9b3f132d834b5bd27d57a342c5a09"
+    },
+    {
+      "path": "data/contacts.json",
+      "kind": "data",
+      "sha256": "39acbbf5293c9a9c143e76f5d8febcae3f45facb9b901c08e814aca92efc9159"
+    },
+    {
+      "path": "data/proof-records.json",
+      "kind": "data",
+      "sha256": "a85297619ed9d8f63968f3ce4d0c965e3c76d512f95e0c813e657d7b53fbf84e"
+    },
+    {
+      "path": "data/locked-wrist-shell.json",
+      "kind": "data",
+      "sha256": "332389255ba238674f61daf5be53a9a85768d11c07500af790b6a6903c3f5573"
+    },
+    {
+      "path": "data/thin-shell-convergence.json",
+      "kind": "data",
+      "sha256": "f9f6f9fc6b79b86a1f9e10d0373cf934c68d0554146acab3d73b4ef0e0b84848"
+    },
+    {
+      "path": "data/sampled-diagnostics.json",
+      "kind": "data",
+      "sha256": "873beba5e3e2980c72e0e1ee62d2ee3f0a0fa80f2f93c6328acdfaf35a085e66"
+    },
+    {
+      "path": "data/profiles.json",
+      "kind": "data",
+      "sha256": "bf32d3bfd902f2d52f01ab6564915faae9f14f8af393c570c37ac24c13d0c763"
+    },
+    {
+      "path": "atlas.csv",
+      "kind": "table",
+      "sha256": "460d5dbe15561a488d1813e72cd0ed1fc1048d6767722c7e3932557315540f57"
+    },
+    {
+      "path": "thin-shell-convergence.csv",
+      "kind": "table",
+      "sha256": "65062954da1b89656b5532b2432703b6561a6844c9a81713ce610cbe8b8a31dc"
+    }
+  ],
+  "source_sha256": {
+    "controls": "757af6893db997da763ac73a711e44d9708abfddd402a02f9aafbd025c0fe2a2",
+    "position": "2c990f54b7243f191880da41299159126a938c1fffd074b3061a3ec8b9a5c4d1",
+    "inverse": "6ba3fa9c835a04c860833741a4e1cedb0c22bd58921f979c64d4035061d96963",
+    "model": "d1ccc8f50fb2ecf4bb4d38bf7ea5b06f971b9ebaeff23325a9ea805e315c68db",
+    "exporter": "307a04715a16e9173308c8e9fb40e5b1f6b18e6c256cc73b6a93d83afcdb5a44"
+  }
+}

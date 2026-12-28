@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "b-pitch-10-deg",
+      "result": {
+        "allowed_heights": [
+          {
+            "lower": -0.17364817766693033,
+            "upper": 0.17364817766693033
+          }
+        ],
+        "contacts": [],
+        "contained": false,
+        "ideal_kind": "FULL",
+        "intersects": true,
+        "kind": "PARTIAL",
+        "method": "EXACT_PITCH_HEIGHT_UNION",
+        "required_height": {
+          "lower": -0.2,
+          "upper": 0.2
+        }
+      }
+    },
+    {
+      "id": "b-pitch-equality",
+      "result": {
+        "allowed_heights": [
+          {
+            "lower": -0.2,
+            "upper": 0.2
+          }
+        ],
+        "contacts": [
+          "sphere-lower:pitch-height-endpoint",
+          "sphere-upper:pitch-height-endpoint"
+        ],
+        "contained": true,
+        "ideal_kind": "FULL",
+        "intersects": true,
+        "kind": "FULL",
+        "method": "EXACT_PITCH_HEIGHT_UNION",
+        "required_height": {
+          "lower": -0.2,
+          "upper": 0.2
+        }
+      }
+    },
+    {
+      "id": "b-pitch-12-deg",
+      "result": {
+        "allowed_heights": [
+          {
+            "lower": -0.20791169081775934,
+            "upper": 0.20791169081775934
+          }
+        ],
+        "contacts": [],
+        "contained": true,
+        "ideal_kind": "FULL",
+        "intersects": true,
+        "kind": "FULL",
+        "method": "EXACT_PITCH_HEIGHT_UNION",
+        "required_height": {
+          "lower": -0.2,
+          "upper": 0.2
+        }
+      }
+    },
+    {
+      "id": "b-pitch-disconnected-gap",
+      "result": {
+        "allowed_heights": [
+          {
+            "lower": -1.147152872702092,
+            "upper": -0.8452365234813989
+          },
+          {
+            "lower": 0.8452365234813989,
+            "upper": 1.147152872702092
+          }
+        ],
+        "contacts": [],
+        "contained": false,
+        "ideal_kind": "PARTIAL",
+        "intersects": false,
+        "kind": "NONE",
+        "method": "EXACT_PITCH_HEIGHT_UNION",
+        "required_height": {
+          "lower": -0.1,
+          "upper": 0.1
+        }
+      }
+    },
+    {
+      "id": "b-base-lifted-seam",
+      "result": [
+        {
+          "component_index": 0,
+          "maximizing_angles": [
+            6.1086523819801535,
+            6.457718232379019
+          ],
+          "minimizing_angles": [
+            6.283185307179586
+          ],
+          "squared": {
+            "lower": 0.09000000000000008,
+            "upper": 0.10215379759023369
+          }
+        }
+      ]
+    }
+  ],
+  "category": "reference_calculations",
+  "claim_boundary": "These are exact one-stop height images and connected base-arc extrema. They do not certify arbitrary simultaneous B/C stops."
+}

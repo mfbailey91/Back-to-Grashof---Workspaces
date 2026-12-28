@@ -1,0 +1,29 @@
+ M docs/README.md
+ M docs/ROADMAP.md
+ M docs/paper/interactive/pointing_lab/FAMILIES.md
+ M docs/paper/interactive/pointing_lab/README.md
+ M docs/paper/interactive/pointing_lab/check_browser.cjs
+ M docs/paper/interactive/pointing_lab/check_v2_browser.cjs
+ M docs/paper/interactive/pointing_lab/check_v2_pose.cjs
+ M docs/paper/interactive/pointing_lab/enhancements.js
+ M docs/paper/interactive/pointing_lab/great_circle_view.js
+ M docs/paper/interactive/pointing_lab/index.html
+ M docs/paper/interactive/pointing_lab/pointing.css
+ M docs/paper/interactive/pointing_lab/pointing_math.js
+ M docs/paper/interactive/pointing_lab/v2_direction_sphere.js
+ M docs/paper/interactive/pointing_lab/v2_pose.js
+ M docs/paper/interactive/pointing_lab/v2_preview.css
+ M docs/paper/interactive/pointing_lab/v2_preview.js
+ M docs/paper/interactive/pointing_lab/v3_base.js
+ M tests/test_pointing_families_source.py
+?? docs/paper/interactive/pointing_lab/check_uru_hardening.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_hardening_browser.cjs
+?? docs/paper/interactive/pointing_lab/check_uru_methods.cjs
+?? docs/paper/interactive/pointing_lab/export_uru_hardening_record.cjs
+?? docs/pointing_program/
+?? results/pointing_program/
+?? scripts/verify_pointing_work01a.sh
+?? src/grashof_workspace/pointing_program/
+?? tests/test_pointing_program_records.py
+?? tests/test_pointing_uru_hardening.py
+?? tests/test_pointing_work01a_runner.py

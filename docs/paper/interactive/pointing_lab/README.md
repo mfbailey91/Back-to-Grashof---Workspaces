@@ -1,6 +1,40 @@
 # Pointing Laboratory
 
+## Six architecture controls
+
+The [offline V2 family lab](index.html?lab=v2) includes the original A route
+and the B, C, D, F and G physical chains. See the
+[family guide](FAMILIES.md) and the
+[implementation and review index](FAMILY_IMPLEMENTATION_INDEX.md) for the
+geometry, controls, offline assets, and evidence.
+
 [Offline laboratory](index.html) · [Ten-arm workspace atlas](workspace_atlas/index.html) · [Mesh exports and validation](workspace_atlas/MESH_EXPORTS.md) · [Integration receipt](MESH_ROBOT_RECEIPT.md)
+
+## Work 02C joint-limited URU review
+
+[Open the articulated V2 Lab](index.html?lab=v2) · [Open the joint-limit editor](uru.html) · [Review refined boundaries](review.html) · [02C authoritative release evidence](../../../../results/pointing_program/02c_uru/2026-12-17_work02c_release_authoritative/manifest.json)
+
+Earlier 02C packaging candidates remain historical; the linked package is the
+current authoritative release.
+
+The articulated Lab keeps the movable five-revolute robot, pose controls,
+animation and shared camera. Its workspace area pairs translucent Ideal and
+Joint-limited panes so the arm remains visible inside the surfaces. The
+standalone editor exposes the detailed stops, atlas and query evidence. Both
+routes use the same solver-V3 request identity and preserve authored decimal
+provenance through links, history and saved JSON. Earlier solver queries are recomputed.
+
+Reach, a particular requested direction and full pointing are separate
+questions. The five-stop full layer is explicitly empty, while confirmed and
+possible reach evidence remain distinct. A valid direction witness establishes
+reach, and a rejected direction can exclude full pointing without excluding the
+target. The limited mesh volumes and topology are review aids only and remain
+quantitatively `BLOCKED`. Open **Five stops · URU** in the joint-limit editor.
+Amber denotes an unresolved position. Violet means reach is established
+and full directional coverage remains undecided. Use **Inspect unresolved**
+and **Save query JSON** to reproduce the selected point.
+The interactive preview uses the fast grid. The separate 02C OBJ release
+also refines crossing edges and audits triangle centers.
 
 ## Workspace atlas and articulated arm
 
@@ -39,7 +73,7 @@ or **Saved trace** for actual archived samples.
 
 ## V4 direction-space results
 
-[Open the offline laboratory](index.html) · [Plane comparison animation](captures/plane-comparison.gif) · [Printable pointing slide](captures/pointing-slide.pdf)
+[Open the offline laboratory](index.html) · [Open the URU methods example](index.html?lab=v2&lengths=1%2C0.8%2C0.3&target=0.3%2C0%2C0&mode=sweep&lambda=0&beta=90) · [Plane comparison animation](captures/plane-comparison.gif) · [Printable pointing slide](captures/pointing-slide.pdf)
 
 V4 integrates the supplied standalone V3 prototype on the PA branch. It
 retains the synchronized physical 5R facsimile and axis skeleton, decomposition
@@ -56,6 +90,14 @@ Use **Partial pointing**, then **Directed circle**. For the same
 | ---: | --- | --- |
 | 0° | Partial, 282.115° feasible | Partial |
 | 90° | Full, 360° feasible | Partial |
+
+The exact whole-sphere area fraction is \(8/9\) in both rows. The worked-example
+link opens the infeasible \(+x\) request at λ = 0° and labels the separately
+constructed feasible reference pose. Changing only λ to 90° rotates the fixed
+β = 90° section request from \(+x\) to the feasible \(+y\), without changing the
+arm, target, atlas point or sphere result. See the
+[URU methods record](../../../pointing_program/01_URU_METHODS.md) and the
+[01A hardening case table](../../../../results/pointing_program/01a_uru_hardening/2026-12-16_work01a/CASE_TABLE.md).
 
 The λ control selects the oriented world plane spanned by
 \((\cos\lambda,\sin\lambda,0)\) and \(+z\). In **Directed circle**, β
@@ -74,6 +116,13 @@ circle's result leaves the full-sphere parameter atlas and radial
 workspace intact. Analytical playback draws individual verified 5R
 source poses. The pose sequence establishes pointwise reachability across
 admissible assemblies.
+
+Near an ill-conditioned shell boundary, the nominal cosine calculation,
+the retained numerical tolerance result and a conservative conditioning
+interval are reported separately. If those classifications do not agree,
+the sphere and selected circle are **Unknown**, the numerical arc is amber,
+and a tolerance-only physical assembly is not labeled verified. The guard
+interval is an uncertainty report, not a global certificate.
 
 | Browser capture | Evidence shown |
 | --- | --- |
@@ -120,6 +169,8 @@ Set the Playwright module and Chrome executable paths when needed.
 ```bash
 lab=docs/paper/interactive/pointing_lab
 out=$(mktemp -d)
+node "$lab/check_uru_methods.cjs" "$out/uru-methods.json" "$out/uru-poses.json"
+PYTHONPATH=src python -B "$lab/check_source_fk.py" "$out/uru-poses.json"
 node "$lab/check_math.cjs" "$out/math-poses.json"
 PYTHONPATH=src python -B "$lab/check_source_fk.py" "$out/math-poses.json"
 PYTHONPATH=src python -B "$lab/export_replay.py" "$out/replay_data.js"

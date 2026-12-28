@@ -142,7 +142,7 @@ const LiveWorkspaceMesh = (() => {
     return lines.join("\n")+"\n";
   }
 
-  return {build,exact,obj};
+  return {build,contour,exact,obj};
 })();
 
 if (typeof module !== "undefined") module.exports = LiveWorkspaceMesh;

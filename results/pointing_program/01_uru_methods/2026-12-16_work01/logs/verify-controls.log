@@ -1,0 +1,21 @@
+{
+  "integer_quads": 20736,
+  "marked_full": 6084,
+  "seven_R": {
+    "pairs": 320,
+    "samples_per_pair": 4102,
+    "largest_grid_overestimate": 0.049209279458900745,
+    "inner_ball": 0.06833752096446005,
+    "opposite_prefix_union": "full"
+  },
+  "source": {
+    "poses": 4332,
+    "max_position_or_frame_error": 9.451040431969373e-16,
+    "A_slice_rank": 3,
+    "C_exclusion": true,
+    "seven_R_fk": {
+      "full_poses": 1024,
+      "max_error": 1.0022799304547519e-15
+    }
+  }
+}

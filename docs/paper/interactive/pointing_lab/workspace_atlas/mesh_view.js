@@ -91,7 +91,7 @@ const WorkspaceMeshView = (() => {
   }
 
   function draw(g, width, height, camera, data, mode, options = {}) {
-    const {cutaway = true, wire = false, extent = 3.35, target = null, originMark = true} = options;
+    const {cutaway = true, wire = false, extent = 3.35, target = null, originMark = true, clip = null} = options;
     const {reachable, full_pointing: fullPointing} = data;
     const {project, toward, scale} = projection(width, height, camera, extent);
     g.clearRect(0, 0, width, height);
@@ -104,9 +104,11 @@ const WorkspaceMeshView = (() => {
     function addSurface(radius, rgb, alpha, inner, singleton) {
       if (!radius) return;
       for (const face of spherePatch(camera.azimuth, cutaway)) {
+        const points=face.vertices.map(v=>v.map(x=>x*radius));
+        if(clip&&points.some(p=>p[clip.axis]>clip.offset))continue;
         const shade = .71 + .29*Math.abs(dot(face.normal, [.23, -.39, .89]));
         polys.push({
-          points: face.vertices.map(v => v.map(x => x * radius)),
+          points,
           depth: radius*dot(face.normal, toward),
           color: `rgba(${rgb.map(c => Math.round(c*shade))},${alpha})`,
           edge: singleton ? "#056e63" : inner ? "rgba(29,59,76,.24)" : "rgba(28,57,71,.18)",
@@ -125,6 +127,7 @@ const WorkspaceMeshView = (() => {
       for (const [lo, hi] of intervals) {
         if (lo === hi) continue;
         for (const points of cutFaces(lo, hi, camera.azimuth)) {
+          if(clip&&points.some(p=>p[clip.axis]>clip.offset))continue;
           const depth = points.reduce((sum, point) => sum + dot(point, toward), 0) / points.length;
           polys.push({points, color, depth, edge, cap:true});
         }
@@ -183,6 +186,40 @@ const WorkspaceMeshView = (() => {
     }
   }
 
+  function drawSamples(g,width,height,camera,data,options={}){
+    const {extent,cutaway=false,wire=false,clip=null,target,filter=()=>true,ideal=false,highlight=new Set()}=options;
+    const view=projection(width,height,camera,extent);
+    const rgb={YES:[19,133,118],NO:[174,86,58],OPEN:[182,146,57],CONFLICT:[141,59,135]};
+    const shown=[];
+    const pointSize=Math.max(1,Math.min(7,view.scale*extent*1.05/(data?.grid.n??27)));
+    if(data){
+      for(const row of data.rows){
+        if(!row||!row.ideal||!filter(row))continue;
+        const xyz=row.p.map(globalThis.Uru02F2State?.numeric??Number);
+        const depth=dot(xyz,view.toward);
+        if((cutaway&&depth>1e-14)||(clip&&xyz[clip.axis]>clip.offset))continue;
+        shown.push({row,screen:view.project(xyz),depth});
+      }
+    }
+    shown.sort((a,b)=>a.depth-b.depth);
+    g.save();
+    for(const {row,screen} of shown){
+      const [x,y]=screen, favorite=highlight.has(row.index);
+      const color=ideal?[120,139,159]:favorite?rgb.NO:rgb[row.status]??[131,144,157];
+      const opacity=ideal ? .2 : favorite ? .88 : row.status==="NO" ? .34 : .57;
+      g.fillStyle="rgba("+color.join(",")+","+opacity+")";
+      g.fillRect(x-pointSize/2,y-pointSize/2,pointSize,pointSize);
+      if(wire||favorite){
+        g.strokeStyle="rgba("+color.join(",")+",.78)";g.lineWidth=.5;
+        g.strokeRect(x-pointSize/2,y-pointSize/2,pointSize,pointSize);
+      }
+    }
+    mark(g,view.project(origin),"#263c50",2.2);
+    if(target)mark(g,view.project(target),"#c57524",4.6);
+    g.restore();
+    return {shown,pointSize,projection:view};
+  }
+
   function drawSection(g, size, data, targetRadius = null) {
     const mid = size / 2, scale = size / 7.2;
     const {reachable, full_pointing: fullPointing} = data;
@@ -230,7 +267,7 @@ const WorkspaceMeshView = (() => {
     }
   }
 
-  return {camera3D, projection, draw, drawSection, mark, label};
+  return {camera3D, projection, draw, drawSection, drawSamples, mark, label};
 })();
 
 if (typeof module !== "undefined") module.exports = WorkspaceMeshView;

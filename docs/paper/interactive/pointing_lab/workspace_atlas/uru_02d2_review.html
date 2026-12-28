@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU 02D.2 · Joint-limited workspace review</title>
+<link rel="stylesheet" href="lab/workspace_atlas/uru_02d2_review.css">
+<script defer src="lab/uru_request.js"></script>
+<script defer src="review-data.js"></script>
+<script defer src="lab/workspace_atlas/uru_02d2_sections.js"></script>
+<script defer src="lab/workspace_atlas/uru_02d2_review.js"></script>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <div><p class="project">Pointing Laboratory · Family A · URU</p>
+    <h1>Joint-limited workspace review</h1></div>
+    <nav aria-label="Review files"><a href="lab/workspace_atlas/index.html">Ideal Atlas</a>
+      <a href="decision.md">Decision</a><a href="gates.json">Gate evidence</a></nav>
+  </header>
+  <p class="disposition" id="disposition" role="status"></p>
+  <section class="panel" aria-labelledby="selection-heading">
+    <h2 id="selection-heading">Physical cuts</h2>
+    <div class="controls">
+      <label>Cut <select id="cut"></select></label>
+      <label>Method <select id="method"></select></label>
+      <label>Divisions <select id="resolution"><option>52</option><option>76</option></select></label>
+      <label>Phase <select id="phase"><option>0</option><option>1</option><option>2</option><option value="3">Supplemental</option></select></label>
+      <label>Budget <select id="budget"><option>4T</option><option>T</option></select></label>
+    </div>
+    <h3 id="cut-title"></h3>
+    <p id="cut-description"></p>
+    <fieldset class="controls layers"><legend>Layers</legend>
+      <label><input type="checkbox" id="ideal-layer" checked> Ideal reach</label>
+      <label><input type="checkbox" id="limited-layer" checked> Joint-limited reach</label>
+      <label><input type="checkbox" id="loss-layer" checked> Confirmed loss</label>
+      <label><input type="checkbox" id="open-layer" checked> Unresolved</label>
+      <label><input type="checkbox" id="contacts-layer" checked> Contacts</label>
+      <label><input type="checkbox" id="full-layer"> FULL pointing</label>
+      <label><input type="checkbox" id="zoom" checked> Zoom to probes</label>
+    </fieldset>
+    <div class="panes">
+      <figure><figcaption>Physical reference</figcaption><canvas id="reference-section" width="640" height="420" role="img" aria-label="Reference workspace cut with exact selectable physical probes"></canvas></figure>
+      <figure><figcaption id="method-pane">Trial method</figcaption><canvas id="trial-section" width="640" height="420" role="img" aria-label="Selected method on the same physical cut and scale"></canvas></figure>
+    </div>
+    <p class="key"><span class="ideal">Ideal</span><span class="reach">Reachable / numerical interior</span><span class="loss">Physically excluded within ideal</span><span class="open">Unresolved</span><span class="contact">Contact</span><span class="full">FULL</span></p>
+    <p class="method-status" id="method-status" role="status"></p>
+    <p id="full-status"></p>
+    <p id="worst-phase" class="muted" hidden></p>
+    <div class="scroll"><table id="cut-table"><thead><tr><th>Probe</th><th>Base XYZ</th><th>Position reference</th><th>Partition</th><th>Reopened OBJ</th></tr></thead><tbody></tbody></table></div>
+    <p id="crossings" class="muted"></p>
+  </section>
+  <section class="panel detail" aria-labelledby="point-heading">
+    <div>
+      <h2 id="point-heading">Selected physical request</h2>
+      <dl id="point-detail"></dl>
+      <div class="actions"><a id="lab-link" class="button">Open articulated Lab</a><a id="editor-link" class="button secondary">Edit in the URU explorer</a></div>
+    </div>
+    <div>
+      <h2>Pose and stop margins</h2>
+      <p id="pose-reason"></p>
+      <table id="pose"><thead><tr><th>Joint</th><th>Angle</th><th>Nearest stop</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="export-heading">
+    <h2 id="export-heading">Export and replay</h2>
+    <div class="actions">
+      <button id="obj-export" disabled>Download selected OBJ</button><button id="sidecar-export" disabled>Download sidecar</button>
+      <button id="section-export">Download section CSV</button><button id="evidence-export">Download evidence JSON</button>
+      <label class="reopen">Reopen downloaded OBJ <input id="reopen-obj" type="file" accept=".obj,text/plain" disabled></label>
+    </div>
+    <p id="replay-status" role="status"></p>
+  </section>
+  <footer id="review-files"><a href="pilot.csv">Pilot comparison CSV</a> · <a href="decision.md">Decision memo</a> · <a href="gates.json">Per-method gates</a> · <a href="commands.json">Replay commands</a></footer>
+</main>
+</body>
+</html>

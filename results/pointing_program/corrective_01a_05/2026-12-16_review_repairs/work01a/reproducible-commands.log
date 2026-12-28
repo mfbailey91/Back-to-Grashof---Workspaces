@@ -1,0 +1,7 @@
+MPLBACKEND=Agg PYTHONPATH=src python -B <review-script> <worktree>
+node docs/paper/interactive/pointing_lab/check_uru_hardening.cjs
+node docs/paper/interactive/pointing_lab/check_families_b_atlas_exact.cjs
+MPLBACKEND=Agg PYTHONPATH=src python -B -m pytest -p no:cacheprovider -o addopts= -q -rs tests/test_pointing*.py tests/test_parameter_atlas_planar.py tests/test_planar3r.py tests/test_l5_pointing_oracle.py tests/test_l5_positive_control_geometry.py tests/test_spatial_v06_corpus.py tests/test_spatial_v06_parent_local.py tests/test_spatial_v06d1_level_sets.py
+python -B -m ruff check --no-cache src scripts tests
+MYPY_CACHE_DIR=<outside-repository> python -B -m mypy --strict src scripts/run_pointing_work0{2,3,4,5}.py scripts/run_pointing_corrective_01a_05.py
+PYTHONPATH=src python -B scripts/run_pointing_corrective_01a_05.py <fresh-output> --review-script <review-script> --review-report <review-report> --baseline-snapshot <captured-pre-Work02-snapshot>

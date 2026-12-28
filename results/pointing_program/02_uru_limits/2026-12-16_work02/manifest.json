@@ -1,0 +1,35 @@
+{
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "02.1",
+    "02.2",
+    "02.3"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "record": "data/work02-record.json",
+  "record_digest": "aabf400c78449719eb26c564956b56e739f6f8d0102afa7188ac6c1e7c562271",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_02_source_release_manifest_v1",
+  "skipped_steps": {
+    "02.4": "adaptive certified sphere bounds are not implemented",
+    "02.5": "physical-motion continuation is a separate gated study"
+  },
+  "source_sha256": {
+    "scripts/run_pointing_work02.py": "d5f7791e7aa9707f5826010c82504e6d58ae6ae8822dd943e7d4bb63cbd1f83a",
+    "src/grashof_workspace/pointing_families/limited_a.py": "40a09d754990987f4b26a705f7b2b7af2c2b5346514121fbf8d7afca5d4fc2c6",
+    "src/grashof_workspace/pointing_families/limited_a_inverse.py": "6b48eba4ee71f0b57f808f287fa3fefbfc2d738eadd2f456b73edaf3538a8640",
+    "src/grashof_workspace/pointing_families/limits.py": "383ac1cdb43d3c96d0d5fff85b937dfee6183c145a7f46016a99995f4a4325db",
+    "src/grashof_workspace/pointing_program/limit_records.py": "14914e51917c07cc2686c95b5cb6812a75477ff6d3a989e5f002bb6497dfbdab"
+  }
+}

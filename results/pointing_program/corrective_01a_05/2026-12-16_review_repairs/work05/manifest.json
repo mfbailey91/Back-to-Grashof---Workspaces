@@ -1,0 +1,44 @@
+{
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "baseline_discriminator": "data/baseline-discriminator.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "05.1",
+    "05.2",
+    "05.5-source-exit-controls"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_05_planar_source_release_v1",
+  "skipped_steps": {
+    "05.3": "parameter-plot UI not implemented",
+    "05.4": "yoke/offset reconstruction and continuation not run"
+  },
+  "smallest_unresolved": {
+    "case": "one reconstructed non-gauge yoke-clock or axis-offset variant",
+    "evidence_needed": "independently verified changed geometry plus continuation return, signed lift, rank-loss, unvisited-component, and unresolved-arc accounting"
+  },
+  "source_sha256": {
+    "docs/pointing_program/verify_controls.py": "eec844657d5e4c1f0a7a1057b83de32bc68818032de00d27c8758548f1d67d78",
+    "scripts/run_pointing_work05.py": "0ab37770c07c86a5dc6016129d1e4880f341a5208bd418d521520f16ff6819e2",
+    "src/grashof_workspace/pointing_families/c.py": "4b41593b6d6b9833c36c4b992fa6caeeb458c742de6346becde3fc4125e72178",
+    "src/grashof_workspace/pointing_families/leaves.py": "9345deef9564c6941e9cde00d59d6f625fc0d6e069fbbd6e192ff542f2b6cbd9",
+    "src/grashof_workspace/pointing_families/planar_slice.py": "85cf23fc53c8b25399d6e074266dd12c2516fcc3acfefff16b03c5e7b3bdcda1",
+    "src/grashof_workspace/pointing_families/section_frame.py": "2fb18bc1fbd467f8bda671a99f1061076f2f35262f0100142605d94ac66fff3a",
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2",
+    "src/grashof_workspace/spatial_experiments/axis_geometry.py": "0483a5c827c8c683d022b6f94e0817a1d0f45e5d2ef5f18a98b57ff9ea325ad1",
+    "src/grashof_workspace/spatial_experiments/serial_chain.py": "d4c91d43bcd6f88fdc83bc6a27e76c1ba740a90608a6636a364fbf947698d391",
+    "src/grashof_workspace/spatial_fourbar_solver/models.py": "95e5772bdb1903af67edcb2d92e63b3808396c29eee1daa21a9d597bf2279233"
+  },
+  "universal_length_only_rule_claimed": false
+}

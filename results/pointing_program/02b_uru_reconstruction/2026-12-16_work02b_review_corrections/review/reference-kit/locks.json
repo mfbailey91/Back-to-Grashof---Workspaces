@@ -1,0 +1,60 @@
+{
+  "case03": {
+    "checked": 1024,
+    "false_no": 96,
+    "first": {
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "heading": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "position": "NO",
+      "status": "PROVED",
+      "reason": "exhaustive fixed-wrist-pair exclusion",
+      "inverse": "YES"
+    }
+  },
+  "W": {
+    "checked": 1024,
+    "false_no": 0,
+    "first": null
+  },
+  "negative_sheet": {
+    "position": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "reported_missing": [
+      0.375,
+      -0.0,
+      0.9270248108869579
+    ],
+    "actual": "YES",
+    "witness_degrees": [
+      0.0,
+      112.02431283704217,
+      112.02431283704216,
+      1.4033418597069752e-14,
+      67.97568716295784
+    ]
+  },
+  "long_tool_shell": [
+    [
+      0.5,
+      3.5
+    ]
+  ]
+}

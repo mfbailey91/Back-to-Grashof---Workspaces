@@ -1,0 +1,10 @@
+UTC 2026-12-16T08:43:24Z
+LOCAL 2026-12-16T00:43:24-0800 PST
+Darwin Mikes-MacBook-Pro.local 24.6.0 Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.711.44~1/RELEASE_ARM64_T6041 arm64
+v24.24.0
+Python 3.14.0
+numpy 2.5.1
+scipy 1.18.0
+pytest 9.1.1
+playwright 1.57.0
+159.0.8154.59

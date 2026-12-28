@@ -1,0 +1,15 @@
+/Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces/docs/paper/interactive/pointing_lab/check_uru_methods.cjs:19
+const sphere = math.directionCoverage(...lengths,target);
+                    ^
+
+TypeError: Function.prototype.apply was called on undefined, which is a undefined and not a function
+    at Object.<anonymous> (/Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces/docs/paper/interactive/pointing_lab/check_uru_methods.cjs:19:21)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.24.0

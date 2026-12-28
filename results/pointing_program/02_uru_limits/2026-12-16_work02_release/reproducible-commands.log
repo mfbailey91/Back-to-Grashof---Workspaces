@@ -1,0 +1,4 @@
+PYTHONPATH=src python -B scripts/run_pointing_work02.py <fresh-output> --baseline-snapshot <captured-pre-Work02-snapshot>
+PYTHONPATH=src python -B -m pytest -p no:cacheprovider -o addopts= -q tests/test_pointing_limits.py tests/test_pointing_limited_a.py tests/test_pointing_limits_a.py tests/test_pointing_limit_records.py tests/test_pointing_work02_exporter.py tests/test_pointing_families_source.py
+python -B -m ruff check --no-cache src/grashof_workspace/pointing_families/limits.py src/grashof_workspace/pointing_families/limited_a.py src/grashof_workspace/pointing_families/limited_a_inverse.py src/grashof_workspace/pointing_program/limit_records.py scripts/run_pointing_work02.py
+MYPY_CACHE_DIR=<outside-repository> python -B -m mypy --strict src

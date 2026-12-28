@@ -2,9 +2,11 @@
 "use strict";
 
 (() => {
+  if(globalThis.Uru02F4Gallery?.open())return;
   const {projection, camera3D, draw, drawSection, mark} = WorkspaceMeshView;
   const cases = WorkspaceGalleryData.cases;
   const origin = [0,0,0];
+  const pointEvidence = UruRequest.evidenceSession(UruEvidence);
   const layers = ["reachable","full_pointing"];
   const $ = id => document.getElementById(id);
   const status = $("route-status");
@@ -17,6 +19,25 @@
   const headings = ["Physical five-R arm","Reachable workspace","Full-pointing workspace","Combined cutaway"];
   const modes = ["arm",...layers,"combined"];
   const queryParams = new URLSearchParams(window.location.search);
+  let incomingRequest=null;
+  try { if(queryParams.has("uru02b"))incomingRequest=UruRequest.fromSearch(location.search); }
+  catch { incomingRequest=null; }
+  const incomingCase=incomingRequest&&cases.find(item=>item.lengths.every(
+    (value,index)=>Number(value)===incomingRequest.lengths[index]));
+  let preserveCustom=Boolean(incomingRequest&&!incomingCase);
+  const customEvidence=preserveCustom?pointEvidence.assess(incomingRequest):null;
+  let linkedEvidence=customEvidence;
+  function renderPointEvidence(){
+    const container=$("atlasPointEvidence");
+    container.hidden=!linkedEvidence;
+    if(!linkedEvidence)return;
+    const text=UruRequest.evidenceRows(linkedEvidence);
+    $("atlasReachEvidence").textContent=text.reach;
+    $("atlasHeadingEvidence").textContent=text.heading;
+    $("atlasFullEvidence").textContent=text.coverage;
+  }
+  const sameVector=(left,right)=>Boolean(left&&right)&&left.every((value,index)=>value===right[index]);
+  const preservedLabel=incomingRequest?.geometry_id==="W"?"linked W control":"linked custom geometry";
   const size = Number(queryParams.get("raster")) === 2 ? 512 : 256;
   const printMode = queryParams.has("print");
   const fmt = value => Number(value.toFixed(8)).toString();
@@ -28,8 +49,8 @@
     const values = (queryParams.get(name) || "").split(",").map(Number);
     return values.length === 3 && values.every(Number.isFinite) ? values : null;
   };
-  const localTarget = printMode ? null : threeVector("target");
-  const localDirection = printMode ? null : threeVector("direction");
+  const localTarget = printMode ? null : incomingRequest?.target || threeVector("target");
+  const localDirection = printMode ? null : incomingRequest?.direction || threeVector("direction");
   const localDirectionNorm = localDirection && Math.hypot(...localDirection);
 
   function element(tag, text, parent, classes) {
@@ -50,19 +71,38 @@
     g.setLineDash([]);
   }
 
+  function routeRequest(state) {
+    if(preserveCustom&&incomingRequest)return pointEvidence.linked(incomingRequest,customEvidence);
+    const basis=incomingRequest||{};
+    const sameTarget=sameVector(state.target,basis.target),sameDirection=sameVector(state.direction,basis.direction);
+    const sameGeometry=sameVector(state.data.lengths,basis.lengths);
+    return UruRequest.create({...basis,geometry_id:state.data.id,lengths:state.data.lengths,
+      target:state.target,direction:state.direction,profile:basis.profile||"free",
+      target_provenance:sameTarget?basis.target_provenance:"derived-atlas",
+      target_construction:sameTarget?basis.target_construction:null,
+      missing_heading:sameGeometry&&sameTarget?basis.missing_heading:null,
+      direction_provenance:sameDirection?basis.direction_provenance:"derived-atlas",
+      limits:basis.limits||[null,null,null,null,null],resolution:basis.resolution||52,
+      direction_count:basis.direction_count||54,
+      evidence_id:sameGeometry&&sameTarget&&sameDirection?basis.evidence_id:"atlas-live-request"});
+  }
+  function limitURL(state) {
+    const request=routeRequest(state);
+    return Uru02D2Route.link("../uru.html"+UruRequest.toSearch(request)+"&view=atlas",request);
+  }
   function link(state) {
-    const params = new URLSearchParams({
-      example: state.data.id,
-      target: state.target.join(","),
-      direction: state.direction.join(","),
-    });
     const url = new URL("../index.html", location.href);
-    url.search = params;
-    return url;
+    url.search = UruRequest.toSearch(routeRequest(state)).slice(1);
+    if(incomingRequest){
+      url.searchParams.set("lab","v2");
+      url.searchParams.set("workspace","limited");
+    }
+    return Uru02D2Route.link(url,routeRequest(state));
   }
 
   let linkedCamera = {...camera3D}, active;
   let requested = false;
+  let limitedStudy = null;
   const states = new Map();
   const visible = new Set();
   const canvasSize = 256;
@@ -143,6 +183,7 @@
       const source = oldNorm > 0 ? state.target : data.pose.P;
       const norm = Math.hypot(...source);
       setQuery(state,source.map(value => value*radius/norm),state.direction);
+      limitedStudy?.setTarget(state.data.id,state.target);
       schedule();
     };
     canvases.forEach(canvas => {
@@ -175,9 +216,20 @@
     const result = PointingMath.atlas(...data.lengths,rho);
     const coverage = result.full ? "Full pointing" : result.assembly ? "Partial pointing" : "Unreachable";
     const source = reference ? "FK preset" : "Requested target";
-    queryLabel.textContent = `ρ ${rho.toFixed(3)} · ${coverage} · ${source}`;
+    let limited="";
+    if(incomingRequest&&!preserveCustom&&data.id===incomingCase?.id){
+      const evidence=pointEvidence.assess(routeRequest(state));
+      linkedEvidence=evidence;
+      limited=" · Limited point "+evidence.position.decision+" / "+evidence.classification;
+    }
+    queryLabel.textContent = `ρ ${rho.toFixed(3)} · Ideal ${coverage} · ${source}${limited}`;
     open.href = link(state);
-    if (active === state) $("open-lab").href = link(state);
+    if (active === state) {
+      Uru02D2Route.render(routeRequest(state));
+      $("open-lab").href = link(state);
+      if(limitedStudy)$("open-lab").href = limitedStudy.link();
+      $("open-limits").href=limitURL(state);
+    }
   }
 
   const camera = state => $("linked").checked ? linkedCamera : state.camera;
@@ -188,13 +240,16 @@
     schedule();
   }
 
-  function activate(state) {
+  function activate(state,userAction=true) {
+    if(userAction){preserveCustom=false;linkedEvidence=null;}
     if (active) active.row.dataset.active = "false";
     active = state;
     state.row.dataset.active = "true";
-    selection.value = state.data.id;
+    selection.value = limitedStudy ? limitedStudy.selected() ?? "custom" : state.data.id;
+    Uru02D2Route.render(routeRequest(state));
     $("zoom").value = camera(state).zoom;
-    $("open-lab").href = link(state);
+    $("open-lab").href = limitedStudy ? limitedStudy.link() : link(state);
+    $("open-limits").href=limitURL(state);
   }
 
   function startDrawing(canvas) {
@@ -207,8 +262,14 @@
     const {data} = state;
     const target = plate ? data.pose.P : state.target;
     const direction = plate ? data.pose.d : state.direction;
-    const p = plate || state.reference ? {...data.pose,valid:true,jointAngles:data.pose.joint_angles}
-      : PointingMath.pose(...data.lengths,target,direction);
+    let p;
+    if (state.checked) {
+      const source = state.record?.witness.source;
+      p = source ? {...PointingMath.sourceFK(...data.lengths,source),jointAngles:source,valid:true} : {valid:false};
+    } else {
+      p = plate || state.reference ? {...data.pose,valid:true,jointAngles:data.pose.joint_angles}
+        : PointingMath.pose(...data.lengths,target,direction);
+    }
     const {project,toward} = projection(canvasSize,canvasSize,view);
     g.clearRect(0,0,canvasSize,canvasSize);
     segment(g,project(origin),project(target),"#9b764d",1.5,true);
@@ -223,7 +284,7 @@
         mark(g,joints[i],"#f5f9fb",3,"#243a4d");
       });
     }
-    if (!plate) {
+    if (!plate && direction) {
       const head = project(target.map((value,i) => value + .42*direction[i]));
       const base = project(target);
       const angle = Math.atan2(head[1]-base[1],head[0]-base[0]);
@@ -233,7 +294,8 @@
         segment(g,head,end,"#9c4b11",1.5);
       }
     }
-    if (!p.valid) WorkspaceMeshView.label(g,canvasSize,canvasSize,"Requested pose unavailable");
+    if (!p.valid) WorkspaceMeshView.label(g,canvasSize,canvasSize,state.checked?
+      "Verified assembly unavailable":"Requested pose unavailable");
     mark(g,project(origin),"#263c50",2.7);
     mark(g,project(target),plate ? "#08796e" : "#c57524",3.4);
   }
@@ -248,9 +310,13 @@
   function render(plate = false) {
     requested = false;
     const showingSampled = !plate && route.value === "sampled";
-    status.textContent = showingSampled
+    const customNotice=preserveCustom?
+      "The "+preservedLabel+" has position "+customEvidence.position.decision+
+        " and pointing "+customEvidence.classification+". Open the limited Lab to inspect its exact geometry. ":"";
+    status.textContent = customNotice+(showingSampled
       ? "Sampled positive-volume boundaries · 0.08-unit grid spacing. Open cuts reveal the actual mesh. For isolated equality sets, choose Atlas-boundary tessellation."
-      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.";
+      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.");
+    renderPointEvidence();
     for (const state of states.values()) {
       const {data,canvases,sectionCanvas,row} = state;
       if (!plate && !visible.has(row)) continue;
@@ -281,6 +347,10 @@
       // Cross-section reads the radial coordinate, without projecting an off-plane tool point.
       drawSection(startDrawing(sectionCanvas),canvasSize,data,!plate && active === state
         ? Math.hypot(...state.target) : null);
+    }
+    if (limitedStudy && !plate) {
+      limitedStudy.render(camera(active),(canvas,state,view)=>arm(startDrawing(canvas),state,view,false),startDrawing);
+      for (const state of states.values()) state.open.href = limitedStudy.link(state.data.id);
     }
   }
 
@@ -361,6 +431,17 @@
   }
 
   selection.onchange = () => {
+    preserveCustom=false;
+    if (limitedStudy) {
+      const id = selection.value;
+      if (id !== "custom") limitedStudy.activate(id);
+      if (states.has(id)) activate(states.get(id));
+      else if (active) active.row.dataset.active = "false";
+      selection.value = id;
+      limitedStudy.openPanel();
+      schedule();
+      return;
+    }
     activate(states.get(selection.value));
     active.row.scrollIntoView({block:"start"});
     schedule();
@@ -378,8 +459,12 @@
   [route,$("cutaway"),$("wire"),$("robot")].forEach(control => {control.onchange = schedule;});
   $("download").onclick = exportSelected;
   $("materials").onclick = () => download([WorkspaceGalleryData.material],"workspace.mtl");
-  activate(states.get(queryParams.get("example")) || states.get("03"));
-  if (localTarget && localDirectionNorm) $("back-lab").href = link(active);
+  limitedStudy = Uru02F2Gallery.install({cases,params:queryParams,createCanvas,element,schedule});
+  limitedStudy?.addChoice(selection);
+  const requestedState=states.get(limitedStudy?.selected())||
+    incomingCase&&states.get(incomingCase.id)||states.get(queryParams.get("example"));
+  activate(requestedState||states.values().next().value,false);
+  if (!limitedStudy && localTarget && localDirectionNorm) $("back-lab").href = link(active);
   const observer = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
       const row = target.closest(".case-row") || [...states.values()].find(state => state.sectionCanvas === target).row;

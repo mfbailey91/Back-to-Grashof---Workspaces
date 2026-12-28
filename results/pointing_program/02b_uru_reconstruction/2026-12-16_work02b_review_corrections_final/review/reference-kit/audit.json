@@ -1,0 +1,126 @@
+{
+  "records": [
+    {
+      "id": "01",
+      "yes": 43304,
+      "no": 0,
+      "unknown": 14066,
+      "recovered": 1210,
+      "negHeadingTested": 1307,
+      "negHeadingFeasible": 373,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "02",
+      "yes": 32721,
+      "no": 0,
+      "unknown": 15583,
+      "recovered": 186,
+      "negHeadingTested": 10948,
+      "negHeadingFeasible": 3197,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "03",
+      "yes": 40192,
+      "no": 0,
+      "unknown": 15570,
+      "recovered": 957,
+      "negHeadingTested": 2616,
+      "negHeadingFeasible": 783,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "04",
+      "yes": 48533,
+      "no": 0,
+      "unknown": 12972,
+      "recovered": 1231,
+      "negHeadingTested": 0,
+      "negHeadingFeasible": 0,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "05",
+      "yes": 47856,
+      "no": 0,
+      "unknown": 12935,
+      "recovered": 1499,
+      "negHeadingTested": 0,
+      "negHeadingFeasible": 0,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "06",
+      "yes": 30424,
+      "no": 0,
+      "unknown": 16212,
+      "recovered": 186,
+      "negHeadingTested": 9831,
+      "negHeadingFeasible": 2263,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "07",
+      "yes": 43660,
+      "no": 0,
+      "unknown": 16196,
+      "recovered": 1219,
+      "negHeadingTested": 0,
+      "negHeadingFeasible": 0,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "08",
+      "yes": 53330,
+      "no": 0,
+      "unknown": 9929,
+      "recovered": 1042,
+      "negHeadingTested": 0,
+      "negHeadingFeasible": 0,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "09",
+      "yes": 43369,
+      "no": 0,
+      "unknown": 16035,
+      "recovered": 1427,
+      "negHeadingTested": 0,
+      "negHeadingFeasible": 0,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "10",
+      "yes": 29069,
+      "no": 0,
+      "unknown": 14407,
+      "recovered": 12,
+      "negHeadingTested": 18069,
+      "negHeadingFeasible": 5755,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    },
+    {
+      "id": "W",
+      "yes": 37620,
+      "no": 0,
+      "unknown": 14480,
+      "recovered": 275,
+      "negHeadingTested": 6586,
+      "negHeadingFeasible": 2225,
+      "correctedFeasible": 0,
+      "correctedUnknown": 0
+    }
+  ],
+  "maxResidual": 1.9984014443252818e-15
+}

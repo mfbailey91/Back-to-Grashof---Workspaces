@@ -1,0 +1,1362 @@
+{
+  "center_sections": {
+    "comparisons": [
+      {
+        "FULL": 8316,
+        "NONE": 20056,
+        "PARTIAL": 20700,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "sector",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 160,
+        "NONE": 40420,
+        "PARTIAL": 8492,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "worked",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 9872,
+        "NONE": 18188,
+        "PARTIAL": 21012,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "yaw",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 22084,
+        "NONE": 1936,
+        "PARTIAL": 25052,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "elbow",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 0,
+        "NONE": 6998,
+        "PARTIAL": 7754,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 29676,
+        "NONE": 0,
+        "PARTIAL": 19396,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "free",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 0,
+        "NONE": 7050,
+        "PARTIAL": 7702,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "tightenedYaw",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6998,
+        "PARTIAL": 7754,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "tightenedWrist",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6998,
+        "PARTIAL": 7754,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "equivalentShift",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 180,
+        "PARTIAL": 14572,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "pitchZero",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 29676,
+        "NONE": 0,
+        "PARTIAL": 19396,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "pitch90",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 7876,
+        "NONE": 0,
+        "PARTIAL": 6876,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "pitch80",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6056,
+        "PARTIAL": 8696,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "offsetPitch",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 29676,
+        "NONE": 0,
+        "PARTIAL": 19396,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "halfYaw",
+        "positionOpen": 0,
+        "samples": 288
+      },
+      {
+        "FULL": 29676,
+        "NONE": 0,
+        "PARTIAL": 19396,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 49072,
+        "key": "shoulderPitch",
+        "positionOpen": 0,
+        "samples": 288
+      }
+    ],
+    "profiles": {
+      "elbow": [
+        null,
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        null
+      ],
+      "equivalentShift": [
+        [
+          300,
+          420
+        ],
+        [
+          225,
+          480
+        ],
+        [
+          375,
+          505
+        ],
+        [
+          195,
+          525
+        ],
+        [
+          195,
+          525
+        ]
+      ],
+      "five": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "free": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "halfYaw": [
+        null,
+        null,
+        null,
+        [
+          -90,
+          90
+        ],
+        null
+      ],
+      "offsetPitch": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        [
+          0,
+          180
+        ]
+      ],
+      "pitch80": [
+        null,
+        null,
+        null,
+        null,
+        [
+          -80,
+          80
+        ]
+      ],
+      "pitch90": [
+        null,
+        null,
+        null,
+        null,
+        [
+          -90,
+          90
+        ]
+      ],
+      "pitchZero": [
+        null,
+        null,
+        null,
+        null,
+        [
+          0,
+          0
+        ]
+      ],
+      "sector": [
+        [
+          -45,
+          45
+        ],
+        null,
+        [
+          15,
+          145
+        ],
+        null,
+        null
+      ],
+      "shoulderPitch": [
+        null,
+        [
+          -135,
+          120
+        ],
+        null,
+        null,
+        null
+      ],
+      "tightenedWrist": [
+        [
+          -60,
+          60
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -164,
+          164
+        ]
+      ],
+      "tightenedYaw": [
+        [
+          -60,
+          59
+        ],
+        [
+          -135,
+          120
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          -165,
+          165
+        ],
+        [
+          -165,
+          165
+        ]
+      ],
+      "worked": [
+        [
+          -15,
+          15
+        ],
+        null,
+        [
+          80,
+          140
+        ],
+        null,
+        null
+      ],
+      "yaw": [
+        [
+          -45,
+          45
+        ],
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "sections": [
+      {
+        "FULL": 0,
+        "NONE": 6998,
+        "PARTIAL": 7754,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 3484,
+        "PARTIAL": 11268,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 11442,
+        "PARTIAL": 3310,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "W",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 5252,
+        "PARTIAL": 9500,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "01",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 2129,
+        "PARTIAL": 12623,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "01",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 7892,
+        "PARTIAL": 6860,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "01",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 9504,
+        "PARTIAL": 5180,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "02",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4364,
+        "PARTIAL": 10320,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "02",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 12888,
+        "PARTIAL": 1796,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "02",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6538,
+        "PARTIAL": 8214,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "03",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 2812,
+        "PARTIAL": 11940,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "03",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 9020,
+        "PARTIAL": 5732,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "03",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4512,
+        "PARTIAL": 10240,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "04",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 1374,
+        "PARTIAL": 13378,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "04",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4056,
+        "PARTIAL": 10696,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "04",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4236,
+        "PARTIAL": 10516,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "05",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 1370,
+        "PARTIAL": 13382,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "05",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4920,
+        "PARTIAL": 9832,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "05",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 9096,
+        "PARTIAL": 4612,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "06",
+        "inside": 13708,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 4232,
+        "PARTIAL": 9476,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "06",
+        "inside": 13708,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 12204,
+        "PARTIAL": 1504,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "06",
+        "inside": 13708,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 7674,
+        "PARTIAL": 7010,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "07",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 2298,
+        "PARTIAL": 12386,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "07",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 5900,
+        "PARTIAL": 8784,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "07",
+        "inside": 14684,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 3008,
+        "PARTIAL": 11744,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "08",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 901,
+        "PARTIAL": 13851,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "08",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 2184,
+        "PARTIAL": 12568,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "08",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6558,
+        "PARTIAL": 8194,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "09",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 2225,
+        "PARTIAL": 12527,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "09",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 6428,
+        "PARTIAL": 8324,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "09",
+        "inside": 14752,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 9586,
+        "PARTIAL": 5150,
+        "UNKNOWN": 0,
+        "axes": "xy",
+        "coverageOpen": 0,
+        "id": "10",
+        "inside": 14736,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 5107,
+        "PARTIAL": 9629,
+        "UNKNOWN": 0,
+        "axes": "xz",
+        "coverageOpen": 0,
+        "id": "10",
+        "inside": 14736,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      },
+      {
+        "FULL": 0,
+        "NONE": 14440,
+        "PARTIAL": 296,
+        "UNKNOWN": 0,
+        "axes": "yz",
+        "coverageOpen": 0,
+        "id": "10",
+        "inside": 14736,
+        "key": "five",
+        "positionOpen": 0,
+        "samples": 158
+      }
+    ],
+    "total": {
+      "FULL": 0,
+      "NONE": 194632,
+      "PARTIAL": 288596,
+      "UNKNOWN": 0,
+      "coverageOpen": 0,
+      "inside": 483228,
+      "positionOpen": 0
+    },
+    "version": "uru-02c-position-v3"
+  },
+  "full_label_challenge": {
+    "all": {
+      "classification": {
+        "FULL": 928,
+        "NONE": 606,
+        "PARTIAL": 3838,
+        "UNKNOWN": 601
+      },
+      "contacts": 662,
+      "directions": 56564,
+      "failures": 0,
+      "independent": {
+        "EDGE": 0,
+        "NO": 0,
+        "NUMERIC": 0,
+        "SINGULAR": 0,
+        "YES": 56564
+      },
+      "library": {
+        "NO": 0,
+        "UNKNOWN": 288,
+        "YES": 56276
+      },
+      "radial": 1856,
+      "targets": 5973,
+      "worstError": 1.6021483794827833e-15
+    },
+    "cautions": [],
+    "failures": [],
+    "method": "Pointwise challenge of FULL labels via independently reconstructed circular intersections, rotation FK and project IK. Contact-only exclusions near radial equalities require provenance review.",
+    "reports": {
+      "bothPoles": {
+        "classification": {
+          "FULL": 8,
+          "NONE": 61,
+          "PARTIAL": 95,
+          "UNKNOWN": 0
+        },
+        "contacts": 0,
+        "directions": 488,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 488
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 488
+        },
+        "radial": 16,
+        "targets": 164,
+        "worstError": 1.3297535223456003e-15
+      },
+      "five": {
+        "classification": {
+          "FULL": 0,
+          "NONE": 71,
+          "PARTIAL": 93,
+          "UNKNOWN": 0
+        },
+        "contacts": 0,
+        "directions": 0,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 0
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 0
+        },
+        "radial": 0,
+        "targets": 164,
+        "worstError": 0
+      },
+      "halfYaw": {
+        "classification": {
+          "FULL": 67,
+          "NONE": 9,
+          "PARTIAL": 88,
+          "UNKNOWN": 0
+        },
+        "contacts": 47,
+        "directions": 4083,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 4083
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 15,
+          "YES": 4068
+        },
+        "radial": 134,
+        "targets": 164,
+        "worstError": 8.382951358477414e-16
+      },
+      "halfYawShift": {
+        "classification": {
+          "FULL": 73,
+          "NONE": 8,
+          "PARTIAL": 83,
+          "UNKNOWN": 0
+        },
+        "contacts": 47,
+        "directions": 4449,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 4449
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 15,
+          "YES": 4434
+        },
+        "radial": 146,
+        "targets": 164,
+        "worstError": 1.6021483794827833e-15
+      },
+      "narrow": {
+        "classification": {
+          "FULL": 1,
+          "NONE": 109,
+          "PARTIAL": 54,
+          "UNKNOWN": 0
+        },
+        "contacts": 0,
+        "directions": 61,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 61
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 61
+        },
+        "radial": 2,
+        "targets": 164,
+        "worstError": 5.706818403115869e-16
+      },
+      "offsetPitch": {
+        "classification": {
+          "FULL": 0,
+          "NONE": 71,
+          "PARTIAL": 93,
+          "UNKNOWN": 0
+        },
+        "contacts": 0,
+        "directions": 0,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 0
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 0
+        },
+        "radial": 0,
+        "targets": 164,
+        "worstError": 0
+      },
+      "offsetPitch2": {
+        "classification": {
+          "FULL": 0,
+          "NONE": 68,
+          "PARTIAL": 93,
+          "UNKNOWN": 3
+        },
+        "contacts": 0,
+        "directions": 0,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 0
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 0
+        },
+        "radial": 0,
+        "targets": 164,
+        "worstError": 0
+      },
+      "quarter": {
+        "classification": {
+          "FULL": 0,
+          "NONE": 10,
+          "PARTIAL": 88,
+          "UNKNOWN": 66
+        },
+        "contacts": 0,
+        "directions": 0,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 0
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 0
+        },
+        "radial": 0,
+        "targets": 164,
+        "worstError": 0
+      },
+      "sector": {
+        "classification": {
+          "FULL": 8,
+          "NONE": 62,
+          "PARTIAL": 94,
+          "UNKNOWN": 0
+        },
+        "contacts": 0,
+        "directions": 488,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 488
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 488
+        },
+        "radial": 16,
+        "targets": 164,
+        "worstError": 1.3456132706977187e-15
+      },
+      "shiftedPitch": {
+        "classification": {
+          "FULL": 75,
+          "NONE": 7,
+          "PARTIAL": 82,
+          "UNKNOWN": 0
+        },
+        "contacts": 49,
+        "directions": 4571,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 4571
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 17,
+          "YES": 4554
+        },
+        "radial": 150,
+        "targets": 164,
+        "worstError": 1.1346421011783131e-15
+      },
+      "singlePole": {
+        "classification": {
+          "FULL": 0,
+          "NONE": 8,
+          "PARTIAL": 114,
+          "UNKNOWN": 42
+        },
+        "contacts": 0,
+        "directions": 0,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 0
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 0,
+          "YES": 0
+        },
+        "radial": 0,
+        "targets": 164,
+        "worstError": 0
+      },
+      "symmetric": {
+        "classification": {
+          "FULL": 696,
+          "NONE": 122,
+          "PARTIAL": 2861,
+          "UNKNOWN": 490
+        },
+        "contacts": 519,
+        "directions": 42424,
+        "failures": 0,
+        "independent": {
+          "EDGE": 0,
+          "NO": 0,
+          "NUMERIC": 0,
+          "SINGULAR": 0,
+          "YES": 42424
+        },
+        "library": {
+          "NO": 0,
+          "UNKNOWN": 241,
+          "YES": 42183
+        },
+        "radial": 1392,
+        "targets": 4169,
+        "worstError": 9.452783966190391e-16
+      }
+    },
+    "seed": 740304402
+  },
+  "global_certificate_claimed": false,
+  "historical_replay_javascript": {
+    "arms": [
+      {
+        "NO": 11541,
+        "UNKNOWN": 0,
+        "YES": 2525,
+        "id": "01",
+        "rows": 14066
+      },
+      {
+        "NO": 15131,
+        "UNKNOWN": 0,
+        "YES": 452,
+        "id": "02",
+        "rows": 15583
+      },
+      {
+        "NO": 13694,
+        "UNKNOWN": 0,
+        "YES": 1876,
+        "id": "03",
+        "rows": 15570
+      },
+      {
+        "NO": 9562,
+        "UNKNOWN": 0,
+        "YES": 3410,
+        "id": "04",
+        "rows": 12972
+      },
+      {
+        "NO": 9344,
+        "UNKNOWN": 0,
+        "YES": 3591,
+        "id": "05",
+        "rows": 12935
+      },
+      {
+        "NO": 15885,
+        "UNKNOWN": 0,
+        "YES": 327,
+        "id": "06",
+        "rows": 16212
+      },
+      {
+        "NO": 13416,
+        "UNKNOWN": 0,
+        "YES": 2780,
+        "id": "07",
+        "rows": 16196
+      },
+      {
+        "NO": 6506,
+        "UNKNOWN": 0,
+        "YES": 3423,
+        "id": "08",
+        "rows": 9929
+      },
+      {
+        "NO": 13062,
+        "UNKNOWN": 0,
+        "YES": 2973,
+        "id": "09",
+        "rows": 16035
+      },
+      {
+        "NO": 14383,
+        "UNKNOWN": 0,
+        "YES": 24,
+        "id": "10",
+        "rows": 14407
+      },
+      {
+        "NO": 13512,
+        "UNKNOWN": 0,
+        "YES": 968,
+        "id": "W",
+        "rows": 14480
+      }
+    ],
+    "disagreements": 0,
+    "global_certificate_claimed": false,
+    "grid": 52,
+    "no": {
+      "boxes": 607262,
+      "checked": 136036,
+      "distance_leaves": 370177,
+      "max_boxes": 397,
+      "max_depth": 27,
+      "method": "integer_half_angle_boxes_v1",
+      "returned_by_decide": 98,
+      "wrist_leaves": 1472
+    },
+    "production_counts": {
+      "NO": 136036,
+      "UNKNOWN": 0,
+      "YES": 22349
+    },
+    "reference_counts": {
+      "excluded_distance": 135938,
+      "excluded_refinement": 98,
+      "recovered_yes": 22349,
+      "unknown": 0
+    },
+    "reference_sha256": {
+      "evidence.jsonl": "934ba8d0a3c730d94c22893a50036af4cdaefd1029830e5fe71a1b3a8a3afc88",
+      "reach.json": "db557fe56c9ac2096231b6d68c8592a9104a354b61fe058fefd3152856f81363"
+    },
+    "rows": 158385,
+    "schema": "uru_02c_production_vs_review_ledger_v1",
+    "scope": "Five-stop position decisions at the supplied prior-unknown grid nodes only",
+    "yes": {
+      "absolute_tolerance": 1e-10,
+      "checked": 22349,
+      "max_fk_error": 1.6050308076832566e-15,
+      "max_independent_error": 1.6050308076832566e-15
+    }
+  },
+  "historical_replay_python": {
+    "disagreements": 0,
+    "first_disagreements": [],
+    "global_certificate_claimed": false,
+    "grid": 52,
+    "integer_exclusions": {
+      "boxes": 607262,
+      "certificates": 136036,
+      "distance_leaves": 370177,
+      "max_boxes": 397,
+      "max_depth": 27,
+      "wrist_leaves": 1472
+    },
+    "maximum_witness_error": 2.3603665272841412e-15,
+    "policy": {
+      "excluded_distance": "NO",
+      "excluded_refinement": "NO",
+      "recovered_yes": "YES"
+    },
+    "production_counts": {
+      "NO": 136036,
+      "UNKNOWN": 0,
+      "YES": 22349
+    },
+    "reference_counts": {
+      "excluded_distance": 135938,
+      "excluded_refinement": 98,
+      "recovered_yes": 22349
+    },
+    "reference_sha256": {
+      "evidence.jsonl": "934ba8d0a3c730d94c22893a50036af4cdaefd1029830e5fe71a1b3a8a3afc88",
+      "reach.json": "db557fe56c9ac2096231b6d68c8592a9104a354b61fe058fefd3152856f81363"
+    },
+    "rows": 158385,
+    "schema": "uru_02c_python_bounds_replay_v1",
+    "scope": "02B five-stop review coordinates only, evaluated as exact binary64 inputs",
+    "source_sha256": {
+      "limited_a_bounds.py": "5aa198708e292969d3612108cfb7ef67d468f6e70abf5f09d683f40f8bfe5fc5",
+      "limited_a_position.py": "25fb1a68f7bf16689394a360861093a8b9364d670b8872c8cdc4ebb17814c763",
+      "limits.py": "eca35dab73e998f07194dc862a5793f422fb967163baaa144c207f0917323583",
+      "replay_uru_02c_bounds.py": "b9447ff5fa5b2ab9b082f29fcbda9eb4245a4f9bc555cbb2b90cf9ec0f2e303d",
+      "source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2"
+    },
+    "status": "PASS"
+  },
+  "schema": "uru_02c_reference_calculations_v1"
+}

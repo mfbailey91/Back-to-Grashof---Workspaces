@@ -1,0 +1,442 @@
+{
+  "schema": "uru.01b.controls.v1",
+  "angles": "radians",
+  "rotations": "physical joint angles modulo 2*pi",
+  "lengths": "same arbitrary unit as p",
+  "family": "A",
+  "domain": "ideal unrestricted, no collisions, fixed position, free tool direction",
+  "reference": "Expected subsets of fields. Omitted fields are unspecified. For exact cases use decimal inputs as rational data. In T1, c squared is exactly 1.04.",
+  "turns": [
+    {
+      "id": "T1",
+      "abc": [
+        0.6,
+        0.8,
+        1.019803902718557
+      ],
+      "p": [
+        0.2,
+        0,
+        2
+      ],
+      "joint": 1,
+      "expect": {
+        "image": "FULL",
+        "closed_path_winding_of_driven_joint": 1,
+        "monotone": true
+      }
+    },
+    {
+      "id": "T2",
+      "abc": [
+        0.25,
+        2,
+        1
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "joint": 2,
+      "expect": {
+        "image": "FULL",
+        "closed_path_winding_of_driven_joint": 1,
+        "monotone": true
+      }
+    },
+    {
+      "id": "T3",
+      "abc": [
+        1,
+        0.6,
+        1
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "joint": 3,
+      "expect": {
+        "image": "FULL",
+        "closed_path_winding_of_driven_joint": 1,
+        "monotone": true
+      }
+    },
+    {
+      "id": "T4",
+      "abc": [
+        1,
+        2,
+        0.25
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "joint": 4,
+      "expect": {
+        "image": "FULL",
+        "closed_path_winding_of_driven_joint": 1,
+        "monotone": true
+      }
+    },
+    {
+      "id": "T5",
+      "abc": [
+        1,
+        2,
+        0.25
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "joint": 5,
+      "expect": {
+        "image": "FULL",
+        "closed_path_winding_of_driven_joint": 1,
+        "monotone": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "abc": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        1.5,
+        0,
+        0
+      ],
+      "expect": {
+        "tool_full": true,
+        "q3_cos_interval": [
+          -0.21875,
+          0.53125
+        ],
+        "q3_components": 2,
+        "q1_full": false
+      }
+    },
+    {
+      "id": "A02",
+      "abc": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0,
+        0,
+        1.5
+      ],
+      "expect": {
+        "tool_full": true,
+        "q3_cos_interval": [
+          -0.21875,
+          0.53125
+        ],
+        "q1_full": true
+      }
+    },
+    {
+      "id": "A03",
+      "abc": [
+        1,
+        1,
+        0.25
+      ],
+      "p": [
+        0.5,
+        0,
+        0
+      ],
+      "expect": {
+        "q2_zero": false,
+        "q2_pi_over_2": true,
+        "q2_full": false
+      }
+    },
+    {
+      "id": "A04",
+      "abc": [
+        1,
+        0.25,
+        1
+      ],
+      "p": [
+        0.5,
+        0,
+        0
+      ],
+      "expect": {
+        "q2_zero": true,
+        "q2_full": true,
+        "q2_zero_aligned_yaw_exists": false
+      }
+    },
+    {
+      "id": "A05",
+      "abc": [
+        1,
+        1.5,
+        0.8
+      ],
+      "p": [
+        2,
+        0,
+        0
+      ],
+      "expect": {
+        "q2_full": true,
+        "q2_component_with_full_image": false,
+        "q2_nonzero_winding": false
+      }
+    },
+    {
+      "id": "A06",
+      "abc": [
+        1,
+        2,
+        2
+      ],
+      "p": [
+        0,
+        0,
+        2.5
+      ],
+      "expect": {
+        "q4_full": true,
+        "q5_full": false,
+        "q5_abs_cos_interval": [
+          0,
+          0.71875
+        ],
+        "q4_pi_over_2_requires_pole": true
+      }
+    },
+    {
+      "id": "A07",
+      "abc": [
+        1,
+        2,
+        2
+      ],
+      "p": [
+        2.5,
+        0,
+        0
+      ],
+      "expect": {
+        "q4_full": true,
+        "q5_full": true
+      }
+    },
+    {
+      "id": "A08",
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "p": [
+        3,
+        0,
+        0
+      ],
+      "expect": {
+        "q1_points_pi_units": [
+          0,
+          1
+        ],
+        "q2_points_pi_units": [
+          0,
+          1
+        ],
+        "q3_points_pi_units": [
+          0
+        ],
+        "q4q5_pairs_pi_units": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tool_full": false
+      }
+    },
+    {
+      "id": "A09",
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "p": [
+        3.01,
+        0,
+        0
+      ],
+      "expect": {
+        "all_empty": true
+      }
+    },
+    {
+      "id": "A10",
+      "abc": [
+        1,
+        1,
+        0
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "expect": {
+        "q1_full": true,
+        "q2_full": true,
+        "q3_points_pi_units": [
+          1
+        ],
+        "q4_full": true,
+        "q5_full": true,
+        "tool_full": true
+      }
+    },
+    {
+      "id": "A11",
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "expect": {
+        "q3_cos_interval": [
+          -0.5,
+          -0.5
+        ],
+        "q3_components": 2,
+        "q4_points_pi_units": [
+          0,
+          1
+        ],
+        "q5_abs_cos_interval": [
+          0.5,
+          0.5
+        ],
+        "tool_full": true
+      }
+    },
+    {
+      "id": "A12",
+      "abc": [
+        1,
+        0.6,
+        1
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expect": {
+        "q3_full": true,
+        "tool_full": false
+      }
+    },
+    {
+      "id": "A13",
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expect": {
+        "q3_full": true,
+        "tool_full": true
+      }
+    },
+    {
+      "id": "A14",
+      "abc": [
+        1,
+        0.68,
+        1
+      ],
+      "p": [
+        1.32,
+        0,
+        0
+      ],
+      "expect": {
+        "tool_full": false,
+        "q3_full": true
+      }
+    },
+    {
+      "id": "A15",
+      "abc": [
+        3,
+        1,
+        0.5
+      ],
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "expect": {
+        "all_empty": true
+      }
+    },
+    {
+      "id": "A16",
+      "abc": [
+        1,
+        1,
+        0
+      ],
+      "p": [
+        1,
+        0,
+        0
+      ],
+      "expect": {
+        "q1_points_pi_units": [
+          0,
+          1
+        ],
+        "q3_cos_interval": [
+          -0.5,
+          -0.5
+        ],
+        "q4_full": true,
+        "q5_full": true,
+        "tool_full": true
+      }
+    }
+  ]
+}

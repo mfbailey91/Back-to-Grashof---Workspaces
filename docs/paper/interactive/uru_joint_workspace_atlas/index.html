@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URU Joint-Limit Workspace Atlas</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><div><div class="overline">URU mechanism studies · 02F.5D</div>
+<h1>Joint-Limit Workspace Atlas</h1>
+<p>Compare reach and full pointing at a common physical scale. Full pointing requires a legal pose for each tool direction at the same tip, with tool roll free.</p>
+</div><a href="#methods" class="secondary">Evidence and methods</a></header>
+<nav id="cohorts" aria-label="Comparison cohorts"></nav>
+<section class="controls" aria-label="Workspace controls">
+<div class="controlrow"><label>Mechanism set <select id="mechanism"></select></label><label id="limit-control">Elbow travel <select id="elbow"><option value="all">Compare all presets</option><option value="100">±100°</option><option value="135">±135°</option><option value="170">±170°</option></select></label><span id="scope" role="status"></span></div>
+<div class="controlrow">
+<div id="views" role="group" aria-label="Viewing plane">
+<button data-mode="orbit" aria-pressed="true">Orbit</button><button data-mode="quarter" aria-pressed="false">Quarter cut</button><button data-mode="XY" aria-pressed="false">XY</button><button data-mode="XZ" aria-pressed="false">XZ</button><button data-mode="YZ" aria-pressed="false">YZ</button>
+</div>
+<label id="az-label">Azimuth <input id="azimuth" type="range" min="-180" max="180" value="36" aria-label="Azimuth"><output id="azimuth-value">36°</output></label>
+<label id="cut-label" hidden>Section <input id="offset" type="range" min="-3" max="3" step=".01" value="0" aria-label="Section offset"><output id="offset-value">0</output></label>
+<label>Scale <select id="scale"><option value="common">Common physical scale</option><option value="fit">Fit each feature</option></select></label>
+<label><input id="overlay" type="checkbox"> Reach overlay</label><button id="reset">Reset view</button></div>
+</section>
+<section id="balanced-gains" class="panel" hidden aria-label="Verified matched-pair gains"></section>
+<section class="gallery" aria-label="Four workspace layers">
+<div class="grid columns"><strong>Mechanism<small>Ordered links and stops</small></strong><strong>Reachable<small>Unrestricted</small></strong><strong>Ideal pointing<small>Unrestricted</small></strong><strong>Joint-limited reach<small>Physical stops</small></strong><strong>Joint-limited pointing<small>Physical stops</small></strong></div>
+<div id="rows" aria-live="polite"></div>
+</section>
+<section id="methods" class="panel">
+<h2>Evidence and methods</h2>
+<div class="knowledge"><p><strong>Analytic rule</strong><br>Accepted continuous conditions or an exact radial interval. The shaded surface is a rendering of that rule.</p>
+<p><strong>Verified center</strong><br>Independent proof at a registered tip. Surrounding samples retain their own status.</p>
+<p><strong>Numerical contour</strong><br>Linear interpolation at two pitches. Volume and surface distance are reconstruction measurements.</p>
+<p><strong>Unknown</strong><br>Unresolved geometry is omitted from filled surfaces. The source inspection still exposes its status.</p></div>
+<p>Quarter cuts and feature fitting affect display coordinates only. Mesh and section downloads use the original shoulder XYZ frame. Isolated points and zero-volume spheres retain their original dimension.</p>
+<a id="dataset" href="atlas.json" download target="_blank" rel="noopener">Download atlas evidence JSON</a>
+</section>
+</main>
+<dialog id="inspect"><header><div><div class="overline" id="i-tag"></div><h2 id="i-title"></h2></div><button id="close">Close</button></header>
+<div id="i-body"><div><canvas id="hero" width="650" height="550"></canvas><p id="hero-caption"></p></div>
+<div id="i-details"><div id="i-evidence"></div><div id="i-facts"></div>
+<form id="point-query"><h3>Inspect a physical tip</h3><div class="coords"><label>X<input id="tip-x" value="0" inputmode="decimal"></label><label>Y<input id="tip-y" value="0" inputmode="decimal"></label><label>Z<input id="tip-z" value="0" inputmode="decimal"></label><button type="submit">Check tip</button></div></form>
+<output id="i-query"></output>
+<div class="downloads"><a id="obj" download>OBJ</a><a id="mtl" download>MTL</a><a id="sections" download target="_blank" rel="noopener">Sections JSON</a><button id="snapshot">Save PNG</button></div>
+</div></div></dialog>
+<script src="atlas-data.js"></script><script src="atlas.js"></script>
+</body></html>

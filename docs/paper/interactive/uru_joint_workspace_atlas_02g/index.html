@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU Arm Limit Atlas · 02G</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap"><p class="project">Back to Grashof · URU 02G</p>
+  <h1>URU joint-limit workspace atlas</h1>
+  <p class="intro">A fixed tip has full pointing when every tool direction admits a legal pose. Tool roll is free.</p></div>
+</header>
+<main class="wrap">
+  <nav aria-label="Atlas views"><button id="catalog">Limit classes</button><button id="control">Shoulder controls</button><a href="study.html">Parameter study</a><a href="atlas.json">Atlas evidence</a></nav>
+  <section class="tools" aria-label="Shared views">
+    <label>View <select id="plane"><option value="orbit">Orbit</option><option>XY</option><option>XZ</option><option>YZ</option></select></label>
+    <label>Orbit <input id="angle" type="range" min="-180" max="180" value="35"></label>
+    <label>Cut at <input id="offset" type="number" min="-3" max="3" step="0.01" value="0"></label>
+    <label><input type="checkbox" id="quarter"> Quarter cut</label>
+    <label><input type="checkbox" checked id="reach"> Limited reach</label>
+    <label><input type="checkbox" checked id="full"> Limited pointing</label>
+    <label><input type="checkbox" id="r0"> Ideal reach</label>
+    <label><input type="checkbox" id="f0"> Ideal pointing</label>
+    <label>Reach opacity <input id="opacity" type="range" min="0" max="1" value="0.42" step="0.01"></label>
+    <label><input type="checkbox" id="fit"> Fit detail to feature</label>
+    <button id="reset">Reset view</button>
+  </section>
+  <div id="atlas-view" aria-live="polite"></div>
+  <section id="detail" hidden>
+    <div class="case-header"><div><p id="case-class" class="caption"></p><h2 id="case-title" tabindex="-1"></h2></div><button id="close-case">Return to gallery</button></div>
+    <div class="workspace-main">
+    <div class="mechanism">
+      <div><canvas id="model" width="400" height="295" aria-label="Articulated model"></canvas><canvas id="linkage" width="400" height="165" aria-label="Kinematic linkage"></canvas></div>
+      <div><h3>Physical stops</h3><div id="stops"></div><label>Arm pose <select id="pose"></select></label><div id="joints" class="joints"></div><p id="fk"></p><a id="glb" download>Download arm GLB</a></div>
+      <div class="inspection"><h3>Inspect tip</h3><form id="tip-form"><label>X<input name="x" value="0" required></label><label>Y<input name="y" value="0" required></label><label>Z<input name="z" value="0" required></label><button>Check this tip</button></form>
+      <label>Verified query <select id="known"></select></label><div id="query" role="status">Enter shoulder coordinates or choose a verified query.</div></div>
+    </div>
+      <article class="workspace-overlay"><h3>Reach and full pointing</h3><canvas width="780" height="560" id="overlay" aria-label="Combined workspace"></canvas><p id="overlay-status"></p></article>
+    </div>
+    <section aria-label="Four workspace layers">
+      <div id="views" class="views"></div><p id="formulation"></p><div class="exports">
+      <button id="center-feature">Center cut on feature</button><button id="section-save">Download visible section</button><a id="obj" download>OBJ</a><a id="mtl" download>MTL</a><a id="obj-spec" download>OBJ manifest</a><button id="section-csv">Section CSV</button><button id="point-save" disabled>Point JSON</button><button id="image-save">PNG</button><a id="proof">Evidence JSON</a>
+    </div></section>
+  </section>
+  <footer><p><b>Reading the atlas</b></p><p>Slate shows reach. Teal shows full pointing. A verified witness proves that a full-pointing tip exists. A hatched panel marks a partial contour or an unresolved shape. Compare the ideal and limited layers through the case inspector.</p><p>All coordinates use the shoulder frame and model length units. Arm housings are illustrative.</p></footer>
+</main>
+<script src="render.js"></script><script src="atlas.js"></script><script src="atlas-data.js"></script>
+</body>
+</html>

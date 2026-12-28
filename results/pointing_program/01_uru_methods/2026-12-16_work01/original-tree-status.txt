@@ -1,0 +1,38 @@
+9addd6e1241278bb00f22c2b4a5065f10a37e9f1
+r3a-h13h-source-convergence
+## r3a-h13h-source-convergence...origin/r3a-h13h-source-convergence
+ M docs/ROADMAP.md
+?? CURSOR_GUIDE_R3A_HARDENING.md
+?? L5_BEHAVIOR_ATLAS_ROUND_TRIP.md
+?? R3A_H11_ACCEPTANCE_AUTHORITY_HARDENING.md
+?? R3A_H12_DIRECT_COMPARISON_METRIC_REPAIR.md
+?? R3A_H13G_NARROW_CORRECTIVE_FOLLOW_UP.md
+?? R3A_H13G_narrow_corrective_follow_up.patch
+?? R3A_H13H_REVIEW_CORRECTIONS.md
+?? R3A_H13H_REVIEW_CORRECTIONS.textClipping
+?? R3A_H13H_SOURCE_CONTROL_CONVERGENCE_SPRINT_PLAN.md
+?? R3A_H13H_SPRINT_PLAN.patch
+?? R3A_H13_SOURCE_CONTROL_COMPONENT_AND_COVERAGE_CLOSURE.md
+?? R3A_H7_H10_FOLLOWUP_PACKAGE/
+?? R3A_HARDENING_EXECUTION.md
+?? R3A_HARDENING_PROJECT_PACKAGE/
+?? R3A_L5_FIVE_POINT_PROJECT_PACKAGE/
+?? R3C_A0_BEHAVIOR_ATLAS_CONTRACT.md
+?? R3C_A0_CURSOR_HANDOFF.md
+?? R3C_A0_L5_BEHAVIOR_ATLAS_ROUND_TRIP.patch
+?? R3C_A2_5R_PARENT_CAMPAIGN.md
+?? R3C_A2_5R_PARENT_CAMPAIGN.patch
+?? R3C_A2_CURSOR_HANDOFF.md
+?? docs/pointing_program/
+?? parameter-space-cursor-codex-handoff.zip
+?? r3a_h11_acceptance_authority_hardening.patch
+?? r3a_h12_direct_comparison_metric_repair.patch
+?? r3a_h13_source_control_component_and_coverage_closure.patch
+?? source_diagnostics.py
+?? write_h13h2_continuation_diagnosis.py
+?? write_h13h3_raster_diagnosis.py
+?? write_h13h4_convergence_study.py
+?? write_h13h5_five_probe_validation.py
+?? write_h13h6_documented_stop.py
+ docs/ROADMAP.md | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU Joint Rotatability Atlas · Work 01D</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="pointing_math.js"></script>
+<script defer src="articulated_robot.js"></script>
+<script defer src="mesh_view.js"></script>
+<script defer src="atlas-data.js"></script>
+<script defer src="exact_preview.js"></script>
+<script defer src="exact_marginals.js"></script>
+<script defer src="ideal_math.js"></script>
+<script defer src="atlas_views.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div><p class="eyebrow">Pointing Laboratory <span>·</span> Ideal URU <span>·</span> 01D</p>
+    <h1>Joint Rotatability Atlas</h1>
+    <p>Pin the tool tip. Compare which angles occur, which connect on one assembly and which turns close.</p></div>
+    <nav aria-label="Research files"><a href="methods.md">Derivations</a><a href="comparison-01c.md">01C comparator</a><a href="comparison-01b.md">01B</a><a href="manifest.json">Run manifest</a></nav>
+  </header>
+  <section class="card compare" aria-labelledby="compare-title">
+    <div class="panel-head"><div><h2 id="compare-title">Same pitch range, three different motions</h2>
+      <p>Each diagram shows the same yaw and pitch scale. The teal and plum regions distinguish the two projected sheets.</p></div>
+      <form id="compare-form" class="actions"><label for="compare-angle">Pitch in degrees</label>
+        <input id="compare-angle" type="number" min="0" max="360" step="any" value="0" required>
+        <button id="compare-request" type="submit">Check all three</button></form></div>
+    <div id="comparison-cards" class="comparison-cards"></div>
+  </section>
+  <nav class="guides" aria-label="Guided comparisons">
+    <button type="button" id="guide-elbow">W · Tool and elbow</button>
+    <button type="button" id="guide-motion">T2 and A05 · Full pitch</button>
+    <button type="button" id="guide-wrist">A06 and A07 · Wrist at fixed radius</button>
+    <button type="button" id="guide-contact">A08 · 45° contact</button>
+    <button type="button" id="guide-height">Pitch · M and T height series</button>
+    <button type="button" id="guide-dwell">Folded pitch dwell</button>
+    <button type="button" id="guide-yawturn">Yaw · Pole crossings</button>
+    <button type="button" id="guide-nearfold">W · Near-fold wrist</button>
+    <button type="button" id="guide-tilted">45° · Four pitch designs</button>
+  </nav>
+  <div class="guide-note"><p id="guide-note" role="status"></p><button type="button" id="guide-next" hidden></button></div>
+  <div class="upper">
+    <section class="card setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Arm and target</h2>
+      <label for="case">Choose a case</label>
+      <select id="case"></select>
+      <form id="query-form">
+        <fieldset><legend>Ordered link lengths</legend>
+          <div class="coordinates"><label>a<input id="length-a" type="text" inputmode="decimal" required></label>
+            <label>b<input id="length-b" type="text" inputmode="decimal" required></label>
+            <label>c<input id="length-c" type="text" inputmode="decimal" required></label></div>
+        </fieldset>
+        <fieldset><legend>Pinned tip · base XYZ</legend>
+          <div class="coordinates"><label>x<input id="target-x" type="text" inputmode="decimal" required></label>
+            <label>y<input id="target-y" type="text" inputmode="decimal" required></label>
+            <label>z<input id="target-z" type="text" inputmode="decimal" required></label></div>
+        </fieldset>
+        <button id="apply-target" type="submit" class="primary">Apply arm and target</button>
+        <p id="query-error" role="alert" hidden></p>
+      </form>
+      <dl class="dimensions"><div><dt>Radius ρ</dt><dd id="query-radius"></dd></div>
+        <div><dt>Elevation ε</dt><dd id="query-elevation"></dd></div>
+        <div><dt>Tool pointing</dt><dd id="tool-status"></dd></div>
+      </dl>
+      <p id="query-source"></p>
+    </section>
+    <section class="card robot-card" aria-labelledby="robot-title">
+      <div class="panel-head"><div><h2 id="robot-title">Pinned mechanism</h2>
+      <p>Drag to orbit · scroll to zoom</p></div><div class="actions"><button id="camera-reset" type="button">Reset view</button></div></div>
+      <canvas id="robot" width="702" height="380" role="img" aria-label="Interactive articulated URU at the pinned tool point"></canvas>
+      <div class="canvas-tools"><label><input id="axes" type="checkbox" checked> Joint axes</label>
+        <label><input id="sphere" type="checkbox"> Terminal sphere</label>
+        <label><input id="tool-frame" type="checkbox"> Tool frame</label>
+        <label><input id="endpoint-overlay" type="checkbox"> Overlay path endpoints</label></div>
+      <dl class="pose-meta"><div><dt>Pin residual / arm length</dt><dd id="residual">—</dd></div>
+        <div><dt>Position Jacobian rank</dt><dd id="position-rank">—</dd></div>
+        <div><dt>Assembly</dt><dd id="pose-branch">—</dd></div>
+        <div><dt>Chart / pointing</dt><dd id="chart-rank">—</dd></div></dl>
+    </section>
+    <section class="card angle-card" aria-labelledby="angle-title">
+      <h2 id="angle-title">Inspect an angle</h2>
+      <form id="angle-form">
+        <label for="joint">Physical joint</label>
+        <select id="joint"><option value="1">q₁ · Shoulder yaw</option><option value="2">q₂ · Shoulder pitch</option>
+          <option value="3">q₃ · Elbow</option><option value="4">q₄ · Wrist yaw</option><option value="5">q₅ · Wrist pitch</option></select>
+        <label for="angle">Angle in degrees</label>
+        <div class="compact-form"><input id="angle" type="number" step="any" required>
+          <button id="request-angle" class="primary" type="submit">Request</button></div>
+      </form>
+      <p id="angle-result" role="status"></p>
+      <label for="assembly">Compatible assemblies</label><select id="assembly"></select>
+      <p id="family-note"></p>
+      <div id="sheet-actions" class="actions" hidden><button id="sheet-positive" type="button">Show pitch 0°</button>
+        <button id="sheet-negative" type="button">Show pitch 180°</button></div>
+      <dl class="motion-answers" id="angle-motion"></dl>
+    </section>
+  </div>
+  <section class="card" aria-labelledby="circle-title">
+    <div class="panel-head"><div><h2 id="circle-title">Five joint angle images</h2>
+      <p>Angles attainable across every assembly. Select a dial or choose an angle on its rim.</p></div>
+      <p class="legend"><span class="attained">Attainable</span><span class="request">Active angle</span><span class="contact">Isolated angle</span></p></div>
+    <div id="joint-circles" class="circles"></div>
+    <p id="component-note" hidden></p>
+  </section>
+  <div class="plots">
+    <section class="card" aria-labelledby="param-title">
+      <div class="panel-head"><div><h2 id="param-title">Ordered parameter space</h2><p>Fixed arm radial line and signed elevation slice</p></div></div>
+      <div class="actions plot-options">
+        <label>Observable <select id="observable"><option value="tool">Tool pointing</option><option value="1">q₁ · Shoulder yaw</option>
+          <option value="2">q₂ · Shoulder pitch</option><option value="3">q₃ · Elbow</option><option value="4">q₄ · Wrist yaw</option><option value="5">q₅ · Wrist pitch</option></select></label>
+        <label>Property <select id="property"><option value="image">Angular image</option><option value="component">Component image</option><option value="monotone_sweep">Monotone sweep</option>
+          <option value="closed_winding">Closed winding</option><option value="one_turn">One-turn loop</option>
+          <option value="monotone">Without reversal</option><option value="regular">Regular-only turn</option></select></label>
+      </div>
+      <canvas id="parameters" width="615" height="394" role="img" aria-label="Ordered normalized geometry and radius in the original octahedron"></canvas>
+      <div class="actions elevation-controls"><label for="elevation">Target elevation</label><input id="elevation" type="range" min="-90" max="90" step="0.1" value="0">
+        <button id="elev-sweep" type="button">Sweep elevation</button></div>
+      <p id="parameter-readout"></p><p id="parameter-key" class="parameter-key"></p>
+      <div id="tilted-controls" class="actions" hidden aria-label="Tilted pitch controls"></div>
+    </section>
+    <section class="card" aria-labelledby="chart-title">
+      <div class="panel-head"><div><h2 id="chart-title">Configuration charts</h2><p>Two views of compatible assemblies for the same pin</p></div></div>
+      <div class="actions plot-options"><label>Chart <select id="chart"><option value="yaw">Yaw and elbow</option><option value="pitch">Yaw and pitch</option><option value="wrist">Signed wrist disk</option></select></label>
+        <label><input id="trace-overlay" type="checkbox" checked> Active motion path</label></div>
+      <canvas id="configuration" width="615" height="394" role="img" aria-label="Yaw and elbow chart or signed wrist disk"></canvas>
+      <p id="chart-readout"></p>
+      <form id="pair-form" hidden><label>q₄ in degrees <input type="number" id="pair-q4" step="any" value="0"></label>
+        <label>q₅ in degrees <input type="number" id="pair-q5" step="any" value="0"></label>
+        <button id="request-pair" type="submit">Check wrist pair</button></form>
+    </section>
+  </div>
+  <section class="card mechanism" id="mechanism-card" aria-labelledby="mechanism-title" hidden>
+    <div><h2 id="mechanism-title">Turn mechanism</h2>
+    <label for="path-route">Construction</label><select id="path-route"></select>
+    <p id="route-evidence"></p><dl id="turn-predicates" class="motion-answers"></dl>
+    <p id="route-event" role="status"></p>
+    <p class="parameter-key"><a href="methods.md">Read the geometric derivations</a></p></div>
+    <figure><canvas id="projected" width="615" height="365" role="img" aria-label="Projected four-bar, yaw diagonal and axial rotation"></canvas></figure>
+  </section>
+  <section class="card mechanism" id="connectivity-card" aria-labelledby="connectivity-title" hidden>
+    <div><h2 id="connectivity-title">Why the pitch sweep connects or stops</h2>
+    <p id="connectivity-reason"></p><dl id="connectivity-conditions" class="motion-answers"></dl></div>
+    <figure><canvas id="quadratic" width="615" height="330" role="img" aria-label="Quadratic connection test and exact contacts on the admissible diagonal interval"></canvas>
+      <figcaption id="quadratic-note"></figcaption></figure>
+  </section>
+  <section class="card" id="motion-card" aria-labelledby="motion-title">
+    <div class="panel-head"><div><h2 id="motion-title">Motion evidence</h2><p id="motion-reason"></p></div>
+      <div class="actions"><button id="play" type="button">Play path</button><button id="rewind" type="button">Show path start</button><button id="show-end" type="button">Show path end</button></div></div>
+    <div class="seek"><label for="trace-seek">Path sample</label><input id="trace-seek" type="range" min="0" max="0" value="0"><output id="frame-number" for="trace-seek">—</output></div>
+    <p id="pose-authority" role="status"></p><p id="endpoint-relation"></p>
+    <details id="availability" class="availability"><summary>Replay availability for all five joints</summary><div id="availability-records"></div></details>
+    <dl id="motion-facts" class="motion-facts"></dl>
+    <table class="joint-table"><thead><tr><th>Physical joint</th><th>Signed angle</th><th>Unwrapped change from start</th></tr></thead><tbody id="angles-body"></tbody></table>
+  </section>
+  <footer><button type="button" id="export-query">Download current evidence JSON</button>
+    <a href="proof-register.json">Proof register</a><a href="VIEWER_SHA256SUMS">Checksums</a>
+    <span>Unrestricted rigid links · fixed position · tool direction free</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "schema": "uru_02b_thin_convergence_v1",
+  "rows": [
+    {
+      "resolution": 32,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.10068824580827185,
+      "full_pointing_volume": 0.10068824580827185,
+      "full_relative_error": 0.007039484296126671,
+      "raw_cartesian_reach_volume": 0.0006486379967605688,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "partial-only reach boundary was thinner than the Cartesian grid"
+    },
+    {
+      "resolution": 52,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.10113299692289368,
+      "full_pointing_volume": 0.10113299692289368,
+      "full_relative_error": 0.0026534679087154667,
+      "raw_cartesian_reach_volume": 0.0009468147677144773,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "partial-only reach boundary was thinner than the Cartesian grid"
+    },
+    {
+      "resolution": 76,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.101276533536247,
+      "full_pointing_volume": 0.101276533536247,
+      "full_relative_error": 0.0012379482671369716,
+      "raw_cartesian_reach_volume": 0.0024258231006545916,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "partial-only reach boundary was thinner than the Cartesian grid"
+    },
+    {
+      "resolution": 100,
+      "reference_full_volume": 0.1014020640457165,
+      "established_reach_volume": 0.10132941491445564,
+      "full_pointing_volume": 0.10132941491445564,
+      "full_relative_error": 0.0007164462769525475,
+      "raw_cartesian_reach_volume": 0.0052562791150605965,
+      "position_status": "ESTABLISHED_LOWER_BOUND",
+      "unresolved": "partial-only reach boundary was thinner than the Cartesian grid"
+    }
+  ]
+}

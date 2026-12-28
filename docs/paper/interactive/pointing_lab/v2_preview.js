@@ -8,17 +8,21 @@ const PointingLabPreview = (() => {
   const status = {
     full: {color:"#146f64", label:"Full pointing"},
     partial: {color:"#9a4b19", label:"Reachable · limited pointing"},
+    unknown: {color:"#756516", label:"Unknown · unresolved inequality"},
     unreachable: {color:"#9a3446", label:"Unreachable target"},
   };
   const length = vector => Math.hypot(...vector);
-  const magnitude = (a,b) => length(a.map((x,i) => x-b[i]));
   const angleBetween = (a,b) => {
     const dot = a.reduce((sum,x,i) => sum+x*b[i],0);
     return Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI;
   };
   const vec = p => "(" + p.map(value => (Math.abs(value)<.0005 ? 0 : value).toFixed(3)).join(", ") + ")";
   const residual = value => Number.isFinite(value) ? value.toExponential(1) : "—";
-  const coverage = atlas => atlas.full ? "full" : atlas.assembly ? "partial" : "unreachable";
+  // This label answers the whole-sphere query. The normalized atlas remains a
+  // separate diagnostic and must not override the sphere decision.
+  const coverage = (_atlas,sphereStatus) => sphereStatus === "full" ? "full"
+    : sphereStatus === "partial" ? "partial"
+    : sphereStatus === "unknown" ? "unknown" : "unreachable";
   let closest, reachable, full, result, summary, poseFields, cachedKey, cachedPose;
 
   function install(styleRow,readout,render) {
@@ -37,12 +41,13 @@ const PointingLabPreview = (() => {
     const pointingPanel = globe.closest(".panel");
     pointingPanel.querySelector("h2").textContent = "5 · Requested pointing direction";
     pointingPanel.querySelector(".sub").textContent =
-      "Unit-sphere feasibility for the current fixed target. This is the exact all-assembly direction set.";
-    globe.setAttribute("aria-label","Rotatable unit sphere. Teal marks feasible directions. Gray marks infeasible directions.");
+      "Unit-sphere feasibility for the current fixed target. Unproved inequalities are labeled unknown.";
+    globe.setAttribute("aria-label","Rotatable unit sphere. Teal marks feasible directions, gray infeasible directions and amber an unresolved numerical tolerance set.");
     const sphereKey = document.createElement("div");
     sphereKey.className = "v2-sphere-key";
     sphereKey.innerHTML = '<span class="sphere-feasible">Feasible direction</span>'
       + '<span class="sphere-blocked">Infeasible direction</span>'
+      + '<span class="sphere-unknown">Unresolved analytical set</span>'
       + '<span class="sphere-request">Requested heading</span>';
     globe.after(sphereKey);
     pointingPanel.querySelector("#faceCircle").after(pointingPanel.querySelector(".circle-key"));
@@ -54,7 +59,7 @@ const PointingLabPreview = (() => {
     controls.innerHTML = '<strong>Workspace overlay</strong>'
       + '<label><input type="checkbox" id="v2Reachable"> Reachable</label>'
       + '<label><input type="checkbox" id="v2FullPointing"> Full pointing</label>'
-      + '<label><input type="checkbox" id="v2ClosestPose" checked> Show nearest feasible pose</label>';
+      + '<label><input type="checkbox" id="v2ClosestPose" checked> Show feasible reference pose</label>';
     styleRow.after(controls);
     closest = controls.querySelector("#v2ClosestPose");
     reachable = controls.querySelector("#v2Reachable");
@@ -100,7 +105,8 @@ const PointingLabPreview = (() => {
   }
 
   function resolve(lengths,target,direction,pose) {
-    if (pose.valid) return {pose,target,direction,kind:"requested"};
+    if (pose.decision === "unknown") return {pose,target,direction,kind:"unknown"};
+    if (pose.decision === "yes" && pose.valid) return {pose,target,direction,kind:"requested"};
     if (!closest.checked) return {pose,target,direction,kind:"unavailable"};
     const key = [...lengths,...target,...direction].join(",");
     if (key !== cachedKey) {
@@ -152,18 +158,27 @@ const PointingLabPreview = (() => {
     if (shown.kind === "target") circle(g,tip,3.1,"#166d62");
   }
 
-  function update(lengths,target,direction,pose,atlas) {
-    const shown = resolve(lengths,target,direction,pose);
-    const classification = coverage(atlas);
+  function update(lengths,target,direction,pose,atlas,verifiedLimited) {
+    const shown = verifiedLimited??resolve(lengths,target,direction,pose);
+    const sphere = PointingMath.directionCoverage(...lengths,target);
+    const classification = coverage(atlas,sphere.status);
     result.dataset.coverage = classification;
     result.dataset.pose = shown.kind;
-    result.firstElementChild.textContent = status[classification].label;
-    if (shown.kind === "heading") {
-      const difference = angleBetween(shown.direction,direction).toFixed(1);
-      summary.textContent = "Closest feasible heading · "+difference+"° from request.";
+    result.firstElementChild.textContent = (verifiedLimited?"Ideal · ":"")+status[classification].label;
+    if(verifiedLimited){
+      summary.textContent=shown.kind==="heading-witness"?"Verified exact heading and position":
+        shown.kind==="witness"?"Verified exact position":"No verified physical assembly";
+    }else if (shown.kind === "heading") {
+      const difference = (shown.angularDisplacement*180/Math.PI).toFixed(1);
+      summary.textContent = (shown.closestCertified
+        ? "Closest feasible heading · " : "Feasible reference heading · ")
+        +difference+"° from request.";
     } else if (shown.kind === "target") {
-      summary.textContent = "Reference arm at nearest reachable point · offset "
-        + magnitude(shown.target,target).toFixed(3)+".";
+      summary.textContent = "Reference arm at a reachable point · offset "
+        + shown.targetDisplacement.toFixed(3)+".";
+    } else if (shown.kind === "unknown") {
+      summary.textContent = "Requested pose unresolved: "+(pose.undecidedInequality
+        || pose.uncertaintyReason || "an analytical inequality remains undecided")+".";
     } else if (!pose.valid) {
       summary.textContent = closest.checked ? "Requested pose unavailable." : "Pose preview is off.";
     } else {
@@ -189,10 +204,10 @@ const PointingLabPreview = (() => {
       poseFields[key].textContent = value;
       poseFields[key].title = value;
     }
-    for (const id of ["atlasread","workread"]) {
+    for (const id of (verifiedLimited?["atlasread"]:["atlasread","workread"])) {
       const element = document.getElementById(id);
       element.dataset.coverage = classification;
-      element.textContent += " Requested target · "+status[classification].label+".";
+      element.textContent += (verifiedLimited?" Ideal requested target · ":" Requested target · ")+status[classification].label+".";
     }
     const note = document.getElementById("v2DecompNote");
     note.hidden = shown.kind !== "heading" && shown.kind !== "target";

@@ -1,0 +1,283 @@
+{
+  "schema": "pl_abcd_measured_section_comparison_v1",
+  "scope": "Both saved rays against the direct oracle at the identical fixed-lambda section. Proximity bins are a display-resolution comparison and can straddle a boundary. Exact sampled false positives are counted separately; no all-components inference.",
+  "results": [
+    {
+      "id": "B-full",
+      "class": "FULL",
+      "displayed_samples": 146,
+      "checked_source_samples": 292,
+      "maximum_physical_position_error": 4.415098245101922e-11,
+      "maximum_pointing_error": 2.1902053109138274e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.0330734271693105
+      }
+    },
+    {
+      "id": "B-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 4.555616837727749e-11,
+      "maximum_pointing_error": 6.282952519695091e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 235,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 4,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.02706197013954492
+      }
+    },
+    {
+      "id": "C-full",
+      "class": "FULL",
+      "displayed_samples": 175,
+      "checked_source_samples": 350,
+      "maximum_physical_position_error": 1.0695446381185561e-11,
+      "maximum_pointing_error": 5.4241167541743066e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.03056614364559287
+      }
+    },
+    {
+      "id": "C-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 7.497104527133751e-11,
+      "maximum_pointing_error": 4.124744399245902e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 339,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 124,
+        "finite_set_hausdorff_rad": 1.1239564960107569
+      }
+    },
+    {
+      "id": "D-full",
+      "class": "FULL",
+      "displayed_samples": 114,
+      "checked_source_samples": 228,
+      "maximum_physical_position_error": 6.969599776495312e-11,
+      "maximum_pointing_error": 3.6292516899087446e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 360,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 0,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.029856390378219858
+      }
+    },
+    {
+      "id": "D-partial",
+      "class": "PARTIAL",
+      "displayed_samples": 181,
+      "checked_source_samples": 386,
+      "maximum_physical_position_error": 3.691416115076149e-11,
+      "maximum_pointing_error": 4.390961748933859e-11,
+      "infeasible_measured_headings": 0,
+      "unknown_measured_headings": 0,
+      "grid": {
+        "bins": 360,
+        "resolution_rad": 0.017453292519943295,
+        "support_radius_rad": 0.05,
+        "oracle_feasible_bins": 245,
+        "oracle_unknown_bins": 0,
+        "false_positive_proximity_bins": 6,
+        "missed_feasible_bins": 0,
+        "finite_set_hausdorff_rad": 0.01614026903996058
+      }
+    }
+  ]
+}
+{
+  "schema": "pl_abcdfg_section_comparison_v1",
+  "scope": "Distances compare exact direct section sets to finite measured or analytic sample clouds. Grid proximity scores are display diagnostics. No all-component continuation census.",
+  "results": [
+    {
+      "id": "F-full",
+      "evidence_method": "NUMERICAL_RESOLUTION",
+      "target_class": "FULL",
+      "verified_samples": 194,
+      "maximum_position_error": 2.1181123387137952e-14,
+      "maximum_unit_direction_error": 1.1038347407543626e-14,
+      "raw_direction_query_counts": {
+        "feasible": 194,
+        "excluded": 0,
+        "unresolved": 0
+      },
+      "raw_direction_query_scope": "Queries use the closed assembly tolerance of the direct predicate.",
+      "comparison": {
+        "exact_continuous_intervals": [
+          [
+            0,
+            6.283185307179586
+          ]
+        ],
+        "exact_isolated_angles": [],
+        "numerical_boundary_tolerance_rad": 2e-9,
+        "measured_max_distance_to_exact_set_rad": 0,
+        "exact_max_distance_to_sample_cloud_rad": 0.024534527956642904,
+        "circular_hausdorff_rad": 0.024534527956642904,
+        "measured_samples_beyond_boundary_tolerance": 0,
+        "isolated_exact_points_beyond_boundary_tolerance": [],
+        "display_grid": {
+          "resolution_rad": 0.017453292519943295,
+          "proximity_radius_rad": 0.05,
+          "missed_feasible_bins": 0,
+          "false_positive_proximity_bins": 0
+        }
+      }
+    },
+    {
+      "id": "F-partial",
+      "evidence_method": "NUMERICAL_RESOLUTION",
+      "target_class": "PARTIAL",
+      "verified_samples": 386,
+      "maximum_position_error": 1.142989433758173e-10,
+      "maximum_unit_direction_error": 6.379926320886097e-11,
+      "raw_direction_query_counts": {
+        "feasible": 386,
+        "excluded": 0,
+        "unresolved": 0
+      },
+      "raw_direction_query_scope": "Queries use the closed assembly tolerance of the direct predicate.",
+      "comparison": {
+        "exact_continuous_intervals": [
+          [
+            0,
+            3.6177453889285736
+          ],
+          [
+            5.807032571840807,
+            6.283185307179586
+          ]
+        ],
+        "exact_isolated_angles": [],
+        "numerical_boundary_tolerance_rad": 2e-9,
+        "measured_max_distance_to_exact_set_rad": 0,
+        "exact_max_distance_to_sample_cloud_rad": 0.01933271287907523,
+        "circular_hausdorff_rad": 0.01933271287907523,
+        "measured_samples_beyond_boundary_tolerance": 0,
+        "isolated_exact_points_beyond_boundary_tolerance": [],
+        "display_grid": {
+          "resolution_rad": 0.017453292519943295,
+          "proximity_radius_rad": 0.05,
+          "missed_feasible_bins": 0,
+          "false_positive_proximity_bins": 6
+        }
+      }
+    },
+    {
+      "id": "G-regular",
+      "evidence_method": "NUMERICAL_RESOLUTION",
+      "target_class": "PARTIAL",
+      "verified_samples": 192,
+      "maximum_position_error": 1.429802432983104e-10,
+      "maximum_unit_direction_error": 8.079744524800596e-11,
+      "raw_direction_query_counts": {
+        "feasible": 162,
+        "excluded": 30,
+        "unresolved": 0
+      },
+      "raw_direction_query_scope": "Rounded measurements are queried at the stricter equality tolerance. Review root proximity separately.",
+      "comparison": {
+        "exact_continuous_intervals": [],
+        "exact_isolated_angles": [
+          0.841068670567932,
+          1.5549729205638303
+        ],
+        "numerical_boundary_tolerance_rad": 2e-9,
+        "measured_max_distance_to_exact_set_rad": 8.989948785398383e-10,
+        "exact_max_distance_to_sample_cloud_rad": 0.7139042492628032,
+        "circular_hausdorff_rad": 0.7139042492628032,
+        "measured_samples_beyond_boundary_tolerance": 0,
+        "isolated_exact_points_beyond_boundary_tolerance": [
+          1.5549729205638303
+        ],
+        "display_grid": {
+          "resolution_rad": 0.017453292519943295,
+          "proximity_radius_rad": 0.05,
+          "missed_feasible_bins": 0,
+          "false_positive_proximity_bins": 6
+        }
+      }
+    },
+    {
+      "id": "G-analytic-roll",
+      "evidence_method": "ANALYTICAL_CLOSED_FORM",
+      "target_class": "PARTIAL",
+      "verified_samples": 129,
+      "maximum_position_error": 5.640599496620651e-16,
+      "maximum_unit_direction_error": 1.2670655869532562e-15,
+      "raw_direction_query_counts": {
+        "feasible": 129,
+        "excluded": 0,
+        "unresolved": 0
+      },
+      "raw_direction_query_scope": "Rounded measurements are queried at the stricter equality tolerance. Review root proximity separately.",
+      "comparison": {
+        "exact_continuous_intervals": [],
+        "exact_isolated_angles": [
+          0.841068670567932,
+          1.5549729205638303
+        ],
+        "numerical_boundary_tolerance_rad": 2e-9,
+        "measured_max_distance_to_exact_set_rad": 1.9984014443252818e-15,
+        "exact_max_distance_to_sample_cloud_rad": 0.7139042499959003,
+        "circular_hausdorff_rad": 0.7139042499959003,
+        "measured_samples_beyond_boundary_tolerance": 0,
+        "isolated_exact_points_beyond_boundary_tolerance": [
+          1.5549729205638303
+        ],
+        "display_grid": {
+          "resolution_rad": 0.017453292519943295,
+          "proximity_radius_rad": 0.05,
+          "missed_feasible_bins": 0,
+          "false_positive_proximity_bins": 6
+        }
+      }
+    }
+  ]
+}
+Ordered ratio round-trips, assembled envelopes, both planes, vertical C, and exact D equality sectors passed.
+Directed section checks passed: 34290 deterministic direction comparisons, plus tangency, thin arcs, off-plane and C/D controls.
+Verified 30 exact or certified control classes, independent Cartesian extraction, closed indexed solid surfaces, equality exports, C bounds, and 12 static assets.
+Passed ten frozen cases, exact volumes, shell agreement, role/scale/equality and thin-gap checks.
+V2 pose references verified for exact, heading, target and unavailable cases.
+URU methods regression passed: 8/9 sphere, both planes, contacts, branches, scale, zero limits, T2/T5.
+Validated 14 supplied controls, 80 property cases and 3984 feasible 5R poses.

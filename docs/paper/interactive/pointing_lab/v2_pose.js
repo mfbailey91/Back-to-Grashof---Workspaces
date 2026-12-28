@@ -1,4 +1,4 @@
-/* Display-only reference poses for infeasible requests in the V2 mock-up. */
+/* Display-only, independently verified reference poses for infeasible requests. */
 "use strict";
 
 const PointingV2Pose = (math => {
@@ -36,26 +36,40 @@ const PointingV2Pose = (math => {
     // The shell is symmetric about the target ray. For each angle from that
     // ray, the closest heading lies on the requested meridian.
     const coverage = math.circleCoverage(a,b,c,[0,0,rho],0);
-    const candidates = coverage.singletons.filter(angle => angle<=Math.PI);
+    const candidates = coverage.singletons.filter(angle => angle<=Math.PI)
+      .map(angle => ({angle,closestCertified:true}));
     for (const [lo,hi] of coverage.intervals) {
       const upper = Math.min(hi,Math.PI);
       if (lo>upper) continue;
       const angle = Math.max(lo,Math.min(upper,requested));
-      candidates.push(angle);
+      candidates.push({angle,closestCertified:true});
       // The exact endpoint wins if it verifies. Also try a roundoff-sized
       // step into the interval if the world-frame transform perturbs it.
       const midpoint = (lo+upper)/2;
       const offset = Math.min(Math.abs(midpoint-angle),2*math.EPS);
-      if (offset) candidates.push(angle+Math.sign(midpoint-angle)*offset);
+      if (offset) candidates.push({
+        angle:angle+Math.sign(midpoint-angle)*offset,
+        closestCertified:false,
+      });
+      if (midpoint!==angle) candidates.push({
+        angle:midpoint,
+        closestCertified:false,
+      });
     }
-    candidates.sort((left,right) => Math.abs(left-requested)-Math.abs(right-requested));
-    for (const angle of candidates) {
+    candidates.sort((left,right) =>
+      Math.abs(left.angle-requested)-Math.abs(right.angle-requested));
+    for (const candidate of candidates) {
+      const {angle}=candidate;
       const cosine = Math.cos(angle);
       const sine = angle===Math.PI ? 0 : Math.sin(angle);
       const raw = axis.map((value,i) => value*cosine+tangent[i]*sine);
       const direction = unit(raw,Math.hypot(...raw));
       const pose = math.pose(a,b,c,target,direction);
-      if (pose.valid) return {pose,direction};
+      if (pose.decision==="yes" && pose.valid) return {...candidate,
+        closestCertified:candidate.closestCertified&&pose.referenceContact,
+        requestedDirection:heading,
+        angularDisplacement:Math.acos(Math.max(-1,Math.min(1,dot(direction,heading)))),
+        pose,direction};
     }
     return null;
   }
@@ -74,10 +88,25 @@ const PointingV2Pose = (math => {
     const [[lo,hi]] = math.workspaceIntervals(a,b,c).reachable;
     const radius = Math.min(hi,Math.max(lo,rho));
     const sameTarget = radius===rho;
-    const reference = sameTarget ? target
-      : rho ? unit(target,rho).map(value => value*radius) : [radius,0,0];
-    const result = closestHeading(a,b,c,reference,unit(direction,directionLength));
-    return result ? {...result,target:reference,kind:sameTarget?"heading":"target"} : unavailable;
+    const radii=[radius];
+    if (!sameTarget && lo<hi) {
+      // A rounded Cartesian ray can lie a few ulps outside an analytically
+      // exact radial contact. Try a documented step into the reachable set;
+      // this is a feasible reference, not a nearest-point certificate.
+      const midpoint=(lo+hi)/2;
+      const offset=Math.min(Math.abs(midpoint-radius),2*math.EPS*Math.max(1,Math.abs(radius)));
+      if (offset) radii.push(radius+Math.sign(midpoint-radius)*offset);
+    }
+    for (const candidateRadius of radii) {
+      const reference = sameTarget ? target
+        : rho ? unit(target,rho).map(value => value*candidateRadius) : [candidateRadius,0,0];
+      const result = closestHeading(a,b,c,reference,unit(direction,directionLength));
+      if (result) return {...result,target:reference,requestedTarget:target,
+        targetDisplacement:Math.hypot(...target.map((value,index)=>value-reference[index])),
+        kind:sameTarget?"heading":"target",
+        targetClosestCertified:!sameTarget&&candidateRadius===radius};
+    }
+    return unavailable;
   }
 
   return {resolve};

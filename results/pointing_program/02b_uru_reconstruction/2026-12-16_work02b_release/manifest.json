@@ -1,0 +1,113 @@
+{
+  "baseline_sha256": {
+    "baseline/HEAD": "72f35df3a03d29e0756e3405c16c41ae4af203d058bfb3495571f8a44cefeba9",
+    "baseline/branch": "cc8a52dbb5e2d35e17c423820c696d66c097fadb81a987edf0fe0c40c120d06a",
+    "baseline/kit/CURSOR_WORK_02B.md": "41de5fdc12a22c0b3f8b1eb43038481f12d6690cd8dede6ed1063f4f83723708",
+    "baseline/kit/REHEARSAL.md": "f220fe165c7c341f3d828e786e274b0b688828d4294a91000702f90f3d8791b1",
+    "baseline/kit/SHA256SUMS": "b08c4a209eb65bc25fc0dfe09c210d019a671537848c9bc1b5555a4066d95989",
+    "baseline/kit/START_CURSOR_02B.txt": "dcf47b373e88f364d05f76d06d359c34de8f834ec1fe410189570f6089b8e56d",
+    "baseline/kit/Work_02_URU.patch": "96c89840409c9093062ed5debb311e2d4b3ad4482a93f3a39cf2859822771acd",
+    "baseline/kit/prepare_02b.py": "c7594a254011e6f326e94710541e06199a586bccd4a8f886c225be1b0c5b5248",
+    "baseline/kit/reference/URU_02_implementation_review.md": "2b6fbb4e8e7c024abd9b780e8e79ed1d55b651c55273ae73816c3c59e899fc13",
+    "baseline/kit/reference/URU_missing_direction.png": "db23ec32412b8efd571dad95c2327480dd8c2d6b1444297c6aedea29aaa70eba",
+    "baseline/kit/reference/check_position_reduction.py": "84a9dde3b15c89cec02fcb3648d970a8dd012e01f4298b3809b54367e2d6a10f",
+    "baseline/kit/reference/probes.json": "0c378c01c3e0fca5cd25c8e70bc1d294cd5c6efc3586d7ff0cd3d6f0f99612ce",
+    "baseline/kit/reference/review_uru_02.cjs": "fddb83df405f3fa633762c7ece59960f3f1330f0ebc204811502a6b8d2436507",
+    "baseline/kit/reviewed_files.json": "7f5b513721c34542630588f24a6651a5fa4198bcc76b8b46066f3ad76d6174ca",
+    "baseline/old-behavior.json": "0c378c01c3e0fca5cd25c8e70bc1d294cd5c6efc3586d7ff0cd3d6f0f99612ce",
+    "baseline/status.txt": "54acf1b5decab313c4f5722a41cc88bfcdbc219a7457d26c42656430e26f2a1a",
+    "baseline/untracked-files.txt": "4e68f5eee7c744af4af49dd4cdb4c6c684d02108672ffcac799117655cd3235f",
+    "baseline/working-tree.diff": "db1d2b11c203fe1ee8f0666a961b03e37ccad67a93b5ee4895eb0b768d1c1d5e"
+  },
+  "branch": "research/uru-02b",
+  "categories": {
+    "constructive_witnesses": "data/constructive-witnesses.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "certificate": {
+    "five_stop_full_pointing": "PROVED_EMPTY",
+    "five_stop_reach": "NUMERICAL_WITNESS_WITH_UNKNOWN_CELLS",
+    "general_five_joint": "UNKNOWN",
+    "global_certificate_claimed": false
+  },
+  "deliverables": {
+    "before_after_regression": "reports/before-after-regression.tsv",
+    "bounds_and_convergence": "meshes/data/thin-shell-convergence.json",
+    "contact_records": "meshes/data/contacts.json",
+    "explorer": "explorer/uru-02b.html",
+    "mesh_integrity": "reports/mesh-integrity.json",
+    "meshes": "meshes",
+    "offline_zip": "offline/Pointing_Lab_02B.zip",
+    "proof_and_rejection_records": "meshes/data/proof-records.json"
+  },
+  "explorer_sha256": "922c0d85ee580d53d0418b71004cb3f66272708a32ddf08581a94f7806521176",
+  "export_manifest_sha256": "972c96eb8ae181de5c21ec9d0f36586ae980ff68ff484d9fbd12a3a193af0a52",
+  "export_schema": "uru_02b_dom_free_export_v1",
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false,
+    "reset": false,
+    "rewrite_historical_evidence": false,
+    "stash": false
+  },
+  "offline_zip_sha256": "35afe2037899adee48d2ff677cf607a80ca4115bf60751070396b34bd110397e",
+  "overlay": {
+    "corrective_files": 403,
+    "patch_sha256": "96c89840409c9093062ed5debb311e2d4b3ad4482a93f3a39cf2859822771acd",
+    "reviewed_files_sha256": "7f5b513721c34542630588f24a6651a5fa4198bcc76b8b46066f3ad76d6174ca",
+    "work02_files": 17
+  },
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_02b_uru_reconstruction_release_v1",
+  "source_sha256": {
+    "docs/paper/interactive/pointing_lab/check_uru_02b.cjs": "f4383c6137a97feb3f44d9d786680ef36267cc6bb11364b7b2ca6e2e44a784e1",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_browser.cjs": "ab9cf7c4793ccd538e4784a5e9d9358b5c0188646c7d534c384cc0a7ecb33d49",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_mesh.cjs": "92169af151c46c527ca9189257eb5aa52d0f6278e5603c022c98594e0007dda3",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_request.cjs": "275316af5937f01a6bcd971abe3d8d2a9ab7fd4428267be6da3f7fe6a374a518",
+    "docs/paper/interactive/pointing_lab/enhancements.js": "74009d1b487cb57fbd75871c1bf571c487a214842a9094175bf216c84c72f257",
+    "docs/paper/interactive/pointing_lab/export_uru_02b.cjs": "cbb901c0dd98c0834c3211632b7e6d80e999ab45aa259600a4ae5660990193a6",
+    "docs/paper/interactive/pointing_lab/index.html": "ecd767f155417952b7959680de8718c4db8018f06292493e02d7d4d0de2a4cca",
+    "docs/paper/interactive/pointing_lab/lab_workspace_view.js": "9eb236da5e645c502a1341d0ba868e9916a0dbf373cf32472de643693898d183",
+    "docs/paper/interactive/pointing_lab/pointing_math.js": "5066d75da6fcfe37246ca5798afe96f09361c32c9325e9fda9abde60d0b119b2",
+    "docs/paper/interactive/pointing_lab/uru.css": "c0321ddb09f3879ec53b7e8a354324aa724dd81e1b6263b45d805003094a3391",
+    "docs/paper/interactive/pointing_lab/uru.html": "a29378d12c14374cbb8c7d6a77abc6867085a2b5d3ea1d36092d5c4e33b8995b",
+    "docs/paper/interactive/pointing_lab/uru_02b_controls.json": "725af07cf802aeeadb356a4700d06c841aec10117e0609f6a0cbd83d05a0acf4",
+    "docs/paper/interactive/pointing_lab/uru_inverse.js": "6ba3fa9c835a04c860833741a4e1cedb0c22bd58921f979c64d4035061d96963",
+    "docs/paper/interactive/pointing_lab/uru_model.js": "47c49f4f49aeceda0a382234655d2a92d7b931524d73819a02e15faecda70c71",
+    "docs/paper/interactive/pointing_lab/uru_position.js": "afd232bcd251ea20182876373feb00f9de11988c420254afb0ca33ec02bf1135",
+    "docs/paper/interactive/pointing_lab/uru_request.js": "b3e8d29a633e67d880360bd8aca4cae89dfe39aacf6f725ef5b966f444bbfce1",
+    "docs/paper/interactive/pointing_lab/uru_surface.js": "7e8847e67de3af5e5018dd36326c6ffbbd98019d37410abff4aea6535648657e",
+    "docs/paper/interactive/pointing_lab/uru_ui.js": "cad453e4d06c508be9fa4197bf3315d9bef5041450543b2691e1546ff8636d89",
+    "docs/paper/interactive/pointing_lab/uru_view.js": "9c46c7595a86c42ea401515dbc81958ffc0939da93918cdbec4ace78568fbb47",
+    "docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js": "851054862a4e9db69ea25444f548f5b35dd2686abd2dcaa22af9fe955c7bb7e2",
+    "docs/paper/interactive/pointing_lab/workspace_atlas/index.html": "2c1291af95a45b80eb96165b6c8b4ab8d106abf3d3378064a73100865cb67fa4",
+    "docs/paper/interactive/pointing_lab/workspace_cases.js": "7384d8736cb9477b9251f6e06c8922115cc6fb73800a7eb1053f4079dfc5e8ce",
+    "docs/pointing_program/02B_URU_RECONSTRUCTION.md": "4ad6ec277af01d08a26b155c73e66d1bb779d5d64f982cef58a0b90da5b565ea",
+    "scripts/run_pointing_work02b.py": "db0bd179b239d8422e3a63de297b4f2da443628f785501e7fd095ca93d6d7ce6",
+    "src/grashof_workspace/pointing_families/limited_a.py": "54bea7efb602d8c800ba6ef54150f44f7b1b1d5bb6845fee55eaa5cdcdee6119",
+    "src/grashof_workspace/pointing_families/limited_a_inverse.py": "c794109da070cfa101ca0aba01aca64c2355aa486940e2e8bd646c1d4cfdd4ef",
+    "src/grashof_workspace/pointing_families/limited_a_position.py": "c99ff905e7ae54854f2e89043226b1e5f06d7d9ace27ec52add67afd515d73d7",
+    "src/grashof_workspace/pointing_families/limits.py": "eca35dab73e998f07194dc862a5793f422fb967163baaa144c207f0917323583",
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2",
+    "tests/test_pointing_limited_a_position.py": "4906797289a36389548b6f96e7c4453c5a398a1e4548e35fc34f805d97f12d07",
+    "tests/test_uru_02b_contract.py": "b75d411ab4894c5f7b184a2efcd439900db327fc2d535dcd39269e13b330874f"
+  },
+  "verification": {
+    "browser": "PASS",
+    "mypy_strict_src": "PASS",
+    "node": "PASS",
+    "python_targeted": "PASS",
+    "python_tests_passed": 422,
+    "review_01a_05": "25/25 PASS",
+    "reviewed_pre_sprint_tests": 403,
+    "reviewed_pre_sprint_tests_log": "logs/python-original-403.log",
+    "ruff": "PASS"
+  },
+  "verification_notes": [
+    "An earlier overlapping test/export attempt produced a concurrency artifact; release gates use isolated commands and do not treat it as a scientific failure."
+  ]
+}

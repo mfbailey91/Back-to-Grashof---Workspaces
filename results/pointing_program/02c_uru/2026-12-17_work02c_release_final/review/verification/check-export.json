@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checksum_entries": 70,
+  "meshes": 59,
+  "arms": 11,
+  "connected_reach_unresolved": [],
+  "thin_highest_relative_error": 0.008071861837828043
+}

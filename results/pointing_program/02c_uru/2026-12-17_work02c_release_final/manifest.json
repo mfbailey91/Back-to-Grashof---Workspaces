@@ -1,0 +1,125 @@
+{
+  "artifacts": {
+    "browser_evidence": "browser/captures/browser-record.json",
+    "explorer": "explorer/index.html",
+    "mesh_review": "explorer/review.html",
+    "meshes": "meshes",
+    "offline_zip": "offline/Pointing_Lab_02C.zip",
+    "standalone": "standalone/URU_02C.html"
+  },
+  "baseline": {
+    "branch": "research/uru-02b",
+    "head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+    "status_record": "baseline/status.txt",
+    "tracked_diff": "baseline/tracked.diff",
+    "untracked_files": "baseline/untracked-files.txt"
+  },
+  "checksum_entries": 307,
+  "evidence_boundaries": {
+    "continuous_cell_containment_established": false,
+    "general_global_certificate": false,
+    "limited_mesh_quantitative_promotion": "BLOCKED",
+    "physical_motion": "NOT_RUN",
+    "sampled_grid_global_certificate": "BLOCKED"
+  },
+  "git_history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false,
+    "reset": false,
+    "stash": false
+  },
+  "model_version": "uru-02c-position-v3",
+  "offline_zip_members": 195,
+  "offline_zip_sha256": "f56ac0fb19a081054722c4f7ca30dd9a4f642d6781f7805f51427d49fa5d4d1c",
+  "post_review_overlays": {
+    "docs/paper/interactive/pointing_lab/README.md": {
+      "current": "3f21dfa90cf15191ca929a7ecd13ecb4f4f4b6c08cb3f385cc9836625f2b6f52",
+      "reviewed": "d2d25dfde8717e999678fdca8fbc585f95e33424e772d98cf1e8dc101e96279e"
+    }
+  },
+  "raw_mesh_checksum_entries": 70,
+  "reference_checksum_entries": 2,
+  "release_date": "2026-12-17",
+  "reviewed_patch_after_sha256": {
+    "docs/paper/interactive/pointing_lab/README.md": "d2d25dfde8717e999678fdca8fbc585f95e33424e772d98cf1e8dc101e96279e",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_mesh.cjs": "885a8257202d9764135956002ea97e2aac83d9ca76151fef81743206ca8b4e94",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_request.cjs": "020c14fb2037960cc591f47315c05b9557013acd18bb9ec3b52352bf7d696777",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_decisions.cjs": "17761fd552d63c613a09ccad795c8ad7ead0c94556cc10e9f018babb42e47ad8",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_surface.cjs": "bd34aac81948c285b1783f458bf01cea2673a72c0179d90f339c58887221bd44",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_ui.cjs": "9ebbdf96e14452113816ec94d0d28b8e690e85cc6f29113271b8b2d39fd6465f",
+    "docs/paper/interactive/pointing_lab/export_uru_02b.cjs": "2d47ccd00c60ec6d12e0e285ddc6b8880bc3474d805051161d55ffde80f0d41b",
+    "docs/paper/interactive/pointing_lab/lab_workspace_view.js": "8f2c6b5553e9d4f6cdd3202c322405c673299c0a44c7a1b479dd032b762bd21c",
+    "docs/paper/interactive/pointing_lab/review.html": "1b39d99c002aa6161f48211e6047de88a7b24b3b48c24aedb87b62f0ee231e54",
+    "docs/paper/interactive/pointing_lab/uru.css": "f096c4da5d6487ffb76461ca286ff0cf8edca605d1dffcb8b1761ea1151e26bf",
+    "docs/paper/interactive/pointing_lab/uru.html": "5c7f4c467167e7ea781597ef8a6b0145b25a757dcc63a8c1ba8088b050676854",
+    "docs/paper/interactive/pointing_lab/uru_model.js": "b4b242a142f1639f69538c4f7dbd7abbd793fdbb818451be8418ff80a77784d2",
+    "docs/paper/interactive/pointing_lab/uru_position.js": "05fd76dc7b0393d72e0b06436a711461ebdeaf8e738cf82911d4d582d98c2f9a",
+    "docs/paper/interactive/pointing_lab/uru_request.js": "3f3a16de4894447935dc284af23e43cbc03026fccd8b223b23947ab03a453281",
+    "docs/paper/interactive/pointing_lab/uru_surface.js": "fbe65f68d448403e3ebe75a74e144e5e2740257a3b26522a94624c6277d3b72d",
+    "docs/paper/interactive/pointing_lab/uru_ui.js": "51e180808a8ab6b6cea928e01917e6c967cfc23b0655b53c44783cdc047e9f58",
+    "docs/pointing_program/02C_URU.md": "0809b80834f739f5d9117fdec613e080cf9c4ab60195ad7cb05ef77dabfc1884",
+    "scripts/build_uru_02c_review.cjs": "6fec359ad2c09669dc52364f7eb0b9808952c8c4a33523ccff6478d9af3c63dd",
+    "src/grashof_workspace/pointing_families/limited_a_bounds.py": "5aa198708e292969d3612108cfb7ef67d468f6e70abf5f09d683f40f8bfe5fc5",
+    "src/grashof_workspace/pointing_families/limited_a_position.py": "25fb1a68f7bf16689394a360861093a8b9364d670b8872c8cdc4ebb17814c763",
+    "tests/check_uru_02c_centers.cjs": "c3fe30ff0ff166ef349e5dc0affd5ab8380c4e890ded6477a370997b69efdd27",
+    "tests/check_uru_02c_edges.cjs": "f5e1c84de002c7e631b7d87f8fc8415138981fbad412f6d740b58463773e3869",
+    "tests/check_uru_02c_full.cjs": "a2a83dc84622fabca9710bc136807d7d3a4c972c2530259dffc6570b25ea2e11",
+    "tests/check_uru_02c_ledger.cjs": "a5299196227691e646930c2293b6cc8aafbe53dc0621f4bab7b076cb73bb8a7b",
+    "tests/check_uru_02c_positive.cjs": "5e2b4adbb5164026231078d31b6f2666cb71c305242d3023579a60b83c78edbf",
+    "tests/check_uru_02c_sections.cjs": "c2583f409528f7b9bae18c8cb6f387b7816b6ff2be8914d919660d82c5eecfae",
+    "tests/replay_uru_02c_bounds.py": "b9447ff5fa5b2ab9b082f29fcbda9eb4245a4f9bc555cbb2b90cf9ec0f2e303d",
+    "tests/test_uru_02c_position.py": "324b57c4dcb6b0b05ee7339a6c35c88c3f4aa7a3929017523f3c4ef8b1dcdda6"
+  },
+  "schema": "pointing_work02c_release_v1",
+  "source_sha256": {
+    "docs/paper/interactive/pointing_lab/README.md": "3f21dfa90cf15191ca929a7ecd13ecb4f4f4b6c08cb3f385cc9836625f2b6f52",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_mesh.cjs": "885a8257202d9764135956002ea97e2aac83d9ca76151fef81743206ca8b4e94",
+    "docs/paper/interactive/pointing_lab/check_uru_02b_request.cjs": "020c14fb2037960cc591f47315c05b9557013acd18bb9ec3b52352bf7d696777",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_decisions.cjs": "17761fd552d63c613a09ccad795c8ad7ead0c94556cc10e9f018babb42e47ad8",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_surface.cjs": "bd34aac81948c285b1783f458bf01cea2673a72c0179d90f339c58887221bd44",
+    "docs/paper/interactive/pointing_lab/check_uru_02c_ui.cjs": "9ebbdf96e14452113816ec94d0d28b8e690e85cc6f29113271b8b2d39fd6465f",
+    "docs/paper/interactive/pointing_lab/export_uru_02b.cjs": "2d47ccd00c60ec6d12e0e285ddc6b8880bc3474d805051161d55ffde80f0d41b",
+    "docs/paper/interactive/pointing_lab/lab_workspace_view.js": "8f2c6b5553e9d4f6cdd3202c322405c673299c0a44c7a1b479dd032b762bd21c",
+    "docs/paper/interactive/pointing_lab/review.html": "1b39d99c002aa6161f48211e6047de88a7b24b3b48c24aedb87b62f0ee231e54",
+    "docs/paper/interactive/pointing_lab/uru.css": "f096c4da5d6487ffb76461ca286ff0cf8edca605d1dffcb8b1761ea1151e26bf",
+    "docs/paper/interactive/pointing_lab/uru.html": "5c7f4c467167e7ea781597ef8a6b0145b25a757dcc63a8c1ba8088b050676854",
+    "docs/paper/interactive/pointing_lab/uru_model.js": "b4b242a142f1639f69538c4f7dbd7abbd793fdbb818451be8418ff80a77784d2",
+    "docs/paper/interactive/pointing_lab/uru_position.js": "05fd76dc7b0393d72e0b06436a711461ebdeaf8e738cf82911d4d582d98c2f9a",
+    "docs/paper/interactive/pointing_lab/uru_request.js": "3f3a16de4894447935dc284af23e43cbc03026fccd8b223b23947ab03a453281",
+    "docs/paper/interactive/pointing_lab/uru_surface.js": "fbe65f68d448403e3ebe75a74e144e5e2740257a3b26522a94624c6277d3b72d",
+    "docs/paper/interactive/pointing_lab/uru_ui.js": "51e180808a8ab6b6cea928e01917e6c967cfc23b0655b53c44783cdc047e9f58",
+    "docs/pointing_program/02C_URU.md": "0809b80834f739f5d9117fdec613e080cf9c4ab60195ad7cb05ef77dabfc1884",
+    "scripts/build_uru_02c_review.cjs": "6fec359ad2c09669dc52364f7eb0b9808952c8c4a33523ccff6478d9af3c63dd",
+    "src/grashof_workspace/pointing_families/limited_a_bounds.py": "5aa198708e292969d3612108cfb7ef67d468f6e70abf5f09d683f40f8bfe5fc5",
+    "src/grashof_workspace/pointing_families/limited_a_position.py": "25fb1a68f7bf16689394a360861093a8b9364d670b8872c8cdc4ebb17814c763",
+    "tests/check_uru_02c_centers.cjs": "c3fe30ff0ff166ef349e5dc0affd5ab8380c4e890ded6477a370997b69efdd27",
+    "tests/check_uru_02c_edges.cjs": "f5e1c84de002c7e631b7d87f8fc8415138981fbad412f6d740b58463773e3869",
+    "tests/check_uru_02c_full.cjs": "a2a83dc84622fabca9710bc136807d7d3a4c972c2530259dffc6570b25ea2e11",
+    "tests/check_uru_02c_ledger.cjs": "a5299196227691e646930c2293b6cc8aafbe53dc0621f4bab7b076cb73bb8a7b",
+    "tests/check_uru_02c_positive.cjs": "5e2b4adbb5164026231078d31b6f2666cb71c305242d3023579a60b83c78edbf",
+    "tests/check_uru_02c_sections.cjs": "c2583f409528f7b9bae18c8cb6f387b7816b6ff2be8914d919660d82c5eecfae",
+    "tests/replay_uru_02c_bounds.py": "b9447ff5fa5b2ab9b082f29fcbda9eb4245a4f9bc555cbb2b90cf9ec0f2e303d",
+    "tests/test_uru_02c_position.py": "324b57c4dcb6b0b05ee7339a6c35c88c3f4aa7a3929017523f3c4ef8b1dcdda6"
+  },
+  "tests": {
+    "center_section_samples": 483228,
+    "direction_solver_unknown": 288,
+    "historical_replay": {
+      "NO": 136036,
+      "UNKNOWN": 0,
+      "YES": 22349
+    },
+    "mixed_unknown": 601,
+    "obj_files": 59,
+    "offline_browser": {
+      "arm_06_excluded_centers": 0,
+      "arm_09_excluded_centers": 381,
+      "console_errors": 0,
+      "downloaded_centers": 1858,
+      "network_requests": 0
+    },
+    "python_selected_passed": 446,
+    "triangle_centers_excluded": 1858
+  }
+}

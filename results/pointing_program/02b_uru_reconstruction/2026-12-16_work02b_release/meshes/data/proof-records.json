@@ -1,0 +1,26 @@
+{
+  "schema": "uru_02b_profile_proof_records_v1",
+  "axes": "z,y,y,z,y",
+  "home_tool": "+x",
+  "positive_lengths": true,
+  "five_stop_global": {
+    "status": "PROVED_EMPTY",
+    "scope": "full-pointing workspace for the shipped five-stop profile",
+    "does_not_claim_empty_reach": true,
+    "proof": "Global structural proof: every target misses a direction"
+  },
+  "case03": {
+    "position": [
+      0.5971153846153845,
+      0,
+      -1.194230769230769
+    ],
+    "missing_direction": [
+      0.8375864460328166,
+      0,
+      0.5463048099935744
+    ],
+    "decision": "NO",
+    "reason": "Constructed heading requires local wrist -x; both half-turn lifts violate the stops"
+  }
+}

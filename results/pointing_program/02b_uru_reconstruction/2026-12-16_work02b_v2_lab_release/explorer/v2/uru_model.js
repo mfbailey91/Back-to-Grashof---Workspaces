@@ -1,0 +1,355 @@
+/* URU pointwise kinematics, degrees at the UI boundary. No DOM or server. */
+(function(root, factory) {
+  "use strict";
+  if(typeof module==="object" && module.exports)
+    module.exports=factory(require("./pointing_math.js"),require("./uru_surface.js"),
+      require("./uru_inverse.js"),require("./uru_position.js"));
+  else root.UruModel=factory(PointingMath,root.UruSurface,root.UruInverse,root.UruPosition);
+})(globalThis,function(PM,Surface,IK,Position) {
+  "use strict";
+  const rad=Math.PI/180, free=[null,null,null,null,null];
+  const profiles={
+    sector:[[-45,45],null,[15,145],null,null],
+    worked:[[-15,15],null,[80,140],null,null],
+    yaw:[[-45,45],null,null,null,null],
+    elbow:[null,null,[15,145],null,null],
+    five:[[-60,60],[-135,120],[15,145],[-165,165],[-165,165]],
+    free
+  };
+  const version="uru-02b-position-v1";
+  function validate(l,s) {
+    if(!Array.isArray(l)||l.length!==3||!l.every(n=>Number.isFinite(n)&&n>=0&&n<=1000)||Math.min(l[0],l[1])<1e-6)
+      throw Error("Enter positive a and b, and nonnegative c (up to 1000).");
+    if(!Array.isArray(s)||s.length!==5||!s.every(t=>t===null||Array.isArray(t)&&t.length===2&&
+      t.every(v=>Number.isFinite(v)&&Math.abs(v)<=3600)&&t[0]<=t[1]))
+      throw Error("Use five closed intervals, lower ≤ upper, within ±3600°. Use 170 to 190 for a seam crossing.");
+  }
+  function radial(a,b,bounds) {
+    if(!bounds)return [Math.abs(a-b),a+b];
+    const [lo,hi]=bounds, hits=t=>Math.ceil((lo-t)/360)<=Math.floor((hi-t)/360);
+    const radius=t=>{
+      const angle=Math.abs(t-360*Math.round(t/360));
+      return Math.hypot(a-b,2*Math.sqrt(a*b)*Math.sin((180-angle)*rad/2));
+    };
+    const l=radius(lo),h=radius(hi);
+    return [hits(180)?Math.abs(a-b):Math.min(l,h),hits(0)?a+b:Math.max(l,h)];
+  }
+  function trig(x) {
+    if (x%90===0) return [0,1,0,-1][((x/90)%4+4)%4];
+    return Math.sin(x*rad);
+  }
+  // The union of available wrist meridians includes both poles and is connected.
+  // Each projected distance therefore occurs between its closest and farthest ends.
+  function fields(lengths,stops) {
+    validate(lengths,stops);
+    const [a,b,c]=lengths,[L,U]=radial(a,b,stops[2]),[lo,hi]=stops[0]||[-180,180];
+    const yawFree=hi-lo>=180,center=(hi+lo)/2,eta=(hi-lo)/2;
+    const cs=trig(90-center),sn=trig(center),se=trig(eta),ce=trig(90-eta);
+    const spans=t=>!stops[2] || Math.ceil((stops[2][0]-t)/360)<=Math.floor((stops[2][1]-t)/360);
+    const allRadial=spans(0)&&spans(180);
+    const reachMin=Math.max(0,L-c,c-U),reachMax=U+c;
+    const scale=a+b+c,eps=64*Number.EPSILON*scale;
+    const requireIK=[1,3,4].some(i=>stops[i]&&stops[i][1]-stops[i][0]<360);
+    const unconstrained=yawFree&&allRadial&&!requireIK;
+    const fiveStopExclusion=Position.fiveStopApplicable(lengths,stops);
+    function yawMargin(x,y) {
+      return yawFree?Infinity:Math.abs(x*cs+y*sn)*se-Math.abs(-x*sn+y*cs)*ce;
+    }
+    function reach(x,y,z) {
+      const rho=Math.sqrt(x*x+y*y+z*z);
+      const lateral=yawMargin(x,y);
+      const shell=Math.min(reachMax-rho,reachMin>0?rho-reachMin:Infinity);
+      if(yawFree)return shell;
+      if(lateral>=0)return Math.min(shell,lateral+c);
+      const h=Math.abs(x*cs+y*sn)*ce+Math.abs(-x*sn+y*cs)*se;
+      const H=Math.sqrt(z*z+h*h),delta=H-Math.min(U,Math.max(L,H));
+      return Math.min(shell,c-Math.sqrt(lateral*lateral+delta*delta),
+        Math.sqrt(lateral*lateral+(H+U)*(H+U))-c);
+    }
+    function full(x,y,z) {
+      const rho=Math.sqrt(x*x+y*y+z*z);
+      return Math.min(U-c-rho,L>0?Math.abs(rho-c)-L:Infinity,yawMargin(x,y)-c);
+    }
+    function classify(p) {
+      const ideal=PM.directionCoverage(...lengths,p).status.toUpperCase();
+      if(ideal==="NONE"||unconstrained)return ideal;
+      const r=reach(...p),f=full(...p);
+      if(r < -eps)return "NONE";
+      if(requireIK) {
+        const position=Position.decide(lengths,p,stops);
+        if(position.decision==="NO")return "NONE";
+        if(position.decision==="YES"&&fiveStopExclusion)return "PARTIAL";
+        return "UNKNOWN";
+      }
+      if(allRadial && ideal==="FULL" && yawMargin(p[0],p[1])-c>eps)return "FULL";
+      if(ideal==="FULL"&&f>eps)return "FULL";
+      if(r>eps && (f< -eps||ideal==="PARTIAL"))return "PARTIAL";
+      return "UNKNOWN"; // A floating edge is not a proof of equality.
+    }
+    return {lengths,stops,L,U,reach,full,classify,yawFree,requireIK,unconstrained,
+      fiveStopExclusion,scale,eps};
+  }
+  // Integrate the area left on a disk by both eroded yaw sectors. This
+  // independent volume estimate resolves very thin lobes missed by the grid.
+  function fullVolume(model) {
+    if(model.requireIK)return null;
+    const {lengths:[,,c],L,U,stops,yawFree}=model;
+    const eta=yawFree?Math.PI/2:(stops[0][1]-stops[0][0])*rad/2;
+    if(!eta)return 0;
+    const d=c/Math.sin(eta);
+    function ball(R){
+      if(R<=0)return 0;
+      if(yawFree)return 4*Math.PI*R**3/3;
+      if(R<=d)return 0;
+      const h=Math.sqrt((R-d)*(R+d)),k=Math.sqrt(Math.max(0,d*d-c*c));
+      let sum=0;
+      const N=512;
+      for(let i=0;i<N;i++){
+        const z=h*i/N,r2=(R-z)*(R+z);
+        const area=2*(r2*(eta-Math.asin(Math.min(1,c/Math.sqrt(r2))))-c*(Math.sqrt(Math.max(0,r2-c*c))-k));
+        sum+=Math.max(0,area)*(i===0?1:i%2?4:2);
+      }
+      return 2*sum*h/(3*N);
+    }
+    const outer=U-c;
+    return ball(Math.min(c-L,outer)) + (outer>c+L?ball(outer)-ball(c+L):0);
+  }
+  function directions(count) {
+    const result=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    // Nested antipodal low-discrepancy sets include all six cardinal requests.
+    for(let i=1;result.length<count;i++){
+      let z=0,k=i,step=.5;
+      while(k){z+=(k&1)*step;step*=.5;k>>=1;}
+      const t=i*Math.PI*(3-Math.sqrt(5)),h=Math.sqrt(1-z*z);
+      const d=[h*Math.cos(t),h*Math.sin(t),z]; result.push(d,d.map(x=>-x));
+    }
+    return result;
+  }
+  function masks(m,count) {
+    const dirs=directions(count),probe=m.requireIK?IK.makeProbe(m.lengths,m.stops):null;
+    return function(x,y,z) {
+      if(m.reach(x,y,z)<0)return 0;
+      let all=m.full(x,y,z)>=0;
+      if(!probe)return all?3:1;
+      let any=false;
+      for(const d of dirs){
+        if(probe(x,y,z,d[0],d[1],d[2]))any=true;
+        else all=false;
+        if(any&&!all)return 1;
+      }
+      return all?3:any?1:0;
+    };
+  }
+  // Merge independent evidence without allowing an incomplete wrist search to
+  // erase an analytical two-stop decision.  In particular, a direct position
+  // UNKNOWN is absence of a witness, not counter-evidence to an exact NONE.
+  function targetEvidence(classification,position,proof) {
+    const direct=position?.decision||"UNKNOWN";
+    let combined=classification;
+    if(direct==="NO")combined="NONE";
+    if(proof?.full_pointing==="NO"){
+      if(classification==="NONE")combined="NONE";
+      else combined=direct==="YES"?"PARTIAL":"UNKNOWN";
+    }
+    let effective=direct,basis="direct_position_solver";
+    if(direct==="UNKNOWN"&&combined==="NONE"){
+      effective="NO";basis="analytical_position_exclusion";
+    }else if(direct==="UNKNOWN"&&["FULL","PARTIAL"].includes(combined)){
+      effective="YES";basis="analytical_position_classification";
+    }else if(direct==="UNKNOWN")basis="unresolved_position_search";
+    return {classification:combined,position:{decision:effective,basis,
+      direct_decision:direct,direct_reason:position?.reason||null}};
+  }
+  function combineTargetEvidence(classification,position,proof) {
+    return targetEvidence(classification,position,proof).classification;
+  }
+  // For a proper yaw sector and c>0 the central full-pointing ball cannot
+  // survive. Along direction (phi,elevation) the wrist-disk fit is precisely
+  // radius*cos(elevation)*sin(eta-|phi|) >= c. Stitch the two radial graphs
+  // together where their thickness vanishes, without voxelizing thin lobes.
+  function lobes(m,n){
+    const {lengths:[,,c],L,U,stops}=m,[lo,hi]=stops[0];
+    const center=(lo+hi)*rad/2,eta=(hi-lo)*rad/2,outer=U-c,inner=c+L;
+    const vertices=[],faces=[];
+    if(outer-inner<=m.eps||outer*Math.sin(eta)-c<=m.eps)
+      return {vertices,faces,volume:0,area:0};
+    const phiMax=eta-Math.asin(c/outer);
+    for(const sign of [1,-1]){
+      let last=null;
+      for(let i=0;i<=n;i++){
+        const tip=i===0||i===n;
+        const phi=phiMax*Math.sin(Math.PI*(i/n-.5)),alpha=center+phi;
+        const offset=c/Math.sin(eta-Math.abs(phi));
+        const emax=tip?0:Math.acos(Math.min(1,offset/outer));
+        const here=[[],[]];
+        for(let j=0;j<=n;j++){
+          if(tip&&j){here[0].push(here[0][0]);here[1].push(here[0][0]);continue;}
+          const e=emax*(2*j/n-1),ce=Math.cos(e);
+          const point=r=>[sign*r*ce*Math.cos(alpha),sign*r*ce*Math.sin(alpha),r*Math.sin(e)];
+          const idx=vertices.push(point(outer))-1;
+          here[0].push(idx);
+          here[1].push(tip||!j||j===n ? idx : vertices.push(point(Math.max(inner,offset/ce)))-1);
+        }
+        if(last)for(let k=0;k<2;k++)for(let j=0;j<n;j++){
+          const a=last[k][j],b=here[k][j],d=last[k][j+1],t=here[k][j+1];
+          if(b!==t)faces.push(k?[a,t,b]:[a,b,t]);
+          if(a!==d)faces.push(k?[a,d,t]:[a,t,d]);
+        }
+        last=here;
+      }
+    }
+    return measure(vertices,faces);
+  }
+  function measure(vertices,faces){
+    let six=0,twice=0;
+    for(const [i,j,k] of faces){
+      const a=vertices[i],b=vertices[j],d=vertices[k];
+      const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2];
+      const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u;
+      six+=a[0]*X+a[1]*Y+a[2]*Z;
+      twice+=Math.hypot(X,Y,Z);
+    }
+    return {vertices,faces,volume:six/6,area:twice/2};
+  }
+  // A rotationally invariant profile retains exact radial bands, including
+  // separated shells thinner than a grid step and isolated contact radii.
+  function spherical(bands,n){
+    const vertices=[],faces=[],contacts=[];
+    function sphere(r,inner){
+      const m=2*n,top=vertices.push([0,0,r])-1;
+      const tri=(a,b,c)=>faces.push(inner?[a,c,b]:[a,b,c]);
+      for(let i=1;i<n;i++){
+        const theta=Math.PI*i/n,t=r*Math.sin(theta),z=r*Math.cos(theta);
+        for(let j=0;j<m;j++)vertices.push([t*Math.cos(j*Math.PI/n),t*Math.sin(j*Math.PI/n),z]);
+      }
+      const bottom=vertices.push([0,0,-r])-1;
+      for(let j=0;j<m;j++){
+        const next=(j+1)%m;
+        tri(top,top+1+j,top+1+next);
+        for(let i=0;i<n-2;i++){
+          const a=top+1+i*m+j,b=top+1+i*m+next;
+          tri(a,a+m,b+m);tri(a,b+m,b);
+        }
+        tri(bottom,bottom-m+next,bottom-m+j);
+      }
+    }
+    for(const [lo,hi] of bands){
+      if(lo===hi){contacts.push(lo);continue;}
+      sphere(hi,false);if(lo>0)sphere(lo,true);
+    }
+    return {...measure(vertices,faces),contacts};
+  }
+  function radialSets(m){
+    if(m.unconstrained)return PM.workspaceIntervals(...m.lengths);
+    const {L,U,lengths:[,,c]}=m,outer=U-c,full=[];
+    if(!L&&outer>=0)full.push([0,outer]);
+    if(L&&Math.min(outer,c-L)>=0)full.push([0,Math.min(outer,c-L)]);
+    if(L&&outer>=c+L)full.push([c+L,outer]);
+    return {reachable:[[Math.max(0,L-c,c-U),U+c]],full};
+  }
+  function build(lengths,stops,n=44,count=54) {
+    if(!Number.isInteger(n)||n<8||n>128||n%2||!Number.isInteger(count)||count<6||count>512||count%2)
+      throw Error("Expected even resolution 8–128 and even direction count 6–512.");
+    const m=fields(lengths,stops),extent=m.scale*1.035,step=2*extent/n,size=(n+1)**3;
+    const common={version,lengths,limits_degrees:stops,n,
+      scope:"Static, all assemblies. Independent lifted intervals, no collision or path constraints."};
+    const exactPosition=Position.radialShell(lengths,stops);
+    if(exactPosition.status==="EXACT"&&exactPosition.exact){
+      const reachable=spherical(exactPosition.intervals,n);
+      return {reachable,full_pointing:{vertices:[],faces:[],volume:0,area:0},
+        diagnostics:{sample_masks:null},
+        meta:{...common,extent,directions:0,position_solver:"exact locked-wrist radial shell",
+          position_status:"EXACT",position_intervals:exactPosition.intervals,
+          full_status:"UNKNOWN",method:"position-only radial shell; full pointing unresolved",
+          zero_measure:"Closed radial contacts are retained separately."}};
+    }
+    if(m.yawFree&&!m.requireIK){
+      const bands=radialSets(m);
+      return {reachable:spherical(bands.reachable,n),full_pointing:spherical(bands.full,n),
+        meta:{...common,extent,directions:0,position_solver:"analytical radial bands",
+          position_status:"EXACT",method:"radial bands, sphere tessellation",bands,
+          zero_measure:"Isolated radii are point or three great circle markers, separate from solid volume."}};
+    }
+    const A=new Float64Array(size),B=new Float64Array(size);
+    const mask=m.requireIK?masks(m,count):null;
+    const positionLedger={yes:0,no:0,unknown:0};
+    let i=0;
+    for(let k=-n/2;k<=n/2;k++)for(let j=-n/2;j<=n/2;j++)for(let h=-n/2;h<=n/2;h++){
+      const x=h*step,y=j*step,z=k*step;
+      let r=m.reach(x,y,z),f=m.full(x,y,z);
+      if(mask && r>0) {
+        const bits=mask(x,y,z);
+        const position=Position.decide(lengths,[x,y,z],stops);
+        positionLedger[position.decision.toLowerCase()]++;
+        // Position is solved independently.  Direction samples are retained
+        // only as a diagnostic unless a separate proof settles full pointing.
+        r=Math.min(r,position.decision==="YES"?step/2:-step/2);
+        f=m.fiveStopExclusion?-step/2:Math.min(f,bits&2?step/2:-step/2);
+      }
+      A[i]=r>m.eps?r:Math.min(r,0); B[i++]=f>m.eps?f:Math.min(f,0);
+    }
+    const traced=!mask&&!m.yawFree&&lengths[2]>0;
+    let reachable=Surface.extractGrid(A,extent,n);
+    const fullPointing=m.fiveStopExclusion?{vertices:[],faces:[],volume:0,area:0}
+      :traced?lobes(m,n):Surface.extractGrid(B,extent,n);
+    let positionStatus=m.requireIK?"NUMERICAL_WITNESS_RECONSTRUCTION":"APPROXIMATE_BOUNDARY";
+    let unresolvedPosition=m.requireIK
+      ?"continuous wrist boxes without a witness remain UNKNOWN":null;
+    let rawReach=null;
+    // A proven full-pointing mesh is also proven reachable.  If a uniform
+    // reach grid loses the thin band entirely, retain that established subset
+    // and expose the omitted partial-only boundary as unresolved.
+    if(!m.requireIK&&reachable.volume+1e-12<fullPointing.volume){
+      rawReach=reachable;
+      reachable={vertices:fullPointing.vertices.map(v=>v.slice()),
+        faces:fullPointing.faces.map(f=>f.slice()),volume:fullPointing.volume,
+        area:fullPointing.area,contacts:[...(fullPointing.contacts||[])]};
+      positionStatus="ESTABLISHED_LOWER_BOUND";
+      unresolvedPosition="partial-only reach boundary was thinner than the Cartesian grid";
+    }
+    const result={reachable,full_pointing:fullPointing,
+      diagnostics:{sample_masks:mask?{directions:count}:null,raw_reach_mesh:rawReach}};
+    const meta={...common,extent,step,
+      position_solver:m.requireIK?"deterministic wrist-pair reduction (no direction samples)":
+        "analytic two-stop position field",
+      position_status:positionStatus,position_unresolved:unresolvedPosition,
+      position_ledger:m.requireIK?positionLedger:null,
+      full_status:m.fiveStopExclusion?"PROVED_EMPTY":
+        mask?"SAMPLED_CANDIDATE":"ANALYTICAL",
+      full_exclusion:m.fiveStopExclusion?
+        "Every target has a constructed heading requiring a forbidden wrist half-turn":null,
+      method:mask?"direct position witnesses; direction samples retained separately":
+        "analytic two-stop fields, numerical boundary mesh",
+      full_mesher:traced?"angular graphs clipped by radial and yaw constraints":"Cartesian marching tetrahedra",
+      directions:mask?count:0,zero_measure:"Solid boundary only. Thin features and contacts may be absent."};
+    return {...result,meta};
+  }
+  function obj(bundle,mode="combined") {
+    const lines=["# URU pointing workspace","# "+JSON.stringify(bundle.meta)];
+    let offset=1;
+    for(const name of ["reachable","full_pointing"]){
+      if(mode!=="combined"&&mode!==name)continue;
+      const mesh=bundle[name];
+      const id=bundle.meta.directions?(name==="reachable"?"any_hit_sample":"all_tested_candidate"):name;
+      lines.push("g "+id);
+      for(const v of mesh.vertices)lines.push("v "+v.map(x=>Number(x.toPrecision(10))).join(" "));
+      for(const f of mesh.faces)lines.push("f "+(f[0]+offset)+" "+(f[1]+offset)+" "+(f[2]+offset));
+      offset+=mesh.vertices.length;
+      for(const radius of mesh.contacts||[]){
+        lines.push("g "+id+"_zero_volume_contact","# contact radius "+radius);
+        if(!radius){lines.push("v 0 0 0","p "+offset++);continue;}
+        for(let axis=0;axis<3;axis++){
+          const loop=[];
+          for(let j=0;j<128;j++){
+            const v=[0,0,0];v[axis]=radius*Math.cos(j*Math.PI/64);v[(axis+1)%3]=radius*Math.sin(j*Math.PI/64);
+            lines.push("v "+v.join(" "));loop.push(offset++);
+          }
+          lines.push("l "+loop.join(" ")+" "+loop[0]);
+        }
+      }
+    }
+    return lines.join("\n")+"\n";
+  }
+  return {profiles,version,validate,radial,fields,fullVolume,directions,masks,
+    targetEvidence,combineTargetEvidence,build,obj};
+});

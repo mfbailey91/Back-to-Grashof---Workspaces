@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URU · Where the unresolved positions went</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f6;color:#182d42;font:16px/1.5 system-ui,-apple-system,sans-serif;margin:0}main{max-width:1170px;margin:auto;padding:32px 26px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,40px);line-height:1.12;letter-spacing:-.045em}h2{font-size:23px;letter-spacing:-.03em}h3{font-size:18px}p{max-width:92ch}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#046e64;margin-bottom:10px}
+section{margin-top:24px;padding:21px 23px;border:1px solid #dae0e5;border-radius:12px;background:white}.muted,small{font-size:14px;color:#476077}.row, .keys, .plots{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.plots{margin:16px 0;align-items:start;gap:20px}figure{flex:1;min-width:0;margin:0}figcaption{font-size:16px;font-weight:700}canvas{background:#f5f7f9;width:100%;margin:6px 0 0;cursor:crosshair;display:block;aspect-ratio:1}label{font-size:13px;font-weight:650;color:#486070}select,button{font:inherit;cursor:pointer;display:block;padding:8px 10px;border:1px solid #b5c6d2;background:#fff;border-radius:5px;color:#13364c}button{font-size:14px;color:#006456}button:hover{background:#e8f4ef}input{width:100%;accent-color:#05776d;cursor:pointer;display:block;margin:10px 0}.slider{flex:1;min-width:130px}.row{align-items:end}.keys{font-size:13px;gap:8px 18px;margin:12px 0}.keys span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--k);margin-right:6px;border-radius:2px}#point{font-size:14px;padding:12px 14px;background:#eef4f7;border-left:3px solid #3b637d;min-height:62px;font-variant-numeric:tabular-nums}.num{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 9px;border-bottom:1px solid #dde5ea}th{color:#35576c}th:first-child,td:first-child{text-align:left}tfoot{font-weight:700}tr.hl td{background:#e6f6f0}#view{margin-top:12px}details{padding:10px 0;border-top:1px solid #dbe3e6}summary{cursor:pointer;font-weight:640}details p{margin:9px 0 2px}code{font-size:14px}a{color:#006a63}@media(max-width:740px){main{padding:18px 10px}section{padding:14px}.plots{display:block}figure{margin-bottom:14px}canvas{max-width:440px}.row{gap:10px}.slider{flex-basis:50%}}@media print{section{break-inside:avoid}details p{display:block}}
+</style>
+<main>
+<div class="eyebrow">BACK TO GRASHOF &nbsp; / &nbsp; WORK 02B &nbsp; / &nbsp; 16 DEC 2026</div>
+<h1>Where the unresolved URU positions went</h1>
+<p>The five-stop atlas left <b>158,385 of 608,463</b> candidate positions unresolved. A numerical replay recovered <b>22,349</b> valid joint configurations and excluded <b>136,036</b> targets. These counts describe grid nodes. They cannot establish continuous volumes or motion paths.</p>
+<section>
+<div class="row">
+<label>Geometry<select id="arm"></select></label>
+<label>Section<select id="plane"><option value="012">XY</option><option value="021">XZ</option><option value="120">YZ</option></select></label>
+<label class="slider">Slice &nbsp; <span id="offset"></span><input id="slice" type="range" min="-26" max="26" value="0" step="1"></label>
+<button id="center">Center</button><button id="jump">Next recovered pose</button>
+</div>
+<div class="muted num" id="view"></div>
+<div class="plots">
+<figure><figcaption>1 &nbsp; Ideal reach</figcaption><canvas id="c0" width="652" height="652" aria-label="Ideal reach at the selected section"></canvas><small id="n0"></small></figure>
+<figure><figcaption>2 &nbsp; Released five-stop solver</figcaption><canvas id="c1" width="652" height="652" aria-label="Initial five-stop grid decisions"></canvas><small id="n1"></small></figure>
+<figure><figcaption>3 &nbsp; Numerical replay</figcaption><canvas id="c2" width="652" height="652" aria-label="Rechecked five-stop grid positions"></canvas><small id="n2"></small></figure>
+</div>
+<div class="keys"><span style="--k:#cad9e8">Ideal reach</span><span style="--k:#244f72">Prior witness</span><span style="--k:#eda844">Unresolved in release</span><span style="--k:#00a383">Recovered witness</span><span style="--k:#9299ad">New exclusion</span><span style="--k:#e5e9ee">Outside first screen</span></div>
+<div id="point" aria-live="polite"></div>
+<p class="muted" style="margin:10px 0 0">Select a square to inspect its position. Green squares include joint angles in degrees. Try arm 08 in the central YZ section. Each square represents one sampled point. White space beyond the ideal workspace has no candidate.</p>
+</section>
+<section>
+<h2>Which arms lost reachable positions?</h2>
+<p class="muted">Whole-grid counts at 52 divisions. The first screen uses yaw and elbow limits with shoulder pitch and both wrist joints free. Only a strictly positive reach margin enters the solver.</p>
+<div style="overflow:auto"><table><thead><tr><th>Arm</th><th>Screened in</th><th>Unresolved</th><th>Recovered</th><th>Distance exclusions</th><th>Wrist exclusions</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>All arms</td><td>608,463</td><td>158,385</td><td>22,349</td><td>135,938</td><td>98</td></tr></tfoot></table></div>
+</section>
+<section><h2>What the evidence establishes</h2>
+<details open><summary>Position and full pointing answer different questions</summary>
+<p>A position needs one legal configuration. Full pointing requires a configuration for every direction at that position. The five-stop profile excludes full pointing everywhere, so every recovered position has partial pointing. The profile limits in joint order are [-60°, 60°], [-135°, 120°], [15°, 145°], [-165°, 165°] and [-165°, 165°].</p></details>
+<details><summary>How the numerical replay works</summary><p>The first three joints place the wrist center. The tool tip must be exactly one terminal link length away. Bounding that distance over the first three joint ranges excludes 135,938 nodes. For the remaining nodes, the audit locates distance crossings, inverts both wrist branches and validates each recovered pose by forward kinematics. Subdividing shoulder angles and bounding both wrist branches excludes 98 more. The bounds use floating-point guards. Formal outward-rounded verification remains open.</p></details>
+<details><summary>Why the published surface still needs work</summary><p>The original mesher assigns the same negative sign to unresolved and excluded nodes. Reclassifying nodes alone cannot certify a whole cell, a connection or the volume inside a triangulated surface. Nine of eleven reach meshes have multiple positive boundary components despite connected joint domains. In the thin-shell control, 1,832 face centers on each copied surface are inside a physically forbidden radius.</p></details>
+<details><summary>Review scope and reproducibility</summary><p>Source snapshot <code>2026-12-16_work02b_verified_release</code>. The diagrams use the same points as the release. The grid spacing equals 2 × 1.035 × (a + b + c) / 52. The analysis covers independent joint stops, without collision or path constraints. The companion archive contains the replay scripts, original point coordinates, full precision witnesses and the technical review.</p></details>
+</section>
+</main>
+<script id="data" type="application/json">__REPLACE_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent),$=s=>document.getElementById(s);
+const ids="xyz",fmt=x=>x.toLocaleString("en-US"),key=(x,y,z)=>x+26+53*(y+26+53*(z+26));
+const unkey=n=>[n%53-26,Math.floor(n/53)%53-26,Math.floor(n/2809)-26];
+let pin=null,chosen=-1;
+for(let i=0;i<data.length;i++)$("arm").add(new Option(data[i].id+" · "+data[i].name,String(i)));
+$("arm").value="7";$("plane").value="120";
+$("rows").innerHTML=data.map((r,i)=>'<tr id="r'+i+'"><td>'+r.id+' · '+r.name+'</td>'+[r.prior_yes+r.prior_unknown,r.prior_unknown,r.recovered_yes,r.excluded_distance,r.excluded_refinement].map(v=>"<td>"+fmt(v)+"</td>").join("")+"</tr>").join("");
+const color=["#f5f7f9","#e5e9ee","#244f72","#00a383","#9299ad","#9299ad"];
+const mapping=()=>[...$("plane").value].map(Number);
+function pos(i,j){const p=[0,0,0],[a,b,c]=mapping();p[a]=i;p[b]=j;p[c]=+$("slice").value;return p}
+function render(){
+ const r=data[+$("arm").value], [a,b,c]=mapping(),s=+$("slice").value, n=[0,0,0,0,0,0];
+ $("offset").textContent=ids[c]+" = "+(s*r.step).toFixed(4);
+ $("view").textContent="Lengths ("+r.lengths.join(", ")+")   ·   "+fmt(r.prior_unknown)+" unresolved in 3D   ·   "+fmt(r.recovered_yes)+" recovered   ·   "+fmt(r.excluded_distance+r.excluded_refinement)+" excluded";
+ data.forEach((_,i)=>$("r"+i).className=i===+$("arm").value?"hl":"");
+ for(let h=0;h<3;h++){
+  const ctx=$("c"+h).getContext("2d");ctx.clearRect(0,0,652,652);
+  for(let j=0;j<53;j++)for(let i=0;i<53;i++){
+   const p=pos(i-26,26-j),v=+r.g[key(...p)];if(!h)n[v]++;
+   if(!v)continue;
+   ctx.fillStyle=h===0?"#cad9e8":h===1&&v>=3?"#eda844":color[v];
+   ctx.fillRect(35+i*11,35+j*11,10,10);
+  }
+  ctx.fillStyle="#344e62";ctx.font="600 21px system-ui";ctx.textAlign="center";ctx.fillText("+"+ids[b],326,25);ctx.fillText("-"+ids[b],326,642);ctx.fillText("+"+ids[a],635,334);ctx.fillText("-"+ids[a],17,334);
+  if(pin){let x=35+11*(pin[a]+26),y=35+11*(26-pin[b]);ctx.lineWidth=5;ctx.strokeStyle="white";ctx.strokeRect(x-3,y-3,16,16);ctx.lineWidth=3;ctx.strokeStyle="#152636";ctx.strokeRect(x-2,y-2,14,14)}
+ }
+ $("n0").textContent=fmt(2809-n[0])+" ideal positions";
+ $("n1").textContent=fmt(n[2])+" reached · "+fmt(n[3]+n[4]+n[5])+" unresolved";
+ $("n2").textContent=fmt(n[3])+" recovered · "+fmt(n[4]+n[5])+" newly excluded";
+ if(pin){const k=key(...pin),v=+r.g[k],t=["Outside ideal reach","Outside the positive-margin screen","Previously witnessed","Recovered position","Excluded by wrist-center distance","Excluded by the two wrist branches"][v];
+ $("point").textContent="p = ("+pin.map(v=>(v*r.step).toFixed(5)).join(", ")+")   ·   "+t+(v===3?"   ·   q = ("+r.q[k].map(v=>v.toFixed(3)+"°").join(", ")+")":"");}
+ else $("point").textContent="Select any grid point, or use Next recovered pose to inspect a configuration the release missed.";
+}
+for(let h=0;h<3;h++)$("c"+h).onclick=e=>{const rect=e.currentTarget.getBoundingClientRect(), i=Math.floor(((e.clientX-rect.left)*652/rect.width-35)/11),j=Math.floor(((e.clientY-rect.top)*652/rect.height-35)/11);if(i<0||j<0||i>52||j>52)return;pin=pos(i-26,26-j);render()};
+function reset(){pin=null;chosen=-1;render()}
+$("center").onclick=()=>{$("slice").value="0";reset()};$("slice").oninput=reset;
+$("arm").onchange=$("plane").onchange=$("center").onclick;
+$("jump").onclick=()=>{const r=data[+$("arm").value],keys=Object.keys(r.q),c=mapping()[2];let list=keys.filter(k=>unkey(+k)[c]===+$("slice").value);if(!list.length)list=keys;chosen=(list.indexOf(String(chosen))+1)%list.length;chosen=+list[chosen];pin=unkey(chosen);$("slice").value=String(pin[c]);render()};
+render();
+</script></html>

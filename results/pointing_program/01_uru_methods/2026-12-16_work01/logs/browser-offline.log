@@ -1,0 +1,5 @@
+Passed offline browser checks for modes, exact seam/poles, fixed-query invariants, camera, saved replay, V3 sections and morph, narrow layout and print.
+V2 passed offline original-view parity, both overlays, radius changes, heading/target preview, requested markers, shaded direction sphere, stable arm readout, 3D target animation, camera and narrow layout.
+Offline Family A–D routes passed. Verified interaction and captured 25 displayed poses.
+Six-family lab passed offline F/G controls, meshes, source/child playback, singular strata and 20 new gallery cases. Captured 11 F/G poses.
+Passed ten fixed-target presets, deep links, mesh routes, OBJ exports, articulation, narrow and print.

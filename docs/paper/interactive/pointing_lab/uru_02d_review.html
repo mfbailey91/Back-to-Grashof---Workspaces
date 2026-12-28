@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URU 02D · Joint-limit reconstruction</title>
+  <link rel="stylesheet" href="uru_02d_review.css">
+  <script defer src="review-data.js"></script>
+  <script defer src="uru_02d_review.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Pointing Workspace Atlas · Family A</p>
+    <h1>Which joint limits removed this part of the workspace?</h1>
+    <p>Explore the same physical targets in the frozen 02C meshes and two independent 02D prototypes. The prototypes report guarded numerical cells, and their formal cell status is open.</p>
+  </header>
+  <div class="notice" id="disposition">Development preview · neither candidate selected · volume and topology blocked</div>
+  <section aria-labelledby="case-heading">
+    <h2 id="case-heading">Physical case</h2>
+    <div class="controls">
+      <label>Case <select id="case"></select></label>
+      <label>Target <select id="point"></select></label>
+      <label>Quantity
+        <select id="quantity"><option value="reach">Position reach</option><option value="full">Full pointing</option></select>
+      </label>
+    </div>
+    <p id="description"></p>
+    <p id="profile"></p>
+    <div class="panes">
+      <figure>
+        <canvas id="cut" width="640" height="500" aria-label="Horizontal XYZ cut with ideal and frozen limited mesh contours"></canvas>
+        <figcaption id="cut-caption"></figcaption>
+      </figure>
+      <div>
+        <fieldset id="layers">
+          <legend>Section layers</legend>
+          <label><input type="checkbox" data-layer="ideal" checked> Ideal</label>
+          <label><input type="checkbox" data-layer="limited" checked> Limited</label>
+          <label><input type="checkbox" data-layer="lost" checked> Excess / missed reach</label>
+          <label><input type="checkbox" data-layer="unresolved" checked> Unresolved</label>
+          <label><input type="checkbox" data-layer="contacts" checked> Contacts</label>
+          <label><input type="checkbox" data-layer="defects" checked> Mesh defects</label>
+        </fieldset>
+        <div id="trace"></div>
+        <dl id="evidence"></dl>
+        <p class="actions">
+          <a id="editor">Open exact section in the Lab</a>
+          <a id="robot">Open articulated Lab</a>
+        </p>
+      </div>
+    </div>
+    <div class="actions">
+      <a id="section-csv" download="sections.csv">Download section CSV</a>
+      <a id="json" download>Download selected evidence JSON</a>
+      <a id="obj" download>Download A-refined OBJ</a>
+      <a href="gates.json">Verification and open cases</a>
+    </div>
+  </section>
+  <section>
+    <h2>Arm 02 lattice shifts</h2>
+    <p>Center exclusions are reproduced from the serialized surface. A flagged-area fraction counts each face once when an audit probe fails.</p>
+    <div id="phases"></div>
+  </section>
+  <footer><a href="review-receipt.json">Review receipt</a> · <a href="baseline/manifest.json">Pinned baseline</a> · <a href="pilot/manifest.json">Development pilot</a></footer>
+</main>
+</body>
+</html>

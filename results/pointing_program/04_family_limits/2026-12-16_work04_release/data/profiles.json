@@ -1,0 +1,840 @@
+{
+  "collision_model": "omitted",
+  "profiles": [
+    {
+      "digest": "30f27dfa4b9850c6258b3e7e9cb89e7b95fc39b8343ca2102a6edd2500b5e1b8",
+      "id": "b-free",
+      "payload": {
+        "family": "B",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "b-free",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "e7b1d99fcbeced6a4cb0480e04cb8e8a24bb0b4105b247c145cd28825bfb7de5",
+      "id": "b-wrong-base-arc",
+      "payload": {
+        "family": "B",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "inclusive": true,
+              "kind": "locked",
+              "value": 0.0
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "b-wrong-base-arc",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "e3f778cba456f2b0617375029643578d9d2adbd18fa0f6a823986600b6292e47",
+      "id": "b-calibrated-lifted-seam",
+      "payload": {
+        "family": "B",
+        "joints": [
+          {
+            "calibration_sign": -1,
+            "calibration_zero": 6.283185307179586,
+            "domain": {
+              "components": [
+                {
+                  "lower": 6.2182787221397,
+                  "lower_inclusive": true,
+                  "upper": 6.2782787221397,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": -0.1,
+            "domain": {
+              "components": [
+                {
+                  "lower": -0.83,
+                  "lower_inclusive": true,
+                  "upper": -0.7699999999999999,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": -1,
+            "calibration_zero": 0.5,
+            "domain": {
+              "components": [
+                {
+                  "lower": -0.12999999999999998,
+                  "lower_inclusive": true,
+                  "upper": -0.06999999999999998,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": -0.3,
+            "domain": {
+              "components": [
+                {
+                  "lower": 0.07000000000000003,
+                  "lower_inclusive": true,
+                  "upper": 0.13000000000000003,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": -1,
+            "calibration_zero": 0.7,
+            "domain": {
+              "components": [
+                {
+                  "lower": 1.57,
+                  "lower_inclusive": true,
+                  "upper": 1.6300000000000001,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "b-calibrated-lifted-seam",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "08adf11c4e1a2754b201096cc2db884a99a09660ad88a89399f336c43062b1e6",
+      "id": "c-negative-hinge",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "components": [
+                {
+                  "lower": -1.1344640137963142,
+                  "lower_inclusive": true,
+                  "upper": -0.9599310885968813,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-negative-hinge",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "92e58083ca65438fbc4dc1c0224089a9febbdab41635e089f98cfcd7c19c3b4b",
+      "id": "c-positive-hinge",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "components": [
+                {
+                  "lower": 0.9599310885968813,
+                  "lower_inclusive": true,
+                  "upper": 1.1344640137963142,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-positive-hinge",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "a6681d3276dfbcfa6130b5f62fc91b46efd086c4e6a108f6396ca31e779c2cc4",
+      "id": "c-coupled-no",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "inclusive": true,
+              "kind": "locked",
+              "value": 1.0471975511965976
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-coupled-no",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "b720a68fc97ab8ddd69241268f7a7ea7cadc83962ac5c2977dbcc3df1849e93a",
+      "id": "c-coupled-yes",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "inclusive": true,
+              "kind": "locked",
+              "value": 1.5707963267948966
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-coupled-yes",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "1e97f4cb14dd307f3108f146696e172b8ea367bcdea43daeb2617672dda71e50",
+      "id": "c-lifted-seam",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "components": [
+                {
+                  "lower": 5.1487212933832724,
+                  "lower_inclusive": true,
+                  "upper": 5.323254218582705,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-lifted-seam",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "a7c0565d1833b66ea4f3196363f155226c9d5c40f8c66e6e14718b779f6a6ee5",
+      "id": "c-calibrated-sign",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": -1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "components": [
+                {
+                  "lower": 0.9599310885968813,
+                  "lower_inclusive": true,
+                  "upper": 1.1344640137963142,
+                  "upper_inclusive": true
+                }
+              ],
+              "kind": "closed_lifted_interval_union"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-calibrated-sign",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "a6780c83ea63b130801ea0a7ff0381efdfb6b30faf06724a164263cd3630b9e1",
+      "id": "c-near-zero-unknown",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "inclusive": true,
+              "kind": "locked",
+              "value": 0.0
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-near-zero-unknown",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "13810c2e9e4f82f4fabc17cf759e6d69ab39dcfbdc6fa59100a618f6de17dfdf",
+      "id": "c-free-zero-tool",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-free-zero-tool",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    },
+    {
+      "digest": "7636604ca41dd069e749eda691dc46941d446bf13d3b31192e5dc0e6b6a46f3a",
+      "id": "c-scale-contact",
+      "payload": {
+        "family": "C",
+        "joints": [
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q1",
+            "order": 1,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q2",
+            "order": 2,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q3",
+            "order": 3,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "kind": "unrestricted"
+            },
+            "name": "q4",
+            "order": 4,
+            "unit": "rad"
+          },
+          {
+            "calibration_sign": 1,
+            "calibration_zero": 0.0,
+            "domain": {
+              "inclusive": true,
+              "kind": "locked",
+              "value": -1.0471975511965976
+            },
+            "name": "q5",
+            "order": 5,
+            "unit": "rad"
+          }
+        ],
+        "model_revision": "pointing_families_source_v1",
+        "name": "c-scale-contact",
+        "schema": "pointing_physical_limit_profile_v1"
+      }
+    }
+  ],
+  "schema": "pointing_program_04_profile_manifest_v1",
+  "solver_versions": {
+    "B": "limited_b_v1",
+    "C": "limited_c_v1"
+  },
+  "units": {
+    "angle": "rad",
+    "length": "common"
+  }
+}

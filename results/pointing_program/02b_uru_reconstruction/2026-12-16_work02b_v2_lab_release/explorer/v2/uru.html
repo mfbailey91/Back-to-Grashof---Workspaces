@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URU · Joint-limited pointing workspaces</title>
+<link rel="stylesheet" href="uru.css">
+</head>
+<body>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#cfdfed"/><path d="M7 28L16 9L30 23L24 28" fill="none" stroke="#65d8c1" stroke-width="3"/><g fill="white"><circle cx="7" cy="28" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="30" cy="23" r="3"/></g><circle cx="24" cy="28" r="3" fill="#ffad57"/></svg>
+<div><strong>Pointing Laboratory</strong><small>FAMILY A &nbsp; / &nbsp; URU &nbsp; · &nbsp; 5R</small></div></div>
+<nav><button id="workTab" aria-pressed="true">Reconstruction</button><button id="atlasTab" aria-pressed="false">Workspace atlas</button><a id="idealLink" href="index.html?lab=v2">Open in URU lab ↗</a></nav>
+</header>
+<main>
+<aside class="box">
+<form id="setup">
+<div class="over">01 &nbsp; Mechanism</div>
+<label for="case">Arm geometry</label><select id="case"></select>
+<div id="lengths" class="triple"></div>
+<div class="over">02 &nbsp; Joint travel · degrees</div>
+<label for="profile">Limit profile</label>
+<select id="profile">
+<option value="sector">Yaw + elbow · broad</option>
+<option value="worked">Work 02 · narrow sector</option>
+<option value="yaw">Shoulder yaw only</option>
+<option value="elbow">Elbow only</option>
+<option value="five">Five stops · sampled</option>
+<option value="free">All joints free</option>
+<option value="custom">Custom</option>
+</select>
+<div class="stop"><span>Enable</span><span>Lower</span><span>Upper</span></div>
+<div id="limits"></div>
+<p class="note">Unchecked joints rotate freely. Enter 170 to 190 for an interval crossing 180°. Equal ends lock a joint.</p>
+<div class="pair"><label>Resolution<select id="res"><option>32</option><option selected>52</option><option>76</option><option>100</option></select></label>
+<label>Directions<select id="count"><option>18</option><option>54</option><option selected>126</option><option>254</option></select></label></div>
+<button class="primary" id="apply">Rebuild meshes</button>
+<div id="status" role="status"></div>
+</form>
+<details><summary>Interpretation</summary>
+<p>The base is fixed at O. All lengths use the same arbitrary unit. We ask whether some assembly reaches a target, and whether every tool direction is possible there. These are static tests.</p>
+<p>With q₂, q₄ and q₅ free, the wrist occupies the intersection of a radial shell and the allowed yaw planes, including the opposite bearing. A target is reachable if its wrist sphere intersects this set. Full pointing requires the entire sphere to fit.</p>
+<p>Additional stops use a position-only wrist-pair reduction. Direction controls are recorded separately and never decide reach. The shipped five-stop profile has an exact missing-direction proof for full pointing; other incomplete sphere searches remain unresolved.</p>
+<p>Meshes approximate established solids and retain uncertainty metadata. Thin regions, unresolved connections and zero-volume contacts stay visible instead of being filled. The point test runs independently. Orange marks the requested target. Arm lines show a verified posture only when the limited inverse admits it.</p>
+<p>Profiles are examples. No collision, roll, load or continuous path constraints are modeled.</p>
+</details>
+</aside>
+<article>
+<div id="work">
+<div class="heading"><div><h1>Pointing workspace</h1><p id="summary"></p></div>
+<button id="download">↓ Limited OBJ</button></div>
+<div id="tools">
+<div class="switch" id="layers"><button data-mode="combined" aria-pressed="true">Both</button><button data-mode="reachable">Reachable</button><button data-mode="full_pointing">Full pointing</button></div>
+<label><input type="checkbox" id="cut" checked> Cutaway</label>
+<label><input type="checkbox" id="wire"> Edges</label>
+<label><input type="checkbox" id="arm" checked> Arm</label>
+<button id="top">Top</button><button id="reset">Reset view</button>
+</div>
+<div class="compare">
+<section class="box"><div class="top"><h2>Ideal</h2><span class="badge" id="istate"></span></div>
+<canvas id="ideal" aria-label="Ideal workspace mesh"></canvas>
+<div class="stats" id="istat"></div></section>
+<section class="box"><div class="top"><h2>Joint-limited</h2><span class="badge" id="lstate"></span></div>
+<canvas id="pruned" aria-label="Joint-limited workspace mesh"></canvas>
+<div class="stats" id="lstat"></div></section>
+</div>
+<div class="legend"><span><i></i><span id="reachKey">Reachable</span></span><span><i class="green"></i>Full pointing</span><span id="sampleKey" hidden><i class="purple"></i>All tested directions</span><span><i class="orange"></i>Target</span><span>Drag to orbit · scroll to zoom</span></div>
+<p id="caution"></p>
+<div class="details">
+<section class="box"><div class="top"><h2>Target section</h2><select aria-label="Cartesian section" id="plane"><option>XY</option><option>XZ</option><option>YZ</option></select></div><canvas id="slice" aria-label="Click to place a target on the plane"></canvas>
+<p id="sectionText"></p></section>
+<section class="box"><div class="top"><h2>Direction test</h2><span id="answer" class="badge"></span></div>
+<form id="probe">
+<div class="query"><span>Target</span><div id="target" class="triple"></div></div>
+<div class="query"><span>Direction</span><div id="direction" class="triple"></div></div>
+<div id="presets"><span>Move to</span><button type="button" data-to="1,0,0">+x</button><button type="button" data-to="0,1,0">+y</button><button type="button" data-to="-1,0,0">−x</button><button type="submit">Test request</button></div>
+</form>
+<p id="witness"></p><div id="angles"></div>
+</section>
+</div>
+</div>
+<div id="atlas" hidden>
+<div class="heading"><div><h1>Pointing Workspace Atlas</h1><p>Ten URU arms at the same scale. Select an arm to load its 3D meshes.</p></div>
+<button id="csv">↓ CSV</button></div>
+<p id="atlasMethod"></p>
+<div class="legend"><span><i></i>Reachable</span><span><i class="green"></i>Full pointing</span><span id="akey"><i class="purple"></i>All tested directions</span></div>
+<div id="cards"></div>
+</div>
+<footer>URU &nbsp; / &nbsp; Work 02 &nbsp; · &nbsp; Static joint limits only. Mesh volumes are numerical estimates in cubic length units. <button id="save">Save query JSON</button></footer>
+</article>
+</main>
+<script src="pointing_math.js"></script>
+<script src="workspace_cases.js"></script>
+<script src="uru_surface.js"></script>
+<script src="uru_inverse.js"></script>
+<script src="uru_position.js"></script>
+<script src="uru_request.js"></script>
+<script src="uru_model.js"></script>
+<script src="uru_view.js"></script>
+<script src="uru_ui.js"></script>
+</body></html>

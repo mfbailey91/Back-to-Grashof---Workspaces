@@ -1,0 +1,80 @@
+{
+  "scope": "Sampled FK replay of T1-T5, A04 witness, A05 pointwise sweep only",
+  "source_sha256": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2",
+  "controls_sha256": "046e3b03ef58d5279a9a84d1f088c1991d6df371fec66ea00deae4f2d821ae5b",
+  "paths": [
+    {
+      "id": "T1",
+      "samples": 721,
+      "max_scaled_position_error": 1.7289113912308464e-16,
+      "max_joint_closure_rad": 2.4492935982947064e-16,
+      "max_increment_rad": 0.008726646259971993,
+      "sampled_winding": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "T2",
+      "samples": 721,
+      "max_scaled_position_error": 3.8192833126881126e-16,
+      "max_joint_closure_rad": 2.4492935982947064e-16,
+      "max_increment_rad": 0.009973480838144866,
+      "sampled_winding": [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "T3",
+      "samples": 721,
+      "max_scaled_position_error": 5.401282259348771e-16,
+      "max_joint_closure_rad": 2.4492935982947064e-16,
+      "max_increment_rad": 0.021985928750341444,
+      "sampled_winding": [
+        0,
+        0,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "T4",
+      "samples": 721,
+      "max_scaled_position_error": 2.9186928957333105e-16,
+      "max_joint_closure_rad": 2.4492935982947064e-16,
+      "max_increment_rad": 0.008726646259971993,
+      "sampled_winding": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "T5",
+      "samples": 721,
+      "max_scaled_position_error": 3.1782771399195483e-16,
+      "max_joint_closure_rad": 2.4492935982947064e-16,
+      "max_increment_rad": 0.008726646259971993,
+      "sampled_winding": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "A05_pointwise_samples": 721,
+  "A05_max_error": 1.6198112029723596e-15,
+  "A04_witness_error": 1.3777276490407724e-16
+}

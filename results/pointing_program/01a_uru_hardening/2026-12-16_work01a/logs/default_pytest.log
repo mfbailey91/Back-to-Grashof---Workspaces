@@ -1,0 +1,24 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 38%]
+.....................s.................................................. [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+........................................................................ [ 93%]
+.................................................................        [100%]
+=============================== warnings summary ===============================
+tests/test_l5_direct_truth_oracle_agreement.py::test_no_accepted_solution_violates_strict_shell
+  /Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces/src/grashof_workspace/spatial_experiments/l5_reconstruction/direct_truth.py:116: UserWarning: The balance properties of Sobol' points require n to be a power of 2.
+    raw = engine.random(count)
+
+tests/test_l5_spherical_chart.py::test_singular_poles_are_reported
+  /Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces/src/grashof_workspace/spatial_experiments/l5_reconstruction/spherical_chart.py:57: UserWarning: Gimbal lock detected. Setting third angle to zero since it is not possible to uniquely determine all angles.
+    alpha, beta, lam = (float(v) for v in rot.as_euler("zyz"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+928 passed, 1 skipped, 3 deselected, 2 warnings in 319.10s (0:05:19)

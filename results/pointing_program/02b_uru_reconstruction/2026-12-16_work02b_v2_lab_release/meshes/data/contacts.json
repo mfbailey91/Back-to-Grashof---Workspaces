@@ -1,0 +1,14 @@
+{
+  "schema": "uru_02b_contacts_v1",
+  "records": [
+    {
+      "id": "09",
+      "profile": "ideal",
+      "layer": "full_pointing",
+      "radii": [
+        0,
+        1.5
+      ]
+    }
+  ]
+}

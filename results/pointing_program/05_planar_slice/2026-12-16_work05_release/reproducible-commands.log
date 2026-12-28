@@ -1,0 +1,5 @@
+PYTHONPATH=src python -B docs/pointing_program/verify_controls.py --source
+PYTHONPATH=src python -B scripts/run_pointing_work05.py <fresh-output>
+PYTHONPATH=src python -B -m pytest -p no:cacheprovider -o addopts= -q tests/test_pointing_planar_slice.py tests/test_pointing_families_leaves.py tests/test_pointing_families_source.py tests/test_pointing_work05_exporter.py
+python -B -m ruff check --no-cache src/grashof_workspace/pointing_families/section_frame.py src/grashof_workspace/pointing_families/planar_slice.py src/grashof_workspace/pointing_families/leaves.py scripts/run_pointing_work05.py
+MYPY_CACHE_DIR=<outside-repository> python -B -m mypy --strict src/grashof_workspace/pointing_families/section_frame.py src/grashof_workspace/pointing_families/planar_slice.py src/grashof_workspace/pointing_families/leaves.py scripts/run_pointing_work05.py

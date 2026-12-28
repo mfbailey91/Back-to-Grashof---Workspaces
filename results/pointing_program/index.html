@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pointing Program · Results review</title>
+<style>
+:root {
+  --ink: #172630;
+  --muted: #5a6b73;
+  --navy: #102b3a;
+  --teal: #087f7a;
+  --teal-dark: #075d5a;
+  --teal-soft: #e4f3f0;
+  --green: #157253;
+  --green-soft: #e3f3eb;
+  --amber: #9a6510;
+  --amber-soft: #fff2d8;
+  --blue-soft: #e8f0f6;
+  --paper: #fffefa;
+  --wash: #f2f3ed;
+  --line: #d9ddd7;
+  --shadow: 0 16px 45px rgba(23, 38, 48, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+a { color: var(--teal-dark); text-underline-offset: .17em; }
+a:hover { color: var(--navy); }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid #f5ad3d;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: white;
+  padding: .65rem .9rem;
+}
+.skip-link:focus { top: 1rem; }
+.shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+.hero {
+  color: white;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(91, 205, 192, .22), transparent 28rem),
+    linear-gradient(135deg, #0b2433, #133d48 68%, #0f5552);
+  padding: 58px 0 44px;
+  border-bottom: 5px solid #66bdb3;
+}
+.eyebrow {
+  margin: 0 0 .6rem;
+  color: #92d8d0;
+  font: 700 .75rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+h1 { margin: 0; max-width: 850px; font-size: clamp(2.35rem, 6vw, 5.2rem); line-height: .97; letter-spacing: -.055em; }
+.hero-lead { max-width: 780px; margin: 1.35rem 0 0; color: #d9e8e8; font-size: clamp(1rem, 2vw, 1.22rem); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0 0; }
+.hero-meta span {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  border-radius: 999px;
+  padding: .42rem .72rem;
+  font: 600 .75rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.boundary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .8rem;
+  max-width: 920px;
+  margin-top: 1.6rem;
+  padding: .85rem 1rem;
+  border-left: 4px solid #efb44f;
+  background: rgba(9, 29, 40, .45);
+  color: #f7ebd2;
+}
+.boundary strong { color: #ffd480; }
+
+.review-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,254,250,.96);
+  backdrop-filter: blur(10px);
+}
+.review-nav .shell { display: flex; gap: .2rem; overflow-x: auto; padding: .55rem 0; }
+.review-nav a {
+  flex: 0 0 auto;
+  color: #314851;
+  padding: .42rem .65rem;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.review-nav a:hover { background: var(--teal-soft); color: var(--teal-dark); }
+
+main { padding: 38px 0 72px; }
+section { scroll-margin-top: 70px; }
+.section-kicker {
+  margin: 0 0 .3rem;
+  color: var(--teal-dark);
+  font: 700 .72rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+h2 { margin: 0 0 .7rem; color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.55rem); line-height: 1.08; letter-spacing: -.035em; }
+.section-intro { max-width: 790px; margin: 0 0 1.5rem; color: var(--muted); }
+
+.metrics { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-bottom: 38px; }
+.metric {
+  min-height: 128px;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 6px 20px rgba(23,38,48,.04);
+}
+.metric strong { display: block; color: var(--navy); font-size: 1.72rem; line-height: 1; letter-spacing: -.04em; }
+.metric span { display: block; margin-top: .55rem; color: var(--muted); font-size: .79rem; }
+
+.quick-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 44px; }
+.quick-links a, .file-links a {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c8d4d2;
+  border-radius: 7px;
+  background: white;
+  padding: .48rem .68rem;
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.quick-links a:hover, .file-links a:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+.table-wrap { overflow-x: auto; margin-bottom: 50px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+th, td { padding: .8rem .9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { color: #e8f5f3; background: var(--navy); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
+tbody th { width: 18%; color: var(--navy); background: #f8f8f4; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+.badge {
+  display: inline-block;
+  margin: 0 .3rem .25rem 0;
+  padding: .27rem .5rem;
+  border-radius: 999px;
+  font: 800 .66rem/1.05 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.pass { color: var(--green); background: var(--green-soft); border: 1px solid #b9ddce; }
+.held { color: var(--amber); background: var(--amber-soft); border: 1px solid #ebd29d; }
+.neutral { color: #3e5968; background: var(--blue-soft); border: 1px solid #cad9e5; }
+
+.evidence-lanes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 50px; }
+.lane { padding: 1.2rem; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+.lane::before { display: block; width: 38px; height: 4px; margin-bottom: .8rem; border-radius: 4px; content: ""; background: var(--teal); }
+.lane:nth-child(2)::before { background: #b56e31; }
+.lane:nth-child(3)::before { background: #526bad; }
+.lane h3 { margin: 0 0 .4rem; color: var(--navy); font-size: 1rem; }
+.lane p { margin: 0; color: var(--muted); font-size: .84rem; }
+
+.releases { display: grid; gap: 18px; }
+.release {
+  overflow: hidden;
+  scroll-margin-top: 70px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.release-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 1rem;
+  padding: 1.35rem 1.45rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.release-number { color: var(--teal); font: 800 .75rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+.release h3 { margin: .25rem 0 0; color: var(--navy); font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.08; letter-spacing: -.025em; }
+.release-summary { max-width: 740px; margin: .55rem 0 0; color: var(--muted); font-size: .91rem; }
+.release-status { text-align: right; white-space: nowrap; }
+.release-status small { display: block; color: var(--muted); font-size: .7rem; }
+.release-body { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; padding: 1.35rem 1.45rem 1.45rem; }
+.release-body h4 { margin: 0 0 .45rem; color: var(--navy); font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
+.result-list { margin: 0; padding-left: 1.15rem; font-size: .86rem; }
+.result-list li + li { margin-top: .35rem; }
+.delta { margin: .95rem 0 0; padding: .85rem 1rem; border-left: 3px solid var(--teal); background: #eff7f5; font-size: .83rem; }
+.delta strong { color: var(--teal-dark); }
+.file-links { display: flex; flex-wrap: wrap; gap: .42rem; }
+.file-links a { font-size: .72rem; }
+details { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+summary { color: var(--navy); cursor: pointer; font-size: .8rem; font-weight: 800; }
+details p { margin: .55rem 0 0; color: var(--muted); font-size: .81rem; }
+.need { color: #744d0d; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 1.5rem 0 50px; }
+.gallery figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 7px 22px rgba(23,38,48,.06); }
+.gallery a { display: block; background: #e7ece8; }
+.gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.gallery figcaption { padding: .7rem .8rem .8rem; color: var(--muted); font-size: .76rem; }
+.gallery figcaption strong { display: block; margin-bottom: .15rem; color: var(--navy); font-size: .82rem; }
+
+.open-cases { margin-bottom: 44px; }
+.verification {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 18px;
+  margin-bottom: 44px;
+  padding: 1.4rem;
+  border-radius: 14px;
+  color: #eaf5f4;
+  background: var(--navy);
+}
+.verification h2 { color: white; }
+.verification p { color: #c6dadb; }
+.verification ul { margin: 0; padding-left: 1.15rem; font-size: .84rem; }
+.verification li + li { margin-top: .4rem; }
+.verification code { color: #a7e4db; }
+
+.preserved { margin-bottom: 44px; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.preserved details { margin: 0; border: 0; padding: 0; }
+.preserved .file-links { margin-top: .8rem; }
+.closing {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid #e5c783;
+  border-radius: 12px;
+  background: #fff5dd;
+  color: #63440c;
+}
+.closing strong { color: #4c3308; }
+footer { margin-top: 45px; color: var(--muted); font: .72rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+@media (max-width: 900px) {
+  .metrics { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .shell { width: min(100% - 24px, 1180px); }
+  .hero { padding: 42px 0 34px; }
+  .boundary { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .evidence-lanes, .release-body, .verification { grid-template-columns: 1fr; }
+  .release-head { grid-template-columns: 1fr; }
+  .release-status { text-align: left; }
+}
+@media (max-width: 470px) {
+  .metrics, .gallery { grid-template-columns: 1fr; }
+  .metric { min-height: 0; }
+  .release-head, .release-body { padding-left: 1rem; padding-right: 1rem; }
+}
+@media print {
+  body { background: white; font-size: 10pt; }
+  .hero { padding: 22px 0; background: var(--navy) !important; print-color-adjust: exact; }
+  .review-nav, .gallery { display: none; }
+  main { padding-top: 20px; }
+  .release, .table-wrap { box-shadow: none; break-inside: avoid; }
+  details > * { display: block !important; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to results</a>
+
+<header class="hero">
+  <div class="shell">
+    <p class="eyebrow">Characterization of manipulator workspaces · 17 December 2026</p>
+    <h1>Pointing Program<br>results review</h1>
+    <p class="hero-lead">A single offline index for the reviewed and corrected source work through milestone 05, with Work 02C as the current joint-limited URU reconstruction.</p>
+    <div class="hero-meta" aria-label="Review provenance">
+      <span>HEAD c48dfd9e…e2d2a</span>
+      <span>research/uru-02b</span>
+      <span>no commit · merge · push</span>
+      <span>historical evidence preserved</span>
+    </div>
+    <div class="boundary">
+      <strong>Claim boundary</strong>
+      <span>No sampled grid, local trace, numerical root ordering or planar restriction is presented as a global spatial certificate.</span>
+    </div>
+  </div>
+</header>
+
+<nav class="review-nav" aria-label="Results sections">
+  <div class="shell">
+    <a href="#overview">Overview</a>
+    <a href="#matrix">Gate matrix</a>
+    <a href="#release-02c">02C</a>
+    <a href="#release-01a">01A</a>
+    <a href="#release-02">02</a>
+    <a href="#release-03">03</a>
+    <a href="#release-04">04</a>
+    <a href="#release-05">05</a>
+    <a href="#visuals">Visual evidence</a>
+    <a href="#unresolved">Open cases</a>
+    <a href="#verification">Verification</a>
+  </div>
+</nav>
+
+<main id="main" class="shell">
+  <section id="overview" aria-labelledby="overview-title">
+    <p class="section-kicker">Review at a glance</p>
+    <h2 id="overview-title">What landed, and what did not</h2>
+    <p class="section-intro">The implementation review found 23 discrepancies beyond its two positive controls. The corrective 01A–05 bundle passes all 25 groups, and Work 02C adds the current reviewed joint-limited URU solver, reconstruction and offline Lab. Earlier releases remain historical review inputs; unresolved classifications, quantitative mesh claims and physical motion remain visible.</p>
+    <div class="closing" style="margin-bottom:18px"><strong>Current limited-URU evidence:</strong> <a href="02c_uru/2026-12-17_work02c_release_authoritative/explorer/index.html">open the 02C Pointing Lab</a> · <a href="02c_uru/2026-12-17_work02c_release_authoritative/explorer/review.html">inspect refined mesh centers</a> · <a href="02c_uru/2026-12-17_work02c_release_authoritative/manifest.json">read the checksummed manifest</a>. The Lab browser gate passes; 601 mixed classifications and 288 project-solver headings remain <code>UNKNOWN</code>, quantitative mesh/topology is <code>BLOCKED</code>, and physical motion is <code>NOT_RUN</code>.</div>
+    <div class="closing" style="margin-bottom:18px"><strong>Primary 01A–05 corrective evidence:</strong> <a href="corrective_01a_05/2026-12-16_review_repairs/manifest.json">open the corrective manifest</a> · <a href="corrective_01a_05/2026-12-16_review_repairs/review/CORRECTIVE_01A_05.md">read the implementation response</a>. Its historical Lab browser replay remains blocked and is not rewritten by the separate 02C pass.</div>
+    <div class="metrics">
+      <div class="metric"><strong>25 / 25</strong><span>independent review groups passed</span></div>
+      <div class="metric"><strong>389</strong><span>review-targeted Python tests passed</span></div>
+      <div class="metric"><strong>11</strong><span>intentional held or not-run gates</span></div>
+      <div class="metric"><strong>81 / 81</strong><span>strict-interior B rings recovered</span></div>
+      <div class="metric"><strong>48</strong><span>files in deterministic source archive</span></div>
+    </div>
+    <div class="quick-links" aria-label="Program documentation">
+      <a href="../../docs/CURRENT_STATUS.md">Current status</a>
+      <a href="../../docs/ROADMAP.md">Roadmap</a>
+      <a href="../../docs/pointing_program/README.md">Program chapters</a>
+      <a href="../../docs/pointing_program/VERIFICATION.md">Verification ledger</a>
+      <a href="../../docs/pointing_program/CORRECTIVE_01A_05.md">Corrective report</a>
+      <a href="../../docs/paper/interactive/pointing_lab/index.html">Open Pointing Lab</a>
+      <a href="02c_uru/2026-12-17_work02c_release_authoritative/explorer/review.html">Open 02C mesh review</a>
+      <a href="02c_uru/2026-12-17_work02c_release_authoritative/standalone/URU_02C.html">Open standalone 02C</a>
+    </div>
+  </section>
+
+  <section id="matrix" aria-labelledby="matrix-title">
+    <p class="section-kicker">Gate matrix</p>
+    <h2 id="matrix-title">The fast review path</h2>
+    <p class="section-intro">“Held” means the evidence dependency was not met or the experiment was deliberately not run. It is not silently counted as a pass or a failure.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Gate status for the current Work 02C release and pointing-program releases 01A through 05</caption>
+        <thead><tr><th>Release</th><th>Passed scope</th><th>Held scope</th><th>Review state</th></tr></thead>
+        <tbody>
+          <tr><th>02C · URU reconstruction</th><td>Exact Solver-V3 point decisions, independent FK replay, ten arms plus W, refined review atlas and offline articulated Lab</td><td>601 mixed classifications · 288 direction-solver headings · quantitative mesh/topology · physical motion</td><td><span class="badge pass">source + browser pass</span><span class="badge held">unknown / blocked</span></td></tr>
+          <tr><th>01A · Hardening</th><td>Corrected exact decisions, query-bound records, source FK replay and explicit derived-plane UI state</td><td>Fresh offline browser replay and replacement capture</td><td><span class="badge pass">source pass</span><span class="badge held">browser blocked</span></td></tr>
+          <tr><th>02 · URU limits</th><td>02.1 profiles · 02.2 exact two-stop controls · 02.3 all regular inverse branches</td><td>02.4 adaptive certified bounds · 02.5 physical motion</td><td><span class="badge pass">4 pass</span><span class="badge held">2 held</span></td></tr>
+          <tr><th>03 · B/C atlases</th><td>Six-family audit · exact B events in Python/browser · exact C sections</td><td>Positive-offset C cap cover · Lab promotion · reconstruction</td><td><span class="badge pass">4 pass</span><span class="badge held">3 held</span></td></tr>
+          <tr><th>04 · B/C limits</th><td>Limited B and C source queries · production and independent FK</td><td>Profile-aware Lab · D/F/G comparison · physical motion</td><td><span class="badge pass">3 pass</span><span class="badge held">3 held</span></td></tr>
+          <tr><th>05 · Planar slice</th><td>Marked roles · oriented A/B/C lifts · legacy identities · source counterexamples</td><td>Parameter UI · yoke/offset continuation · universal length-only rule</td><td><span class="badge pass">4 pass</span><span class="badge held">3 held</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="lanes-title">
+    <p class="section-kicker">Evidence discipline</p>
+    <h2 id="lanes-title">Three lanes stay separate</h2>
+    <div class="evidence-lanes">
+      <div class="lane"><h3>Reference calculations</h3><p>Exact or analytical decisions for the named mechanisms, including equality contacts, seams and proved control limits.</p></div>
+      <div class="lane"><h3>Measured returns</h3><p>Only previously returned physical traces are labeled measured. New physical campaigns in 02–05 remain <code>NOT_RUN</code>.</p></div>
+      <div class="lane"><h3>Numerical estimates</h3><p>Residuals, root locations and sampled comparisons retain their finite or local scope and never inherit global status.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="releases-title">
+    <p class="section-kicker">Primary release set</p>
+    <h2 id="releases-title">Current Work 02C and milestones 01A–05</h2>
+    <p class="section-intro">Use the receipt or manifest first, then the gate table. Category JSONs expose the calculation boundary without mixing reference calculations, measured returns and new numerical estimates.</p>
+    <div class="releases">
+      <article id="release-02c" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 02C · CURRENT LIMITED URU</span><h3>Joint-limited workspace reconstruction</h3><p class="release-summary">Integer half-angle position bounds, independent replay, refined mesh diagnostics and the articulated two-pane Pointing Lab for ten arms plus W.</p></div>
+          <div class="release-status"><span class="badge pass">source + browser pass</span><span class="badge held">unknown / blocked</span><small>no global mesh or motion claim</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>The 158,385-point historical replay returns 22,349 <code>YES</code> and 136,036 proved <code>NO</code>, with zero <code>UNKNOWN</code> and zero disagreements.</li>
+              <li>All 56,564 independently reconstructed headings in the finite FULL challenge pass; the project solver deliberately retains 288 unresolved headings.</li>
+              <li>The refined export reproduces 59 OBJ files and 70/70 raw checksums. Full-precision replay flags 1,858 of 734,164 triangle centers, so the meshes remain visual diagnostics only.</li>
+              <li>The offline browser round-trips arm 09 from its 381 flagged centers through the exact <code>NO</code> section to the articulated robot and two translucent workspace panes; arm 06 is the zero-defect control.</li>
+            </ul>
+            <p class="delta"><strong>Baseline discriminator:</strong> the prior solver left all 98 named refinement rows <code>UNKNOWN</code> and contradicted 100 independently reconstructed challenge headings. Solver V3 resolves the historical point ledger while preserving uncertainty in the separate angular classifications.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/explorer/index.html">Pointing Lab</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/explorer/review.html">Refined review</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/standalone/URU_02C.html">Standalone</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/offline/Pointing_Lab_02C.zip">Offline ZIP</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/manifest.json">Manifest</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/gates.tsv">Gates</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/browser-record.json">Browser record</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/data/reference-calculations.json">Reference</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/data/measured-returns.json">Measured</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/data/new-numerical-estimates.json">Numerical</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/reproducible-commands.log">Commands</a>
+              <a href="02c_uru/2026-12-17_work02c_release_authoritative/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Smallest unresolved cases</summary><p><strong>Classification:</strong> three shifted-pitch cases need a branch-complete angular/contact proof or a verified witness. <strong>Mesh:</strong> arm 10 has 11 excluded centers and needs signed-yaw-preserving extraction, yaw-crease cell splitting, local neighbor refinement and independent interior samples. Physical motion remains <code>NOT_RUN</code>.</p></details>
+          </div>
+        </div>
+      </article>
+
+      <article id="release-01a" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 01A</span><h3>Unrestricted URU hardening</h3><p class="release-summary">Exact-first contact semantics, strict versioned records, independent physical verification and deterministic offline Lab evidence.</p></div>
+          <div class="release-status"><span class="badge pass">source corrected</span><span class="badge held">browser blocked</span><small>five review discrepancies repaired</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>Exact shell and section signs precede any measure estimate; contacts and uncertainty survive serialization.</li>
+              <li>Production source FK, independent product-of-exponentials checks and six browser-emitted poses agree.</li>
+              <li>Artifact witnesses are rebound to geometry, query and direction, then replayed through production source FK.</li>
+            </ul>
+            <p class="delta"><strong>Baseline discriminator:</strong> old behavior promoted C2, C3 and the false-full section. The frozen red run records seven intended semantic failures before the correction.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work01a/manifest.json">Corrective manifest</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work01a/gates.tsv">Gates</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work01a/data/uru-hardening-v2.json">Record</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/review/CORRECTIVE_01A_05.md">Corrected case notes</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work01a/reproducible-commands.log">Commands</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work01a/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Smallest unresolved case</summary><p>Derived-plane enclosure λ∈[−1e−16, 1e−16] at the outer singleton for (a,b,c)=(1,.5,.5), p=(2,0,0). <span class="need">Resume with an exact/cardinal angle token or a tighter independently justified directed-rounding enclosure.</span></p></details>
+          </div>
+        </div>
+      </article>
+
+      <article id="release-02" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 02</span><h3>Physical limits in URU</h3><p class="release-summary">Immutable calibrated limit domains, exact two-stop whole-sphere controls and an all-regular-branch constrained inverse.</p></div>
+          <div class="release-status"><span class="badge pass">4 pass</span><span class="badge held">2 held</span><small>02.1–02.3 implemented</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>Contacts, periodic seams, turn lifts, unit rescaling, alternate wrist sheets and the unrestricted free limit are covered.</li>
+              <li>Every regular YES carries a physical witness checked by production FK and the independent fixed-pin verifier.</li>
+              <li>Singular free sets remain UNKNOWN rather than being excluded by one representative posture.</li>
+            </ul>
+            <p class="delta"><strong>Distinguishing control:</strong> the presenter posture (0,−60,120,0,−60) is rejected by q4/q5 stops; alternate (0,−60,120,180,−120) is admitted and reaches the same query.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/manifest.json">Manifest</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/gates.tsv">Gates</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/data/baseline-discriminator.json">Baseline</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/data/reference-calculations.json">Reference</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/data/measured-returns.json">Measured</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/data/new-numerical-estimates.json">Numerical</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/reproducible-commands.log">Commands</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work02/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Held gates and evidence needed</summary><p>02.4’s wrist-pole endpoint patch needs complete free-yaw interval coverage with outward neighboring-branch bounds. 02.5’s grazing stop needs a bounded event function, stationary localization and independent FK at contact.</p></details>
+          </div>
+        </div>
+      </article>
+
+      <article id="release-03" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 03</span><h3>Exact B/C atlas sections</h3><p class="release-summary">Exact Cartesian-decimal B event signs, analytical ray partitions and C exact special sections with a shared browser boundary module.</p></div>
+          <div class="release-status"><span class="badge pass">4 pass</span><span class="badge held">3 held</span><small>03.1–03.3 source gates</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>B exposes two isolated full-pointing rings at radii 1 and 7 for the named (5,7,5) geometry.</li>
+              <li>Python and DOM-free browser predicates agree over 194,250 comparisons and recover all 81 strict-interior exceptional-ring controls.</li>
+              <li>C certifies zero-tool, equal-link, axial positive-offset and pointwise equatorial cases; generic off-axis caps stay UNKNOWN.</li>
+            </ul>
+            <p class="delta"><strong>Baseline discriminator:</strong> the old sampled renderer called the ray FULL yet produced 144 pieces with zero FULL pieces and zero contacts. Exact events preserve the zero-volume rings.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/manifest.json">Manifest</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/gates.tsv">Gates</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/data/baseline-old-behavior.json">Baseline</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/data/browser-boundary.json">Browser boundary</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/data/reference-calculations.json">Reference</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/data/measured-returns.json">Measured</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/data/new-numerical-estimates.json">Numerical</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/reproducible-commands.log">Commands</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work03/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Smallest unresolved cases</summary><p><strong>B:</strong> non-cardinal binary64 root ordering near a multiple event needs outward root isolation or exact algebraic event coordinates. <strong>C:</strong> a generic positive-tool off-axis residual cap target needs a validated μ-interval root cover, inclination minimax and original-g strict signs.</p></details>
+          </div>
+        </div>
+      </article>
+
+      <article id="release-04" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 04</span><h3>Joint limits across B/C</h3><p class="release-summary">B height and base-arc constraints plus C same-root hinge filtering, with singular strata retained explicitly.</p></div>
+          <div class="release-status"><span class="badge pass">3 pass</span><span class="badge held">3 held</span><small>04.1–04.2 source gates</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>B covers exact height unions, zero-thickness contact, disconnected base arcs and regular 2×2×2 branches.</li>
+              <li>C enforces g and h on the same hinge root, both signs, repeated roots, the identically-zero circle and zero wrist.</li>
+              <li>Global ideal containment precedes limited solving; near-tangent B/C roots retain their independently verified witnesses.</li>
+            </ul>
+            <p class="delta"><strong>Counterexample:</strong> satisfying separate C root sets is insufficient; the explicit g=(16/5)cos²t case demonstrates why same-root coupling is required.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/manifest.json">Manifest</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/gates.tsv">Gates</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/data/baseline-old-behavior.json">Baseline</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/data/profiles.json">Profiles</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/data/reference-calculations.json">Reference</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/data/measured-returns.json">Measured</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/data/new-numerical-estimates.json">Numerical</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/reproducible-commands.log">Commands</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work04/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Smallest unresolved cases</summary><p><strong>B:</strong> an axial wrist whose representative free q1 fails downstream stops needs a complete coupled interval solve. <strong>C:</strong> regular non-special roots without an admitted witness need validated enclosures for every g root and outward h bounds at those same roots.</p></details>
+          </div>
+        </div>
+      </article>
+
+      <article id="release-05" class="release">
+        <header class="release-head">
+          <div><span class="release-number">WORK 05</span><h3>Oriented planar embeddings</h3><p class="release-summary">Frame-bound planar leaves, exact marked Grashof roles and explicit A/B/C lifts without turning a section result into a spatial theorem.</p></div>
+          <div class="release-status"><span class="badge pass">4 pass</span><span class="badge held">3 held</span><small>05.1, 05.2 and 05.5</small></div>
+        </header>
+        <div class="release-body">
+          <div>
+            <h4>Supported result</h4>
+            <ul class="result-list">
+              <li>Immutable oriented frames bind geometry identity; all six prior B/C/D output and geometry hashes remain unchanged.</li>
+              <li>Winding is attached only to the strict whole-turn record; local regularity remains a separate field.</li>
+              <li>4,332 source-FK and virtual-frame checks pass; selected A/B/C both-sign lifts also pass independent fixed-spec product-of-exponentials checks.</li>
+              <li>A tilted-plane failure, B off-plane failure, A rank loss and C exclusion block overgeneralization.</li>
+            </ul>
+            <p class="delta"><strong>Distinguishing control:</strong> a fixed world-meridian chart rejects the B equator, while the mechanism-oriented frame round-trips it with residual 1.22×10⁻¹⁶.</p>
+          </div>
+          <div>
+            <h4>Evidence</h4>
+            <div class="file-links">
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/manifest.json">Manifest</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/gates.tsv">Gates</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/data/baseline-discriminator.json">Baseline</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/data/reference-calculations.json">Reference</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/data/measured-returns.json">Measured</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/data/new-numerical-estimates.json">Numerical</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/reproducible-commands.log">Commands</a>
+              <a href="corrective_01a_05/2026-12-16_review_repairs/work05/SHA256SUMS">Checksums</a>
+            </div>
+            <details><summary>Smallest unresolved case</summary><p>One reconstructed non-gauge yoke-clock or axis-offset variant. <span class="need">Resume with independently verified changed geometry plus continuation return, signed lift, rank-loss, unvisited-component and unresolved-arc accounting.</span></p></details>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="visuals" aria-labelledby="visuals-title" style="margin-top:50px">
+    <p class="section-kicker">02C and preserved 01A browser evidence</p>
+    <h2 id="visuals-title">Representative physical configurations and review states</h2>
+    <p class="section-intro">The first four captures are the passing 02C offline-browser gate: a refined boundary diagnostic, its exact section, the same request in the articulated two-pane Lab, and a clean control. The remaining captures preserve unchanged 01A configurations; they do not replace that package's separately blocked corrective browser replay.</p>
+    <div class="gallery">
+      <figure><a href="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-refined-review.png"><img loading="lazy" src="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-refined-review.png" alt="Work 02C arm 09 refined mesh review with excluded triangle centers"></a><figcaption><strong>02C arm 09 · refined review</strong>The visual atlas exposes 381 excluded triangle centers; it is a diagnostic, not a volume or topology certificate.</figcaption></figure>
+      <figure><a href="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-section.png"><img loading="lazy" src="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-section.png" alt="Work 02C arm 09 exact excluded section request"></a><figcaption><strong>02C arm 09 · exact section</strong>The selected atlas target round-trips to an exact Solver-V3 <code>NO</code> decision with the five-stop profile intact.</figcaption></figure>
+      <figure><a href="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-articulated-lab.png"><img loading="lazy" src="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm09-articulated-lab.png" alt="Work 02C articulated robot with ideal and joint-limited translucent workspace panes"></a><figcaption><strong>02C arm 09 · articulated Lab</strong>The same request drives the robot while ideal and joint-limited workspace layers remain separate and translucent.</figcaption></figure>
+      <figure><a href="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm06-clean-control.png"><img loading="lazy" src="02c_uru/2026-12-17_work02c_release_authoritative/browser/captures/uru-02c-arm06-clean-control.png" alt="Work 02C arm 06 refined mesh review clean control"></a><figcaption><strong>02C arm 06 · clean control</strong>All 64,260 sampled triangle centers pass; finite sampling still does not establish continuous containment.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c2-minus.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c2-minus.png" alt="Pointing Lab C2 excluded minus-x antipode"></a><figcaption><strong>C2 · excluded antipode</strong>The requested −x direction is excluded rather than being promoted to FULL.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c2-plus.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c2-plus.png" alt="Pointing Lab C2 included plus-x request"></a><figcaption><strong>C2 · included request</strong>The requested +x direction retains its physical witness.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c1.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/hardening/work01a-c1.png" alt="Pointing Lab C1 full selected circle"></a><figcaption><strong>C1 · exact contact circle</strong>Preserved capture for the unchanged exact C1 control.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/core/uru-methods-limit-physical.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/core/uru-methods-limit-physical.png" alt="Physical URU arm at the methods limit case"></a><figcaption><strong>Physical configuration</strong>The limit case in the source-chain view.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/core/uru-methods-limit-sphere.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/core/uru-methods-limit-sphere.png" alt="Direction sphere for the URU methods limit case"></a><figcaption><strong>Direction-space result</strong>The same query shown without conflating a section with the full sphere.</figcaption></figure>
+      <figure><a href="01a_uru_hardening/2026-12-16_work01a/browser/families/C-measured-section-gap.png"><img loading="lazy" src="01a_uru_hardening/2026-12-16_work01a/browser/families/C-measured-section-gap.png" alt="Family C measured section gap in Pointing Lab"></a><figcaption><strong>Measured return boundary</strong>A local returned section remains labeled measured and local.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="unresolved" class="open-cases" aria-labelledby="unresolved-title">
+    <p class="section-kicker">Resume criteria</p>
+    <h2 id="unresolved-title">Smallest open evidence</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Smallest unresolved case and evidence required for each release</caption>
+        <thead><tr><th>Work</th><th>Smallest unresolved case</th><th>Evidence required</th></tr></thead>
+        <tbody>
+          <tr><th>02C</th><td>Three shifted-pitch classifications; separately, arm 10's 11 excluded centers</td><td>Branch-complete angular/contact proof or verified witness; signed-yaw-preserving extraction and independent interior samples</td></tr>
+          <tr><th>01A</th><td>Derived plane at the outer singleton</td><td>Exact/cardinal angle or tighter independently justified directed rounding</td></tr>
+          <tr><th>02</th><td>Wrist-pole limit endpoint; separately, a grazing physical stop</td><td>Free-yaw interval coverage and outward bounds; certified event/stationary localization with independent FK</td></tr>
+          <tr><th>03</th><td>B multiple-event ordering; C generic positive-tool residual cap</td><td>Outward algebraic root isolation; validated μ interval cover and inclination minimax</td></tr>
+          <tr><th>04</th><td>B axial free-q1 coupling; C regular roots without a witness</td><td>Complete coupled interval solve; all-root validated enclosures with same-root h bounds</td></tr>
+          <tr><th>05</th><td>One non-gauge yoke-clock or axis-offset variant</td><td>Independent geometry and continuation, signed-lift, rank-loss and component accounting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verification" class="verification" aria-labelledby="verification-title">
+    <div><p class="section-kicker" style="color:#92d8d0">Independent audit</p><h2 id="verification-title">Reproduced before handoff</h2><p>The index reports existing ledgers; it does not rewrite any release checksum set.</p></div>
+    <ul>
+      <li>Work 02C's selected Python suite passes 446 tests; exact Python and JavaScript replays agree over all 158,385 supplied points.</li>
+      <li>The dedicated offline 02C browser gate passes the refined-atlas handoff, exact section, articulated robot, two translucent panes, download and clean control with zero network or console errors.</li>
+      <li>The authoritative 02C release and its packaged-builder self-replay have byte-identical scientific payloads and offline ZIPs; all 311 release checksums and all 195 ZIP members reopen successfully.</li>
+      <li>The supplied independent diagnostic passes all 25/25 groups.</li>
+      <li>389 review-targeted Python tests passed with the headless Agg backend; full-tree Ruff passed.</li>
+      <li>Strict mypy passed over 170 source files.</li>
+      <li>Repository run: 1,094 passed plus one expected skip. The fixed-path historical-output contract passed after safe redirection with identical SHA-256.</li>
+      <li>The corrective bundle and every nested 01A–05 ledger pass; a path-with-spaces rerun is byte-identical.</li>
+      <li>The deterministic source archive contains 48 implementation and regression files.</li>
+    </ul>
+  </section>
+
+  <section class="preserved" aria-label="Preserved artifacts">
+    <details>
+      <summary>Earlier and preliminary artifacts preserved for provenance</summary>
+      <p>The primary review targets above are the final release directories. These earlier outputs remain available and were not overwritten.</p>
+      <div class="file-links">
+        <a href="01_uru_methods/2026-12-16_work01/RECEIPT.md">Work 01 baseline receipt</a>
+        <a href="01a_uru_hardening/2026-12-16_work01a/RECEIPT.md">Reviewed 01A release</a>
+        <a href="02_uru_limits/2026-12-16_work02_release/manifest.json">Reviewed Work 02 release</a>
+        <a href="03_family_atlases/2026-12-16_work03_release/manifest.json">Reviewed Work 03 release</a>
+        <a href="04_family_limits/2026-12-16_work04_release/manifest.json">Reviewed Work 04 release</a>
+        <a href="05_planar_slice/2026-12-16_work05_final/manifest.json">Reviewed Work 05 release</a>
+        <a href="02_uru_limits/2026-12-16_work02/manifest.json">Work 02 preliminary</a>
+        <a href="03_family_atlases/2026-12-16_work03_source/manifest.json">Work 03 source draft</a>
+        <a href="04_family_limits/2026-12-16_work04_source/manifest.json">Work 04 source draft</a>
+        <a href="05_planar_slice/2026-12-16_work05/manifest.json">Work 05 initial</a>
+        <a href="05_planar_slice/2026-12-16_work05_release/manifest.json">Work 05 release draft</a>
+        <a href="02b_uru_reconstruction/2026-12-16_work02b_review_corrections_final/manifest.json">Review-corrected Work 02B</a>
+        <a href="02b_uru_reconstruction/2026-12-16_work02b_v2_lab_release/manifest.json">Work 02B V2 Lab</a>
+        <a href="02c_uru/2026-12-17_work02c_release/manifest.json">First Work 02C packaging candidate</a>
+        <a href="02c_uru/2026-12-17_work02c_release_final/manifest.json">Second Work 02C packaging candidate</a>
+      </div>
+    </details>
+  </section>
+
+  <div class="closing"><strong>Interpretation rule:</strong> a PASS applies only to its named source gate and mechanism domain. A held UI, reconstruction or certification gate remains open even when adjacent analytical controls pass.</div>
+
+  <footer>
+    results/pointing_program/index.html · offline review index<br>
+    Corrective descendant of c48dfd9ef38c2e7bb345f313b107a472b17e2d2a · No network resources required.
+  </footer>
+</main>
+</body>
+</html>

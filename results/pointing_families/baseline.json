@@ -1,0 +1,22 @@
+{
+  "schema": "pl-abcd-baseline-v1",
+  "parent_commit": "43d6745222d071cf6e8d62872cba226ca3c063d9",
+  "tree": "8dfd01d181a47bcccf0d64737868d828c0ad8ad8",
+  "source_branch": "codex/pointing-lab-v2-mockup",
+  "source_upstream": "origin/codex/pointing-lab-v2-mockup",
+  "source_worktree_clean": true,
+  "equivalent_main_tree_commit": "5c0541249fabaf3c2ca65d7a4e6068f615d5a29b",
+  "implementation_branch": "codex/pointing-families-abcd",
+  "inputs_sha256": {
+    "POINTING_FAMILIES_ABCD_CODEX_PACKAGE.zip": "935d621a8afc5406d720923b50ba4652fdbdda4ff75cd02b281418a8353f6762",
+    "CODEX_START.txt": "3ec1f2f080dc715c5c73760b328bd65ba2038c93f2449568b494440e3ccc95a4",
+    "POINTING_FAMILIES_ABCD_PLAN.md": "41c264d76843c0c7bff5a16d5de9717d14bb8bdbfbb255f4e29f71080ae90ab8"
+  },
+  "baseline_checks": {
+    "focused_python": "27 passed",
+    "offline_original_v2_browser": "passed",
+    "node_direction_oracle": "14 controls, 80 property cases, 3984 feasible poses",
+    "node_frozen_workspace": "ten cases passed",
+    "node_v2_pose": "passed"
+  }
+}

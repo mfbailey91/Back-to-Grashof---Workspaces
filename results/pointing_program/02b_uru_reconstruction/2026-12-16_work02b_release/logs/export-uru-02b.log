@@ -1,0 +1,17 @@
+{
+  "output": "<worktree>/results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_release/meshes",
+  "arms": 11,
+  "meshes": 48,
+  "thin_highest_relative_error": 0.0007164462769525475,
+  "connected_reach_unresolved": [
+    "01",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "W"
+  ]
+}

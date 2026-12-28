@@ -1,0 +1,64 @@
+{
+  "analyticalGridComparisons": 194250,
+  "claimBoundary": "Set decisions are complete only on this one-dimensional polynomial partition when its event ordering is resolved; no sampled or revolved global certificate is made.",
+  "nearOuterKind": "PARTIAL",
+  "nominalFullInterval": {
+    "dimension": 1,
+    "inclusion": "endpoint flags are closed-set membership",
+    "kind": "FULL",
+    "lowerInclusive": true,
+    "lowerNormalized": 0.2916666666666667,
+    "lowerRadius": 0.7,
+    "revolvedDimension": 2,
+    "upperInclusive": true,
+    "upperNormalized": 0.43333333333333335,
+    "upperRadius": 1.3
+  },
+  "noncardinalQuadraticSurd": [
+    {
+      "approximate": 0.5971067811865476,
+      "coefficient": "1",
+      "kind": "quadratic-surd",
+      "radicand": "1/2",
+      "rational": "-11/100",
+      "sign": 1
+    },
+    {
+      "approximate": 0.017106781186547626,
+      "coefficient": "1",
+      "kind": "quadratic-surd",
+      "radicand": "1/2",
+      "rational": "-69/100",
+      "sign": 1
+    }
+  ],
+  "rings": [
+    {
+      "dimension": 0,
+      "generators": [
+        "exceptional:b2=a2+c2-r2",
+        "exceptional:z=0"
+      ],
+      "inclusion": "closed",
+      "isolated": true,
+      "kind": "FULL",
+      "normalizedRadius": 0.05555555555555555,
+      "radius": 1,
+      "revolvedDimension": 1
+    },
+    {
+      "dimension": 0,
+      "generators": [
+        "full:D_minus=b-c",
+        "full:D_plus=b+c"
+      ],
+      "inclusion": "closed",
+      "isolated": true,
+      "kind": "FULL",
+      "normalizedRadius": 0.2916666666666667,
+      "radius": 7,
+      "revolvedDimension": 1
+    }
+  ],
+  "status": "PASS"
+}

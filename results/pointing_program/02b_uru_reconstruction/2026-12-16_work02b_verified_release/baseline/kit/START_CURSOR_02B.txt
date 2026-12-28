@@ -1,0 +1,9 @@
+Work 02B — URU joint-limited workspace reconstruction
+
+Execute the sprint in CURSOR_WORK_02B.md. Read that file and the review before editing. The kit is at /Users/mikebailey/Documents/Back to Grashof - Workspaces/outputs/Cursor_Work_02B or the extracted folder containing this prompt. Use the actual kit path.
+
+Follow section 0 first. The reviewed source lives in /Users/mikebailey/.codex/worktrees/pointing-program-01/Back-to-Grashof---Workspaces. It has uncommitted repairs. Check the manifest, create the separate research/uru-02b worktree and install the overlay with prepare_02b.py. Preserve both original worktrees and all historical evidence. Resume an existing verified 02B integration without rerunning the install. No resets, stashes, force applies, automatic commits, merges or pushes.
+
+Implement phases 1–6 in order. Start with failing tests. Recover the locked-wrist reach shell independently of direction sampling. Prove the five-stop exclusion for full pointing only. Validate the thin shell, boundary decisions, geometry containment and query round trips. Keep the ideal atlas intact. Reconstruct joint-limited reach and full pointing for the ten arms and W. Show both layers in the URU Pointing Lab. Preserve UNKNOWN where evidence is incomplete.
+
+Continue through verification, offline builds and reopening the deliverables. If a gate fails, isolate the smallest failing case, fix what you can and continue independent work. Finish with the branch, test results, gate statuses, remaining uncertainty and exact paths to the explorer, offline ZIP, meshes and evidence. Do not stop after writing a plan.

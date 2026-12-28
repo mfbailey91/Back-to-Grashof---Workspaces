@@ -1,0 +1,156 @@
+{
+  "schema_version": "pl_abcd_leaf_ledger_v1",
+  "program": "PL-ABCD",
+  "git_head": "43d6745222d071cf6e8d62872cba226ca3c063d9",
+  "source_sha256": {
+    "src/grashof_workspace/pointing_families/source.py": "48c8e217c8c215676feff3b09db89b4846b0622c2151be0f27d29d7294667223",
+    "src/grashof_workspace/pointing_families/leaves.py": "84a67d32e1abe45e501b2e8006ba3ddf0828ff74e4751e1840c851364eeb1f21",
+    "src/grashof_workspace/spatial_fourbar_solver/continuation.py": "45add5acef2165534d51ea2a6ac75da3d5fd09515f23588c25d41b18558a83a2",
+    "src/grashof_workspace/spatial_fourbar_solver/constraints.py": "56a8dfa68825199988621f19736f14e040513058ac1d51e047eb0c087eceb60d",
+    "src/grashof_workspace/spatial_fourbar_solver/registry.py": "189bcb98559cc82ce0974f4ed45d62f19e6aa6d74995853e0cf6fb3b8c176860",
+    "scripts/export_pointing_family_leaves.py": "b6b5ee83e727a3e1ca61b51f3c7a5e1029bf112673a3f42635f4971150d6fa3f"
+  },
+  "maximum_attempts": 6,
+  "wall_budget_s_per_case": 90,
+  "rss_limit_kib": 524288,
+  "settings": {
+    "initial_step": 0.04,
+    "minimum_step": 1e-05,
+    "maximum_step": 0.1,
+    "maximum_steps_per_ray": 192,
+    "newton_max_iterations": 25,
+    "maximum_step_reductions": 8,
+    "maximum_tangent_rotation_rad": 0.5,
+    "augmented_condition_limit": 1000000000000.0,
+    "maximum_correction_to_step_ratio": 2.0,
+    "easy_steps_before_growth": 4,
+    "growth_factor": 1.5,
+    "shrink_factor": 0.5,
+    "singular_value_absolute_threshold": 1e-08,
+    "event_localization_tolerance": 1e-08,
+    "s_chart_transition_abs_cos_pitch_min": 0.1,
+    "corrector_residual_tolerance": 1e-10,
+    "corrector_gauge_tolerance": 1e-10,
+    "independent_translation_tolerance": 1e-08,
+    "independent_angular_tolerance": 1e-08,
+    "physical_return_tolerance": 1e-06,
+    "return_minimum_arclength": 1.5,
+    "return_minimum_abs_tangent_dot": 0.99,
+    "require_section_crossing": true,
+    "section_localization_tolerance": 1e-08
+  },
+  "jobs": [
+    {
+      "id": "B-full",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        1.7512207219888725,
+        -2.3579483116773026,
+        0.17017125067319724,
+        1.601995087686962,
+        -1.0282526442263193
+      ],
+      "runtime_s": null,
+      "elapsed_from_launch_to_artifact_s": 2.085882853,
+      "peak_rss_kib": null,
+      "return_code": 0,
+      "failure_reason": null,
+      "record_source": "verbatim completed original worker artifact",
+      "supervisor_incident": "Initial sandboxed external RSS monitor was denied after the worker completed. This case is accounted once and was not rerun.",
+      "original_supervisor_sha256": "376aa198056184f25006ecb7f112cf9a9c0858b68044cd8838e3eacb6ac16dd5",
+      "disposition": "RETURNED_PHYSICAL",
+      "geometry_sha256": "9453075965a6a82deab6d1c7787a08840de9b95036fe11f245369b2bc1c4ac3b",
+      "output_sha256": "e3cb871b1dac9a61266b5925db0bc2a2bcd14ffe54d1420b318866101c342d13"
+    },
+    {
+      "id": "B-partial",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        0.8134850220416106,
+        -1.2642109455590282,
+        0.09649229200635533,
+        0.9072549148451038,
+        -0.5637447758374249
+      ],
+      "runtime_s": 2.650080125022214,
+      "return_code": 0,
+      "failure_reason": null,
+      "disposition": "VERIFIED_OPEN_TRACE",
+      "geometry_sha256": "6668d272339731214a8129d1bcdd6f17792c4ef5804a5b153f0a5ee7c0f3cd69",
+      "output_sha256": "80daf3fb40d76b43e4ffa1d38a15ccc6865f8c0129a84c8c1fddc60f1af5135f",
+      "peak_rss_kib": 107376
+    },
+    {
+      "id": "C-full",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        1.1343209236067748,
+        0.9787084867754191,
+        0.0458211858495878,
+        2.651317037710204,
+        -4.437860257646958
+      ],
+      "runtime_s": 2.4697785829775967,
+      "return_code": 0,
+      "failure_reason": null,
+      "disposition": "RETURNED_PHYSICAL",
+      "geometry_sha256": "3ebcbf42cad7e630ebb1ca308d534380f46e27b046987c57e487c9800aec4f4f",
+      "output_sha256": "614ad4451f8ee54e0644bb51793474ff003b5c40d943679fc26b16c31d032854",
+      "peak_rss_kib": 104224
+    },
+    {
+      "id": "C-partial",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        0.14578302416835662,
+        1.1490362720771943,
+        0.3696802700429107,
+        -2.0969272530395493,
+        0.6931152556209177
+      ],
+      "runtime_s": 2.664767666021362,
+      "return_code": 0,
+      "failure_reason": null,
+      "disposition": "VERIFIED_OPEN_TRACE",
+      "geometry_sha256": "4a1d7688a8332eed33b97e9fd52f6df7996121421fefe69bd6f465c7e2c1814e",
+      "output_sha256": "035971443dd6c9a71af8d85a22127d2fbe1c946be4fc46552eb9ed5218109fa9",
+      "peak_rss_kib": 104848
+    },
+    {
+      "id": "D-full",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        -0.5400159582269621,
+        2.430350592753035,
+        2.4721785996200136,
+        -2.04374280725329,
+        2.495708349188313
+      ],
+      "runtime_s": 1.7871734169893898,
+      "return_code": 0,
+      "failure_reason": null,
+      "disposition": "RETURNED_PHYSICAL",
+      "geometry_sha256": "4a38470e00dc25e02b5431cc8fc40e131c4ae0c8e90def87954f876aac95130b",
+      "output_sha256": "3b2e3b677627a4bb2c0694f69a3c1399b6eec68b3655d0ddd0782a7bb63788f3",
+      "peak_rss_kib": 105136
+    },
+    {
+      "id": "D-partial",
+      "kind": "fixed_source_leaf_bidirectional_continuation",
+      "seed_physical_coordinates": [
+        -0.6528562908005042,
+        2.259409530760989,
+        2.26414336422555,
+        -1.7257284660974737,
+        1.6161927760429007
+      ],
+      "runtime_s": 2.6518690419616178,
+      "return_code": 0,
+      "failure_reason": null,
+      "disposition": "VERIFIED_OPEN_TRACE",
+      "geometry_sha256": "bb4631df901dcf0189395a373f91bef01b12b2a1ac19c7e8a27fabdfff05b39c",
+      "output_sha256": "c3ae60096c6ebba79ba8c9915274fad67d1c225df66d3a17fcbc88d25d77cc28",
+      "peak_rss_kib": 104704
+    }
+  ]
+}

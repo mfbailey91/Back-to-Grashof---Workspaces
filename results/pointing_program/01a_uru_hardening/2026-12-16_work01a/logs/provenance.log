@@ -1,0 +1,22 @@
+Reviewed source identity
+  HEAD c48dfd9ef38c2e7bb345f313b107a472b17e2d2a
+  branch codex/pointing-program-01
+
+Supplied artifacts
+  fc4a06a0afe55e778441f4aebf415e266f95310e8983b7237ec809e13884146f  Pointing_Codex_Package.zip
+  7c57607159481840a65f823d5937a8f459a24c8fcf2a3889733871a3c5826f9e  WORK_01A_NUMERICAL_AND_REPRODUCIBILITY_HARDENING.md
+
+Preserved prior evidence
+  531f12ed6f28b7d86125e239860c8da42a1651e06b1120a66c8ca9bd9ad82fc7  results/pointing_program/01_uru_methods/2026-12-16_work01/SHA256SUMS
+  38 entries verified before implementation
+
+Required import-order-only correction
+  38e8987ec14de509f76b948d0d055874afa90107784cb5ff4ebf8515687b640b  original docs/pointing_program/c_polar_probe.py
+  e7a1bea87e81c7da5e43f44c94dd627da0466125c19ae1ee64ea11c348e3af63  working docs/pointing_program/c_polar_probe.py
+  Semantic diff: none; Ruff import ordering only.
+
+History actions during implementation
+  commit false
+  merge false
+  push false
+  rewrite historical evidence false

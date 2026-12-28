@@ -1,0 +1,49 @@
+{
+  "branch": "codex/pointing-program-01",
+  "corrective_releases": {
+    "01a": "work01a/manifest.json",
+    "02": "work02/manifest.json",
+    "03": "work03/manifest.json",
+    "04": "work04/manifest.json",
+    "05": "work05/manifest.json"
+  },
+  "corrective_source_archive": {
+    "members": 48,
+    "path": "corrective-source.tar",
+    "sha256": "00b19876632ba838da6aa4672f96984037242011af11dcc6ea3bdb075861fa42"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false,
+    "rewrite_historical_evidence": false
+  },
+  "independent_review": {
+    "report": "review/POINTING_IMPLEMENTATION_REVIEW_01A_05.md",
+    "report_sha256": "81f825295d5d356bfb60b1d0dd662306422ce0a90556b0bbef2a9c6cf73592d6",
+    "result": "25/25 PASS",
+    "script": "review/review_pointing_01a_05.py",
+    "script_sha256": "5554637d938078489d341f32a92fb877e2d6fee0eee7250d8ff7350c8a23c8c3"
+  },
+  "measured_motion_run": false,
+  "prior_release_manifest_sha256": {
+    "01a": "345ffb01e585acb10e62407e4363e8ef6cffd3a1ea30b3d315d08f0cbbff7eb8",
+    "02": "13aa79e9aaa951c000ad34ccdef4d0bd4643539f47df474b80b794b74f571284",
+    "03": "88de28fab83c124792c5674727a4a718a1765d2cc4d3fd5a47529b2e94f77528",
+    "04": "4846e513837b6cbd79e36b2676e515557578fe4478dfb9144c497e792ca6afa3",
+    "05": "ab4a7b04ea9b60a3bb109cd3e04251c73936810e45efcaac62f58ed5d189c340"
+  },
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_corrective_01a_05_release_v1",
+  "verification": {
+    "browser_corrective": "BLOCKED",
+    "mypy": "PASS",
+    "mypy_source_files": 170,
+    "python_tests_passed": 389,
+    "review_groups": 25,
+    "review_groups_passed": 25,
+    "ruff": "PASS"
+  }
+}

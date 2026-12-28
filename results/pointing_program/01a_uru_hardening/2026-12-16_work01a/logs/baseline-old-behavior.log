@@ -1,0 +1,64 @@
+PASS C1 selected circle
+FAIL C2 selected circle - Expected values to be strictly equal:
+
+'full' !== 'partial'
+
+FAIL C3 selected circle - Expected values to be strictly equal:
+
+'full' !== 'none'
+
+FAIL outer contact below - The expression evaluated to a falsy value:
+
+  assert(section.measure>0)
+
+PASS outer contact at
+FAIL outer contact above - Expected values to be strictly equal:
+
+'partial' !== 'none'
+
+FAIL inner contact below - Expected values to be strictly equal:
+
+'partial' !== 'none'
+
+PASS inner contact at
+FAIL inner contact above - The expression evaluated to a falsy value:
+
+  assert(section.measure>0)
+
+FAIL false full selected circle - Expected values to be strictly equal:
+
+'full' !== 'none'
+
+{
+  "schema": "pointing_work01a_baseline_failures_v1",
+  "failures": [
+    {
+      "name": "C2 selected circle",
+      "message": "Expected values to be strictly equal:\n\n'full' !== 'partial'\n"
+    },
+    {
+      "name": "C3 selected circle",
+      "message": "Expected values to be strictly equal:\n\n'full' !== 'none'\n"
+    },
+    {
+      "name": "outer contact below",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(section.measure>0)\n"
+    },
+    {
+      "name": "outer contact above",
+      "message": "Expected values to be strictly equal:\n\n'partial' !== 'none'\n"
+    },
+    {
+      "name": "inner contact below",
+      "message": "Expected values to be strictly equal:\n\n'partial' !== 'none'\n"
+    },
+    {
+      "name": "inner contact above",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(section.measure>0)\n"
+    },
+    {
+      "name": "false full selected circle",
+      "message": "Expected values to be strictly equal:\n\n'full' !== 'none'\n"
+    }
+  ]
+}

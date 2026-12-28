@@ -1,0 +1,79 @@
+{
+  "schema": "uru_02b_offline_browser_v1",
+  "checks": {
+    "narrow": {
+      "classification": "NONE",
+      "position": "NO",
+      "direction": "NO"
+    },
+    "w_roundtrip": {
+      "geometry_id": "W",
+      "lengths": [
+        1,
+        1,
+        0.25
+      ]
+    },
+    "locked_shell": {
+      "reference_volume": 47.647488579445195,
+      "displayed_mesh_volume": 47.58,
+      "position_status": "EXACT",
+      "directions_used": 0
+    },
+    "periodic_seam": {
+      "direction": "YES",
+      "q4_degrees": 180,
+      "q5_degrees": -120
+    },
+    "case03": {
+      "full_pointing": "PROVED_EMPTY",
+      "reach_nonempty": true,
+      "missing_direction": [
+        0.8375864460328166,
+        0,
+        0.5463048099935744
+      ]
+    },
+    "atlas": {
+      "cards_exercised": 10
+    },
+    "custom_roundtrip": {
+      "geometry_id": "custom",
+      "lengths": [
+        1.31,
+        1.07,
+        0.43
+      ],
+      "resolution": 52,
+      "direction_count": 54
+    },
+    "provenance": {
+      "unchanged_evidence_preserved": true,
+      "edited_evidence_id": "lab-live-request",
+      "edited_target_provenance": "derived-slider"
+    },
+    "history_restore": {
+      "stale_exports_blocked": true,
+      "consistent_if_restored": false
+    },
+    "offline": {
+      "console_errors": 0,
+      "network_requests": 0,
+      "downloads": [
+        "URU_query.json",
+        "URU_query.json",
+        "URU_W_custom_combined_limited.obj"
+      ]
+    }
+  },
+  "screenshots": [
+    "uru-02b-narrow-side-by-side.png",
+    "uru-02b-locked-reach-shell.png",
+    "uru-02b-case03-rejected-heading.png"
+  ],
+  "screenshots_sha256": {
+    "uru-02b-narrow-side-by-side.png": "929edd1195b0cceaa9d043e15cbf51e8f611ebc71dfd8edb577f18c94b125487",
+    "uru-02b-locked-reach-shell.png": "6fb8d19e64f85792b5abcecead8862f16d22667182a4f31b32d6349997f70ceb",
+    "uru-02b-case03-rejected-heading.png": "6d2c5dce2a99a9ff7d4de18d89b129e36c18152116fb9188fdfdc1926bae8998"
+  }
+}

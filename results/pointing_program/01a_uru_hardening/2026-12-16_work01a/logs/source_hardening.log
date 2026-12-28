@@ -1,0 +1,16 @@
+PASS C1 selected circle
+PASS C2 selected circle
+PASS C3 selected circle
+PASS outer contact below
+PASS outer contact at
+PASS outer contact above
+PASS inner contact below
+PASS inner contact at
+PASS inner contact above
+PASS false full selected circle
+PASS decimal opening and physical branches
+PASS exact scales and cardinal rotations
+PASS closed seam and lambda plus pi phase reversal
+PASS zero, positive-limit, subnormal, and unresolved branches
+PASS bounded generic trig does not become exact or full
+Work 01A exact shell probes passed.

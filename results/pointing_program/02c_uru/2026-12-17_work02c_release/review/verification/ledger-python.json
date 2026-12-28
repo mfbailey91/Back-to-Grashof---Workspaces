@@ -1,0 +1,45 @@
+{
+  "disagreements": 0,
+  "first_disagreements": [],
+  "global_certificate_claimed": false,
+  "grid": 52,
+  "integer_exclusions": {
+    "boxes": 607262,
+    "certificates": 136036,
+    "distance_leaves": 370177,
+    "max_boxes": 397,
+    "max_depth": 27,
+    "wrist_leaves": 1472
+  },
+  "maximum_witness_error": 2.3603665272841412e-15,
+  "policy": {
+    "excluded_distance": "NO",
+    "excluded_refinement": "NO",
+    "recovered_yes": "YES"
+  },
+  "production_counts": {
+    "NO": 136036,
+    "UNKNOWN": 0,
+    "YES": 22349
+  },
+  "reference_counts": {
+    "excluded_distance": 135938,
+    "excluded_refinement": 98,
+    "recovered_yes": 22349
+  },
+  "reference_sha256": {
+    "evidence.jsonl": "934ba8d0a3c730d94c22893a50036af4cdaefd1029830e5fe71a1b3a8a3afc88",
+    "reach.json": "db557fe56c9ac2096231b6d68c8592a9104a354b61fe058fefd3152856f81363"
+  },
+  "rows": 158385,
+  "schema": "uru_02c_python_bounds_replay_v1",
+  "scope": "02B five-stop review coordinates only, evaluated as exact binary64 inputs",
+  "source_sha256": {
+    "limited_a_bounds.py": "5aa198708e292969d3612108cfb7ef67d468f6e70abf5f09d683f40f8bfe5fc5",
+    "limited_a_position.py": "25fb1a68f7bf16689394a360861093a8b9364d670b8872c8cdc4ebb17814c763",
+    "limits.py": "eca35dab73e998f07194dc862a5793f422fb967163baaa144c207f0917323583",
+    "replay_uru_02c_bounds.py": "b9447ff5fa5b2ab9b082f29fcbda9eb4245a4f9bc555cbb2b90cf9ec0f2e303d",
+    "source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2"
+  },
+  "status": "PASS"
+}

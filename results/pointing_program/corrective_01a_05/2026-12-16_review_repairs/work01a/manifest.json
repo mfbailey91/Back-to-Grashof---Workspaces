@@ -1,0 +1,37 @@
+{
+  "branch": "codex/pointing-program-01",
+  "browser_gate": {
+    "evidence_needed": "approved offline execution of check_uru_hardening_browser.cjs and inspection of the specific derived-plane physical configuration",
+    "status": "BLOCKED"
+  },
+  "categories": {
+    "corrective_report": "../review/CORRECTIVE_01A_05.md",
+    "measured_returns": "data/uru-hardening-measured.json",
+    "physical_poses": "data/uru-hardening-poses.json",
+    "reference_and_numerical_record": "data/uru-hardening-v2.json"
+  },
+  "corrected_review_groups": [
+    "fixed-radius rotation",
+    "copied direction provenance",
+    "closed seam",
+    "area enclosure",
+    "artifact physical-query binding"
+  ],
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_01a_corrective_source_release_v1",
+  "source_sha256": {
+    "docs/paper/interactive/pointing_lab/check_uru_hardening.cjs": "3328b6df4c093f67c0272c2a98fe23fd403f1788bd5baa0effaa3f233cb4ea05",
+    "docs/paper/interactive/pointing_lab/check_uru_hardening_browser.cjs": "5bbcdb327f69819d65b464842a7a0c8799d7701bf65d79c4d44bc80ef1d09e6b",
+    "docs/paper/interactive/pointing_lab/enhancements.js": "0a3d09efc073a91585edee0e5dd022e4764607d5f27dd97d99337723dd3483ed",
+    "docs/paper/interactive/pointing_lab/export_uru_hardening_record.cjs": "76869910c7018de098d3f8e56897adf981087393ce3e7825ba4dac1ee3271adc",
+    "docs/paper/interactive/pointing_lab/pointing_math.js": "5066d75da6fcfe37246ca5798afe96f09361c32c9325e9fda9abde60d0b119b2",
+    "src/grashof_workspace/pointing_program/records.py": "f4ecfa2303d973f2e0caec4f749ddcee89839a465e079244617e920282377702"
+  }
+}

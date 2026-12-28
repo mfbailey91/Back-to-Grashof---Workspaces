@@ -1,0 +1,649 @@
+{
+  "contradiction": {
+    "l": [
+      1,
+      1,
+      0.25
+    ],
+    "s": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "p": [
+      0.1,
+      0,
+      0.5
+    ],
+    "d": [
+      -1,
+      0,
+      0
+    ],
+    "position": {
+      "decision": "UNKNOWN",
+      "proof_status": "NOT_PROVED",
+      "sample_status": "OBSERVED",
+      "direction_count_used": 0,
+      "reason": "No wrist-pair witness found; continuous wrist boxes are unresolved",
+      "unresolved_reason": "continuous_wrist_interval_search_incomplete",
+      "q": null,
+      "production_position_error": null,
+      "independent_position_error": null
+    },
+    "classification": "UNKNOWN",
+    "direction": {
+      "status": "YES",
+      "q": [
+        0,
+        -2.220756165097817,
+        2.521371605384258,
+        0,
+        2.840977213303352
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.6051544331716094,
+          0,
+          0.7961081032201268
+        ],
+        [
+          0.3500000000000001,
+          0,
+          0.5
+        ],
+        [
+          0.10000000000000009,
+          0,
+          0.5
+        ]
+      ],
+      "direction": [
+        -1,
+        0,
+        -5.551115123125783e-17
+      ],
+      "positionError": 8.326672684688674e-17,
+      "directionError": 5.551115123125783e-17,
+      "residual": 8.326672684688674e-17,
+      "reason": "Physical lift verified by forward kinematics"
+    }
+  },
+  "reversed": {
+    "l": [
+      1,
+      1,
+      0.25
+    ],
+    "s": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "p": [
+      -1,
+      0,
+      0
+    ],
+    "d": [
+      0.3749999999999999,
+      -4.592425496802573e-17,
+      0.9270248108869579
+    ],
+    "position": {
+      "decision": "YES",
+      "proof_status": "NOT_PROVED",
+      "sample_status": "OBSERVED",
+      "direction_count_used": 0,
+      "reason": "Position witness from deterministic wrist-pair reduction",
+      "q": [
+        0.06254076179649148,
+        1.809000748907926,
+        2.2907554390742413,
+        -2.8797932657906435,
+        -2.8797932657906435
+      ],
+      "production_position_error": 2.830524433501838e-16,
+      "independent_position_error": 6.50667003946661e-16
+    },
+    "classification": "PARTIAL",
+    "direction": {
+      "status": "YES",
+      "q": [
+        0,
+        1.955193101290536,
+        1.9551931012905357,
+        -1.1196770735061496e-16,
+        1.1863995522992568
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.3750000000000002,
+          0,
+          -0.9270248108869578
+        ],
+        [
+          -1.09375,
+          0,
+          -0.23175620272173914
+        ],
+        [
+          -1,
+          -1.0496972564120173e-17,
+          3.608224830031759e-16
+        ]
+      ],
+      "direction": [
+        0.37499999999999956,
+        -4.198789025648069e-17,
+        0.927024810886958
+      ],
+      "positionError": 3.609751385810234e-16,
+      "directionError": 3.5110541352694266e-16,
+      "residual": 3.609751385810234e-16,
+      "reason": "Physical lift verified by forward kinematics"
+    }
+  },
+  "corrected": {
+    "l": [
+      1,
+      1,
+      0.25
+    ],
+    "s": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "p": [
+      -1,
+      0,
+      0
+    ],
+    "d": [
+      0.375,
+      0,
+      -0.9270248108869579
+    ],
+    "position": {
+      "decision": "YES",
+      "proof_status": "NOT_PROVED",
+      "sample_status": "OBSERVED",
+      "direction_count_used": 0,
+      "reason": "Position witness from deterministic wrist-pair reduction",
+      "q": [
+        0.06254076179649148,
+        1.809000748907926,
+        2.2907554390742413,
+        -2.8797932657906435,
+        -2.8797932657906435
+      ],
+      "production_position_error": 2.830524433501838e-16,
+      "independent_position_error": 6.50667003946661e-16
+    },
+    "classification": "PARTIAL",
+    "direction": {
+      "status": "NO",
+      "q": null,
+      "points": null,
+      "residual": null,
+      "positionError": null,
+      "directionError": null,
+      "reason": "Every regular inverse branch violates a physical stop"
+    }
+  },
+  "cGreaterA": {
+    "l": [
+      1,
+      1,
+      1.5
+    ],
+    "s": [
+      null,
+      null,
+      null,
+      null,
+      [
+        0,
+        0
+      ]
+    ],
+    "p": [
+      0.5,
+      0,
+      0
+    ],
+    "d": [
+      -1,
+      0,
+      0
+    ],
+    "position": {
+      "decision": "NO",
+      "proof_status": "PROVED",
+      "sample_status": "NOT_USED",
+      "direction_count_used": 0,
+      "reason": "Target radius lies outside the exact locked-wrist shell",
+      "production_position_error": null,
+      "independent_position_error": null,
+      "q": null
+    },
+    "classification": "NONE",
+    "direction": {
+      "status": "YES",
+      "q": [
+        0,
+        0,
+        0,
+        3.141592653589793,
+        0
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0.5,
+          1.8369701987210297e-16,
+          0
+        ]
+      ],
+      "direction": [
+        -1,
+        1.2246467991473532e-16,
+        0
+      ],
+      "positionError": 1.8369701987210297e-16,
+      "directionError": 1.2246467991473532e-16,
+      "residual": 1.8369701987210297e-16,
+      "reason": "Physical lift verified by forward kinematics"
+    }
+  },
+  "home": {
+    "l": [
+      1.4,
+      1.1,
+      0.5
+    ],
+    "s": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "p": [
+      3,
+      0,
+      0
+    ],
+    "d": [
+      1,
+      0,
+      0
+    ],
+    "position": {
+      "decision": "UNKNOWN",
+      "proof_status": "NOT_PROVED",
+      "sample_status": "OBSERVED",
+      "direction_count_used": 0,
+      "reason": "No wrist-pair witness found; continuous wrist boxes are unresolved",
+      "unresolved_reason": "continuous_wrist_interval_search_incomplete",
+      "q": null,
+      "production_position_error": null,
+      "independent_position_error": null
+    },
+    "classification": "UNKNOWN",
+    "direction": {
+      "status": "YES",
+      "q": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1.4,
+          0,
+          0
+        ],
+        [
+          2.5,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "positionError": 0,
+      "directionError": 0,
+      "residual": 0,
+      "reason": "Physical lift verified by forward kinematics"
+    }
+  },
+  "tightened": {
+    "l": [
+      1,
+      1,
+      0.25
+    ],
+    "s": [
+      [
+        -60,
+        59
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "p": [
+      1,
+      0,
+      0
+    ],
+    "d": [
+      1,
+      0,
+      0
+    ],
+    "position": {
+      "decision": "YES",
+      "proof_status": "NOT_PROVED",
+      "sample_status": "OBSERVED",
+      "direction_count_used": 0,
+      "reason": "Position witness from deterministic wrist-pair reduction",
+      "q": [
+        -0.06254076179649146,
+        -1.3325919046818673,
+        2.2907554390742413,
+        -2.8797932657906435,
+        -2.8797932657906435
+      ],
+      "production_position_error": 2.633125101432526e-16,
+      "independent_position_error": 2.6413408003403804e-16
+    },
+    "classification": "UNKNOWN",
+    "direction": {
+      "status": "YES",
+      "q": [
+        0,
+        -1.1863995522992576,
+        2.3727991045985153,
+        0,
+        -1.1863995522992576
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.3749999999999999,
+          0,
+          0.9270248108869579
+        ],
+        [
+          0.7499999999999998,
+          0,
+          0
+        ],
+        [
+          0.9999999999999998,
+          0,
+          -1.3877787807814457e-17
+        ]
+      ],
+      "direction": [
+        0.9999999999999999,
+        0,
+        -5.551115123125783e-17
+      ],
+      "positionError": 2.2247786310271853e-16,
+      "directionError": 1.2412670766236366e-16,
+      "residual": 2.2247786310271853e-16,
+      "reason": "Physical lift verified by forward kinematics"
+    }
+  },
+  "boundaries": [
+    {
+      "id": "broad-positive-yaw-contact",
+      "expected": "YES",
+      "default": "NO",
+      "explicit": "YES"
+    },
+    {
+      "id": "broad-authored-decimal-exclusion",
+      "expected": "NO",
+      "default": "YES",
+      "explicit": "NO"
+    }
+  ],
+  "coverage": {
+    "ideal": {
+      "FULL": 31343,
+      "PARTIAL": 35196,
+      "NONE": 0,
+      "UNKNOWN": 0
+    },
+    "pitch90": {
+      "FULL": 0,
+      "PARTIAL": 0,
+      "NONE": 0,
+      "UNKNOWN": 66539
+    },
+    "locked": {
+      "FULL": 0,
+      "PARTIAL": 0,
+      "NONE": 81,
+      "UNKNOWN": 66458
+    },
+    "lockedYESwithXexcluded": 66458
+  },
+  "meshTest": [
+    {
+      "id": "01",
+      "V": 36088,
+      "F": 72216,
+      "rejectedV": 6,
+      "rejectedF": 0,
+      "maxViolation": 0
+    },
+    {
+      "id": "02",
+      "V": 32410,
+      "F": 64832,
+      "rejectedV": 718,
+      "rejectedF": 1115,
+      "maxViolation": 0.006355051612918272
+    },
+    {
+      "id": "03",
+      "V": 34926,
+      "F": 69876,
+      "rejectedV": 139,
+      "rejectedF": 248,
+      "maxViolation": 0.014037997982322803
+    },
+    {
+      "id": "04",
+      "V": 38566,
+      "F": 77100,
+      "rejectedV": 0,
+      "rejectedF": 0,
+      "maxViolation": 0
+    },
+    {
+      "id": "05",
+      "V": 39838,
+      "F": 79920,
+      "rejectedV": 0,
+      "rejectedF": 0,
+      "maxViolation": 0
+    },
+    {
+      "id": "06",
+      "V": 31790,
+      "F": 63576,
+      "rejectedV": 1509,
+      "rejectedF": 2283,
+      "maxViolation": 0.004428351437159916
+    },
+    {
+      "id": "07",
+      "V": 37378,
+      "F": 74916,
+      "rejectedV": 116,
+      "rejectedF": 183,
+      "maxViolation": 0.011397809006604975
+    },
+    {
+      "id": "08",
+      "V": 39600,
+      "F": 79424,
+      "rejectedV": 0,
+      "rejectedF": 0,
+      "maxViolation": 0
+    },
+    {
+      "id": "09",
+      "V": 37874,
+      "F": 75860,
+      "rejectedV": 50,
+      "rejectedF": 25,
+      "maxViolation": 0.008125472543606183
+    },
+    {
+      "id": "10",
+      "V": 32028,
+      "F": 64052,
+      "rejectedV": 872,
+      "rejectedF": 1444,
+      "maxViolation": 0.005596542419344264
+    },
+    {
+      "id": "W",
+      "V": 34734,
+      "F": 69472,
+      "rejectedV": 352,
+      "rejectedF": 560,
+      "maxViolation": 0.007622087711596004
+    }
+  ]
+}

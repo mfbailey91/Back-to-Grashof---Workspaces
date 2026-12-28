@@ -1,0 +1,90 @@
+{
+  "full_order": [
+    "tool",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "scope": "Proposed singular-permitted closed-turn rules. Repeated origins count once in each section.",
+  "sections": [
+    {
+      "counts": {
+        "incomplete_image": 261,
+        "q1_full": 400,
+        "q2_full": 139,
+        "q2_turn": 139,
+        "q3_full": 96,
+        "q4_full": 201,
+        "q5_full": 189,
+        "tool_full": 181,
+        "transverse": 139
+      },
+      "elevation": -90
+    },
+    {
+      "counts": {
+        "barrier": 3,
+        "incomplete_image": 257,
+        "meridian": 35,
+        "q1_full": 185,
+        "q2_full": 143,
+        "q2_turn": 140,
+        "q3_full": 96,
+        "q4_full": 201,
+        "q5_full": 192,
+        "tool_full": 181,
+        "transverse": 105
+      },
+      "elevation": -45
+    },
+    {
+      "counts": {
+        "barrier": 39,
+        "incomplete_image": 205,
+        "meridian": 33,
+        "q1_full": 123,
+        "q2_full": 195,
+        "q2_turn": 156,
+        "q3_full": 96,
+        "q4_full": 201,
+        "q5_full": 195,
+        "tool_full": 181,
+        "transverse": 123
+      },
+      "elevation": 0
+    },
+    {
+      "counts": {
+        "barrier": 3,
+        "incomplete_image": 257,
+        "meridian": 35,
+        "q1_full": 185,
+        "q2_full": 143,
+        "q2_turn": 140,
+        "q3_full": 96,
+        "q4_full": 201,
+        "q5_full": 192,
+        "tool_full": 181,
+        "transverse": 105
+      },
+      "elevation": 45
+    },
+    {
+      "counts": {
+        "incomplete_image": 261,
+        "q1_full": 400,
+        "q2_full": 139,
+        "q2_turn": 139,
+        "q3_full": 96,
+        "q4_full": 201,
+        "q5_full": 189,
+        "tool_full": 181,
+        "transverse": 139
+      },
+      "elevation": 90
+    }
+  ],
+  "unit": "weights / 16"
+}

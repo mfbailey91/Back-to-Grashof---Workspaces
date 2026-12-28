@@ -1,0 +1,44 @@
+{
+  "branch": "codex/pointing-program-01",
+  "categories": {
+    "baseline_old_behavior": "data/baseline-old-behavior.json",
+    "browser_boundary": "data/browser-boundary.json",
+    "measured_returns": "data/measured-returns.json",
+    "new_numerical_estimates": "data/new-numerical-estimates.json",
+    "reference_calculations": "data/reference-calculations.json"
+  },
+  "global_certificate_claimed": false,
+  "history_actions": {
+    "commit": false,
+    "merge": false,
+    "push": false
+  },
+  "implemented_steps": [
+    "03.1",
+    "03.2-python",
+    "03.2-browser-source",
+    "03.3-exact-sections"
+  ],
+  "producer_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "reviewed_head": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a",
+  "schema": "pointing_program_03_source_release_manifest_v1",
+  "skipped_steps": {
+    "03.4": "validated positive-offset cap cover not implemented",
+    "03.5": "Pointing Lab unchanged; C cap cover and cross-view integration remain",
+    "03.6": "physical reconstruction not run"
+  },
+  "smallest_unresolved": {
+    "B": "ordering or coincidence of derived non-cardinal binary64 ray roots near a multiple event",
+    "B_evidence_needed": "outward root isolation or exact algebraic event coordinates; exact point predicates alone do not certify the numerical root ordering",
+    "C": "a generic positive-tool off-axis target in the residual cap band",
+    "C_evidence_needed": "validated mu-interval root cover and inclination minimax with original-g strict-sign checks"
+  },
+  "source_sha256": {
+    "docs/paper/interactive/pointing_lab/check_families_b_atlas_exact.cjs": "fce58163a8ae54a57fda514a309d0a097fd1a5482995ece8bfdbcfbdd801d627",
+    "docs/paper/interactive/pointing_lab/check_work03_baseline.cjs": "3a6f199522164432a6ba704d7af8ec3ac5ce6c09603f802c4d1ac90588c378bf",
+    "docs/paper/interactive/pointing_lab/families_b_atlas_exact.js": "f540b9373cc80985e244fca94edd3f0d99ed6da0c405904476c27953ecc7bd16",
+    "scripts/run_pointing_work03.py": "8cd2cc5edfde71ad5a9408cfc34838f1dc2262d9ac361b0bdd27361029c90727",
+    "src/grashof_workspace/pointing_families/b_atlas.py": "8d0af83b0238d7ac42492a3b2f321530f8252b3b36127411b62c908778ee5383",
+    "src/grashof_workspace/pointing_families/c_sections.py": "376377e421699053f2d01340cb9ea9b114bc7ed1178eced093d76835c2a3759d"
+  }
+}

@@ -140,6 +140,7 @@ const SampledWorkspaceView = (() => {
       gl.uniform1i(loc("clipping"),cutaway ? 1 : 0);
       gl.uniform2fv(loc("cut"),[Math.cos(camera.azimuth),Math.sin(camera.azimuth)]);
       if (mode !== "reachable") drawLayer(layers.full_pointing,[.05,.65,.59,1],wire);
+      if (mode !== "reachable" && layers.unresolved) drawLayer(layers.unresolved,[.56,.43,.74,.28],wire);
       if (mode !== "full_pointing") drawLayer(layers.reachable,[.58,.68,.78,mode === "combined" ? .22 : 1],wire);
       g.clearRect(0,0,w,h);
       g.drawImage(scratch,0,0,w,h);
@@ -148,7 +149,8 @@ const SampledWorkspaceView = (() => {
         if (options.targetMarker) options.targetMarker(g,project(target));
         else WorkspaceMeshView.mark(g,project(target),"#c57524",4);
       }
-      if (mode === "full_pointing" && !layers.full_pointing.indices.length) {
+      if (mode === "full_pointing" && !layers.full_pointing.indices.length &&
+          !layers.unresolved?.indices.length) {
         WorkspaceMeshView.label(g,w,h,"∅  Sampled solid");
       }
     };
@@ -160,9 +162,10 @@ const SampledWorkspaceView = (() => {
     if (!drawSample) {
       g.clearRect(0,0,w,h);
       WorkspaceMeshView.label(g,w,h,"Sampled view needs WebGL 2");
-      return;
+      return false;
     }
     drawSample(g,w,h,camera,mode,layers,options);
+    return true;
   }
 
   return {mesh,bytes,draw};

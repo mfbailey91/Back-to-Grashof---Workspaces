@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "rings": [
+    {
+      "radius": 1,
+      "normalizedRadius": 0.05555555555555555,
+      "kind": "FULL",
+      "generators": [
+        "exceptional:b2=a2+c2-r2",
+        "exceptional:z=0"
+      ],
+      "isolated": true,
+      "inclusion": "closed",
+      "dimension": 0,
+      "revolvedDimension": 1,
+      "algebraicRadiusSquared": "1",
+      "algebraicConditions": [
+        "inclination=0",
+        "0<=r2<c2",
+        "r2<=a2",
+        "b2=a2+c2-r2"
+      ]
+    },
+    {
+      "radius": 7,
+      "normalizedRadius": 0.2916666666666667,
+      "kind": "FULL",
+      "generators": [
+        "full:D_minus=b-c",
+        "full:D_plus=b+c"
+      ],
+      "isolated": true,
+      "inclusion": "closed",
+      "dimension": 0,
+      "revolvedDimension": 1,
+      "algebraicRadiusSquared": null,
+      "algebraicConditions": []
+    }
+  ],
+  "nearOuterKind": "PARTIAL",
+  "noncardinalQuadraticSurd": [
+    {
+      "kind": "quadratic-surd",
+      "rational": "-11/100",
+      "coefficient": "1",
+      "radicand": "1/2",
+      "sign": 1,
+      "approximate": 0.5971067811865476
+    },
+    {
+      "kind": "quadratic-surd",
+      "rational": "-69/100",
+      "coefficient": "1",
+      "radicand": "1/2",
+      "sign": 1,
+      "approximate": 0.017106781186547626
+    }
+  ],
+  "nominalFullInterval": {
+    "kind": "FULL",
+    "lowerRadius": 0.7,
+    "upperRadius": 1.3,
+    "lowerInclusive": true,
+    "upperInclusive": true,
+    "lowerNormalized": 0.2916666666666667,
+    "upperNormalized": 0.43333333333333335,
+    "dimension": 1,
+    "revolvedDimension": 2,
+    "inclusion": "endpoint flags are closed-set membership"
+  },
+  "analyticalGridComparisons": 194250,
+  "claimBoundary": "Set decisions are complete only on this one-dimensional polynomial partition when its event ordering is resolved; no sampled or revolved global certificate is made."
+}

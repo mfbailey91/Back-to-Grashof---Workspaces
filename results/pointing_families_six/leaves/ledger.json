@@ -1,0 +1,115 @@
+{
+  "schema_version": "pl_abcdfg_leaf_ledger_v1",
+  "program": "PL-ABCDFG",
+  "input_branch_baseline": "37f2cca",
+  "working_head": "37f2ccaa4a2b142d0f472a579b623737eefeae18",
+  "source_sha256": {
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2",
+    "src/grashof_workspace/pointing_families/leaves.py": "58228a493b7d244d3d84bb495f12979e978e66f3e771fcfcb92915b9ede4e360",
+    "src/grashof_workspace/pointing_families/extended_leaves.py": "14e2f5927ddbbc1df42370c4732ad24c926c01c070c534cc23234c40d4d9f65f",
+    "src/grashof_workspace/spatial_fourbar_solver/continuation.py": "45add5acef2165534d51ea2a6ac75da3d5fd09515f23588c25d41b18558a83a2",
+    "src/grashof_workspace/spatial_fourbar_solver/constraints.py": "56a8dfa68825199988621f19736f14e040513058ac1d51e047eb0c087eceb60d",
+    "src/grashof_workspace/spatial_fourbar_solver/registry.py": "189bcb98559cc82ce0974f4ed45d62f19e6aa6d74995853e0cf6fb3b8c176860",
+    "scripts/export_pointing_family_leaves.py": "37935af0352ca8580d012f52dbf2f1baa7920f15a17f44b91809d9a43cb7528c",
+    "scripts/export_extended_pointing_leaves.py": "7e917971392b8523253f0cb7bc1186350d7a55b0dd245a0c21af573eb5a70989"
+  },
+  "carried_ledger": "results/pointing_families/leaves/ledger.json",
+  "carried_ledger_sha256": "586147664d7a792956b91047b42b87d64bde0d50a85fea9b248fd70e55af5127",
+  "carried_attempt_counts": {
+    "B": 2,
+    "C": 2,
+    "D": 2
+  },
+  "campaign_total_attempt_cap": 60,
+  "campaign_per_family_attempt_cap": 12,
+  "allocated_new_attempts": 3,
+  "wall_cap_s_per_attempt": 90,
+  "rss_cap_kib_per_attempt": 524288,
+  "settings": {
+    "initial_step": 0.04,
+    "minimum_step": 1e-05,
+    "maximum_step": 0.1,
+    "maximum_steps_per_ray": 192,
+    "newton_max_iterations": 25,
+    "maximum_step_reductions": 8,
+    "maximum_tangent_rotation_rad": 0.5,
+    "augmented_condition_limit": 1000000000000.0,
+    "maximum_correction_to_step_ratio": 2.0,
+    "easy_steps_before_growth": 4,
+    "growth_factor": 1.5,
+    "shrink_factor": 0.5,
+    "singular_value_absolute_threshold": 1e-08,
+    "event_localization_tolerance": 1e-08,
+    "s_chart_transition_abs_cos_pitch_min": 0.1,
+    "corrector_residual_tolerance": 1e-10,
+    "corrector_gauge_tolerance": 1e-10,
+    "independent_translation_tolerance": 1e-08,
+    "independent_angular_tolerance": 1e-08,
+    "physical_return_tolerance": 1e-06,
+    "return_minimum_arclength": 1.5,
+    "return_minimum_abs_tangent_dot": 0.99,
+    "require_section_crossing": true,
+    "section_localization_tolerance": 1e-08
+  },
+  "jobs": [
+    {
+      "id": "F-full",
+      "attempt": 1,
+      "geometry_sha256": "7cc752c28abf3697e33444ed3da7124127d51e6ecab9d2c5b002c5641e910304",
+      "seed_physical_coordinates": [
+        1.668699123413102,
+        -2.272249084029071,
+        0.18764686028441577,
+        2.766386720274453,
+        1.7512816707813899
+      ],
+      "disposition": "RETURNED_PHYSICAL",
+      "supervisor_elapsed_s": 1.6948317919741385,
+      "return_code": 0,
+      "failure_reason": null,
+      "output_sha256": "5f64b91643a8b3f59b81b160fb5f629a459eb0eed7e59f892aced1d86a1f44a0",
+      "peak_rss_kib": 105920,
+      "cpu_runtime_s": 1.107278
+    },
+    {
+      "id": "F-partial",
+      "attempt": 1,
+      "geometry_sha256": "482ffea2d32f874a00769f021d98cb732dd54825bea68fe0afd01e2a66a01a47",
+      "seed_physical_coordinates": [
+        0.8108747713063553,
+        -1.2625361229325116,
+        0.09614807090538378,
+        2.2394767865696172,
+        1.0309852312899455
+      ],
+      "disposition": "RETURNED_PHYSICAL",
+      "supervisor_elapsed_s": 2.8226419579586945,
+      "return_code": 0,
+      "failure_reason": null,
+      "output_sha256": "0b25742fc8618ee8083a0a75c4001fe6f6c4c0d5069750161332c6d4872d21f8",
+      "peak_rss_kib": 106640,
+      "cpu_runtime_s": 2.232427
+    },
+    {
+      "id": "G-regular",
+      "attempt": 1,
+      "geometry_sha256": "5d6af1e6eaa423bdd08f1707790ab5907e7634d5613c738449f6e3ce84ca9fe9",
+      "seed_physical_coordinates": [
+        0.0,
+        0.0,
+        1.1071487177940904,
+        -0.7297276562269663,
+        0.0
+      ],
+      "disposition": "RETURNED_PHYSICAL",
+      "supervisor_elapsed_s": 1.4857324169715866,
+      "return_code": 0,
+      "failure_reason": null,
+      "output_sha256": "2f7824d1d7a2936f9c73eca7fefd1069a1a6dbbd948113f09349aa4b9494e383",
+      "peak_rss_kib": 106624,
+      "cpu_runtime_s": 0.897346
+    }
+  ],
+  "analytic_artifact_sha256": "888285555f0476fba651651c3e712e1e57dc87728d96792e4e66ec3a40dd50fc",
+  "analytic_artifact_continuation_charge": 0
+}

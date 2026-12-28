@@ -1,0 +1,573 @@
+{
+  "cases": [
+    {
+      "id": "worked-plus-x",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.2526802551420788,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.030505052037507
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 1.5320888862379562,
+            "low": 0.6840402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 1.25,
+          "low": 0.75
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779915,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.8797932657906435
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-worked-plus-x",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "worked-minus-x",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 3.3942729087318715,
+              "low": 2.8889123984477143
+            }
+          ],
+          "center": 3.141592653589793,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 1.5320888862379562,
+            "low": 0.6840402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 1.25,
+          "low": 0.75
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779915,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.8797932657906435
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-worked-minus-x",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "worked-plus-y",
+      "method": "all nonvertical wrist bearings miss the yaw sectors",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 1.8234765819369754,
+              "low": 1.318116071652818
+            }
+          ],
+          "center": 1.5707963267948966,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": false,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "NONE",
+        "method": "all nonvertical wrist bearings miss the yaw sectors",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 1.5320888862379562,
+            "low": 0.6840402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 1.25,
+          "low": 0.75
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779915,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.8797932657906435
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-worked-plus-y",
+      "status": "NONE",
+      "support": {
+        "inequality": "all nonvertical wrist bearings miss the yaw sectors",
+        "kind": "global_exclusion"
+      }
+    },
+    {
+      "id": "narrow-plus-x",
+      "method": "one FK-verified direction and one analytically excluded direction",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.2526802551420788,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.030505052037507
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": false,
+        "excluded_direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "feasible_direction": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "kind": "PARTIAL",
+        "method": "one FK-verified direction and one analytically excluded direction",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 1.5320888862379562,
+            "low": 0.6840402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 1.25,
+          "low": 0.75
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.24434609527920603,
+            "low": 0.0
+          },
+          {
+            "high": 3.385938748868999,
+            "low": 2.897246558310587
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.03883921190038
+          }
+        ]
+      },
+      "query_id": "query-narrow-plus-x",
+      "status": "PARTIAL",
+      "support": {
+        "exclusion_direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "inclusion_direction": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "kind": "inclusion_and_exclusion"
+      }
+    },
+    {
+      "id": "seam-plus-x",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.2526802551420788,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.030505052037507
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 1.5320888862379562,
+            "low": 0.6840402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 1.25,
+          "low": 0.75
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779914913,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.879793265790644
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-seam-plus-x",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "worked-scale-001",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.2526802551420788,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.030505052037507
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 0.015320888862379563,
+            "low": 0.006840402866513376
+          }
+        ],
+        "radial_requirement": {
+          "high": 0.0125,
+          "low": 0.0075
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779915,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.8797932657906435
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-worked-scale-001",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "worked-scale-100",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.2526802551420788,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 6.030505052037507
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.25268025514207865,
+          "kind": "arc"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 153.20888862379564,
+            "low": 68.40402866513375
+          }
+        ],
+        "radial_requirement": {
+          "high": 125.0,
+          "low": 75.0
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.26179938779915,
+            "low": 0.0
+          },
+          {
+            "high": 3.4033920413889422,
+            "low": 2.8797932657906435
+          },
+          {
+            "high": 6.283185307179586,
+            "low": 6.021385919380437
+          }
+        ]
+      },
+      "query_id": "query-worked-scale-100",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "free-opening",
+      "method": "one FK-verified direction and one analytically excluded direction",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 1.5707963267948966,
+              "low": 0.0
+            },
+            {
+              "high": 6.283185307179586,
+              "low": 4.71238898038469
+            }
+          ],
+          "center": 0.0,
+          "half_width": 1.5707963267948966,
+          "kind": "semicircle"
+        },
+        "bearings_contained": true,
+        "excluded_direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "feasible_direction": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "kind": "PARTIAL",
+        "method": "one FK-verified direction and one analytically excluded direction",
+        "radial_contained": false,
+        "radial_intervals": [
+          {
+            "high": 1.8,
+            "low": 0.19999999999999996
+          }
+        ],
+        "radial_requirement": {
+          "high": 0.6,
+          "low": 0.0
+        },
+        "yaw_arcs": [
+          {
+            "high": 6.283185307179586,
+            "low": 0.0
+          }
+        ]
+      },
+      "query_id": "query-free-opening",
+      "status": "PARTIAL",
+      "support": {
+        "exclusion_direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "inclusion_direction": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "kind": "inclusion_and_exclusion"
+      }
+    },
+    {
+      "id": "outer-contact",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [
+            {
+              "high": 0.0,
+              "low": 0.0
+            }
+          ],
+          "center": 0.0,
+          "half_width": 0.0,
+          "kind": "singleton"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 2.0,
+            "low": 2.0
+          }
+        ],
+        "radial_requirement": {
+          "high": 2.0,
+          "low": 2.0
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.0,
+            "low": 0.0
+          },
+          {
+            "high": 3.141592653589793,
+            "low": 3.141592653589793
+          }
+        ]
+      },
+      "query_id": "query-outer-contact",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    },
+    {
+      "id": "inner-contact",
+      "method": "radial interval and bearing disk are contained",
+      "payload": {
+        "bearing_requirement": {
+          "arcs": [],
+          "center": null,
+          "half_width": null,
+          "kind": "empty"
+        },
+        "bearings_contained": true,
+        "excluded_direction": null,
+        "feasible_direction": null,
+        "kind": "FULL",
+        "method": "radial interval and bearing disk are contained",
+        "radial_contained": true,
+        "radial_intervals": [
+          {
+            "high": 0.0,
+            "low": 0.0
+          }
+        ],
+        "radial_requirement": {
+          "high": 0.0,
+          "low": 0.0
+        },
+        "yaw_arcs": [
+          {
+            "high": 0.0,
+            "low": 0.0
+          },
+          {
+            "high": 3.141592653589793,
+            "low": 3.141592653589793
+          }
+        ]
+      },
+      "query_id": "query-inner-contact",
+      "status": "FULL",
+      "support": {
+        "inequality": "the closed wrist-radius interval and every projected bearing are contained",
+        "kind": "containment"
+      }
+    }
+  ],
+  "category": "reference_calculations",
+  "claim_boundary": "The whole-sphere decisions are exact only for the stated two-stop Family A theorem."
+}

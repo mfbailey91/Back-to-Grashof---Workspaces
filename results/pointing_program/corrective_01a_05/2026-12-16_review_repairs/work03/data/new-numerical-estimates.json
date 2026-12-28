@@ -1,0 +1,373 @@
+{
+  "cases": [
+    {
+      "id": "b-ring-direction-witnesses",
+      "method": "ANALYTICAL_BRANCHES_WITH_SOURCE_FK",
+      "payload": {
+        "branches": [
+          {
+            "base_sheet": 1,
+            "direction_error": 2.66657430021841e-16,
+            "position_error": 2.1094237467877974e-15,
+            "q": [
+              0.15816226861545868,
+              -2.326380908437364,
+              -0.0,
+              -2.5441703405627845,
+              -0.0
+            ],
+            "wrist_sheet": 0
+          },
+          {
+            "base_sheet": 1,
+            "direction_error": 1.7963818771212864e-16,
+            "position_error": 1.8920061768202094e-15,
+            "q": [
+              0.15816226861545868,
+              -2.326380908437364,
+              -0.0,
+              0.5974223130270087,
+              3.141592653589793
+            ],
+            "wrist_sheet": 1
+          },
+          {
+            "base_sheet": -1,
+            "direction_error": 1.0246301332296747e-16,
+            "position_error": 9.930136612989092e-16,
+            "q": [
+              -2.9049638025054905,
+              2.326380908437364,
+              -0.0,
+              2.149379220863023,
+              -0.0
+            ],
+            "wrist_sheet": 0
+          },
+          {
+            "base_sheet": -1,
+            "direction_error": 3.517168675069506e-16,
+            "position_error": 1.3295760532764996e-15,
+            "q": [
+              -2.9049638025054905,
+              2.326380908437364,
+              -0.0,
+              5.290971874452817,
+              3.141592653589793
+            ],
+            "wrist_sheet": 1
+          }
+        ],
+        "decision": "YES",
+        "exclusion_margins_squared": [
+          48.99019513592785,
+          52.99019513592785
+        ],
+        "method": "ANALYTICAL_BRANCHES_WITH_SOURCE_FK"
+      },
+      "status": "YES",
+      "support": "production FK residuals; independent fixed-pin POE is asserted by the source tests"
+    },
+    {
+      "id": "c-zero-tool-section",
+      "old_comparator": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "payload": [
+        {
+          "decisive_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "exclusion_direction": null,
+          "inclusion_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "kind": "FULL",
+          "method": "zero-tool decisive quadratic contains zero; equal-link union-of-balls formula",
+          "polynomial": {
+            "coefficients": [
+              0.5,
+              -0.0,
+              -0.7499999999999999
+            ],
+            "error_bound": 2.842170943040401e-14,
+            "lower": -0.2499999999999999,
+            "maximizers": [
+              -0.0
+            ],
+            "minimizers": [
+              -1.0,
+              1.0
+            ],
+            "outward_lower": -0.25000000000002837,
+            "outward_upper": 0.5000000000000285,
+            "upper": 0.5
+          },
+          "strict_sign_bound": null,
+          "target": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "unresolved_inequality": null,
+          "witness_q": [
+            -0.7853981633974482,
+            -0.7853981633974484,
+            -0.9553166181245094,
+            2.617993877991494,
+            -5.235987755982988
+          ]
+        },
+        {
+          "decisive_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "exclusion_direction": null,
+          "inclusion_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "kind": "FULL",
+          "method": "zero-tool decisive quadratic contains zero; equal-link union-of-balls formula",
+          "polynomial": {
+            "coefficients": [
+              0.7071067811865475,
+              0.0,
+              -0.7071067811865475
+            ],
+            "error_bound": 2.842170943040401e-14,
+            "lower": 0.0,
+            "maximizers": [
+              0.0
+            ],
+            "minimizers": [
+              -1.0,
+              1.0
+            ],
+            "outward_lower": -2.8421709430404014e-14,
+            "outward_upper": 0.707106781186576,
+            "upper": 0.7071067811865475
+          },
+          "strict_sign_bound": null,
+          "target": [
+            1.4142135623730951,
+            0.0,
+            0.0
+          ],
+          "unresolved_inequality": null,
+          "witness_q": [
+            -6.123233995736765e-17,
+            -0.7853981633974482,
+            -1.5707963267948966,
+            1.5707963267948968,
+            -4.71238898038469
+          ]
+        },
+        {
+          "decisive_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "exclusion_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "inclusion_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "kind": "PARTIAL",
+          "method": "decisive tangent heading has a strict constant-sign polynomial",
+          "polynomial": {
+            "coefficients": [
+              0.7999999999999999,
+              0.0,
+              -0.576
+            ],
+            "error_bound": 2.842170943040401e-14,
+            "lower": 0.22399999999999998,
+            "maximizers": [
+              0.0
+            ],
+            "minimizers": [
+              -1.0,
+              1.0
+            ],
+            "outward_lower": 0.22399999999997153,
+            "outward_upper": 0.8000000000000285,
+            "upper": 0.7999999999999999
+          },
+          "strict_sign_bound": 0.22399999999997153,
+          "target": [
+            1.6,
+            0.0,
+            0.0
+          ],
+          "unresolved_inequality": null,
+          "witness_q": [
+            -4.5924254968025736e-17,
+            -0.6435011087932843,
+            -3.141592653589793,
+            1.8545904360032248,
+            0.643501108793284
+          ]
+        }
+      ],
+      "radii": [
+        1.0,
+        1.4142135623730951,
+        1.6
+      ],
+      "status": [
+        "FULL",
+        "FULL",
+        "PARTIAL"
+      ],
+      "support": "outward-rounded decisive quadratics and source-FK witnesses"
+    },
+    {
+      "id": "c-positive-offset-controls",
+      "payload": {
+        "axial": {
+          "decisive_direction": null,
+          "exclusion_direction": null,
+          "inclusion_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "kind": "FULL",
+          "method": "axial coplanar construction and complete radial containment",
+          "polynomial": null,
+          "strict_sign_bound": null,
+          "target": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "unresolved_inequality": null,
+          "witness_q": [
+            1.133019495365499e-16,
+            -1.2334888453651298,
+            -1.0109717185585097e-16,
+            -1.3181160716528177,
+            2.5516049170179476
+          ]
+        },
+        "equatorial_no": {
+          "contact": null,
+          "decision": "NO",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_residual": null,
+          "method": "equatorial compatibility polynomial has strict constant sign",
+          "polynomial": {
+            "coefficients": [
+              0.1875000000000001,
+              -0.19364916731037082,
+              0.5624999999999999
+            ],
+            "error_bound": 2.842170943040401e-14,
+            "lower": 0.17083333333333345,
+            "maximizers": [
+              -1.0
+            ],
+            "minimizers": [
+              0.1721325931647741
+            ],
+            "outward_lower": 0.170833333333305,
+            "outward_upper": 0.9436491673103994,
+            "upper": 0.9436491673103709
+          },
+          "position_residual": null,
+          "strict_sign_bound": 0.170833333333305,
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "triangle_interval": [
+            0.0,
+            2.0
+          ],
+          "unresolved_inequality": null,
+          "witness_q": null,
+          "wrist_radius": 1.5811388300841898
+        },
+        "equatorial_yes": {
+          "contact": null,
+          "decision": "YES",
+          "direction": [
+            0.3333333333333333,
+            0.9428090415820634,
+            0.0
+          ],
+          "direction_residual": 1.412578686869e-16,
+          "method": "equatorial compatibility polynomial contains zero with verified lift",
+          "polynomial": {
+            "coefficients": [
+              2.220446049250313e-16,
+              0.0,
+              0.7071067811865471
+            ],
+            "error_bound": 2.842170943040401e-14,
+            "lower": 2.220446049250313e-16,
+            "maximizers": [
+              -1.0,
+              1.0
+            ],
+            "minimizers": [
+              -0.0
+            ],
+            "outward_lower": -2.819966482547898e-14,
+            "outward_upper": 0.7071067811865759,
+            "upper": 0.7071067811865474
+          },
+          "position_residual": 3.7946511004811566e-16,
+          "strict_sign_bound": null,
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "triangle_interval": [
+            0.0,
+            2.0
+          ],
+          "unresolved_inequality": null,
+          "witness_q": [
+            -0.3398369094541219,
+            -0.7853981633974482,
+            -1.5707963267948966,
+            1.5707963267948966,
+            1.5707963267948966
+          ],
+          "wrist_radius": 1.4142135623730951
+        }
+      },
+      "status": [
+        "FULL",
+        "YES",
+        "NO"
+      ],
+      "support": "exact axial theorem and pointwise bounded scalar decisions"
+    }
+  ],
+  "category": "new_numerical_estimates",
+  "claim_boundary": "Pointwise equatorial headings do not certify a whole sphere. Generic positive-tool off-axis C targets remain UNKNOWN pending a validated cap cover."
+}

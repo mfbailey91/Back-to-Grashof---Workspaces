@@ -1,0 +1,69 @@
+{
+  "schema": "pointing-family-parity-review-v1",
+  "baseline_commit": "0535978f4f61b74e916f536957d46fd8d850d337",
+  "plan_commit": "d1849b0",
+  "entry": "docs/paper/interactive/pointing_lab/v2.html",
+  "modes": [
+    "dashboard",
+    "slides",
+    "articulated",
+    "axes",
+    "decompositions",
+    "radii",
+    "bipyramid",
+    "horizontal_plane",
+    "along_arm_plane",
+    "section",
+    "analytical_mesh",
+    "cartesian_sampled_mesh",
+    "pointing_sphere",
+    "directed_circle",
+    "angle_strip",
+    "saved_trace",
+    "workspace_gallery"
+  ],
+  "workspace_distinctions": {
+    "A": "original exact radial set",
+    "B": "exact meridional predicate and display contour",
+    "C": "certified and necessary bounds with unresolved regions",
+    "D": "exact radial set with own source chain"
+  },
+  "circle_distinctions": {
+    "A": "original exact shell",
+    "B": "finite quartic with bounded fallback",
+    "C": "exact meridians and guarded angular cells",
+    "D": "exact shell"
+  },
+  "passed": {
+    "focused_python": 65,
+    "strict_mypy_files": 153,
+    "ruff": true,
+    "markdown_links": true,
+    "deterministic_section_comparisons": 34290,
+    "family_browser_fk_poses": 25,
+    "companion_fk_poses": 372,
+    "gallery_cases": 30,
+    "gallery_assets": 12,
+    "companion_assets": 9,
+    "historical_pa_hashes": 521,
+    "archived_ray_samples": 2028
+  },
+  "browser_checked": [
+    "A original",
+    "A V2",
+    "A mesh",
+    "B",
+    "C",
+    "D",
+    "B gallery",
+    "C gallery",
+    "D gallery"
+  ],
+  "new_continuation_jobs": 0,
+  "collective_numerical_coverage": "unmeasured",
+  "archived_evidence": "preexisting family and PA evidence retained",
+  "manifests": [
+    "docs/paper/interactive/pointing_lab/workspace_atlas/family_plates/assets.json",
+    "docs/paper/interactive/pointing_lab/family_captures/manifest.json"
+  ]
+}

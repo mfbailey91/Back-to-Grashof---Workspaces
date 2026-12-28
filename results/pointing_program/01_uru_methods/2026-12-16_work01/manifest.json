@@ -1,0 +1,104 @@
+{
+  "schema": "pointing_program_work_01_manifest_v1",
+  "created_utc": "2026-12-16T08:51:47Z",
+  "milestone": {
+    "number": "01",
+    "name": "URU methods",
+    "chapter": "docs/pointing_program/01_URU_METHODS.md"
+  },
+  "reviewed_base": {
+    "branch": "codex/pointing-six-families",
+    "commit": "c48dfd9ef38c2e7bb345f313b107a472b17e2d2a"
+  },
+  "working_branch": "codex/pointing-program-01",
+  "history_actions": {
+    "commit_created": false,
+    "merged": false,
+    "pushed": false,
+    "history_rewritten": false
+  },
+  "source_package": {
+    "path": "/Users/mikebailey/Downloads/Pointing_Codex_Package.zip",
+    "sha256": "fc4a06a0afe55e778441f4aebf415e266f95310e8983b7237ec809e13884146f",
+    "patch_sha256": "cb935240e60f0783f52699b8189dc55174ec5205275a1d2d7e5c238e4acebb24"
+  },
+  "inputs_sha256": {
+    "docs/pointing_program/01_URU_METHODS.md": "19c0c83e6968d9e6ccfca201816a449979964cfcb4d179664edb66806b20f9d0",
+    "docs/pointing_program/CODEX.md": "fdc6fb7b864612a6db88e677387b275bf553b7aa65fd362d6e5b371d6991c4a7",
+    "docs/pointing_program/VERIFICATION.md": "0e6c2131c2678b4df2ef9287448b33723f4bd7aafa42b737039b8b16f347396c",
+    "src/grashof_workspace/pointing_families/source.py": "2b41e6557430f9d852df2d15f82fab1bf84a7bf2b06cf1bdde37d10278ac4de2",
+    "tests/test_pointing_families_source.py": "1bb0d7e75166ebebe0d7ad8933d4c915ea17483c6c5e11c60f4b4f98b6f77040",
+    "docs/paper/interactive/pointing_lab/check_source_fk.py": "3c43d750de723d5edb5a196bbc8b1453535afa9f7db0e0fec882b81f1e9f3761",
+    "docs/assets/parameter_space_bridge/planar_spatial_bridge.json": "8497944f72676fd3c18ad93e6c3fc5df7708a97dffed8b184d6b8eedffad4773",
+    "docs/paper/interactive/pointing_lab/replay_data.js": "b6744a114184e10c425bbea15b0488a3ad41913c8749fc62bbaeaa990e6a3cbc",
+    "docs/paper/interactive/pointing_lab/pointing_math.js": "5567870406d9837f9aec977e5ee03518e6ac4f705c97bff0a96da1efe8de2831",
+    "docs/paper/interactive/pointing_lab/v2_pose.js": "1e1e8d5cb50a45975ba12da82ed8c94c70ec15414a104e9a63bbd756375dcf5e",
+    "docs/paper/interactive/pointing_lab/enhancements.js": "924ce166a63f00ab6a613794de519822933a8dc8879236e05f6caaf041d56fcb",
+    "docs/paper/interactive/pointing_lab/v3_base.js": "347a90ca8920d6aaddac5ab6d4bcad2980da19980c599e5a634371cef71aa646",
+    "docs/paper/interactive/pointing_lab/v2_preview.js": "bb5046228f9af4b7b7bb1fa68160a1901486ee0dfaf85638a235a45398552981",
+    "docs/paper/interactive/pointing_lab/v2_direction_sphere.js": "a71a0358d66b02b22d88154f72a22bce6612f0e8ce99750385d63bef0c13549f",
+    "docs/paper/interactive/pointing_lab/great_circle_view.js": "2869d750663e586658a067f6531cae13e882f8f7f8659cc51d4df40915ec9916",
+    "docs/paper/interactive/pointing_lab/index.html": "9cd3234581a8ff630394dc0b5ebd746b98908fabe2fe528e8379c709dc0525a7",
+    "docs/paper/interactive/pointing_lab/check_uru_methods.cjs": "e7b629dae20a5e35d665a4cd1f0226847990083c5743b23d8da1dbc56c7aa839",
+    "docs/paper/interactive/pointing_lab/check_browser.cjs": "0d79b6800358c8d3ebf20cc0ea7ef93b862ad2c2a096959a637bd7e3a973477e",
+    "src/grashof_workspace/pointing_program/records.py": "a1c2cfa8dd2edbc7de2c119a26f38017b7cd2289fc542f2699e75d5f25f4f882",
+    "tests/test_pointing_program_records.py": "94d40371fa01834fe6ab711ab823790c30c008f00e0c87c44dbea17a3b813447"
+  },
+  "preexisting_checkout": {
+    "path": "/Users/mikebailey/Documents/Back to Grashof - Workspaces",
+    "branch": "r3a-h13h-source-convergence",
+    "commit": "9addd6e1241278bb00f22c2b4a5065f10a37e9f1",
+    "status_record": "original-tree-status.txt",
+    "modified_by_work_01": false
+  },
+  "discriminator": {
+    "test": "docs/paper/interactive/pointing_lab/check_uru_methods.cjs",
+    "baseline_result": "expected failure: directionCoverage undefined",
+    "baseline_log": "baseline-old-behavior.log",
+    "implemented_result": "pass"
+  },
+  "evidence_categories": {
+    "reference": "data/uru-methods.json#reference_calculations",
+    "measured_returns": "data/uru-methods.json#measured_returns",
+    "new_numerical_estimates": "data/uru-methods.json#new_numerical_estimates"
+  },
+  "verification_summary": {
+    "targeted_python_passed": 156,
+    "work01_source_poses": 4,
+    "work01_source_max_position_error": 1.24983923e-16,
+    "browser_source_poses": 5,
+    "browser_source_max_position_error": 4.57756680e-16,
+    "existing_analytical_poses": 3984,
+    "offline_browser_suites_passed": 5,
+    "changed_python_ruff": "pass",
+    "repository_wide_ruff": "known untouched package import-order failure"
+  },
+  "archive_behavior": {
+    "regeneration_attempted": false,
+    "reason": "original untracked replay archive unavailable",
+    "tracked_replay_offline_test": "pass"
+  },
+  "claim_boundary": {
+    "global_certificate": false,
+    "sampled_grid_certificate": false,
+    "trace_certificate": false,
+    "source_component_coverage": "unresolved; H13H remains stopped"
+  },
+  "smallest_unresolved_case": {
+    "case": "positive c approaching zero at rho=a+b",
+    "status": "UNKNOWN",
+    "guard_interval": [0, 1],
+    "evidence_to_resume": "exact-decimal/rational inputs with independent interval or directed-rounding bounds stable under rotation and unit rescaling"
+  },
+  "artifacts": {
+    "record": "data/uru-methods.json",
+    "source_poses": "data/uru-poses.json",
+    "browser_poses": "data/browser-poses.json",
+    "analytical_poses": "data/math-poses.json",
+    "logs": "logs/",
+    "captures": "captures/"
+  },
+  "commands": "commands.sh",
+  "receipt": "RECEIPT.md",
+  "checksums": "SHA256SUMS"
+}

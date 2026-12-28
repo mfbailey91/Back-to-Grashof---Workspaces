@@ -1,0 +1,8 @@
+gate	status	detail
+work03_1_six_family_audit	PASS	reviewed comparator behavior retained
+work03_2_b_python_atlas	PASS	two isolated rings and strict near-contact control
+work03_2_shared_browser_boundary	PASS	DOM-free exact-decimal event contract
+work03_3_c_exact_sections	PASS	zero-tool, axial, and pointwise equatorial controls
+work03_4_positive_offset_cap_cover	SKIP	no validated interval cover; generic targets UNKNOWN
+work03_5_pointing_lab	SKIP	C cap cover unavailable; presentation integration not reviewed
+work03_6_reconstruction	SKIP	measured returns NOT_RUN

@@ -1,0 +1,98 @@
+{
+  "schema": "pointing-family-comparison-assets-v1",
+  "source": "families.html",
+  "query": {
+    "family": [
+      "B",
+      "C",
+      "D"
+    ],
+    "raster": 2
+  },
+  "renderer": "offline Chromium 158.0.8127.108",
+  "pixel_ratio": 2,
+  "case_count_per_family": 10,
+  "assets": [
+    {
+      "family": "B",
+      "name": "B-plate-1.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "882ca1a3f2157dcead2ddb070f374294d8a6bc7276a8a5857e0d5f107e2473e1"
+    },
+    {
+      "family": "B",
+      "name": "B-plate-2.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "fa79f096c964017df87cf3483f14d1900f3af3957680befb83900ed79859c743"
+    },
+    {
+      "family": "B",
+      "name": "B-cross-sections.png",
+      "width": 2000,
+      "height": 1126,
+      "sha256": "4afdcac635a2e21a8978ced622ac8557ae9461e76122161a8bdee955e3ac6a16"
+    },
+    {
+      "family": "B",
+      "name": "B-comparison.pdf",
+      "pages": 3,
+      "sha256": "50521b03e6d77b783d96f3570f0bffa3b85d1c3f35fca79dc2e2a8acee1d92c4"
+    },
+    {
+      "family": "C",
+      "name": "C-plate-1.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "abcb695950ee6b3aa70121783f71dbb6ac412a1ff6b64768e18e43064f5035c9"
+    },
+    {
+      "family": "C",
+      "name": "C-plate-2.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "9b00c6298d5c6f105a4417131c4c8e3863cf9ae3d33861f30de8d5dc375417d9"
+    },
+    {
+      "family": "C",
+      "name": "C-cross-sections.png",
+      "width": 2000,
+      "height": 1126,
+      "sha256": "3e6ddbbbf08c838ef496cf4add8ca02cf8188ef86a00bbdfcf2edd28fe13ec59"
+    },
+    {
+      "family": "C",
+      "name": "C-comparison.pdf",
+      "pages": 3,
+      "sha256": "946536387f8c1c271efd525193dcb508755933bbb308cc1a14c286ac0c6385f3"
+    },
+    {
+      "family": "D",
+      "name": "D-plate-1.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "350063ccba0164cd84ad4dd917bfbbfab16d84a505fbf08b3de58e6147aabdf5"
+    },
+    {
+      "family": "D",
+      "name": "D-plate-2.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "3e137dd883c04dd14eff1231eb99ff5a638c208a293c80f5d3a2b6ba98ddfe85"
+    },
+    {
+      "family": "D",
+      "name": "D-cross-sections.png",
+      "width": 2000,
+      "height": 1162,
+      "sha256": "c27ab9aaf468554af7b11575f2ab4361c0c9d948d5eedcb19f90dda14adde7b9"
+    },
+    {
+      "family": "D",
+      "name": "D-comparison.pdf",
+      "pages": 3,
+      "sha256": "14943ced32340af96c624f1a515e694ef58c0c9aff1046de1e31cbe2d9e9831f"
+    }
+  ]
+}

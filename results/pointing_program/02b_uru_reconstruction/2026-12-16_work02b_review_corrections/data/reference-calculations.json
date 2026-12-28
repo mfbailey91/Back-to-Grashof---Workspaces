@@ -1,0 +1,67 @@
+{
+  "category": "reference_calculations",
+  "claim_boundary": "Exact only for the recorded geometries, domains and theorem hypotheses.",
+  "five_stop_scope": "full-pointing exclusion only; it is not an empty-reach proof",
+  "locked_wrist_shell": {
+    "lengths": [
+      1,
+      1,
+      0.25
+    ],
+    "limits": [
+      null,
+      null,
+      null,
+      null,
+      [
+        0,
+        0
+      ]
+    ],
+    "radii": [
+      0.25,
+      2.25
+    ],
+    "volume": 47.647488579445195,
+    "witness_position": [
+      1.25,
+      0,
+      -1
+    ],
+    "witness_q_degrees": [
+      0,
+      90,
+      -90,
+      0,
+      0
+    ]
+  },
+  "thin_shell_reference": {
+    "lengths": [
+      1,
+      1,
+      0.001
+    ],
+    "limits": [
+      [
+        -45,
+        45
+      ],
+      null,
+      [
+        45,
+        46
+      ],
+      null,
+      null
+    ],
+    "reference_volume": 0.1014020640457165,
+    "resolutions": [
+      32,
+      52,
+      76,
+      100,
+      128
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "PL-ABCDFG-review-v1",
+  "completion": "IMPLEMENTATION_COMPLETE",
+  "numerical_collective_reconstruction": "UNMEASURED",
+  "branch": "codex/pointing-six-families",
+  "baseline": "37f2ccaa4a2b142d0f472a579b623737eefeae18",
+  "baseline_tree": "27f90987b37e539e2f9e3f3291d5e170959ef426",
+  "packet_prior_commit": "43d6745222d071cf6e8d62872cba226ca3c063d9",
+  "lab_runtime_commit": "fa58c2bcbf5d8353e75a0ad162a861b6b0b26eb4",
+  "lab_runtime_tree": "1781552dbfe01a955df8e5c18345a7d30aa50c6e",
+  "capture_audit_commit": "8dac718d069c7ed1245d3a445b838fdb02b51c06",
+  "capture_audit_tree": "d13d1ad0687e5ee08698afc273e5df3aeef1c93f",
+  "entry": "docs/paper/interactive/pointing_lab/v2.html",
+  "phase_commits": {
+    "PL00_PL01": "14b705d",
+    "PL02_to_PL05": "37f2cca",
+    "PL05F_PL05G": "f3ef6f8",
+    "PL06": "8e66cc7",
+    "PL07_PL08": "fa58c2b",
+    "capture_audit": "8dac718"
+  },
+  "controls": {
+    "A": {
+      "order": "URU",
+      "runtime": "PRESERVED",
+      "workspace": "EXACT_RADIAL_EXISTING"
+    },
+    "B": {
+      "order": "RUU",
+      "workspace": "EXACT_FINITE_EXTREMA",
+      "child": "URUU",
+      "motions": [
+        "RETURNED_PHYSICAL",
+        "VERIFIED_OPEN_TRACE"
+      ]
+    },
+    "C": {
+      "order": "UUR",
+      "workspace": "EXACT_IMPLICIT_ORACLE_CERTIFIED_UNKNOWN_WORKSPACE",
+      "child": "UUUR",
+      "motions": [
+        "RETURNED_PHYSICAL",
+        "VERIFIED_OPEN_TRACE"
+      ],
+      "discriminating_witness": {
+        "target_radius": 1.4958979308325238,
+        "strict_exclusion_bound": 0.03045358416774023
+      }
+    },
+    "D": {
+      "order": "SRR",
+      "workspace": "EXACT_RADIAL_MATCH_A",
+      "child": "USRR",
+      "motions": [
+        "RETURNED_PHYSICAL",
+        "VERIFIED_OPEN_TRACE"
+      ]
+    },
+    "F": {
+      "order": "RSR",
+      "workspace": "EXACT_FINITE_EXTREMA_MATCH_B",
+      "child": "URSR",
+      "motions": [
+        "RETURNED_PHYSICAL",
+        "RETURNED_PHYSICAL"
+      ],
+      "scope": "LOCAL_ONLY",
+      "full_control_abs_beta_winding": 1,
+      "partial_control_beta_winding": 0,
+      "distances_rad": [
+        0.024534527956642904,
+        0.01933271287907523
+      ]
+    },
+    "G": {
+      "order": "RRS",
+      "workspace": "EXACT_REACH_WITH_LOWER_DIMENSIONAL_FULL_STRATA",
+      "child": "URRS",
+      "motions": [
+        "RETURNED_PHYSICAL",
+        "ANALYTICAL_CLOSED_FORM"
+      ],
+      "scope": "LOCAL_ONLY",
+      "regular_ranks": {
+        "position": 3,
+        "task": 4,
+        "fixed_section": 4
+      },
+      "full_strata": [
+        "EMPTY_POSITIVE_A_C",
+        "ORIGIN_SINGLETON_A_ZERO_B_EQUALS_C",
+        "WRIST_SURFACE_C_ZERO"
+      ],
+      "measured_beta_winding": 0,
+      "measured_alpha_winding_magnitude": 1,
+      "maximum_beta_span_rad": 1.633e-9,
+      "exact_section_roots_rad": [
+        0.841068670567932,
+        1.5549729205638303
+      ],
+      "nearest_root_max_error_rad": 8.989948785398383e-10,
+      "unvisited_root_cloud_distance_rad": 0.7139042492628032,
+      "boundary_comparison_tolerance_rad": 2e-9,
+      "raw_rounded_measurements_excluded": 30,
+      "raw_rounded_measurements_total": 192
+    }
+  },
+  "checks": {
+    "focused_family_sf4_passed": 106,
+    "ruff": "PASS",
+    "strict_mypy_source_files": 154,
+    "markdown_links": "PASS",
+    "whitespace": "PASS",
+    "hosted_ci": "NOT_RUN",
+    "offline_routes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "F",
+      "G"
+    ],
+    "extended_gallery_rows": 20,
+    "extended_asset_source_hashes": 39,
+    "extended_asset_output_hashes": 14,
+    "deterministic_section_direction_checks": 34290,
+    "numerical_section_samples": 772,
+    "analytical_roll_samples": 129,
+    "browser_FG_pose_checks": {
+      "tested": 11,
+      "capture": 248
+    },
+    "browser_displayed_pose_max": {
+      "position": 5.72e-15,
+      "direction": 1.69e-16,
+      "length": 1.11e-16
+    },
+    "browser_capture_pose_max": {
+      "position": 2.48e-16,
+      "direction": 2.29e-16,
+      "length": 3.33e-16
+    },
+    "prior_saved_run_hashes_match": 521,
+    "bcd_section_report_reproduced_byte_exact": true,
+    "fg_section_report_reproduced_byte_exact": true
+  },
+  "resources": {
+    "ledger": "leaves/ledger.json",
+    "carried_continuation_jobs": 6,
+    "new_continuation_jobs": 3,
+    "retries": 0,
+    "returned_new_jobs": 3,
+    "cpu_seconds": 4.237051,
+    "peak_rss_kib": 106640,
+    "steps_per_ray_cap": 192,
+    "seconds_per_attempt_cap": 90,
+    "rss_kib_per_attempt_cap": 524288
+  },
+  "unchanged_research_states": {
+    "L5": "parent_incomplete",
+    "L6": "scaffold_only",
+    "historical_PA04_H13": true
+  },
+  "deferred": [
+    "E",
+    "off-axis RRS",
+    "extra virtual dimensions",
+    "6R orientation",
+    "new neighbor or prediction campaigns"
+  ]
+}

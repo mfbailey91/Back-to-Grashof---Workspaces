@@ -1,0 +1,2657 @@
+diff --git a/docs/CURRENT_STATUS.md b/docs/CURRENT_STATUS.md
+index 79379ae..a42528f 100644
+--- a/docs/CURRENT_STATUS.md
++++ b/docs/CURRENT_STATUS.md
+@@ -1,7 +1,7 @@
+ # Current Scientific Status
+ 
+ **Status:** ACTIVE ledger (snapshot, not a plan)
+-**Last updated:** 2026-11-24 (H13H remains a documented stop; corrected diagnostic software was exercised into review-corrected H13H-2/3/4 receipts under separate paths; historical H13H-0…6 receipts remain authoritative for the stop; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
++**Last updated:** 2026-12-16 (H13H remains a documented stop; corrected diagnostic software was exercised into review-corrected H13H-2/3/4 receipts under separate paths; historical H13H-0…6 receipts remain authoritative for the stop; independent source refinement failure ~0.5229 vs 0.02 joins unresolved intervals; source policy not validated; no frozen H13H config; H12 compact hub remains the current closeout at `STITCHING_CONTROL_BLOCKED`; L5 remains `parent_incomplete`)
+ 
+ This is the only live status ledger. Future work belongs in [ROADMAP.md](ROADMAP.md).
+ 
+@@ -32,6 +32,83 @@ children support local control evidence. See the
+ [offline lab and implementation index](paper/interactive/pointing_lab/FAMILY_IMPLEMENTATION_INDEX.md)
+ and [six-family review](../results/pointing_families_six/REVIEW.md).
+ 
++## Pointing research releases 01A–05
++
++The December 16 source program remains separate from the stopped L5
++reconstruction campaign and from historical six-family evidence. The
++[review-corrected 01A–05 bundle](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/manifest.json)
++is the current implementation reference. Its independent diagnostic moved from
++2/25 on the recorded old behavior to 25/25 after correction, and its focused
++source suite passed 389 tests. The pre-review release directories remain intact
++as historical evidence; they are not the corrected reference solvers. The
++current component manifests are [01A hardening](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work01a/manifest.json),
++[02 physical limits](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work02/manifest.json),
++[03 B/C exact sections](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work03/manifest.json),
++[04 B/C limits](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work04/manifest.json),
++and [05 planar embeddings](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/work05/manifest.json).
++
++- Work 02.1–02.3 pass. Certified adaptive sphere bounds (02.4) and the
++  separate physical-motion study (02.5) remain unimplemented/`NOT_RUN`.
++- Work 03 has exact Python and DOM-free browser source for the two B rings,
++  plus C zero-tool, axial and pointwise equatorial sections. The generic
++  positive-offset C cap cover, Lab integration and reconstruction remain
++  skipped.
++- Work 04.1–04.2 pass for limited B/C source queries. Profile-aware Lab work
++  and D/F/G comparisons remain separate.
++- Work 05 source records, oriented frames, A/B/C lifts and counterexamples
++  pass while preserving all six legacy leaf identities. The parameter-plot
++  UI and yoke/offset continuation are `NOT_RUN`; the universal length-only
++  criterion remains open.
++
++**Work 02C restricted URU reconstruction.** The
++[Work 02C final release](../results/pointing_program/02c_uru/2026-12-17_work02c_release_final/manifest.json)
++is the current implementation reference. The
++[review-corrected 02B release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_review_corrections_final/manifest.json)
++and its earlier V2 release remain intact as historical review evidence. Solver
++V3 keeps direct position independent of direction sampling and adds the complete
++integer half-angle partition required for the retained five-stop cases. Across
++the 608,463 screened grid positions it records 472,427 constructive `YES`,
++136,036 proved `NO` and zero open nodes. The historical 158,385-row replay is
++22,349 `YES`, 136,036 `NO`, zero `UNKNOWN` and zero disagreements. These are
++point decisions, not whole-cell or volume claims.
++
++The three central sections contain 288,596 `PARTIAL` and 194,632 `NONE`
++samples with zero position-open nodes. Two independently seeded positive runs
++recover all 8,000 forward-generated configurations. An independent
++circular-intersection challenge reconstructs all 56,564 headings at 928 points
++labeled `FULL`; the separate project direction solver still returns `UNKNOWN`
++for 288 of those headings. The mixed 5,973-case challenge deliberately retains
++601 `UNKNOWN` classifications. Neither finite challenge is a complete-sphere
++certificate.
++
++The exact reviewed five-stop missing-direction result remains profile-specific:
++it proves an empty **full-pointing** workspace, not empty reach. The locked
++$q_5=0$ W shell and the offset-pitch and polar-hole counterexamples remain
++separate exact controls. Solver V3 also covers edited and turn-shifted limits,
++locked-pitch contacts and authored decimal boundaries while declining an
++exclusion whenever its complete partition cannot be established.
++
++The fresh export reproduces 59 OBJ files, but full-precision replay finds 1,858
++of 734,164 limited-reach triangle centers outside the allowed workspace. The
++smallest nonzero arm defect is arm 10 with 11 excluded centers; arm 06 is the
++zero-defect control. Limited mesh volumes, cavities and boundary topology remain
++`BLOCKED`. Resumption requires signed-yaw-preserving extraction, splitting cells
++at the yaw crease, local neighbor refinement, shifted 52/76-grid comparisons and
++independent interior samples. No sampled direction set, node grid or mesh is
++promoted to a global certificate. Work 02.5 physical motion remains `NOT_RUN`.
++
++The dedicated Solver-V3 offline-browser gate passes the arm 09 refined-atlas
++handoff through the exact `NO` section and articulated two-pane Lab, downloads
++all 1,858 flagged centers, and confirms arm 06 as the zero-defect control. Its
++four screenshots record zero network requests and zero console errors.
++
++Each release separates analytical references, measured returns and new
++numerical estimates. None promotes a sampled grid, local trace or planar
++restriction to a global spatial certificate. The historical corrective 01A–05
++browser replay and replacement screenshot remain `BLOCKED`; the new 02C
++interface instead has its own passing offline-browser evidence and does not
++rewrite that earlier gate.
++
+ ## Machine-readable rung labels
+ 
+ ```text
+diff --git a/docs/README.md b/docs/README.md
+index a715f34..6e3b7b8 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -46,6 +46,7 @@ archive from integrated Git history. It does not change the L3–L7 scientific g
+ 
+ | Document | Label | Role |
+ |---|---|---|
++| [pointing_program/README.md](pointing_program/README.md) | ACTIVE RESEARCH PROGRAM | Eight numbered mechanism-change experiments; Work 01 records the reproducible URU reference without advancing reconstruction gates |
+ | [methods/parameter_atlas/README.md](methods/parameter_atlas/README.md) | CURSOR / CODEX HANDOFF | Two repair patches; exact planar atlas and figures; restricted UURU dataset, neighbor assistance and prediction packets |
+ | [theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md](theory/PARAMETER_SPACE_WORKSPACE_FORMULATION.md) | THEORY / PAPER NOTE | Normalized four-link space, exact task region, fixed-arm line, inverse-image formulation and 5R pointing scope |
+ | [paper/PARAMETER_SPACE_PAPER_OUTLINE.md](paper/PARAMETER_SPACE_PAPER_OUTLINE.md) | PAPER OUTLINE | Contribution hierarchy, planned experiments and evidence boundaries |
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 9c69984..309adda 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -19,6 +19,83 @@ Existing H13I, L5 and other scientific gates apply.
+ 
+ ---
+ 
++## Pointing Lab research program · 15 December 2026
++
++The [eight-part program](pointing_program/README.md) extends the analytical and
++experimental work on the six-family Pointing Lab at `c48dfd9`. It preserves the
++distinction between exact set membership, measured components and reconstruction
++of a parent. The [Codex guide](pointing_program/CODEX.md) orders the following work.
++
++1. Record the URU derivation, parameter maps, numerical methods and replay.
++2. Introduce joint limits in physical source coordinates, starting with yaw and elbow.
++3. Resolve RUU boundary events and bound UUR pointing by target inclination.
++4. Transfer joint limits after each matching ideal reference is verified.
++5. Extract the planar motions and test designated Grashof behavior.
++6. Compare transported direction sets with the sweep of distal dexterous positions.
++7. Reproduce URU without grouping axes, then separate the shoulder axes.
++8. Retain roll and test offset terminal axes through a moving 5R query.
++
++The analytical controls in 02, 03 and 05 can proceed after 01. Work on 06–08
++starts with the isolated comparisons described in the program. H13H remains a
++documented stop. H13I is conditional, L5 is `parent_incomplete`, and L6 remains
++`scaffold_only`. The R3–R6 requirements below still govern numerical reconstruction.
++
++**December 16 corrective checkpoint.** Review-driven corrections for 01A–05
++now pass all 25 independent diagnostic groups and 389 focused source tests. The
++[fresh corrective bundle](../results/pointing_program/corrective_01a_05/2026-12-16_review_repairs/manifest.json)
++is the current implementation reference; the earlier release directories are
++preserved as historical evidence. Corrective browser replay remains blocked,
++so no replacement visual-inspection pass is recorded. The next scientific
++gates remain certified 02.4 sphere patches, the 03.4 positive-offset C cap
++cover, reviewed profile-aware Lab integration, and a separately authorized 05
++yoke/offset continuation. These are not bypassed by the passing pointwise or
++planar controls.
++
++**December 16 Work 02B checkpoint.** The restricted Family-A atlas now has
++direct position reconstruction, a verified locked-wrist shell, and an exact
++five-stop full-pointing exclusion. The
++[review-corrected 02B release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_review_corrections_final/manifest.json)
++preserves the ideal atlas, all ten frozen arms and W, and supersedes the
++[historical V2 release](../results/pointing_program/02b_uru_reconstruction/2026-12-16_work02b_v2_lab_release/manifest.json)
++without rewriting it. Solver V2 resolves the signed-yaw, literal-lock,
++long-tool, nested-coverage and authored-provenance controls. Of the review's
++158,385 screened-in former unknown nodes, production records 22,349
++constructive `YES`, 135,938 distance `NO` and 98 guarded refinement
++`UNKNOWN`; these are node decisions, not whole-cell coverage.
++
++The thin-shell physical control now passes its vertex and centroid audit, but
++all limited meshes remain blocked from quantitative promotion. Arm 02 is the
++smallest residue, with four unknown nodes, a 0.0068127862 envelope gap, two
++centroids over budget and 62 of 512 diagnostic centroids classified direct
++`NO`. The next mesh gate is outward-rounded resolution of those wrist boxes
++plus shifted/refined whole-cell reconstruction and all-vertex/all-centroid
++containment. This remains a restricted 02.4 advance, not completion of the
++general adaptive sphere-patch gate: arbitrary continuous wrist boxes, other
++profiles, certified direction-patch coverage, collision and global topology
++remain open. Work 02.5 physical motion remains separately `NOT_RUN`.
++
++**December 17 Work 02C checkpoint.** The
++[Work 02C final release](../results/pointing_program/02c_uru/2026-12-17_work02c_release_final/manifest.json)
++is now the implementation reference; all 02B releases remain historical and
++unchanged. Solver V3 closes the 98-node five-stop position residue: the
++158,385-row replay is 22,349 `YES`, 136,036 proved `NO` and zero `UNKNOWN`, and
++the 608,463-position grid has no open nodes. Central XY/XZ/YZ sections likewise
++have zero position-open nodes. Two seeds recover 8,000/8,000 forward positives.
++
++Coverage remains deliberately incomplete. The mixed challenge retains 601
++`UNKNOWN` cases, and the project direction solver retains 288 `UNKNOWN`
++headings even though an independent construction finds witnesses for all 56,564
++challenged headings at 928 `FULL` targets. The next analytical gate is a
++branch-complete angular/contact treatment for those cases, not conversion of a
++finite direction set into a sphere certificate.
++
++The refined exporter also exposes rather than hides its next gate: 1,858 of
++734,164 serialized limited-reach triangle centers are direct exclusions. Mesh
++volume, cavity and topology claims remain `BLOCKED`. Resume with arms 09 and 04,
++arm 06 as the clean control, signed-yaw-preserving extraction, yaw-crease cell
++splits, local neighbor refinement, shifted 52/76 comparisons and independent
++interior samples. Work 02.5 physical motion remains `NOT_RUN`.
++
+ ## R0 — Canonicalize the project contract
+ 
+ **Question:** Can a new reader find one thesis, one status ledger, one ladder, and one roadmap?
+diff --git a/docs/paper/interactive/pointing_lab/FAMILIES.md b/docs/paper/interactive/pointing_lab/FAMILIES.md
+index 01b66c1..d044f21 100644
+--- a/docs/paper/interactive/pointing_lab/FAMILIES.md
++++ b/docs/paper/interactive/pointing_lab/FAMILIES.md
+@@ -7,7 +7,7 @@ original implementation, the pane-by-pane A–D parity update and the F/G extens
+ 
+ | Family | Physical order | Parent → frozen child | Ideal pointing workspace | Nominated measured child evidence |
+ | --- | --- | --- | --- | --- |
+-| [A](index.html?lab=v2&family=A) | Shoulder U / elbow R / wrist U | SURU → UURU | Existing exact radial set and ordered square bipyramid | Existing saved controls and dispositions |
++| [A](index.html?lab=v2&family=A) | Shoulder U / elbow R / wrist U | SURU → UURU | Existing exact radial set and ordered square bipyramid; [worked (8/9)-sphere example](index.html?lab=v2&lengths=1%2C0.8%2C0.3&target=0.3%2C0%2C0&mode=sweep&lambda=0&beta=90) | Existing saved controls and dispositions |
+ | [B](index.html?lab=v2&family=B) | Offset base R / shoulder U / wrist U | SRUU → URUU | Exact meridional sphere extremum rule | Returned full-control ray pair, open partial-control ray pair |
+ | [C](index.html?lab=v2&family=C) | Shoulder U / elbow U / terminal R | SUUR → UUUR | Exact implicit definition, certified cells and unresolved cells | Returned full-control ray pair, open partial-control ray pair |
+ | [D](index.html?lab=v2&family=D) | Shoulder S / elbow R / wrist R | SSRR → USRR | Exact radial set equal to A for the same lengths | Returned full-control ray pair, open partial-control ray pair |
+@@ -30,7 +30,9 @@ set is the whole sphere. At regular parent points the position Jacobian has
+ rank three and the fixed-position parent has two local degrees of freedom.
+ Freezing world ZYZ λ gives a one-DOF closure wherever the child closure
+ Jacobian has rank six. Its designated β determines the direction on one
+-great circle. See the [parent and child proof](../../../theory/POINTING_FAMILIES_LEAVES.md).
++great circle. See the [URU methods record](../../../pointing_program/01_URU_METHODS.md)
++and its [01A hardening receipt](../../../../results/pointing_program/01a_uru_hardening/2026-12-16_work01a/RECEIPT.md)
++and the [parent and child proof](../../../theory/POINTING_FAMILIES_LEAVES.md).
+ 
+ ## Read the views
+ 
+diff --git a/docs/paper/interactive/pointing_lab/README.md b/docs/paper/interactive/pointing_lab/README.md
+index 0cf5e0f..1dab6f0 100644
+--- a/docs/paper/interactive/pointing_lab/README.md
++++ b/docs/paper/interactive/pointing_lab/README.md
+@@ -10,6 +10,29 @@ geometry, controls, offline assets, and evidence.
+ 
+ [Offline laboratory](index.html) · [Ten-arm workspace atlas](workspace_atlas/index.html) · [Mesh exports and validation](workspace_atlas/MESH_EXPORTS.md) · [Integration receipt](MESH_ROBOT_RECEIPT.md)
+ 
++## Work 02C joint-limited URU review
++
++[Open the articulated V2 Lab](index.html?lab=v2) · [Open the joint-limit editor](uru.html) · [Review refined boundaries](review.html) · [02C final release evidence](../../../../results/pointing_program/02c_uru/2026-12-17_work02c_release_final/manifest.json)
++
++The articulated Lab keeps the movable five-revolute robot, pose controls,
++animation and shared camera. Its workspace area pairs translucent Ideal and
++Joint-limited panes so the arm remains visible inside the surfaces. The
++standalone editor exposes the detailed stops, atlas and query evidence. Both
++routes use the same solver-V3 request identity and preserve authored decimal
++provenance through links, history and saved JSON. Earlier solver queries are recomputed.
++
++Reach, a particular requested direction and full pointing are separate
++questions. The five-stop full layer is explicitly empty, while confirmed and
++possible reach evidence remain distinct. A valid direction witness establishes
++reach, and a rejected direction can exclude full pointing without excluding the
++target. The limited mesh volumes and topology are review aids only and remain
++quantitatively `BLOCKED`. Open **Five stops · URU** in the joint-limit editor.
++Amber denotes an unresolved position. Violet means reach is established
++and full directional coverage remains undecided. Use **Inspect unresolved**
++and **Save query JSON** to reproduce the selected point.
++The interactive preview uses the fast grid. The separate 02C OBJ release
++also refines crossing edges and audits triangle centers.
++
+ ## Workspace atlas and articulated arm
+ 
+ **Change arm only** sets the three ordered lengths and keeps the Cartesian
+@@ -47,7 +70,7 @@ or **Saved trace** for actual archived samples.
+ 
+ ## V4 direction-space results
+ 
+-[Open the offline laboratory](index.html) · [Plane comparison animation](captures/plane-comparison.gif) · [Printable pointing slide](captures/pointing-slide.pdf)
++[Open the offline laboratory](index.html) · [Open the URU methods example](index.html?lab=v2&lengths=1%2C0.8%2C0.3&target=0.3%2C0%2C0&mode=sweep&lambda=0&beta=90) · [Plane comparison animation](captures/plane-comparison.gif) · [Printable pointing slide](captures/pointing-slide.pdf)
+ 
+ V4 integrates the supplied standalone V3 prototype on the PA branch. It
+ retains the synchronized physical 5R facsimile and axis skeleton, decomposition
+@@ -65,6 +88,14 @@ Use **Partial pointing**, then **Directed circle**. For the same
+ | 0° | Partial, 282.115° feasible | Partial |
+ | 90° | Full, 360° feasible | Partial |
+ 
++The exact whole-sphere area fraction is \(8/9\) in both rows. The worked-example
++link opens the infeasible \(+x\) request at λ = 0° and labels the separately
++constructed feasible reference pose. Changing only λ to 90° rotates the fixed
++β = 90° section request from \(+x\) to the feasible \(+y\), without changing the
++arm, target, atlas point or sphere result. See the
++[URU methods record](../../../pointing_program/01_URU_METHODS.md) and the
++[01A hardening case table](../../../../results/pointing_program/01a_uru_hardening/2026-12-16_work01a/CASE_TABLE.md).
++
+ The λ control selects the oriented world plane spanned by
+ \((\cos\lambda,\sin\lambda,0)\) and \(+z\). In **Directed circle**, β
+ measures from \(+z\) toward that horizontal axis. The endpoints 0° and
+@@ -83,6 +114,13 @@ workspace intact. Analytical playback draws individual verified 5R
+ source poses. The pose sequence establishes pointwise reachability across
+ admissible assemblies.
+ 
++Near an ill-conditioned shell boundary, the nominal cosine calculation,
++the retained numerical tolerance result and a conservative conditioning
++interval are reported separately. If those classifications do not agree,
++the sphere and selected circle are **Unknown**, the numerical arc is amber,
++and a tolerance-only physical assembly is not labeled verified. The guard
++interval is an uncertainty report, not a global certificate.
++
+ | Browser capture | Evidence shown |
+ | --- | --- |
+ | [Full circle, full sphere](captures/full-circle-full-sphere.png) | Both predicates are full at \(\rho=1\). |
+@@ -128,6 +166,8 @@ Set the Playwright module and Chrome executable paths when needed.
+ ```bash
+ lab=docs/paper/interactive/pointing_lab
+ out=$(mktemp -d)
++node "$lab/check_uru_methods.cjs" "$out/uru-methods.json" "$out/uru-poses.json"
++PYTHONPATH=src python -B "$lab/check_source_fk.py" "$out/uru-poses.json"
+ node "$lab/check_math.cjs" "$out/math-poses.json"
+ PYTHONPATH=src python -B "$lab/check_source_fk.py" "$out/math-poses.json"
+ PYTHONPATH=src python -B "$lab/export_replay.py" "$out/replay_data.js"
+diff --git a/docs/paper/interactive/pointing_lab/check_browser.cjs b/docs/paper/interactive/pointing_lab/check_browser.cjs
+index df95963..1cb7cde 100644
+--- a/docs/paper/interactive/pointing_lab/check_browser.cjs
++++ b/docs/paper/interactive/pointing_lab/check_browser.cjs
+@@ -52,6 +52,97 @@ async function main() {
+     page.on("pageerror",e=>errors.push(e.message));
+     page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text());});
+     page.on("request",req=>requests.push(req.url()));
++    const methodsArtifact = artifact+"?lab=v2&lengths=1%2C0.8%2C0.3&target=0.3%2C0%2C0&mode=sweep&lambda=0&beta=90";
++    await page.goto(methodsArtifact);
++    const methodStart = await state(page);
++    const methodState = await page.evaluate(()=>pointingLab.getState());
++    assert.deepEqual([methodState.a,methodState.b,methodState.c],[1,.8,.3]);
++    assert.deepEqual(methodStart.target,[.3,0,0]);
++    assert.equal(methodStart.lambda,0);
++    assert.equal(methodStart.beta,90);
++    assert.equal(methodStart.circle.status,"partial");
++    assert.equal(methodStart.sphere,"partial");
++    close(methodStart.sphereSet.fraction,8/9);
++    close(methodStart.circle.measure,2*Math.PI-2*Math.acos(7/9));
++    assert.equal(methodStart.pose.valid,false);
++    assert.match(await page.locator("#requestCoverage").innerText(),/88\.9% sphere area.*infeasible/i);
++    const methodFallback = await page.evaluate(()=>pointingLab.getDisplayedPose());
++    assert.equal(methodFallback.kind,"heading");
++    assert.notDeepEqual(methodFallback.direction,methodStart.direction);
++    assert(methodFallback.pose.valid);
++    await recordPose("uru-methods-fallback",methodFallback);
++    await slide(page,0);
++    await image(page,"uru-methods-physical-plane-0");
++    await slide(page,5);
++    await image(page,"uru-methods-plane-0");
++    await sweep(page,90,90);
++    const methodAcross = await state(page);
++    fixed(methodStart,methodAcross);
++    assert.equal(methodAcross.circle.status,"full");
++    assert.equal(methodAcross.sphere,"partial");
++    close(methodAcross.sphereSet.fraction,8/9);
++    assert(methodAcross.pose.valid);
++    await recordPose("uru-methods-plane-90",methodAcross);
++    await slide(page,0);
++    await image(page,"uru-methods-physical-plane-90");
++    await slide(page,5);
++    await image(page,"uru-methods-plane-90");
++
++    // At the outer shell the exact positive-c limit is partial. The requested
++    // -x direction is excluded even though the legacy radial tolerance said full.
++    const limitArtifact = artifact+"?lab=v2&lengths=1%2C0.8%2C1e-14&target=1.8%2C0%2C0&mode=sweep&lambda=0&beta=270";
++    await page.goto(limitArtifact);
++    const limitState = await state(page);
++    assert.equal(limitState.sphere,"partial");
++    assert.equal(limitState.sphereSet.referenceStatus,"partial");
++    assert.equal(limitState.sphereSet.numericalStatus,"full");
++    assert(limitState.sphereSet.fractionInterval[0]<.5
++      && limitState.sphereSet.fractionInterval[1]>.49999999999999);
++    assert.equal(limitState.circle.status,"partial");
++    assert.equal(limitState.circle.numericalStatus,"partial");
++    assert.equal(await page.locator("#v_c").innerText(),"1.00e-14");
++    assert.match(await page.locator("#status").innerText(),/PARTIAL SPHERE/);
++    assert.equal(await page.locator("#sphereCoverage").innerText(),"Partial");
++    assert.equal(await page.locator("#circleCoverage").innerText(),"Partial");
++    assert.doesNotMatch(await page.locator("#circleArc").innerText(),/unresolved/i);
++    assert.match(await page.locator("#requestCoverage").innerText(),/50\.0% sphere area.*infeasible/i);
++    const limitDisplay=await page.evaluate(()=>pointingLab.getDisplayedPose());
++    assert.equal(limitDisplay.kind,"heading");
++    assert.equal(limitDisplay.pose.decision,"yes");
++    assert.equal(limitDisplay.pose.valid,true);
++    assert.match(await page.locator(".preview-result").innerText(),/limited pointing.*feasible reference heading/is);
++    assert.equal(await page.locator(".preview-result").getAttribute("data-coverage"),"partial");
++    assert.equal(await page.evaluate(()=>PointingLabPreview.coverage(
++      pointingLab.getPointing().atlas,pointingLab.getPointing().sphere)),"partial");
++    assert.equal(await page.locator("#status b").evaluate(element=>getComputedStyle(element).color),
++      "rgb(180, 91, 57)");
++    assert.equal(await page.locator("#arm").getAttribute("data-assembled"),"false");
++    assert.equal(await page.locator("#arm").getAttribute("data-decision"),"no");
++    assert.equal(await page.locator("#arm").getAttribute("data-verified"),"false");
++    await slide(page,0);
++    await image(page,"uru-methods-limit-physical");
++    await slide(page,5);
++    await image(page,"uru-methods-limit-sphere");
++    const outsideArtifact = artifact+"?lab=v2&lengths=1%2C0.8%2C1e-15&target=1.800000000000008%2C0%2C0&mode=sweep&lambda=0&beta=90";
++    await page.goto(outsideArtifact);
++    const outsideState = await state(page);
++    assert.equal(outsideState.sphere,"none");
++    assert.equal(outsideState.sphereSet.referenceStatus,"none");
++    assert.equal(outsideState.sphereSet.numericalStatus,"full");
++    assert.equal(outsideState.circle.status,"none");
++    assert.equal(outsideState.circle.numericalStatus,"none");
++    assert.match(await page.locator("#status").innerText(),/NONE SPHERE/);
++    assert.equal(await page.locator("#sphereCoverage").innerText(),"None");
++    assert.match(await page.locator("#requestCoverage").innerText(),/0\.0% sphere area.*infeasible/i);
++    const outsideDisplay=await page.evaluate(()=>pointingLab.getDisplayedPose());
++    assert.equal(outsideDisplay.kind,"target");
++    assert.equal(outsideDisplay.pose.decision,"yes");
++    assert.equal(outsideDisplay.pose.valid,true);
++    await slide(page,0);
++    await image(page,"uru-methods-outside-physical");
++    await slide(page,5);
++    await image(page,"uru-methods-outside-sphere");
++
+     await page.goto(artifact);
+     assert.match(await page.title(),/Pointing Laboratory/);
+     assert.equal(await page.locator(".decompcell").count(),4);
+diff --git a/docs/paper/interactive/pointing_lab/check_v2_browser.cjs b/docs/paper/interactive/pointing_lab/check_v2_browser.cjs
+index 222a059..d77c344 100644
+--- a/docs/paper/interactive/pointing_lab/check_v2_browser.cjs
++++ b/docs/paper/interactive/pointing_lab/check_v2_browser.cjs
+@@ -57,7 +57,8 @@ async function test() {
+     assert.equal(nearestHeading.kind,"heading");
+     assert.deepEqual(nearestHeading.target,original.target);
+     assert.notDeepEqual(nearestHeading.direction,original.direction);
+-    assert.match(await page.locator(".preview-result").innerText(),/limited pointing.*Closest feasible heading/s);
++    assert.match(await page.locator(".preview-result").innerText(),
++      /limited pointing.*(Closest feasible|Feasible reference) heading/s);
+     assert.equal(await page.locator("#atlasread").getAttribute("data-coverage"),"partial");
+     assert.equal(await page.locator("#workread").getAttribute("data-coverage"),"partial");
+     await record("v2-same-position-nearest-heading");
+diff --git a/docs/paper/interactive/pointing_lab/check_v2_pose.cjs b/docs/paper/interactive/pointing_lab/check_v2_pose.cjs
+index dcc164f..8b83b46 100644
+--- a/docs/paper/interactive/pointing_lab/check_v2_pose.cjs
++++ b/docs/paper/interactive/pointing_lab/check_v2_pose.cjs
+@@ -41,9 +41,13 @@ function checkProjection(links,target,direction,kind) {
+   const lower = clamp((rho**2+c**2-(a+b)**2)/denominator);
+   const upper = clamp((rho**2+c**2-(a-b)**2)/denominator);
+   const best = Math.max(lower,Math.min(upper,clamp(cosine)));
+-  near(dot(result.direction,ray),best,2e-9);
+-  const approach = Math.sqrt(Math.max(0,(1-cosine**2)*(1-best**2)));
+-  near(dot(result.direction,direction),best*cosine+approach,3e-8);
++  if (result.closestCertified!==false && result.targetClosestCertified!==false) {
++    near(dot(result.direction,ray),best,2e-9);
++    const approach = Math.sqrt(Math.max(0,(1-cosine**2)*(1-best**2)));
++    near(dot(result.direction,direction),best*cosine+approach,3e-8);
++  } else {
++    assert.equal(result.pose.decision,"yes");
++  }
+   return result;
+ }
+ 
+@@ -58,7 +62,10 @@ checkProjection(fixture(1.5,.75,.75),fixture(0,0,0),fixture(0,0,1),"requested");
+ 
+ const far = checkProjection(arm,fixture(3,4,0),fixture(0,0,1),"target");
+ nearVector(far.target,[1.26,1.68,0]);
+-nearVector(far.direction,[.6,.8,0]);
++assert.equal(far.targetClosestCertified,false);
++// The rounded Cartesian endpoint itself does not prove the shell equality.
++// The resolver records a tiny inward reference and verifies its nearby heading.
++nearVector(far.direction,[.6,.8,0],1e-6);
+ const cavity = fixture(1.6,.6,.2);
+ const inner = checkProjection(cavity,fixture(0,0,0),fixture(0,1,0),"target");
+ nearVector(inner.target,[.8,0,0]);
+diff --git a/docs/paper/interactive/pointing_lab/enhancements.js b/docs/paper/interactive/pointing_lab/enhancements.js
+index b72e7b2..14ba5a1 100644
+--- a/docs/paper/interactive/pointing_lab/enhancements.js
++++ b/docs/paper/interactive/pointing_lab/enhancements.js
+@@ -3,6 +3,9 @@
+ (function(){
+   const palettes={base:'#53687a', a:'#8261b3', b:'#14848d', c:'#d08345', v:'#d2a43a', positive:'#087e7c', other:'#886bb0', partial:'#cf8453', non:'#96a5b2'};
+   const settings={view:'dashboard',slide:0,mode:'great',playing:false,phase:0,speed:1,focus:'all',cam:{az:-55,el:26,zoom:1},showAxes:false,housingScale:1,planes:false,sliceMode:'horizontal',sliceFollow:true,sliceHeight:0};
++  let linkedUruRequest=null;
++  try { if(new URLSearchParams(location.search).has("uru02b"))linkedUruRequest=UruRequest.fromSearch(location.search); }
++  catch { linkedUruRequest=null; }
+   const scenes=[
+     ['Physical 5R arm','The assembled robot-like shell and the simple five-axis joint/link model show the same configuration.'],
+     ['Individual decompositions','R₁–R₅, their U–R–U grouping, virtual Sᵥ closure, and an illustrative single-coordinate slice.'],
+@@ -59,10 +62,11 @@
+   $('atlas').after(azlegend);
+   $('atlas').closest('.panel').querySelector('.sub').textContent='Colored behavior sectors, with an interactive gold cutting plane and its exact 2D cross-section below.';
+   const visualWorkspace = LabWorkspaceView.init(
+-    () => ({lengths:[state.a,state.b,state.c],target:point()}), () => render(),
++    () => ({lengths:[state.a,state.b,state.c],target:point(),direction:pointing()}), () => render(),
+     preview ? (g,position) => {
+       const query = atlas(state.a,state.b,state.c,norm(point()));
+-      preview.mark(g,position,preview.coverage(query));
++      const sphereStatus=PointingMath.directionCoverage(state.a,state.b,state.c,point()).status;
++      preview.mark(g,position,preview.coverage(query,sphereStatus));
+     } : undefined);
+   const showplanes=make('label',{class:'check'},'<input id="planes" type="checkbox"> Show change-point planes in atlas');
+   $('atlaslegend').after(showplanes);
+@@ -108,8 +112,8 @@
+   const views={iso:[-55,26],front:[0,0],side:[-90,0],top:[-55,90]};
+   function setCamera(preset){[settings.cam.az,settings.cam.el]=views[preset];document.querySelectorAll('[data-camera]').forEach(b=>b.classList.toggle('selected',b.dataset.camera===preset));render()}
+   document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));
+-  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';canvas.addEventListener('pointerdown',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(canvas.id==='workspace'&&!visualWorkspace.is3d())return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
+-  ['arm','armSkeleton','atlas','sphere','workspace','decomp-axes','decomp-groups','decomp-closure','decomp-slice'].forEach(id=>attachOrbit($(id)));
++  function attachOrbit(canvas){let drag=null;canvas.dataset.rotate='true';const workspacePane=()=>canvas.id==='workspace'||canvas.id==='workspaceIdeal';canvas.addEventListener('pointerdown',e=>{if(workspacePane()&&!visualWorkspace.is3d())return;drag={x:e.clientX,y:e.clientY,az:settings.cam.az,el:settings.cam.el};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;settings.cam.az=drag.az+(e.clientX-drag.x)*.58;settings.cam.el=clamp(drag.el+(drag.y-e.clientY)*.45,-89,89);document.querySelectorAll('[data-camera]').forEach(b=>b.classList.remove('selected'));render()});canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('wheel',e=>{if(workspacePane()&&!visualWorkspace.is3d())return;e.preventDefault();settings.cam.zoom=clamp(settings.cam.zoom*(e.deltaY>0?.91:1.1),.5,2.4);render()},{passive:false})}
++  ['arm','armSkeleton','atlas','sphere','workspaceIdeal','workspace','decomp-axes','decomp-groups','decomp-closure','decomp-slice'].forEach(id=>attachOrbit($(id)));
+   // 3D orthographic orbit projection, independent of the analytical geometry.
+   const cameraBasis=()=>{const a=angle(settings.cam.az),e=angle(settings.cam.el);const right=[-Math.sin(a),Math.cos(a),0],up=[-Math.sin(e)*Math.cos(a),-Math.sin(e)*Math.sin(a),Math.cos(e)],toward=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)];return {right,up,toward}}
+   const view=(xyz,w,h,scale,origin=[0,0,0])=>{const b=cameraBasis(),p=sub(xyz,origin);return [w*.5+scale*dot(p,b.right),h*.535-scale*dot(p,b.up),dot(p,b.toward)]};
+@@ -288,6 +292,7 @@
+     else if(outline.length===1)circle(g,P(outline[0]),4,'#b27d43');
+   }
+   function drawSection(g,w,h,s,query,a,b,c){
++    const sphereStatus=PointingMath.directionCoverage(a,b,c,point()).status;
+     let boundary=planeEdgePolygon(octaVertices,octaEdges,s),zones=sliceRegions(s),current=contrast(query);
+     let coords=[...boundary,...(s.kind==='armline'?[s.start,s.end]:[])].map(p=>sectionUV(p,s));
+     if(!coords.length)coords=[[0,0]];
+@@ -331,13 +336,13 @@
+     }
+     if(s.kind==='horizontal'&&Math.abs(secSigned(current,s))>1e-8){
+       let ghost=[current[0],current[1],s.height];let p=Q(ghost);
+-      if (preview) preview.mark(g,p,preview.coverage(query));
++      if (preview) preview.mark(g,p,preview.coverage(query,sphereStatus));
+       else {
+         circle(g,p,5,'#fff');g.strokeStyle='#aa6c3e';g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],5,0,TWO);g.stroke();
+       }
+       text(g,'query projected (off plane)',13,h-18,'#9c633f',10);
+     }else{let p=Q(current);
+-      if (preview) preview.mark(g,p,preview.coverage(query));
++      if (preview) preview.mark(g,p,preview.coverage(query,sphereStatus));
+       else {circle(g,p,6.5,'#203849');circle(g,p,3,'white');}
+       text(g,preview?'request':'active',Math.min(w-46,p[0]+9),Math.max(17,p[1]-11),'#243e4f',10);
+     }
+@@ -361,7 +366,8 @@
+     const params={A:[1,0,0],B:[0,1,0],C:[0,0,1]};for(let [label,axis] of Object.entries(params)){stroke3D(g,P,[0,0,0],mul(axis,label==='C'?1.13:.64),'#8297a0',1.1,[3,4]);chip(g,label,...P(mul(axis,label==='C'?1.18:.69)))}
+     let max=a+b+c+1.5,ns=160;let prev=null;for(let i=0;i<=ns;i++){let r=max*i/ns,pt=atlas(a,b,c,r);let pp=P(contrast(pt));if(prev){line(g,prev[0],pp,prev[1]&&pt.full&&pt.assembly?'#116f79':'#ad6346',3.4)}prev=[pp,pt.full&&pt.assembly]}
+     const pt=P(contrast(query));
+-    if (preview) preview.mark(g,pt,preview.coverage(query));
++    if (preview) preview.mark(g,pt,preview.coverage(query,
++      PointingMath.directionCoverage(a,b,c,point()).status));
+     else {circle(g,pt,7,'#263844');circle(g,pt,3,'#fff');}
+     chip(g,preview?'request (a,b,c,ρ)':'active (a,b,c,ρ)',pt[0]+10,pt[1]-13);
+     chip(g,'8 mechanism-behavior sectors',13,h-15,'#59717c');
+@@ -390,14 +396,16 @@
+     }
+     for (const k of Object.keys(limits)) {
+       const n=state[k],units=['phi','theta','az','el'].includes(k)?'°':'';
+-      $('v_'+k).textContent=(Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString())+units;
++      const displayed=!units&&n!==0&&Math.abs(n)<1e-4?n.toExponential(2)
++        : Math.abs(n)<1e-10?'0':Number(n.toFixed(units?1:3)).toString();
++      $('v_'+k).textContent=displayed+units;
+     }
+     if(settings.playing)$('progress').value=Math.round((settings.phase%1)*1000);
+     preview?.update([a,b,c],p,d,s,query);
+   };
+   // Requested sweep angles and measured replay samples are separate state.
+   let directionMode = "direction";
+-  const sweep = { lambda: 0, beta: 0, turn: 0 };
++  const sweep = { lambda: 0, beta: 0, turn: 0, lambdaUncertaintyRad: 0 };
+   let trace = null, traceIndex = 0, preReplay = null;
+   let baseline = null, clock = null, frame = null, demoEntry = null;
+   const traces = window.PointingReplay || [];
+@@ -420,6 +428,13 @@
+ 
+   const degrees = a => a*180/PI;
+   const angularText = value => Number(value.toFixed(2)) + "°";
++  const lambdaInput = () => {
++    const value=angle(sweep.lambda),radius=sweep.lambdaUncertaintyRad;
++    return radius>0
++      ? PointingMath.derived(value,value-radius,value+radius,"linked derived plane angle")
++      : value;
++  };
++  const sweepDirection = beta => PointingMath.direction(lambdaInput(),angle(beta));
+   const formatSet = set => [
+     ...set.intervals.map(([a,b]) => "[" + angularText(degrees(a)) + ", " + angularText(degrees(b)) + "]"),
+     ...set.singletons.map(a => "{" + angularText(degrees(a)) + "}"),
+@@ -432,8 +447,9 @@
+     state.phi = degrees(phi);
+   }
+ 
++  const workspaceExamples=[{id:"W",name:"Work 02 control",lengths_decimal:[1,1,.25]},...PointingCases];
+   const examples = $("workspaceExample");
+-  for (const item of PointingCases) examples.append(make("option",{
++  for (const item of workspaceExamples) examples.append(make("option",{
+     value:item.id,text:item.id+" · "+item.name,
+   }));
+ 
+@@ -445,7 +461,7 @@
+   }
+ 
+   function setExample(id,{target,direction}={}) {
+-    const item = PointingCases.find(entry => entry.id===id);
++    const item = workspaceExamples.find(entry => entry.id===id);
+     if (!item) return;
+     setPlaying(false);
+     restoreReplay();
+@@ -469,10 +485,49 @@
+       const values = pieces.map(Number);
+       return values.every(Number.isFinite) && Number.isFinite(norm(values)) ? values : undefined;
+     };
+-    const d = vector("direction");
++    const d = linkedUruRequest?.direction || vector("direction");
++    const target = linkedUruRequest?.target || vector("target");
++    if(linkedUruRequest){
++      const exact=workspaceExamples.find(item=>item.lengths_decimal.every(
++        (value,index)=>Number(value)===linkedUruRequest.lengths[index]));
++      if(exact)setExample(exact.id,{target,direction:d});
++      [state.a,state.b,state.c]=linkedUruRequest.lengths;
++      setTarget(target);
++      directionMode="direction";
++      displayedDirection(d);
++      baseline=null;
++      return;
++    }
+     setExample(query.get("example"),{
+-      target:vector("target"),direction:d && norm(d)>0 ? unit(d) : undefined,
++      target,direction:d && norm(d)>0 ? unit(d) : undefined,
+     });
++    const linkedLengths = vector("lengths");
++    if (linkedLengths && linkedLengths[0]>0 && linkedLengths[1]>0 && linkedLengths[2]>=0) {
++      [state.a,state.b,state.c] = linkedLengths;
++    }
++    if (target) setTarget(target);
++    if (d && norm(d)>0) {
++      directionMode = "direction";
++      displayedDirection(unit(d));
++    }
++    if (query.get("mode") === "sweep") {
++      const lambda = Number(query.get("lambda"));
++      const beta = Number(query.get("beta"));
++      if (Number.isFinite(lambda) && Number.isFinite(beta)) {
++        directionMode = "sweep";
++        sweep.lambda = clamp(lambda,0,360);
++        sweep.beta = clamp(beta,0,360);
++        sweep.turn = 0;
++        const uncertainty=Number(query.get("lambdaUncertaintyRad"));
++        sweep.lambdaUncertaintyRad=Number.isFinite(uncertainty)&&uncertainty>0
++          ? uncertainty:0;
++        settings.mode = "great";
++        settings.phase = sweep.beta/360;
++        $("animMode").value = "great";
++        displayedDirection(sweepDirection(sweep.beta));
++      }
++    }
++    baseline = null;
+   }
+ 
+   examples.onchange = () => setExample(examples.value);
+@@ -487,7 +542,8 @@
+     $("beta").value = sweep.beta;
+     $("lambda").disabled = !!trace || !!demoEntry;
+     $("beta").disabled = !!demoEntry || directionMode !== "sweep";
+-    $("lambdaValue").textContent = angularText(sweep.lambda);
++    $("lambdaValue").textContent = angularText(sweep.lambda)
++      +(sweep.lambdaUncertaintyRad>0?" ± "+sweep.lambdaUncertaintyRad.toExponential(1)+" rad":"");
+     $("betaValue").textContent = trace ? "saved phase" : angularText(sweep.beta);
+     $("sweepPhase").textContent = trace
+       ? "Read-only samples. Scrub or step through the saved ray."
+@@ -497,12 +553,13 @@
+     $("directionMode").value = directionMode;
+     $("tracePicker").hidden = !trace;
+     examples.disabled = Boolean(trace || demoEntry);
+-    const current = PointingCases.find(item => item.lengths_decimal.every(
++    const current = workspaceExamples.find(item => item.lengths_decimal.every(
+       (length,i) => Number(length)===[state.a,state.b,state.c][i]));
+     examples.value = current?.id || "";
+-    const query = new URLSearchParams({target:point().join(","),direction:pointing().join(",")});
+-    if (current) query.set("example",current.id);
+-    $("workspaceGallery").href = "workspace_atlas/index.html?"+query;
++    const request=visualWorkspace.request();
++    const search=UruRequest.toSearch(request);
++    $("workspaceGallery").href = "workspace_atlas/index.html"+search;
++    $("uruCompare").href=$("uruProfile").href="uru.html"+search;
+   }
+ 
+   function restoreReplay() {
+@@ -533,11 +590,12 @@
+   }
+ 
+   function enterSweep(d) {
++    sweep.lambdaUncertaintyRad=0;
+     const h = Math.hypot(d[0],d[1]);
+     if (h <= PointingMath.EPS) {
+       sweep.beta = d[2]<0?180:(sweep.beta===360?360:0);
+     } else {
+-      const e = PointingMath.direction(angle(sweep.lambda),PI/2);
++      const e = PointingMath.direction(lambdaInput(),PI/2);
+       const displacement = Math.abs(d[0]*e[1]-d[1]*e[0]);
+       if (displacement <= 1e-12) {
+         sweep.beta = (degrees(Math.atan2(dot(d,e),d[2]))+360)%360;
+@@ -547,7 +605,7 @@
+       }
+     }
+     directionMode = "sweep";
+-    displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
++    displayedDirection(sweepDirection(sweep.beta));
+   }
+ 
+   function selectMode(mode) {
+@@ -582,7 +640,8 @@
+     $("animMode").value = "great";
+     sweep.lambda = clamp(lambda,0,360);
+     sweep.beta = clamp(beta,0,360);
+-    displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
++    sweep.lambdaUncertaintyRad=0;
++    displayedDirection(sweepDirection(sweep.beta));
+     settings.phase = sweep.beta/360;
+     render();
+   }
+@@ -605,6 +664,7 @@
+     state.az = degrees(Math.atan2(record.target[1],record.target[0]));
+     state.el = degrees(Math.atan2(record.target[2],Math.hypot(record.target[0],record.target[1])));
+     sweep.lambda = degrees(record.lambda);
++    sweep.lambdaUncertaintyRad=0;
+     traceIndex = 0;
+     settings.phase = 0;
+     applyReplay();
+@@ -639,9 +699,10 @@
+       +" articulates in isolation. The target follows the tool.";
+     else if (settings.mode !== "story") $("v2story").textContent = animationDescriptions[settings.mode];
+     const {a,b,c} = state, p = point(), d = pointing();
+-    const lam = angle(sweep.lambda);
+-    const section = PointingMath.circleCoverage(a,b,c,p,lam);
+-    const format = number => Number(number.toFixed(4));
++    const lam = angle(sweep.lambda),lamDecision=lambdaInput();
++    const section = PointingMath.circleCoverage(a,b,c,p,lamDecision);
++    const format = number => number!==0&&Math.abs(number)<1e-4
++      ? number.toExponential(2) : String(Number(number.toFixed(4)));
+     $("pointingQuery").textContent = "(a, b, c) = ("+[a,b,c].map(format).join(", ")
+       +")   ·   p = ("+p.map(format).join(", ")+")   ·   ρ = "+format(norm(p));
+     let beta = null;
+@@ -650,20 +711,35 @@
+       beta = ((value%TWO)+TWO)%TWO;
+     } else if (directionMode === "sweep") beta = angle(sweep.beta);
+     else {
+-      const e = PointingMath.direction(lam,PI/2);
++      const e = PointingMath.direction(lamDecision,PI/2);
+       if (Math.abs(d[0]*e[1]-d[1]*e[0])<1e-12) beta = (Math.atan2(dot(d,e),d[2])+TWO)%TWO;
+     }
+-    const sphere = PointingMath.radialCoverage(a,b,c,p);
++    const sphereSet = PointingMath.directionCoverage(a,b,c,p);
++    const sphere = sphereSet.status;
+     const request = shell(a,b,c,p,d);
++    const requestText = request.decision === "yes" ? "feasible"
++      : request.decision === "unknown" ? "unresolved inequality" : "infeasible";
++    const sphereArea = sphere === "unknown"
++      ? "sphere area unresolved · guard interval "+sphereSet.fractionInterval
++        .map(value=>(100*value).toFixed(1)+"%").join("–")
++      : (100*sphereSet.fraction).toFixed(1)+"% sphere area";
+     $("circleCoverage").textContent = section.status === "partial" && section.measure === 0
+-      ? "Partial · contact only" : section.status[0].toUpperCase()+section.status.slice(1);
++      ? "Partial · contact only" : section.status === "unknown" ? "Unresolved"
++        : section.status[0].toUpperCase()+section.status.slice(1);
++    const circleFraction = section.status==="unknown"
++      ? "bounded fraction "+section.fractionInterval.map(value=>(100*value).toFixed(1)+"%").join("–")
++      : (100*section.fraction).toFixed(1)+"%";
+     $("circleArc").textContent = angularText(degrees(section.measure))+" of 360° · "
+-      + (100*section.fraction).toFixed(1)+"%";
++      +circleFraction+(section.status==="unknown"?" · classification unresolved":"");
+     $("sphereCoverage").textContent = sphere[0].toUpperCase()+sphere.slice(1);
+-    $("requestCoverage").textContent = (trace ? "Saved direction " : "Selected direction ")
+-      + (request.feasible ? "feasible" : "infeasible")+(request.contact&&request.feasible?" · shell contact":"");
+-    $("circleIntervals").textContent = "Closed feasible intervals  "+formatSet(section)
+-      +(section.constantContact?" · the whole section is a shell contact":"");
++    $("requestCoverage").textContent = sphereArea+" · "
++      +(trace ? "saved direction " : "selected direction ")
++      +requestText+(request.referenceContact&&request.decision==="yes"?" · shell contact":"");
++    $("circleIntervals").textContent = (section.status==="unknown"
++      ? "Nominal drawing intervals (not a certificate)  ":"Closed feasible intervals  ")+formatSet(section)
++      +(section.constantContact?(section.status==="unknown"
++        ? " · the unresolved enclosure includes a whole-section contact"
++        : " · the whole section is a shell contact"):"");
+     const anglesReadout = beta===null
+       ? "Current direction lies outside the selected plane."
+       : "Plane λ "+angularText(sweep.lambda)+" · circle β "+angularText(degrees(beta))+".";
+@@ -688,7 +764,10 @@
+     plotIntervalStrip(strip.x,strip.w,strip.h,section,beta);
+     $("progress").value = Math.round((directionMode==="sweep"&&settings.mode==="great"
+       ? sweep.beta/360 : settings.phase)*1000);
+-    $("arm").dataset.assembled = String(ik(a,b,c,p,d).valid);
++    const displayedAssembly=ik(a,b,c,p,d);
++    $("arm").dataset.assembled=String(displayedAssembly.valid);
++    $("arm").dataset.decision=displayedAssembly.decision;
++    $("arm").dataset.verified=String(displayedAssembly.valid&&displayedAssembly.decision==="yes");
+   }
+ 
+   function initial() {
+@@ -744,7 +823,7 @@
+     if (mode === "great") {
+       directionMode = "sweep";
+       sweep.beta = 360*t;
+-      displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
++      displayedDirection(sweepDirection(sweep.beta));
+       if (story) $("v2story").textContent = animationDescriptions.great;
+     } else if (mode === "targetOrbit") {
+       animateTargetOrbit(b,t);
+@@ -837,8 +916,9 @@
+   $("lambda").oninput = e=>{
+     setPlaying(false);
+     sweep.lambda=+e.target.value;
++    sweep.lambdaUncertaintyRad=0;
+     if (settings.mode==="targetOrbit") baseline=null;
+-    if(directionMode==="sweep") displayedDirection(PointingMath.direction(angle(sweep.lambda),angle(sweep.beta)));
++    if(directionMode==="sweep") displayedDirection(sweepDirection(sweep.beta));
+     render();
+   };
+   $("beta").oninput=e=>setSweep(sweep.lambda,+e.target.value);
+@@ -880,12 +960,15 @@
+   refreshSlide();linkedExample();render();
+   window.pointingLab={getState:()=>({...state}),getView:()=>({...settings}),setView,goToSlide:i=>{settings.slide=clamp(i,0,scenes.length-1);refreshSlide()},setCamera,setAnimationMode,play:()=>setPlaying(true),pause:()=>setPlaying(false),scrub,
+     selectMode, setSweep, loadReplay, setExample,
+-    getPointing:()=>({mode:directionMode,lambda:sweep.lambda,beta:sweep.beta,turn:sweep.turn,
+-      direction:pointing(),target:point(),pose:ik(state.a,state.b,state.c,point(),pointing()),
+-      sphere:PointingMath.radialCoverage(state.a,state.b,state.c,point()),
+-      circle:PointingMath.circleCoverage(state.a,state.b,state.c,point(),angle(sweep.lambda)),
+-      replay:trace?{id:trace.case_id,index:traceIndex,a:trace.samples[traceIndex].axis_a,winding:trace.winding}:null,
+-      atlas:atlas(state.a,state.b,state.c,norm(point())),workspace:intervalSet(state.a,state.b,state.c)}),
++    getPointing:()=>{const target=point(),direction=pointing();
++      const sphereSet=PointingMath.directionCoverage(state.a,state.b,state.c,target);
++      return {mode:directionMode,lambda:sweep.lambda,beta:sweep.beta,turn:sweep.turn,
++        lambdaUncertaintyRad:sweep.lambdaUncertaintyRad,
++        direction,target,pose:ik(state.a,state.b,state.c,target,direction),
++        sphere:sphereSet.status,sphereSet,
++        circle:PointingMath.circleCoverage(state.a,state.b,state.c,target,lambdaInput()),
++        replay:trace?{id:trace.case_id,index:traceIndex,a:trace.samples[traceIndex].axis_a,winding:trace.winding}:null,
++        atlas:atlas(state.a,state.b,state.c,norm(target)),workspace:intervalSet(state.a,state.b,state.c)};},
+     setSectionMode:m=>{if(!['horizontal','armline'].includes(m))throw new Error('unknown section orientation');settings.sliceMode=m;$('sliceMode').value=m;updateSliceUI();render()},
+     setSectionHeight:z=>{settings.sliceHeight=clamp(z,-1,1);settings.sliceFollow=false;$('sliceFollow').checked=false;updateSliceUI();render()},
+     setSectionFollow:on=>{settings.sliceFollow=!!on;$('sliceFollow').checked=!!on;updateSliceUI();render()},
+diff --git a/docs/paper/interactive/pointing_lab/great_circle_view.js b/docs/paper/interactive/pointing_lab/great_circle_view.js
+index 15a6b84..d395263 100644
+--- a/docs/paper/interactive/pointing_lab/great_circle_view.js
++++ b/docs/paper/interactive/pointing_lab/great_circle_view.js
+@@ -1,7 +1,8 @@
+ /* The three views share one analytical interval result. Angular samples only draw curves. */
+ "use strict";
+ 
+-const arcColors = { feasible: "#006e68", blocked: "#b15b35", contact: "#9a731f", request: "#202b61" };
++const arcColors = { feasible: "#006e68", blocked: "#b15b35", unknown: "#ad9a45",
++  contact: "#9a731f", request: "#202b61" };
+ 
+ function sampledPath(ctx, low, high, project, color, width, dash = []) {
+   const steps = Math.max(2, Math.ceil(96 * (high - low) / TWO));
+@@ -21,9 +22,12 @@ function sampledPath(ctx, low, high, project, color, width, dash = []) {
+ 
+ function drawSelectedArcs(g, project, set) {
+   sampledPath(g, 0, TWO, project, arcColors.blocked, 2, [5, 4]);
++  const selectedColor=set.status==="unknown"?arcColors.unknown:arcColors.feasible;
+   for (const [low, high] of set.intervals) {
+-    sampledPath(g, low, high, project, arcColors.feasible, 4);
++    sampledPath(g, low, high, project, selectedColor, 4);
+   }
++  // Contacts are analytical boundary markers; sampledPath only draws between
++  // the already-classified endpoints and never decides feasibility.
+   for (const contact of set.contacts) {
+     circle(g, project(contact), 3.4, "#fff");
+     circle(g, project(contact), 3.4, arcColors.contact, false);
+@@ -98,7 +102,8 @@ function plotFaceCircle(g,w,h,set,beta) {
+ function plotIntervalStrip(g,w,h,set,beta) {
+   const pad=26, y=h*.40, X=a=>pad+(w-2*pad)*a/TWO;
+   line(g,[X(0),y],[X(TWO),y],arcColors.blocked,2,[4,3]);
+-  for (const [lo,hi] of set.intervals) line(g,[X(lo),y],[X(hi),y],arcColors.feasible,6);
++  const selectedColor=set.status==="unknown"?arcColors.unknown:arcColors.feasible;
++  for (const [lo,hi] of set.intervals) line(g,[X(lo),y],[X(hi),y],selectedColor,6);
+   for (const contact of set.contacts) {
+     circle(g,[X(contact),y],3,arcColors.contact);
+     if (contact === 0) circle(g,[X(TWO),y],3,arcColors.contact);
+diff --git a/docs/paper/interactive/pointing_lab/index.html b/docs/paper/interactive/pointing_lab/index.html
+index 3c670f1..cde34d6 100644
+--- a/docs/paper/interactive/pointing_lab/index.html
++++ b/docs/paper/interactive/pointing_lab/index.html
+@@ -21,6 +21,8 @@
+ </div>
+ <div class="v2input"><label for="workspaceExample">Change arm only</label><select id="workspaceExample"><option value="">Custom lengths</option></select></div>
+ <a id="workspaceGallery" class="gallery-link" href="workspace_atlas/index.html">Workspace atlas / Examples</a>
++<a id="uruCompare" class="gallery-link" href="uru.html">Joint limits · compare URU meshes</a>
++<a id="uruMethodsExample" class="gallery-link" href="index.html?lab=v2&amp;lengths=1%2C0.8%2C0.3&amp;target=0.3%2C0%2C0&amp;mode=sweep&amp;lambda=0&amp;beta=90">URU methods · 8/9 sphere example</a>
+ <p class="footnote">The Cartesian target remains fixed when you change the physical link lengths.</p>
+ <div class="presets">
+ <button data-preset="default">Ball + shell</button>
+@@ -61,19 +63,30 @@
+ <div id="atlasread" class="readout">
+ </div>
+ </section>
+-<section class="panel">
++<section class="panel workspace-panel">
+ <h2>4 · Recovered pointing workspace</h2>
+ <p class="sub">Atlas-line intersections pull back into balls and shells around the shoulder. The orange marker shows the tool target.</p>
+ <div class="workspace-controls">
+-  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option></select></label>
++  <label>View <select id="workspaceRoute"><option value="section">Central xy section</option><option value="analytical">Analytical mesh</option><option value="sampled">Sampled mesh</option><option value="limited">Joint-limited URU</option></select></label>
+   <label>Regions <select id="workspaceGroup"><option value="combined">Combined overlay</option><option value="reachable">Reachable</option><option value="full_pointing">Full pointing</option></select></label>
+   <label><input type="checkbox" id="workspaceCutaway" checked> Cutaway</label>
+   <label><input type="checkbox" id="workspaceWire"> Mesh lines</label>
++  <a id="uruProfile" class="gallery-link" href="uru.html">Edit joint limits ↗</a>
+   <button id="generateWorkspaceMesh" hidden>Build sampled mesh</button>
+   <button id="downloadWorkspaceMesh">Export analytical OBJ</button>
+ </div>
+-<canvas class="viz" id="workspace">
+-</canvas>
++<div class="workspace-compare" id="workspaceCompare" data-layout="single">
++  <section class="workspace-pane" id="workspaceIdealPane" hidden>
++    <div class="workspace-pane-head"><h3>Ideal</h3><span class="workspace-badge" id="workspaceIdealState"></span></div>
++    <canvas class="viz" id="workspaceIdeal" role="img" aria-label="Ideal URU pointing workspace"></canvas>
++    <div class="workspace-pane-stats" id="workspaceIdealStats"></div>
++  </section>
++  <section class="workspace-pane" id="workspaceLimitedPane">
++    <div class="workspace-pane-head"><h3 id="workspacePaneTitle">Workspace</h3><span class="workspace-badge" id="workspaceLimitedState" hidden></span></div>
++    <canvas class="viz" id="workspace" role="img" aria-label="Joint-limited URU pointing workspace"></canvas>
++    <div class="workspace-pane-stats" id="workspaceLimitedStats" hidden></div>
++  </section>
++</div>
+ <div id="workread" class="readout">
+ </div>
+ </section>
+@@ -91,13 +104,14 @@
+       <div class="pointing-pane">
+         <h3>Face-on section <span>β increases clockwise</span>
+ </h3>
+-        <canvas class="viz" id="faceCircle" role="img" aria-label="Face-on circle with exact feasible arcs and contacts">
++        <canvas class="viz" id="faceCircle" role="img" aria-label="Face-on circle with analytical arcs, contacts and explicitly unresolved numerical arcs">
+ </canvas>
+       </div>
+     </div>
+     <div class="circle-key">
+ <span class="feasible-key">Feasible arc</span>
+ <span class="infeasible-key">Infeasible arc</span>
++<span class="unknown-key">Unresolved numerical arc</span>
+ <span class="contact-key">Equality contact</span>
+ <span class="request-key">Current direction</span>
+ </div>
+@@ -140,6 +154,12 @@
+ <script src="workspace_atlas/sampled_view.js"></script>
+ <script src="workspace_atlas/gallery_data.js"></script>
+ <script src="live_workspace_mesh.js"></script>
++<script src="uru_surface.js"></script>
++<script src="uru_inverse.js"></script>
++<script src="uru_position.js"></script>
++<script src="uru_request.js"></script>
++<script src="uru_model.js"></script>
++<script src="uru_view.js"></script>
+ <script src="lab_workspace_view.js"></script>
+ <script src="v2_direction_sphere.js"></script>
+ <script src="v2_pose.js"></script>
+diff --git a/docs/paper/interactive/pointing_lab/lab_workspace_view.js b/docs/paper/interactive/pointing_lab/lab_workspace_view.js
+index 9c4c345..b8fab24 100644
+--- a/docs/paper/interactive/pointing_lab/lab_workspace_view.js
++++ b/docs/paper/interactive/pointing_lab/lab_workspace_view.js
+@@ -58,11 +58,143 @@ const LabWorkspaceView = (() => {
+     const cutaway = lookup("workspaceCutaway"), wire = lookup("workspaceWire");
+     const generate = lookup("generateWorkspaceMesh"), download = lookup("downloadWorkspaceMesh");
+     const readout = lookup("workread"), canvas = lookup("workspace");
++    const idealCanvas=lookup("workspaceIdeal"),compare=lookup("workspaceCompare");
++    const idealPane=lookup("workspaceIdealPane"),idealState=lookup("workspaceIdealState");
++    const limitedState=lookup("workspaceLimitedState"),paneTitle=lookup("workspacePaneTitle");
++    const idealStats=lookup("workspaceIdealStats"),limitedStats=lookup("workspaceLimitedStats");
++    // This opt-in layer never changes the ideal presenter, trace or sphere.
++    const parameters=new URLSearchParams(location.search);
++    let linkedRequest=null,profileError="";
++    if(parameters.has("uru02b")){
++      try { linkedRequest=UruRequest.fromSearch(location.search); }
++      catch (error) { profileError="Invalid Work 02C request. "+error.message; }
++    }
++    let stops=linkedRequest?.limits || UruModel.profiles.sector,limitRecord=null,idealRecord=null;
++    let requestedResolution=linkedRequest?.resolution || 52;
++    let requestedDirections=linkedRequest?.direction_count || 54;
++    if(!linkedRequest && parameters.has("n")){
++      const value=Number(parameters.get("n"));
++      if(Number.isInteger(value)&&value>=8&&value<=128&&value%2===0)requestedResolution=value;
++    }
++    if(!linkedRequest && parameters.has("count")){
++      const value=Number(parameters.get("count"));
++      if(Number.isInteger(value)&&value>=6&&value<=512&&value%2===0)requestedDirections=value;
++    }
++    if(!linkedRequest && parameters.has("stops")){
++      try {const input=JSON.parse(parameters.get("stops"));UruModel.validate([1,1,0],input);stops=input;}
++      catch {profileError="Invalid joint limits. Specify a valid profile in the comparison view.";}
++    }
++    if(parameters.get("workspace")==="limited"||
++      (!parameters.has("workspace")&&parameters.get("lab")==="v2"&&
++        (parameters.get("family")||"A")==="A"))route.value="limited";
++    const comparisonVisible=()=>route.value==="limited";
++    function updateLayout(){
++      const active=comparisonVisible();
++      compare.dataset.layout=active?"compare":"single";
++      idealPane.hidden=!active;
++      idealStats.hidden=!active;limitedStats.hidden=!active;
++      idealState.hidden=!active;limitedState.hidden=!active;
++      paneTitle.textContent=active?"Joint-limited":"Workspace";
++      document.body.classList.toggle("uru-comparison",active&&parameters.get("lab")==="v2");
++    }
++    updateLayout();
+     const geometryKey = lengths => lengths.join(",");
++    const work02Lengths=[1,1,.25];
++    const sameVector=(left,right,tolerance=2e-12)=>Boolean(left&&right)&&
++      left.length===right.length&&left.every((value,index)=>
++        Math.abs(value-right[index])<=tolerance*Math.max(1,Math.abs(value),Math.abs(right[index])));
++    const profileName=limits=>Object.keys(UruModel.profiles).find(
++      name=>JSON.stringify(UruModel.profiles[name])===JSON.stringify(limits))||"custom";
++    function requestFor(state=readState()){
++      const match=sameVector(state.lengths,work02Lengths,0)?{id:"W"}:preset(state.lengths);
++      const sameLengths=linkedRequest&&sameVector(state.lengths,linkedRequest.lengths);
++      const sameTarget=linkedRequest&&sameVector(state.target,linkedRequest.target);
++      const sameDirection=linkedRequest&&sameVector(state.direction,linkedRequest.direction);
++      return UruRequest.create({
++        geometry_id:match?.id||"custom",lengths:state.lengths,
++        target:sameTarget?linkedRequest.target:state.target,
++        direction:sameDirection?linkedRequest.direction:state.direction,target_provenance:sameTarget?
++          linkedRequest.target_provenance:"derived-slider",
++        direction_provenance:sameDirection?linkedRequest.direction_provenance:"derived-slider",
++        profile:profileName(stops),limits:stops,frame:linkedRequest?.frame||"base_xyz",
++        units:linkedRequest?.units||"common_length_and_degrees",resolution:requestedResolution,
++        direction_count:requestedDirections,solver_version:UruRequest.SOLVER_VERSION,
++        evidence_id:sameLengths&&sameTarget&&sameDirection&&
++          linkedRequest.solver_version===UruRequest.SOLVER_VERSION?
++            linkedRequest.evidence_id:"lab-live-request"
++      });
++    }
++    function solveRequest(lengths,target,direction,limits){
++      const request=requestFor({lengths,target,direction});
++      return {request,result:UruInverse.solve(request.lengths,request.target,request.direction,
++        limits,UruRequest.solverOptions(request))};
++    }
++    function limitMesh(lengths){
++      const key=JSON.stringify([UruModel.version,lengths,stops,requestedResolution,requestedDirections]);
++      if(limitRecord?.key!==key){
++        limitRecord={key};
++        try {
++          if(profileError)throw Error(profileError);
++          limitRecord.model=UruModel.fields(lengths,stops);
++          limitRecord.mesh=UruModel.build(lengths,stops,requestedResolution,requestedDirections);
++        }catch(e){limitRecord.error=e.message;}
++      }
++      return limitRecord;
++    }
++    function idealMesh(lengths){
++      const key=JSON.stringify([UruModel.version,lengths,requestedResolution]);
++      if(idealRecord?.key!==key){
++        idealRecord={key};
++        try {
++          idealRecord.model=UruModel.fields(lengths,UruModel.profiles.free);
++          idealRecord.mesh=UruModel.build(lengths,UruModel.profiles.free,requestedResolution);
++        }catch(e){idealRecord.error=e.message;}
++      }
++      return idealRecord;
++    }
+     const preset = lengths => PointingCases.find(item => item.lengths_decimal.every(
+       (value,i) => Number(value)===lengths[i]));
+     const recordFor = lengths => cache.get(geometryKey(lengths));
+     const visibleLayer = () => group.value;
++    const classificationLabel={FULL:"Full pointing",PARTIAL:"Limited pointing",NONE:"Unreachable",
++      UNKNOWN:"Unresolved",NO:"Unreachable",YES:"Reachable"};
++    function setState(element,kind,label){
++      element.dataset.kind=kind;element.textContent=label||classificationLabel[kind]||kind;
++    }
++    function metricMarkup(mesh,reference){
++      return ["reachable","full_pointing"].map((key,index)=>{
++        const value=mesh[key].volume,base=reference[key].volume;
++        const relative=mesh===reference||base<=0?"":
++          "<em>"+Number((100*value/base).toFixed(2))+"% kept</em>";
++        const label=index?(mesh.meta.full_status==="PROVED_EMPTY"?"Full · proved empty":
++          ["UNKNOWN","SAMPLED_CANDIDATE"].includes(mesh.meta.full_status)?"Full · unresolved":
++          "Full pointing"):"Reachable · direct position";
++        const displayed=value>0?Number(value.toPrecision(4)).toString():"0";
++        return "<div><span>"+label+" · u³</span><b>"+displayed+"</b>"+relative+"</div>";
++      }).join("");
++    }
++    function limitedEvidence(lengths,target,direction){
++      const rec=limitMesh(lengths);
++      if(!rec.mesh||!rec.model)return {rec};
++      const solved=solveRequest(lengths,target,direction,stops);
++      const request=solved.result;
++      // Keep the authored position used by the direction solver. The Lab may
++      // reconstruct a slightly different vector when it restores sliders.
++      target=solved.request.target;
++      const position=globalThis.UruPosition?.decide
++        ? UruPosition.decide(lengths,target,stops,{directionCount:requestedDirections})
++        : {decision:"UNKNOWN",reason:"Direct position solver unavailable"};
++      let full="UNKNOWN",proof=null;
++      if(rec.model.fiveStopExclusion&&globalThis.UruPosition?.fiveStopFullExclusion){
++        try { proof=UruPosition.fiveStopFullExclusion(lengths,stops,target); }
++        catch { proof=null; }
++      }
++      const evidence=UruModel.targetEvidence(rec.model.classify(target,position),position,proof,request);
++      if(proof?.full_pointing==="NO"||rec.model.fullExclusion||request.status==="NO")full="NO";
++      else if(evidence.classification==="FULL")full="YES";
++      else if(evidence.classification==="PARTIAL"||evidence.classification==="NONE")full="NO";
++      return {rec,request,position,proof,evidence,full};
++    }
+ 
+     function ensureMesh() {
+       if (route.value!=="sampled") return;
+@@ -96,20 +228,58 @@ const LabWorkspaceView = (() => {
+       const {lengths} = readState();
+       const isSection = route.value==="section", isSampled = route.value==="sampled";
+       const record = recordFor(lengths);
++      updateLayout();
+       canvas.dataset.threeD = String(!isSection);
++      idealCanvas.dataset.threeD = String(comparisonVisible());
+       cutaway.disabled = isSection;
+       wire.disabled = isSection;
+       generate.hidden = !isSampled || Boolean(record?.mesh);
+       generate.disabled = Boolean(record?.pending);
+       generate.textContent = record?.pending ? "Building…" : "Build sampled mesh";
+       download.disabled = isSampled && !record?.mesh;
++      const fullOption=group.querySelector('[value="full_pointing"]');
++      const limitedRecord=route.value==="limited"?limitMesh(lengths):null;
++      const label=limitedRecord?.mesh?.meta.full_status==="PROVED_EMPTY"?"Full pointing · proved empty":
++        ["UNKNOWN","SAMPLED_CANDIDATE"].includes(limitedRecord?.mesh?.meta.full_status)
++          ?"Full pointing · unresolved":"Full pointing";
++      if(fullOption.textContent!==label)fullOption.textContent=label;
++      if(route.value==="limited"){
++        const item=limitMesh(lengths),ideal=idealMesh(lengths);
++        download.disabled=!item.mesh||!ideal.mesh;
++        download.textContent="Export limited OBJ";
++        return;
++      }
+       download.textContent = isSampled ? "Export sampled OBJ" : "Export analytical OBJ";
+     }
+ 
+     function updateReadout() {
+-      const {lengths,target} = readState();
++      const {lengths,target,direction} = readState();
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const record = recordFor(lengths);
++      if(route.value==="limited"){
++        const {rec,request,position,proof,evidence,full}=limitedEvidence(lengths,target,direction);
++        const ideal=idealMesh(lengths);
++        if(!rec.mesh||!ideal.mesh){readout.textContent=rec.error||ideal.error;return;}
++        setState(idealState,ideal.model.classify(target));
++        setState(limitedState,evidence.classification,evidence.classification==="UNKNOWN"?
++          (evidence.position.decision==="YES"?"Reachable · coverage open":"Reach unresolved"):
++          evidence.classification==="PARTIAL"&&proof?.full_pointing==="NO"?"Full pointing excluded":undefined);
++        idealStats.innerHTML=metricMarkup(ideal.mesh,ideal.mesh);
++        limitedStats.innerHTML=metricMarkup(rec.mesh,ideal.mesh);
++        const label=stops.map((t,i)=>"q"+(i+1)+" "+(t?t.join("…")+"°":"free")).join(" · ");
++        readout.textContent="Work 02C · Only this panel applies stops. "+label+". Position "+evidence.position.decision+
++          " ("+evidence.position.basis.replaceAll("_"," ")+
++          (evidence.position.direct_decision!==evidence.position.decision?
++            ", direct search "+evidence.position.direct_decision:"")+")"+
++          " · requested direction "+request.status+" · full pointing "+full+". "+
++          UruRequest.enclosureReadout(position)+UruRequest.unresolvedReadout(evidence)+UruRequest.meshReadout(rec.mesh.meta)+
++          (proof?.full_pointing==="NO"?"Exact five-stop proof excludes full pointing. ":
++            rec.mesh.meta.full_status==="PROVED_EMPTY"?(rec.mesh.meta.full_exclusion||"Full pointing excluded")+". ":
++            rec.model.requireIK?"Sampled full pointing is provisional. ":"Analytical wrist test. ")+
++          requestedResolution+" divisions · "+requestedDirections+" direction controls. "+
++          "Mesh volumes are estimates. All other panels remain ideal.";
++        return;
++      }
+       const topology = full.some(([lo,hi]) => lo===hi)
+         ? " Isolated radii represent surfaces or the origin. They contribute zero volume." : "";
+       let method = route.value==="section" ? " Central xy section"
+@@ -125,12 +295,32 @@ const LabWorkspaceView = (() => {
+       readout.textContent = "Reachable ρ "+set(reachable)+" · Full pointing ρ "+set(full)+"."+topology+method;
+     }
+ 
++    function contextFor(element){
++      const ratio=window.devicePixelRatio||1,box=element.getBoundingClientRect();
++      const width=Math.max(100,box.width),height=box.height||100;
++      element.width=Math.round(width*ratio);element.height=Math.round(height*ratio);
++      const context=element.getContext("2d");context.scale(ratio,ratio);
++      return {context,width,height,ratio};
++    }
+     function draw(g,w,h,camera) {
+-      const {lengths,target} = readState();
++      const {lengths,target,direction} = readState();
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const mode = visibleLayer(), extent = 1.12*Math.max(lengths.reduce((a,b) => a+b),Math.hypot(...target));
+       const options = {extent,target,targetMarker,cutaway:cutaway.checked,wire:wire.checked};
+-      if (route.value==="section") {
++      if(route.value==="limited"){
++        const rec=limitMesh(lengths),ideal=idealMesh(lengths);
++        if(!rec.mesh||!ideal.mesh){WorkspaceMeshView.label(g,w,h,rec.error||ideal.error);return;}
++        // The existing Lab scales the canvas by the device pixel ratio.
++        const ratio=g.canvas.width/w;
++        const idealView=contextFor(idealCanvas);
++        const idealPose=solveRequest(lengths,target,direction,UruModel.profiles.free).result;
++        const limitedPose=solveRequest(lengths,target,direction,stops).result;
++        UruView.render(idealView.context,idealCanvas.width,idealCanvas.height,ideal.mesh,camera,
++          {...options,direction,mode,pose:idealPose,pixelRatio:idealView.ratio,transparent:true});
++        UruView.render(g,g.canvas.width,g.canvas.height,rec.mesh,camera,{...options,direction,
++          mode,pose:limitedPose,pixelRatio:ratio,
++          transparent:true});
++      } else if (route.value==="section") {
+         section(g,w,h,reachable,full,options,mode);
+       } else if (route.value==="sampled") {
+         const record = recordFor(lengths);
+@@ -141,7 +331,7 @@ const LabWorkspaceView = (() => {
+       }
+     }
+ 
+-    route.onchange = () => { ensureMesh(); renderLab(); };
++    route.onchange = () => { updateLayout(); ensureMesh(); renderLab(); };
+     group.onchange = cutaway.onchange = wire.onchange = renderLab;
+     generate.onclick = () => {
+       const key = geometryKey(readState().lengths);
+@@ -151,6 +341,14 @@ const LabWorkspaceView = (() => {
+     };
+     download.onclick = () => {
+       const {lengths} = readState(), mode = visibleLayer();
++      if(route.value==="limited"){
++        const rec=limitMesh(lengths);
++        if(!rec.mesh)return;
++        const url=URL.createObjectURL(new Blob([UruModel.obj(rec.mesh,mode)],{type:"text/plain"}));
++        const link=document.createElement("a");link.href=url;
++        link.download="URU-"+mode+"-limited.obj";
++        link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);return;
++      }
+       const isSampled = route.value==="sampled";
+       const {reachable,full} = PointingMath.workspaceIntervals(...lengths);
+       const layers = isSampled ? recordFor(lengths)?.mesh
+@@ -167,7 +365,7 @@ const LabWorkspaceView = (() => {
+       setTimeout(() => URL.revokeObjectURL(url),1000);
+     };
+ 
+-    return {update,updateReadout,draw,is3d:() => route.value!=="section"};
++    return {update,updateReadout,draw,is3d:() => route.value!=="section",request:requestFor};
+   }
+   return {init};
+ })();
+diff --git a/docs/paper/interactive/pointing_lab/pointing.css b/docs/paper/interactive/pointing_lab/pointing.css
+index bbacf8d..8a1906f 100644
+--- a/docs/paper/interactive/pointing_lab/pointing.css
++++ b/docs/paper/interactive/pointing_lab/pointing.css
+@@ -14,6 +14,7 @@
+ .circle-key span::before { content: ""; display: inline-block; width: 13px; margin-right: 4px; vertical-align: middle; }
+ .feasible-key::before { border-top: 3px solid #006e68; }
+ .infeasible-key::before { border-top: 2px dashed #b15b35; }
++.unknown-key::before { border-top: 3px solid #ad9a45; }
+ .contact-key::before { border-top: 3px dotted #9a731f; }
+ .request-key::before { border-top: 3px double #202b61; }
+ .sweep-controls { border-top: 1px solid #dce5e8; margin-top: 12px; padding-top: 8px; }
+@@ -35,6 +36,26 @@
+ .workspace-controls select, .workspace-controls button { background: white; color: #2d4b59; border: 1px solid #c5d5d9; border-radius: 6px; padding: 5px 7px; font: inherit; }
+ .workspace-controls input { accent-color: #14777b; }
+ .workspace-controls button:disabled { opacity: .65; }
++.workspace-compare { display: grid; grid-template-columns: 1fr; gap: 12px; }
++.workspace-compare[data-layout="compare"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
++.workspace-pane { min-width: 0; overflow: hidden; padding: 0; border: 1px solid #dce6ea; border-radius: 9px; background: linear-gradient(145deg,#fbfdfd,#f4f8f9); }
++.workspace-pane .viz { border: 0; border-radius: 0; background: radial-gradient(circle at 52% 43%,#eef5f7 0%,#fbfdfd 72%); }
++.workspace-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px 6px; }
++.workspace-pane-head h3 { margin: 0; color: #294957; font-size: 12px; letter-spacing: .01em; }
++.workspace-badge { padding: 3px 7px; border-radius: 999px; background: #e3f3ee; color: #176b60; font-size: 10px; font-weight: 700; }
++.workspace-badge[data-kind="PARTIAL"],.workspace-badge[data-kind="UNKNOWN"] { background: #fff2d7; color: #86601e; }
++.workspace-badge[data-kind="NONE"],.workspace-badge[data-kind="NO"] { background: #fae8e3; color: #93432e; }
++.workspace-pane-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid #dce6ea; background: rgba(255,255,255,.68); }
++.workspace-pane-stats > div { min-width: 0; padding: 8px 10px; }
++.workspace-pane-stats > div + div { border-left: 1px solid #dce6ea; }
++.workspace-pane-stats span { display: block; color: #647985; font-size: 9.5px; line-height: 1.3; }
++.workspace-pane-stats b { display: inline-block; margin-top: 2px; color: #243f4d; font-size: 17px; }
++.workspace-pane-stats em { margin-left: 4px; color: #647985; font-size: 9px; font-style: normal; }
++.pointing-v2.uru-comparison .bottomgrid { grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); }
++@media (max-width: 1080px) {
++  .workspace-compare[data-layout="compare"] { grid-template-columns: 1fr; }
++  .pointing-v2.uru-comparison .bottomgrid { grid-template-columns: 1fr; }
++}
+ .gallery-slide { display: none; }
+ .gallery-plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+ .gallery-plates img { width: 100%; height: auto; border: 1px solid #dbe6e9; }
+diff --git a/docs/paper/interactive/pointing_lab/pointing_math.js b/docs/paper/interactive/pointing_lab/pointing_math.js
+index b2a9839..1413e40 100644
+--- a/docs/paper/interactive/pointing_lab/pointing_math.js
++++ b/docs/paper/interactive/pointing_lab/pointing_math.js
+@@ -4,16 +4,322 @@
+ const PointingMath = (() => {
+   const TAU = 2 * Math.PI;
+   const EPS = 64 * Number.EPSILON;
++  const ROUND_EPS = 8 * Number.EPSILON;
++
++  // Decision inputs have explicit provenance. Strings are authored decimal
++  // values; binary64() retains the exact IEEE-754 payload used by nextafter
++  // fixtures. Bare numbers retain their shortest decimal spelling for legacy
++  // slider/source callers; bit-sensitive work must opt into binary64().
++  const binary64 = value => {
++    if (!Number.isFinite(value)) throw new RangeError("Expected a finite binary64 value");
++    const buffer = new ArrayBuffer(8), view = new DataView(buffer);
++    view.setFloat64(0,value,false);
++    return Object.freeze({kind:"binary64",value,bits:view.getBigUint64(0,false)
++      .toString(16).padStart(16,"0")});
++  };
++  const derived = (value, lower = value, upper = value, reason = "derived input") => {
++    if (![value,lower,upper].every(Number.isFinite) || lower > value || value > upper) {
++      throw new RangeError("Invalid derived-value enclosure");
++    }
++    return Object.freeze({kind:"derived",value,lower,upper,reason});
++  };
++  const cardinal = quarterTurns => {
++    if (!Number.isInteger(quarterTurns)) throw new RangeError("Cardinal angle needs integer quarter turns");
++    return Object.freeze({kind:"cardinal",quarterTurns:((quarterTurns%4)+4)%4,
++      value:quarterTurns*Math.PI/2});
++  };
++  const directionProvenance=new WeakMap();
++
++  const absBig = n => n < 0n ? -n : n;
++  function gcd(a,b) {
++    a=absBig(a); b=absBig(b);
++    while (b) [a,b]=[b,a%b];
++    return a || 1n;
++  }
++  function rat(n,d=1n) {
++    if (!d) throw new RangeError("Zero rational denominator");
++    if (d<0n) { n=-n; d=-d; }
++    if (!n) return {n:0n,d:1n};
++    const g=gcd(n,d);
++    return {n:n/g,d:d/g};
++  }
++  const rneg = x => ({n:-x.n,d:x.d});
++  const radd = (x,y) => rat(x.n*y.d+y.n*x.d,x.d*y.d);
++  const rsub = (x,y) => rat(x.n*y.d-y.n*x.d,x.d*y.d);
++  const rmul = (x,y) => rat(x.n*y.n,x.d*y.d);
++  const rdiv = (x,y) => {
++    if (!y.n) throw new RangeError("Zero rational divisor");
++    return rat(x.n*y.d,x.d*y.n);
++  };
++  const rsquare = x => rat(x.n*x.n,x.d*x.d);
++  const rcmp = (x,y) => {
++    const delta=x.n*y.d-y.n*x.d;
++    return delta<0n?-1:delta>0n?1:0;
++  };
++  const RZERO=rat(0n), RONE=rat(1n), RTWO=rat(2n), RFOUR=rat(4n);
++  const rationalText = x => x.d===1n ? String(x.n) : `${x.n}/${x.d}`;
++
++  function decimalRational(token) {
++    const match=String(token).trim().match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i);
++    if (!match) throw new RangeError("Expected a finite authored decimal token");
++    const sign=match[1]==="-"?-1n:1n;
++    const whole=match[2]||"0", fraction=match[3]??match[4]??"";
++    const exponent=Number(match[5]||0)-fraction.length;
++    if (!Number.isSafeInteger(exponent) || Math.abs(exponent)>4096) {
++      throw new RangeError("Authored decimal exponent is out of range");
++    }
++    let n=sign*BigInt(whole+fraction), d=1n;
++    if (exponent>=0) n*=10n**BigInt(exponent);
++    else d=10n**BigInt(-exponent);
++    return rat(n,d);
++  }
++
++  function binaryRational(value) {
++    const buffer=new ArrayBuffer(8), view=new DataView(buffer);
++    view.setFloat64(0,value,false);
++    const bits=view.getBigUint64(0,false);
++    const sign=bits>>63n?-1n:1n;
++    const exponent=Number((bits>>52n)&0x7ffn);
++    const fraction=bits&((1n<<52n)-1n);
++    if (exponent===0x7ff) throw new RangeError("Expected finite binary64 input");
++    if (!exponent && !fraction) return RZERO;
++    const significand=exponent ? (1n<<52n)|fraction : fraction;
++    const power=exponent ? exponent-1023-52 : -1074;
++    return power>=0 ? rat(sign*significand*(1n<<BigInt(power)))
++      : rat(sign*significand,1n<<BigInt(-power));
++  }
++
++  function scalarInfo(input) {
++    if (typeof input==="string") {
++      const value=Number(input);
++      if (!Number.isFinite(value)) throw new RangeError("Authored decimal is outside binary64 display range");
++      return {value,exact:decimalRational(input),kind:"decimal",token:input};
++    }
++    if (typeof input==="number") {
++      if (!Number.isFinite(input)) throw new RangeError("Expected finite numeric input");
++      // Compatibility callers originate in decimal controls and source
++      // literals. Treat their shortest round-trip spelling as the authored
++      // token; bit-sensitive fixtures must opt into binary64().
++      return {value:input,exact:decimalRational(String(input)),kind:"implicit-decimal",
++        token:String(input)};
++    }
++    if (input?.kind==="binary64") {
++      return {value:input.value,exact:binaryRational(input.value),kind:"binary64",bits:input.bits};
++    }
++    if (input?.kind==="derived") {
++      return {value:input.value,exact:null,kind:"derived",lower:input.lower,
++        upper:input.upper,reason:input.reason};
++    }
++    throw new TypeError("Expected decimal string, number, binary64(), or derived() scalar");
++  }
++  const scalarNumber = input => scalarInfo(input).value;
++
++  function pointScalarInfos(point) {
++    const infos=point.map(scalarInfo);
++    if (!point.every(value=>typeof value==="number")) return infos;
++    const scale=Math.max(...infos.map(item=>Math.abs(item.value)));
++    if (!scale) return infos;
++    return infos.map(item=>Math.abs(item.value)<=ROUND_EPS*scale
++      ? scalarInfo(0):item);
++  }
++
++  function cardinalIndex(input) {
++    if (input?.kind==="cardinal") return input.quarterTurns;
++    if (typeof input!=="number") return null;
++    if (Object.is(input,-0) || input===0 || input===TAU || input===-TAU) return 0;
++    if (input===Math.PI/2 || input===-3*Math.PI/2) return 1;
++    if (input===Math.PI || input===-Math.PI) return 2;
++    if (input===3*Math.PI/2 || input===-Math.PI/2) return 3;
++    return null;
++  }
++  const angleNumber = input => input?.kind==="cardinal"
++    ? input.quarterTurns*Math.PI/2 : scalarNumber(input);
++
++  function planeBasis(lambda) {
++    const q=cardinalIndex(lambda);
++    if (q!==null) {
++      const values=[[1,0],[0,1],[-1,0],[0,-1]][q];
++      return {cos:values[0],sin:values[1],cosExact:rat(BigInt(values[0])),
++        sinExact:rat(BigInt(values[1])),cardinal:q,uncertain:false};
++    }
++    const value=angleNumber(lambda), cos=Math.cos(value), sin=Math.sin(value);
++    const inputRadius=lambda?.kind==="derived"
++      ? Math.max(value-lambda.lower,lambda.upper-value):0;
++    const trigError=inputRadius+32*Number.EPSILON;
++    return {cos,sin,cosExact:binaryRational(cos),sinExact:binaryRational(sin),
++      cosBounds:[Math.max(-1,cos-trigError),Math.min(1,cos+trigError)],
++      sinBounds:[Math.max(-1,sin-trigError),Math.min(1,sin+trigError)],
++      cardinal:null,uncertain:true,
++      uncertaintyReason:lambda?.kind==="derived"?lambda.reason:"rounded trigonometric projection"};
++  }
++
++  function positiveRatioNumber(n,d) {
++    if (n<0n || d<=0n) throw new RangeError("Expected nonnegative rational ratio");
++    if (!n) return 0;
++    const nBits=n.toString(2).length, dBits=d.toString(2).length;
++    const ns=Math.max(0,nBits-54), ds=Math.max(0,dBits-54);
++    const leading=Number(n>>BigInt(ns))/Number(d>>BigInt(ds));
++    return leading*2**(ns-ds);
++  }
++  function positiveRatRatio(x,y) {
++    if (x.n<0n || y.n<=0n) throw new RangeError("Expected positive rational denominator");
++    return positiveRatioNumber(x.n*y.d,x.d*y.n);
++  }
++
++  function integerSqrt(value) {
++    if (value<0n) throw new RangeError("Expected a nonnegative integer");
++    if (value<2n) return value;
++    let estimate=1n<<BigInt(Math.ceil(value.toString(2).length/2));
++    while (true) {
++      const next=(estimate+value/estimate)>>1n;
++      if (next>=estimate) return estimate;
++      estimate=next;
++    }
++  }
++
++  function exactRationalSqrt(value) {
++    if (value.n<0n) return null;
++    const numerator=integerSqrt(value.n),denominator=integerSqrt(value.d);
++    return numerator*numerator===value.n&&denominator*denominator===value.d
++      ? rat(numerator,denominator):null;
++  }
++  function signedRootRatio(x,S) {
++    if (!S.n) return x.n===0n?0:(x.n<0n?-Infinity:Infinity);
++    const magnitude=Math.sqrt(positiveRatRatio(rsquare(x),S));
++    return x.n<0n?-magnitude:magnitude;
++  }
++  function cmpRoot(x,S) {
++    if (x.n<0n) return -1;
++    if (!x.n) return S.n? -1:0;
++    return rcmp(rsquare(x),S);
++  }
++  const cmpNegRoot = (x,S) => -cmpRoot(rneg(x),S);
++
++  function classifySet(lower,upper,S) {
++    if (!S.n) {
++      const feasible=rcmp(lower,RZERO)<=0&&rcmp(upper,RZERO)>=0;
++      return {status:feasible?"full":"none",constant:true,
++        boundaryKind:feasible
++          ? rcmp(lower,RZERO)===0?"all-turn-outer-contact"
++            :rcmp(upper,RZERO)===0?"all-turn-inner-contact":"constant-interior"
++          :rcmp(lower,RZERO)>0?"outside-outer":"inside-inner"};
++    }
++    if (cmpNegRoot(upper,S)<0) return {status:"none",constant:false,boundaryKind:"inside-inner"};
++    if (cmpRoot(lower,S)>0) return {status:"none",constant:false,boundaryKind:"outside-outer"};
++    if (cmpNegRoot(lower,S)<=0&&cmpRoot(upper,S)>=0) {
++      return {status:"full",constant:false,boundaryKind:"attainable-range-contained"};
++    }
++    const lowerActive=cmpNegRoot(lower,S)>0;
++    const upperActive=cmpRoot(upper,S)<0;
++    const singleton=cmpRoot(lower,S)===0||cmpNegRoot(upper,S)===0;
++    return {status:"partial",constant:false,boundaryKind:singleton
++      ? (cmpRoot(lower,S)===0?"outer-contact-singleton":"inner-contact-singleton")
++      :lowerActive&&upperActive?"outer-and-inner-limited"
++      :lowerActive?"outer-limited":"inner-limited"};
++  }
++
++  function exactTerms(aInfo,bInfo,cInfo,pInfo) {
++    const all=[aInfo,bInfo,cInfo,...pInfo];
++    if (all.some(item=>!item.exact)) return null;
++    const [a,b,c]=[aInfo.exact,bInfo.exact,cInfo.exact];
++    const p2=pInfo.map(item=>rsquare(item.exact)).reduce(radd,RZERO);
++    const A=radd(p2,rsquare(c));
++    const lower=rsub(A,rsquare(radd(a,b)));
++    const upper=rsub(A,rsquare(rsub(a,b)));
++    return {a,b,c,p:pInfo.map(item=>item.exact),p2,A,lower,upper};
++  }
++
++  function nextAfter(value,toward) {
++    if (value===toward) return toward;
++    if (value===0) return toward>0?Number.MIN_VALUE:-Number.MIN_VALUE;
++    const buffer=new ArrayBuffer(8), view=new DataView(buffer);
++    view.setFloat64(0,value,false);
++    let bits=view.getBigUint64(0,false);
++    bits+=((toward>value)===(value>0))?1n:-1n;
++    view.setBigUint64(0,bits,false);
++    return view.getFloat64(0,false);
++  }
++  const outwardUnit = value => Number.isFinite(value)
++    ? [Math.max(0,nextAfter(value,-Infinity)),Math.min(1,nextAfter(value,Infinity))]
++    : [0,1];
++
++  function expanded(value,steps=8) {
++    if (!Number.isFinite(value)) return [-Infinity,Infinity];
++    let lo=value,hi=value;
++    for (let i=0;i<steps;i++) {
++      lo=nextAfter(lo,-Infinity); hi=nextAfter(hi,Infinity);
++    }
++    return [lo,hi];
++  }
++  const intervalAdd = ([alo,ahi],[blo,bhi]) => [alo+blo,ahi+bhi];
++  const intervalMul = ([alo,ahi],[blo,bhi]) => {
++    const values=[alo*blo,alo*bhi,ahi*blo,ahi*bhi];
++    return [Math.min(...values),Math.max(...values)];
++  };
++  function squaredInterval([lo,hi]) {
++    const minimum=lo<=0&&hi>=0?0:Math.min(lo*lo,hi*hi);
++    return [minimum,Math.max(lo*lo,hi*hi)];
++  }
++  function rationalNumber(x) {
++    if (!x.n) return 0;
++    const value=positiveRatioNumber(absBig(x.n),x.d);
++    return x.n<0n?-value:value;
++  }
++  function enclosedSetStatus(lower,upper,qBounds) {
++    const [ll,lh]=expanded(rationalNumber(lower));
++    const [ul,uh]=expanded(rationalNumber(upper));
++    const [ql,qh]=qBounds;
++    if (uh < -qh || ll > qh) return "none";
++    if (lh <= -qh && ul >= qh) return "full";
++    const nonempty=ul >= -ql && lh <= ql;
++    const proper=ll > -ql || uh < ql;
++    return nonempty&&proper?"partial":"unknown";
++  }
+   const add = (a, b) => a.map((x, i) => x + b[i]);
+   const sub = (a, b) => a.map((x, i) => x - b[i]);
+   const mul = (a, s) => a.map(x => s * x);
+   const norm = a => Math.hypot(...a);
+-  const wrap = a => ((a % TAU) + TAU) % TAU;
++  const wrap = a => {
++    const remainder=a%TAU;
++    return remainder<0?remainder+TAU:remainder;
++  };
+   const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
+ 
+   function direction(lambda, beta) {
+-    const radial = Math.sin(beta);
+-    return [Math.cos(lambda) * radial, Math.sin(lambda) * radial, Math.cos(beta)];
++    const lq=cardinalIndex(lambda), bq=cardinalIndex(beta);
++    if (lq!==null&&bq!==null) {
++      if (bq===0) return [0,0,1];
++      if (bq===2) return [0,0,-1];
++      const basis=[[1,0],[0,1],[-1,0],[0,-1]][lq];
++      const sign=bq===1?1:-1;
++      return [sign*basis[0],sign*basis[1],0];
++    }
++    const lam=angleNumber(lambda), bet=angleNumber(beta), radial=Math.sin(bet);
++    const result=[Math.cos(lam)*radial,Math.sin(lam)*radial,Math.cos(bet)];
++    const lambdaRadius=lambda?.kind==="derived"
++      ? Math.max(lam-lambda.lower,lambda.upper-lam):0;
++    const betaRadius=beta?.kind==="derived"
++      ? Math.max(bet-beta.lower,beta.upper-bet):0;
++    const planarError=64*Number.EPSILON+2*(lambdaRadius+betaRadius);
++    const polarError=32*Number.EPSILON+betaRadius;
++    const decisionBounds=[
++      [result[0]-planarError,result[0]+planarError],
++      [result[1]-planarError,result[1]+planarError],
++      [result[2]-polarError,result[2]+polarError],
++    ];
++    const provenance={lambda,beta,decisionBounds,
++      uncertaintyReason:"rounded trigonometric direction"};
++    directionProvenance.set(result,provenance);
++    Object.defineProperty(result,"slice",{enumerable:false,configurable:false,
++      value:function(...args) {
++        const copy=Array.prototype.slice.apply(this,args);
++        if (copy.length===result.length&&copy.every((value,index)=>value===result[index])) {
++          directionProvenance.set(copy,provenance);
++          Object.defineProperty(copy,"slice",Object.getOwnPropertyDescriptor(result,"slice"));
++        }
++        return copy;
++      }});
++    return result;
+   }
+ 
+   function polar(d, previousAzimuth = 0) {
+@@ -23,101 +329,306 @@ const PointingMath = (() => {
+   }
+ 
+   function shell(a, b, c, p, d) {
+-    const W = sub(p, mul(d, c));
++    const provenance=directionProvenance.get(d)||null;
++    const directionBounds=provenance?.decisionBounds||null;
++    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c);
++    const pInfo=pointScalarInfos(p),dInfo=d.map(scalarInfo);
++    const av=aInfo.value,bv=bInfo.value,cv=cInfo.value;
++    const pv=pInfo.map(item=>item.value),dv=dInfo.map(item=>item.value);
++    const W = sub(pv,mul(dv,cv));
+     const L = norm(W);
+-    const inner = Math.abs(a - b);
+-    const outer = a + b;
+-    const tol = EPS * Math.max(outer, c, norm(p));
+-    return { W, L, inner, outer, tol, feasible: L >= inner - tol && L <= outer + tol,
+-      contact: Math.abs(L - inner) <= tol || Math.abs(L - outer) <= tol };
++    const inner = Math.abs(av-bv);
++    const outer = av+bv;
++    const scale = Math.max(outer,cv,norm(pv));
++    const tol = EPS*scale;
++    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo);
++    let decision="unknown",boundaryKind="unresolved",qExact=null,qBounds=null;
++    let constructedContact=false,circleCertificate=null;
++    if (terms&&provenance) {
++      const section=circleCoverage(a,b,c,p,provenance.lambda);
++      if (section.status!=="unknown") {
++        const beta=canonicalPhase(angleNumber(provenance.beta));
++        const inside=contains(section,provenance.beta);
++        const detail=section.contactDetails?.find(row=>row.beta===beta);
++        const closedEndpoint=beta!==0&&section.intervals.some(([lo,hi])=>beta===lo||beta===hi);
++        if (section.status==="full") {
++          decision="yes"; boundaryKind="interior";
++        } else if (section.status==="none") {
++          decision="no"; boundaryKind="excluded-by-circle";
++        } else if (inside&&(detail||closedEndpoint)) {
++          decision="yes"; constructedContact=true;
++          boundaryKind=detail?`${detail.boundary}-contact`:"constructed-shell-contact";
++        }
++        circleCertificate={status:section.status,beta,inside,
++          boundary:detail?.boundary||null};
++      }
++    }
++    if (decision==="unknown"&&terms&&directionBounds) {
++      const pBounds=terms.p.map(value=>expanded(rationalNumber(value)));
++      let dotBounds=[0,0];
++      for (let i=0;i<3;i++) {
++        dotBounds=intervalAdd(dotBounds,intervalMul(pBounds[i],directionBounds[i]));
++      }
++      qBounds=intervalMul([2,2],intervalMul(expanded(rationalNumber(terms.c)),dotBounds));
++      const [ll,lh]=expanded(rationalNumber(terms.lower));
++      const [ul,uh]=expanded(rationalNumber(terms.upper));
++      if (lh<=qBounds[0]&&qBounds[1]<=ul) {
++        decision="yes"; boundaryKind="interior";
++      } else if (qBounds[1]<ll) {
++        decision="no"; boundaryKind="outside-outer";
++      } else if (qBounds[0]>uh) {
++        decision="no"; boundaryKind="inside-inner";
++      }
++    } else if (decision==="unknown"&&terms&&dInfo.every(item=>item.exact)) {
++      const dot=terms.p.map((value,index)=>rmul(value,dInfo[index].exact)).reduce(radd,RZERO);
++      qExact=rmul(rmul(RTWO,terms.c),dot);
++      const lowerCmp=rcmp(qExact,terms.lower),upperCmp=rcmp(qExact,terms.upper);
++      decision=lowerCmp>=0&&upperCmp<=0?"yes":"no";
++      boundaryKind=decision==="yes"
++        ? lowerCmp===0&&upperCmp===0?"outer-and-inner-contact"
++          :lowerCmp===0?"outer-contact":upperCmp===0?"inner-contact":"interior"
++        :lowerCmp<0?"outside-outer":"inside-inner";
++    }
++    const p2=pv.reduce((sum,value)=>sum+value*value,0);
++    const A=p2+cv*cv;
++    const lowerScalar=A-outer*outer, upperScalar=A-inner*inner;
++    const directionScalar=2*cv*pv.reduce((sum,value,index)=>sum+value*dv[index],0);
++    const numericalFeasible=L>=inner-tol&&L<=outer+tol;
++    const exactContact=decision==="yes"&&(constructedContact||boundaryKind.includes("contact"));
++    // `contact` is the historical drawing/IK diagnostic. The authoritative
++    // equality is `referenceContact`/`exactContact`; never use the former to
++    // turn an excluded direction into a YES decision.
++    const numericalContact=Math.abs(L-inner)<=tol||Math.abs(L-outer)<=tol;
++    const support=terms&&qExact?{lower:rationalText(terms.lower),q:rationalText(qExact),
++      upper:rationalText(terms.upper),comparison:`${rationalText(terms.lower)} <= ${rationalText(qExact)} <= ${rationalText(terms.upper)}`}
++      :terms&&qBounds?{lower:rationalText(terms.lower),qBounds,upper:rationalText(terms.upper)}:null;
++    return {W,L,inner,outer,tol,referenceTol:0,contactSnapTol:0,
++      lowerScalar,upperScalar,directionScalar,support,boundaryKind,circleCertificate,
++      analyticalStatus:decision==="unknown"?null:decision,numericalStatus:numericalFeasible?"yes":"no",
++      uncertaintyReason:decision==="unknown"&&directionBounds
++        ? provenance?.uncertaintyReason||"derived direction":null,
++      undecidedInequality:decision==="unknown"&&directionBounds
++        ? "lower <= 2c(p dot d) <= upper":null,
++      referenceFeasible:decision==="yes",feasible:decision==="yes",
++      referenceDecision:decision,decision,referenceContact:exactContact,exactContact,
++      numericalContact,contact:numericalContact,
++      unitNormError:Math.abs(dv.reduce((sum,value)=>sum+value*value,0)-1)};
+   }
+ 
+   function radialCoverage(a, b, c, p) {
+-    const rho = norm(p);
+-    const min = Math.abs(rho - c);
+-    const max = rho + c;
+-    const inner = Math.abs(a - b);
+-    const outer = a + b;
++    const av=scalarNumber(a),bv=scalarNumber(b),cv=scalarNumber(c);
++    const pv=p.map(scalarNumber);
++    const rho = norm(pv);
++    const min = Math.abs(rho-cv);
++    const max = rho+cv;
++    const inner = Math.abs(av-bv);
++    const outer = av+bv;
+     const tol = EPS * Math.max(outer, max);
+     if (min >= inner - tol && max <= outer + tol) return "full";
+     return max < inner - tol || min > outer + tol ? "none" : "partial";
+   }
+ 
+-  function circleCoverage(a, b, c, p, lambda) {
+-    const inner = Math.abs(a - b);
+-    const outer = a + b;
+-    // Work in characteristic-length units. The perpendicular component and
+-    // differences of radii remain accurate near folds and tangencies.
+-    const scale = Math.max(outer, c, norm(p));
+-    const [x, y, z] = p.map(value => value / scale);
+-    const t = c / scale;
+-    const lo = inner / scale;
+-    const hi = outer / scale;
+-    const cos = Math.cos(lambda);
+-    const sin = Math.sin(lambda);
+-    const k = x * cos + y * sin;
+-    const R = Math.hypot(k, z);
+-    const perp = -x * sin + y * cos;
+-    const rmin = Math.hypot(R - t, perp);
+-    const rmax = Math.hypot(R + t, perp);
+-    const feasible = r => r >= lo - EPS && r <= hi + EPS;
+-    const contact = r => Math.abs(r - lo) <= EPS || Math.abs(r - hi) <= EPS;
+-    const full = feasible(rmin) && feasible(rmax);
+-    const none = rmax < lo - EPS || rmin > hi + EPS;
+-    const build = (status, intervals, contacts = [], singletons = [], constantContact = false) => {
+-      const measure = intervals.reduce((sum, pair) => sum + pair[1] - pair[0], 0);
+-      return { status, intervals, contacts, singletons, measure, fraction: measure / TAU,
+-        constantContact, wristRange: [rmin * scale, rmax * scale] };
+-    };
+-    if (t === 0 || R <= EPS * Math.hypot(x, y, z) || rmax - rmin <= EPS) {
+-      const radius = rmin + (rmax-rmin)/2;
+-      return feasible(radius)
+-        ? build("full", [[0, TAU]], [], [], contact(radius))
+-        : build("none", []);
+-    }
+-    if (none) return build("none", []);
+-
+-    const center = Math.atan2(k, z);
+-    const roots = [];
+-    for (const boundary of [lo, hi]) {
+-      if (boundary < rmin - EPS || boundary > rmax + EPS) continue;
+-      if (Math.abs(boundary - rmin) <= EPS) roots.push(wrap(center));
+-      else if (Math.abs(boundary - rmax) <= EPS) roots.push(wrap(center + Math.PI));
+-      else {
+-        // sin²((beta-center)/2) = (boundary²-rmin²)/(4*c*R).
+-        const value = (boundary - rmin) * (boundary + rmin) / (4 * t * R);
+-        if (value < -EPS || value > 1 + EPS) throw new Error("Inconsistent circle boundary");
+-        const half = 2 * Math.asin(Math.sqrt(clamp(value, 0, 1)));
+-        roots.push(wrap(center - half), wrap(center + half));
++  function directionCoverage(a, b, c, p) {
++    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c),pInfo=pointScalarInfos(p);
++    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo);
++    const numericalStatus=radialCoverage(a,b,c,p);
++    if (!terms) return {status:"unknown",referenceStatus:null,numericalStatus,
++      analyticalStatus:null,cosineInterval:[],fraction:null,fractionInterval:[0,1],
++      areaSteradians:null,rawCosineBounds:null,rawCosineUncertaintyBound:null,
++      conditioningOverflow:false,constant:false,constantContact:false,
++      boundaryKind:"unresolved",uncertaintyReason:"derived sphere input",
++      undecidedInequality:"lower <= q <= upper"};
++    const S=rmul(rmul(RFOUR,rsquare(terms.c)),terms.p2);
++    const classification=classifySet(terms.lower,terms.upper,S);
++    let interval=[],fraction=0,raw=null;
++    if (classification.status==="full") { interval=[-1,1]; fraction=1; }
++    else if (classification.status==="partial") {
++      raw=[signedRootRatio(terms.lower,S),signedRootRatio(terms.upper,S)];
++      interval=[cmpNegRoot(terms.lower,S)<=0?-1:raw[0],
++        cmpRoot(terms.upper,S)>=0?1:raw[1]];
++      fraction=Math.max(0,(interval[1]-interval[0])/2);
++    } else if (S.n) raw=[signedRootRatio(terms.lower,S),signedRootRatio(terms.upper,S)];
++    let fractionExact=null;
++    let fractionInterval=[fraction,fraction];
++    if (classification.status==="partial") {
++      const root=exactRationalSqrt(S);
++      if (root) {
++        const lower=cmpNegRoot(terms.lower,S)<=0?rneg(RONE):rdiv(terms.lower,root);
++        const upper=cmpRoot(terms.upper,S)>=0?RONE:rdiv(terms.upper,root);
++        const exact=rdiv(rsub(upper,lower),RTWO);
++        fraction=rationalNumber(exact);
++        const rounded=binaryRational(fraction),comparison=rcmp(rounded,exact);
++        fractionInterval=comparison===0?[fraction,fraction]
++          :comparison<0?[fraction,nextAfter(fraction,Infinity)]
++          :[nextAfter(fraction,-Infinity),fraction];
++        fractionExact=rationalText(exact);
++      } else {
++        let lo=fraction,hi=fraction;
++        for (let step=0;step<16;step++) {
++          lo=nextAfter(lo,-Infinity); hi=nextAfter(hi,Infinity);
++        }
++        fractionInterval=[Math.max(0,lo),Math.min(1,hi)];
+       }
+     }
+-    const unique = values => values.sort((x1, x2) => x1 - x2)
+-      .filter((value, i, sorted) => i === 0 || value - sorted[i - 1] > EPS);
+-    const contacts = unique(roots.map(root => root < EPS || TAU - root < EPS ? 0 : root));
+-    if (full) return build("full", [[0, TAU]], contacts);
+-    const breaks = unique([0, ...contacts, TAU]);
+-    const pieces = [];
+-    const wrist = beta => {
+-      const d = direction(lambda, beta);
+-      return Math.hypot(x - t*d[0], y - t*d[1], z - t*d[2]);
++    const constantContact=classification.status==="full"&&classification.constant
++      && (rcmp(terms.lower,RZERO)===0||rcmp(terms.upper,RZERO)===0);
++    return {status:classification.status,decisionStatus:classification.status,
++      analyticalStatus:classification.status,referenceStatus:classification.status,numericalStatus,
++      boundaryKind:classification.boundaryKind,cosineInterval:interval,fraction,fractionInterval,
++      fractionExact,
++      areaSteradians:4*Math.PI*fraction,rawCosineBounds:raw,
++      rawCosineUncertaintyBound:0,conditioningOverflow:false,
++      constant:classification.constant,constantContact,contactToleranceLength:0,
++      support:{lower:rationalText(terms.lower),upper:rationalText(terms.upper),
++        squaredAmplitude:rationalText(S)}};
++  }
++
++  function stableAcosRatio(x,S) {
++    const plus=cmpRoot(x,S),minus=cmpNegRoot(x,S);
++    if (plus===0) return 0;
++    if (minus===0) return Math.PI;
++    const square=rsquare(x),remainder=rsub(S,square);
++    if (remainder.n<0n) throw new Error("Boundary lies outside attainable scalar range");
++    const cosine=Math.sqrt(positiveRatRatio(square,S))*(x.n<0n?-1:1);
++    const sine=Math.sqrt(positiveRatRatio(remainder,S));
++    return Math.atan2(sine,cosine);
++  }
++
++  function phaseCenter(k,z) {
++    if (!k.n) return z.n<0n?Math.PI:0;
++    if (!z.n) return k.n<0n?3*Math.PI/2:Math.PI/2;
++    return wrap(Math.atan2(positiveRatioNumber(absBig(k.n)*z.d,k.d*absBig(z.n))
++      *(k.n<0n?-1:1),z.n<0n?-1:1));
++  }
++
++  function canonicalPhase(value) {
++    const result=wrap(value);
++    return Object.is(result,-0)||result===TAU?0:result;
++  }
++
++  function splitClosedArc(lo,hi) {
++    if (!(hi>=lo) || hi-lo>TAU) throw new Error("Invalid periodic arc");
++    const shift=Math.floor(lo/TAU);
++    lo-=shift*TAU; hi-=shift*TAU;
++    if (lo<0) { lo+=TAU; hi+=TAU; }
++    if (hi<=TAU) return [[lo,hi]];
++    return [[0,hi-TAU],[lo,TAU]];
++  }
++
++  function circleCoverage(a, b, c, p, lambda) {
++    const aInfo=scalarInfo(a),bInfo=scalarInfo(b),cInfo=scalarInfo(c),pInfo=pointScalarInfos(p);
++    const terms=exactTerms(aInfo,bInfo,cInfo,pInfo),basis=planeBasis(lambda);
++    const av=aInfo.value,bv=bInfo.value,cv=cInfo.value,pv=pInfo.map(item=>item.value);
++    const kValue=pv[0]*basis.cos+pv[1]*basis.sin,zValue=pv[2];
++    const qAmplitude=2*Math.abs(cv)*Math.hypot(kValue,zValue);
++    const AValue=pv.reduce((sum,value)=>sum+value*value,0)+cv*cv;
++    const wristRange=[Math.sqrt(Math.max(0,AValue-qAmplitude)),
++      Math.sqrt(Math.max(0,AValue+qAmplitude))];
++    if (!terms) return {status:"unknown",decisionStatus:"unknown",referenceStatus:null,
++      analyticalStatus:null,numericalStatus:"unknown",intervals:[],closedIntervals:[],
++      contacts:[],contactDetails:[],singletons:[],measure:0,fraction:0,fractionInterval:[0,1],
++      uncertaintyReason:"derived circle input",undecidedInequality:"lower <= q(beta) <= upper",
++      boundaryKind:"unresolved",constantContact:false,wristRange};
++
++    const k=radd(rmul(terms.p[0],basis.cosExact),rmul(terms.p[1],basis.sinExact));
++    const R2=radd(rsquare(k),rsquare(terms.p[2]));
++    const S=rmul(rmul(RFOUR,rsquare(terms.c)),R2);
++    const classification=classifySet(terms.lower,terms.upper,S);
++    const numericalStatus=classification.status;
++    let projectionBounds=null,amplitudeBounds=null;
++    let status=classification.status;
++    if (basis.uncertain) {
++      const pxBounds=expanded(rationalNumber(terms.p[0]));
++      const pyBounds=expanded(rationalNumber(terms.p[1]));
++      projectionBounds=intervalAdd(intervalMul(pxBounds,basis.cosBounds),
++        intervalMul(pyBounds,basis.sinBounds));
++      const zBounds=expanded(rationalNumber(terms.p[2]));
++      const r2Bounds=intervalAdd(squaredInterval(projectionBounds),squaredInterval(zBounds));
++      const cBounds=expanded(Math.abs(rationalNumber(terms.c)));
++      const nominalBounds=[2*Math.max(0,cBounds[0])*Math.sqrt(Math.max(0,r2Bounds[0])),
++        2*cBounds[1]*Math.sqrt(Math.max(0,r2Bounds[1]))];
++      amplitudeBounds=[Math.max(0,nextAfter(nominalBounds[0],-Infinity)),
++        nextAfter(nominalBounds[1],Infinity)];
++      status=enclosedSetStatus(terms.lower,terms.upper,amplitudeBounds);
++    }
++    const uncertain=status==="unknown";
++    const center=S.n?phaseCenter(k,terms.p[2]):0;
++    let intervals=[],contacts=[],contactDetails=[],singletons=[],measure=0;
++    let alphaLo=null,alphaHi=null;
++
++    const contactRoots=(value,boundary) => {
++      if (cmpRoot(value,S)>0||cmpNegRoot(value,S)<0) return [];
++      const angle=stableAcosRatio(value,S);
++      const roots=angle===0||angle===Math.PI
++        ? [canonicalPhase(center+angle)]
++        : [canonicalPhase(center-angle),canonicalPhase(center+angle)].sort((x,y)=>x-y);
++      roots.forEach(beta=>contactDetails.push({beta,boundary,closed:true}));
++      return roots;
+     };
+-    for (let i = 1; i < breaks.length; i++) {
+-      const left = breaks[i - 1], right = breaks[i];
+-      if (!feasible(wrist((left + right) / 2))) continue;
+-      const previous = pieces[pieces.length - 1];
+-      if (previous && previous[1] === left) previous[1] = right;
+-      else pieces.push([left, right]);
++
++    if (classification.status==="full") {
++      intervals=[[0,TAU]]; measure=TAU;
++      if (S.n) {
++        if (cmpNegRoot(terms.lower,S)>=0&&cmpRoot(terms.lower,S)<=0) {
++          contacts.push(...contactRoots(terms.lower,"outer"));
++        }
++        if (cmpNegRoot(terms.upper,S)>=0&&cmpRoot(terms.upper,S)<=0) {
++          contacts.push(...contactRoots(terms.upper,"inner"));
++        }
++      }
++    } else if (classification.status==="partial") {
++      const outerSingleton=cmpRoot(terms.lower,S)===0;
++      const innerSingleton=cmpNegRoot(terms.upper,S)===0;
++      if (outerSingleton||innerSingleton) {
++        const point=canonicalPhase(center+(innerSingleton?Math.PI:0));
++        singletons=[point]; contacts=[point];
++        contactDetails=[{beta:point,boundary:innerSingleton?"inner":"outer",closed:true}];
++      } else {
++        alphaLo=cmpRoot(terms.upper,S)>=0?0:stableAcosRatio(terms.upper,S);
++        alphaHi=cmpNegRoot(terms.lower,S)<=0?Math.PI:stableAcosRatio(terms.lower,S);
++        if (alphaLo===0) intervals=splitClosedArc(center-alphaHi,center+alphaHi);
++        else if (alphaHi===Math.PI) {
++          intervals=splitClosedArc(center+alphaLo,center+TAU-alphaLo);
++        } else {
++          intervals=[...splitClosedArc(center+alphaLo,center+alphaHi),
++            ...splitClosedArc(center-alphaHi,center-alphaLo)];
++        }
++        intervals.sort((left,right)=>left[0]-right[0]);
++        measure=2*(alphaHi-alphaLo);
++        if (cmpNegRoot(terms.lower,S)>=0&&cmpRoot(terms.lower,S)<=0) {
++          contacts.push(...contactRoots(terms.lower,"outer"));
++        }
++        if (cmpNegRoot(terms.upper,S)>=0&&cmpRoot(terms.upper,S)<=0) {
++          contacts.push(...contactRoots(terms.upper,"inner"));
++        }
++        contacts=[...new Set(contacts)].sort((x,y)=>x-y);
++      }
+     }
+-    const singletons = contacts.filter(root => !pieces.some(([left, right]) =>
+-      (root >= left && root <= right) || (root === 0 && right === TAU)));
+-    return build("partial", pieces, contacts, singletons);
++    const fraction=measure/TAU;
++    const fractionInterval=uncertain||basis.uncertain&&status==="partial"?[0,1]
++      :classification.status==="partial"&&!singletons.length?outwardUnit(fraction):[fraction,fraction];
++    const constantContact=classification.status==="full"&&classification.constant
++      && (rcmp(terms.lower,RZERO)===0||rcmp(terms.upper,RZERO)===0);
++    return {status,decisionStatus:status,
++      referenceStatus:basis.cardinal!==null?classification.status:null,
++      analyticalStatus:basis.cardinal!==null?classification.status:null,numericalStatus,
++      intervals,closedIntervals:intervals.map(([lo,hi])=>({lo,hi,loClosed:true,hiClosed:true})),
++      contacts,contactDetails,singletons,measure,fraction,fractionInterval,
++      uncertaintyReason:uncertain?basis.uncertaintyReason:null,
++      inputUncertainty:basis.uncertain?basis.uncertaintyReason:null,
++      undecidedInequality:uncertain?"derived plane projection versus closed shell bounds":null,
++      boundaryKind:uncertain?"unresolved":classification.boundaryKind,constantContact,wristRange,
++      support:{lower:rationalText(terms.lower),upper:rationalText(terms.upper),
++        squaredAmplitude:rationalText(S),projection:rationalText(k),
++        projectionBounds,amplitudeBounds},
++      center,alphaLo,alphaHi};
+   }
+ 
+   function contains(result, beta) {
+-    const b = wrap(beta);
+-    return result.intervals.some(([lo, hi]) => (b >= lo - EPS && b <= hi + EPS)
+-        || (b <= EPS && TAU - hi <= EPS))
+-      || result.singletons.some(point => Math.min(Math.abs(point-b), TAU-Math.abs(point-b)) <= EPS);
++    const b=canonicalPhase(angleNumber(beta));
++    const includes=value=>result.intervals.some(([lo,hi])=>value>=lo&&value<=hi)
++      ||result.singletons.some(point=>value===point);
++    return includes(b)||(b===0&&includes(TAU));
+   }
+ 
+   const ry = ([x,y,z], q) => [Math.cos(q)*x + Math.sin(q)*z, y, -Math.sin(q)*x + Math.cos(q)*z];
+@@ -151,30 +662,33 @@ const PointingMath = (() => {
+   const sourceFK = (a,b,c,q) => sourceKinematics(a,b,c,q,false);
+   const sourceFrames = (a,b,c,q) => sourceKinematics(a,b,c,q,true);
+ 
+-  function pose(a,b,c,p,d) {
++  function pose(a,b,c,p,d,elbowSign=1) {
++    if (elbowSign !== 1 && elbowSign !== -1) throw new RangeError("Elbow sign must be +1 or -1");
+     const candidate = shell(a,b,c,p,d);
+-    if (!candidate.feasible) return {...candidate, valid: false};
++    if (candidate.decision!=="yes") return {...candidate, valid:false};
++    const av=scalarNumber(a),bv=scalarNumber(b),cv=scalarNumber(c);
++    const pv=p.map(scalarNumber),dv=d.map(scalarNumber);
+     const [x,y,z] = candidate.W;
+     const h = Math.hypot(x,y);
+     const R = candidate.L;
+     const q1 = h <= candidate.tol ? 0 : Math.atan2(y,x);
+-    const s = a+b;
+-    const lo = Math.abs(a-b);
++    const s = av+bv;
++    const lo = Math.abs(av-bv);
+     const factor = [s-R,s+R,R-lo,R+lo].reduce((product,f) => product * Math.max(f,0), 1);
+-    const q3 = Math.atan2(Math.sqrt(factor), R*R-a*a-b*b);
++    const q3 = Math.atan2(elbowSign*Math.sqrt(factor),R*R-av*av-bv*bv);
+     const folded = R <= candidate.tol && lo <= candidate.tol;
+-    const q2 = folded ? 0 : Math.atan2(-z,h) - Math.atan2(b*Math.sin(q3),a+b*Math.cos(q3));
+-    const local = ry(rz(d,-q1),-q2-q3);
++    const q2 = folded ? 0 : Math.atan2(-z,h)-Math.atan2(bv*Math.sin(q3),av+bv*Math.cos(q3));
++    const local = ry(rz(dv,-q1),-q2-q3);
+     const wristProjection = Math.hypot(local[0],local[1]);
+     const q4 = wristProjection <= EPS ? 0 : Math.atan2(local[1],local[0]);
+     const q5 = Math.atan2(-local[2],wristProjection);
+     const jointAngles = [q1,q2,q3,q4,q5];
+-    const fk = sourceFK(a,b,c,jointAngles);
+-    const positionError = norm(sub(fk.P,p));
+-    const pointingError = norm(sub(fk.d,d));
++    const fk = sourceFK(av,bv,cv,jointAngles);
++    const positionError = norm(sub(fk.P,pv));
++    const pointingError = norm(sub(fk.d,dv));
+     return {...candidate,...fk,jointAngles,positionError,pointingError,
+       singular: folded || candidate.contact || wristProjection <= EPS || h <= candidate.tol,
+-      valid: positionError <= 1e-10*Math.max(s,c,norm(p)) && pointingError <= 1e-10 };
++      valid: positionError <= 1e-10*Math.max(s,cv,norm(pv)) && pointingError <= 1e-10 };
+   }
+ 
+   // These ordered contrasts use physical a,b,c and then virtual ground rho.
+@@ -289,7 +803,9 @@ const PointingMath = (() => {
+     return intervals;
+   }
+ 
+-  return { TAU, EPS, direction, polar, shell, radialCoverage, circleCoverage, contains,
++  return { TAU, EPS, binary64, derived, cardinal, direction, polar, shell,
++    radialCoverage, directionCoverage,
++    circleCoverage, contains,
+     sourceFK, sourceFrames, pose, atlas, atlasMembership, workspaceIntervals, radialIntervals };
+ })();
+ 
+diff --git a/docs/paper/interactive/pointing_lab/v2_direction_sphere.js b/docs/paper/interactive/pointing_lab/v2_direction_sphere.js
+index 9f3b96b..b2e356a 100644
+--- a/docs/paper/interactive/pointing_lab/v2_direction_sphere.js
++++ b/docs/paper/interactive/pointing_lab/v2_direction_sphere.js
+@@ -3,7 +3,7 @@
+ 
+ const plotV2DirectionSphere = (() => {
+   const size = 192;
+-  const feasible = [20,141,134], blocked = [212,222,224];
++  const feasible = [20,141,134], blocked = [212,222,224], uncertain = [173,154,69];
+   const rings = Array.from({length:5},(_,i) => {
+     const latitude = (i-2)*Math.PI/6;
+     const radius = Math.cos(latitude), z = Math.sin(latitude);
+@@ -40,13 +40,15 @@ const plotV2DirectionSphere = (() => {
+     const key = [a,b,c,rho].join(',');
+     if (key!==polarKey) {
+       // Rotational symmetry about the target ray makes the half great circle
+-      // through that ray equivalent to every meridian on the unit sphere.
++      // through that ray equivalent to every meridian on the unit sphere. The
++      // circle decision is used only for this physical meridian query.
+       const section = PointingMath.circleCoverage(a,b,c,[0,0,rho],0);
+       const bands = [];
+       for (const [low,high] of section.intervals) {
+         if (low<=Math.PI) bands.push([Math.cos(Math.min(high,Math.PI)),Math.cos(low)]);
+       }
+-      polar = {bands,poles:section.singletons.filter(beta => beta<=Math.PI)};
++      polar = {bands,poles:section.singletons.filter(beta => beta<=Math.PI),
++        unknown:section.status==="unknown"};
+       polarKey = key;
+     }
+ 
+@@ -55,8 +57,8 @@ const plotV2DirectionSphere = (() => {
+       const {data} = image;
+       for (const {i,x,y,z,shade} of pixels) {
+         const cosine = x*axis[0]+y*axis[1]+z*axis[2];
+-        const color = polar.bands.some(([low,high]) => low<=cosine && cosine<=high)
+-          ? feasible : blocked;
++        const color = polar.unknown ? uncertain
++          : polar.bands.some(([low,high]) => low<=cosine && cosine<=high) ? feasible : blocked;
+         data[i] = shade*color[0];
+         data[i+1] = shade*color[1];
+         data[i+2] = shade*color[2];
+@@ -131,7 +133,8 @@ const plotV2DirectionSphere = (() => {
+       g.fillRect(x-.7,y-.7,1.4,1.4);
+     }
+     const marker = project(d);
+-    const color = PointingMath.shell(a,b,c,p,d).feasible ? '#062c39' : '#b14d33';
++    const decision = PointingMath.shell(a,b,c,p,d).decision;
++    const color = decision==='yes' ? '#062c39' : decision==='unknown' ? '#756516' : '#b14d33';
+     circle(g,marker,6.5,'#fff');
+     circle(g,marker,5.2,color);
+     circle(g,marker,dot(d,basis.toward)>=0 ? 1.7 : 3,'#fff');
+diff --git a/docs/paper/interactive/pointing_lab/v2_pose.js b/docs/paper/interactive/pointing_lab/v2_pose.js
+index ddb7b32..2601b55 100644
+--- a/docs/paper/interactive/pointing_lab/v2_pose.js
++++ b/docs/paper/interactive/pointing_lab/v2_pose.js
+@@ -1,4 +1,4 @@
+-/* Display-only reference poses for infeasible requests in the V2 mock-up. */
++/* Display-only, independently verified reference poses for infeasible requests. */
+ "use strict";
+ 
+ const PointingV2Pose = (math => {
+@@ -36,26 +36,40 @@ const PointingV2Pose = (math => {
+     // The shell is symmetric about the target ray. For each angle from that
+     // ray, the closest heading lies on the requested meridian.
+     const coverage = math.circleCoverage(a,b,c,[0,0,rho],0);
+-    const candidates = coverage.singletons.filter(angle => angle<=Math.PI);
++    const candidates = coverage.singletons.filter(angle => angle<=Math.PI)
++      .map(angle => ({angle,closestCertified:true}));
+     for (const [lo,hi] of coverage.intervals) {
+       const upper = Math.min(hi,Math.PI);
+       if (lo>upper) continue;
+       const angle = Math.max(lo,Math.min(upper,requested));
+-      candidates.push(angle);
++      candidates.push({angle,closestCertified:true});
+       // The exact endpoint wins if it verifies. Also try a roundoff-sized
+       // step into the interval if the world-frame transform perturbs it.
+       const midpoint = (lo+upper)/2;
+       const offset = Math.min(Math.abs(midpoint-angle),2*math.EPS);
+-      if (offset) candidates.push(angle+Math.sign(midpoint-angle)*offset);
++      if (offset) candidates.push({
++        angle:angle+Math.sign(midpoint-angle)*offset,
++        closestCertified:false,
++      });
++      if (midpoint!==angle) candidates.push({
++        angle:midpoint,
++        closestCertified:false,
++      });
+     }
+-    candidates.sort((left,right) => Math.abs(left-requested)-Math.abs(right-requested));
+-    for (const angle of candidates) {
++    candidates.sort((left,right) =>
++      Math.abs(left.angle-requested)-Math.abs(right.angle-requested));
++    for (const candidate of candidates) {
++      const {angle}=candidate;
+       const cosine = Math.cos(angle);
+       const sine = angle===Math.PI ? 0 : Math.sin(angle);
+       const raw = axis.map((value,i) => value*cosine+tangent[i]*sine);
+       const direction = unit(raw,Math.hypot(...raw));
+       const pose = math.pose(a,b,c,target,direction);
+-      if (pose.valid) return {pose,direction};
++      if (pose.decision==="yes" && pose.valid) return {...candidate,
++        closestCertified:candidate.closestCertified&&pose.referenceContact,
++        requestedDirection:heading,
++        angularDisplacement:Math.acos(Math.max(-1,Math.min(1,dot(direction,heading)))),
++        pose,direction};
+     }
+     return null;
+   }
+@@ -74,10 +88,25 @@ const PointingV2Pose = (math => {
+     const [[lo,hi]] = math.workspaceIntervals(a,b,c).reachable;
+     const radius = Math.min(hi,Math.max(lo,rho));
+     const sameTarget = radius===rho;
+-    const reference = sameTarget ? target
+-      : rho ? unit(target,rho).map(value => value*radius) : [radius,0,0];
+-    const result = closestHeading(a,b,c,reference,unit(direction,directionLength));
+-    return result ? {...result,target:reference,kind:sameTarget?"heading":"target"} : unavailable;
++    const radii=[radius];
++    if (!sameTarget && lo<hi) {
++      // A rounded Cartesian ray can lie a few ulps outside an analytically
++      // exact radial contact. Try a documented step into the reachable set;
++      // this is a feasible reference, not a nearest-point certificate.
++      const midpoint=(lo+hi)/2;
++      const offset=Math.min(Math.abs(midpoint-radius),2*math.EPS*Math.max(1,Math.abs(radius)));
++      if (offset) radii.push(radius+Math.sign(midpoint-radius)*offset);
++    }
++    for (const candidateRadius of radii) {
++      const reference = sameTarget ? target
++        : rho ? unit(target,rho).map(value => value*candidateRadius) : [candidateRadius,0,0];
++      const result = closestHeading(a,b,c,reference,unit(direction,directionLength));
++      if (result) return {...result,target:reference,requestedTarget:target,
++        targetDisplacement:Math.hypot(...target.map((value,index)=>value-reference[index])),
++        kind:sameTarget?"heading":"target",
++        targetClosestCertified:!sameTarget&&candidateRadius===radius};
++    }
++    return unavailable;
+   }
+ 
+   return {resolve};
+diff --git a/docs/paper/interactive/pointing_lab/v2_preview.css b/docs/paper/interactive/pointing_lab/v2_preview.css
+index b9044ca..64d5d1c 100644
+--- a/docs/paper/interactive/pointing_lab/v2_preview.css
++++ b/docs/paper/interactive/pointing_lab/v2_preview.css
+@@ -7,6 +7,7 @@
+ .preview-arm-footer { container-type: inline-size; }
+ .preview-result { display: grid; align-content: start; align-items: baseline; gap: 2px 12px; min-block-size: calc(4lh + 16px); margin-top: 10px; padding: 7px 9px; border-left: 3px solid currentColor; border-radius: 3px; font-size: 12px; line-height: 1.35; color: #146f64; background: #eff7f4; }
+ .preview-result[data-coverage="partial"] { color: #9a4b19; background: #fff5e9; }
++.preview-result[data-coverage="unknown"] { color: #756516; background: #fff9dc; }
+ .preview-result[data-coverage="unreachable"] { color: #9a3446; background: #fdf0f1; }
+ .preview-result span { color: #365362; font-variant-numeric: tabular-nums; }
+ .preview-pose-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 12px; margin: 0; }
+@@ -34,6 +35,7 @@
+ .v2-sphere-key { display: flex; gap: 6px 14px; flex-wrap: wrap; margin: 10px 0; color: #435c68; font-size: 11px; }
+ .v2-sphere-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: #148d86; }
+ .v2-sphere-key .sphere-blocked::before { background: #bac9ce; }
++.v2-sphere-key .sphere-unknown::before { background: #ad9a45; }
+ .v2-sphere-key .sphere-request::before { box-sizing: border-box; border: 2px solid #294c56; border-radius: 50%; background: white; }
+ @media screen and (min-width: 651px) {
+   .pointing-v2 .pointing-pair { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
+diff --git a/docs/paper/interactive/pointing_lab/v2_preview.js b/docs/paper/interactive/pointing_lab/v2_preview.js
+index e46eef7..102160c 100644
+--- a/docs/paper/interactive/pointing_lab/v2_preview.js
++++ b/docs/paper/interactive/pointing_lab/v2_preview.js
+@@ -8,17 +8,21 @@ const PointingLabPreview = (() => {
+   const status = {
+     full: {color:"#146f64", label:"Full pointing"},
+     partial: {color:"#9a4b19", label:"Reachable · limited pointing"},
++    unknown: {color:"#756516", label:"Unknown · unresolved inequality"},
+     unreachable: {color:"#9a3446", label:"Unreachable target"},
+   };
+   const length = vector => Math.hypot(...vector);
+-  const magnitude = (a,b) => length(a.map((x,i) => x-b[i]));
+   const angleBetween = (a,b) => {
+     const dot = a.reduce((sum,x,i) => sum+x*b[i],0);
+     return Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI;
+   };
+   const vec = p => "(" + p.map(value => (Math.abs(value)<.0005 ? 0 : value).toFixed(3)).join(", ") + ")";
+   const residual = value => Number.isFinite(value) ? value.toExponential(1) : "—";
+-  const coverage = atlas => atlas.full ? "full" : atlas.assembly ? "partial" : "unreachable";
++  // This label answers the whole-sphere query. The normalized atlas remains a
++  // separate diagnostic and must not override the sphere decision.
++  const coverage = (_atlas,sphereStatus) => sphereStatus === "full" ? "full"
++    : sphereStatus === "partial" ? "partial"
++    : sphereStatus === "unknown" ? "unknown" : "unreachable";
+   let closest, reachable, full, result, summary, poseFields, cachedKey, cachedPose;
+ 
+   function install(styleRow,readout,render) {
+@@ -37,12 +41,13 @@ const PointingLabPreview = (() => {
+     const pointingPanel = globe.closest(".panel");
+     pointingPanel.querySelector("h2").textContent = "5 · Requested pointing direction";
+     pointingPanel.querySelector(".sub").textContent =
+-      "Unit-sphere feasibility for the current fixed target. This is the exact all-assembly direction set.";
+-    globe.setAttribute("aria-label","Rotatable unit sphere. Teal marks feasible directions. Gray marks infeasible directions.");
++      "Unit-sphere feasibility for the current fixed target. Unproved inequalities are labeled unknown.";
++    globe.setAttribute("aria-label","Rotatable unit sphere. Teal marks feasible directions, gray infeasible directions and amber an unresolved numerical tolerance set.");
+     const sphereKey = document.createElement("div");
+     sphereKey.className = "v2-sphere-key";
+     sphereKey.innerHTML = '<span class="sphere-feasible">Feasible direction</span>'
+       + '<span class="sphere-blocked">Infeasible direction</span>'
++      + '<span class="sphere-unknown">Unresolved analytical set</span>'
+       + '<span class="sphere-request">Requested heading</span>';
+     globe.after(sphereKey);
+     pointingPanel.querySelector("#faceCircle").after(pointingPanel.querySelector(".circle-key"));
+@@ -54,7 +59,7 @@ const PointingLabPreview = (() => {
+     controls.innerHTML = '<strong>Workspace overlay</strong>'
+       + '<label><input type="checkbox" id="v2Reachable"> Reachable</label>'
+       + '<label><input type="checkbox" id="v2FullPointing"> Full pointing</label>'
+-      + '<label><input type="checkbox" id="v2ClosestPose" checked> Show nearest feasible pose</label>';
++      + '<label><input type="checkbox" id="v2ClosestPose" checked> Show feasible reference pose</label>';
+     styleRow.after(controls);
+     closest = controls.querySelector("#v2ClosestPose");
+     reachable = controls.querySelector("#v2Reachable");
+@@ -100,7 +105,8 @@ const PointingLabPreview = (() => {
+   }
+ 
+   function resolve(lengths,target,direction,pose) {
+-    if (pose.valid) return {pose,target,direction,kind:"requested"};
++    if (pose.decision === "unknown") return {pose,target,direction,kind:"unknown"};
++    if (pose.decision === "yes" && pose.valid) return {pose,target,direction,kind:"requested"};
+     if (!closest.checked) return {pose,target,direction,kind:"unavailable"};
+     const key = [...lengths,...target,...direction].join(",");
+     if (key !== cachedKey) {
+@@ -154,16 +160,22 @@ const PointingLabPreview = (() => {
+ 
+   function update(lengths,target,direction,pose,atlas) {
+     const shown = resolve(lengths,target,direction,pose);
+-    const classification = coverage(atlas);
++    const sphere = PointingMath.directionCoverage(...lengths,target);
++    const classification = coverage(atlas,sphere.status);
+     result.dataset.coverage = classification;
+     result.dataset.pose = shown.kind;
+     result.firstElementChild.textContent = status[classification].label;
+     if (shown.kind === "heading") {
+-      const difference = angleBetween(shown.direction,direction).toFixed(1);
+-      summary.textContent = "Closest feasible heading · "+difference+"° from request.";
++      const difference = (shown.angularDisplacement*180/Math.PI).toFixed(1);
++      summary.textContent = (shown.closestCertified
++        ? "Closest feasible heading · " : "Feasible reference heading · ")
++        +difference+"° from request.";
+     } else if (shown.kind === "target") {
+-      summary.textContent = "Reference arm at nearest reachable point · offset "
+-        + magnitude(shown.target,target).toFixed(3)+".";
++      summary.textContent = "Reference arm at a reachable point · offset "
++        + shown.targetDisplacement.toFixed(3)+".";
++    } else if (shown.kind === "unknown") {
++      summary.textContent = "Requested pose unresolved: "+(pose.undecidedInequality
++        || pose.uncertaintyReason || "an analytical inequality remains undecided")+".";
+     } else if (!pose.valid) {
+       summary.textContent = closest.checked ? "Requested pose unavailable." : "Pose preview is off.";
+     } else {
+diff --git a/docs/paper/interactive/pointing_lab/v3_base.js b/docs/paper/interactive/pointing_lab/v3_base.js
+index 87d922f..913d674 100644
+--- a/docs/paper/interactive/pointing_lab/v3_base.js
++++ b/docs/paper/interactive/pointing_lab/v3_base.js
+@@ -12,7 +12,12 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1]
+ const angle=d=>d*PI/180;
+ const {shell,atlas}=PointingMath;
+ const intervalSet=(a,b,c)=>PointingMath.workspaceIntervals(a,b,c).full;
+-function ik(a,b,c,p,d){return savedPose ? {...shell(a,b,c,p,d),...savedPose} : PointingMath.pose(a,b,c,p,d);}
++function ik(a,b,c,p,d){
++  if(!savedPose)return PointingMath.pose(a,b,c,p,d);
++  const query=shell(a,b,c,p,d),measuredValid=Boolean(savedPose.valid);
++  return {...query,...savedPose,decision:query.decision,measuredValid,
++    valid:measuredValid&&query.decision==='yes'};
++}
+ 
+ function point(){if(physicalTarget)return physicalTarget.slice();let {rho,az,el}=state;return [rho*Math.cos(angle(el))*Math.cos(angle(az)),rho*Math.cos(angle(el))*Math.sin(angle(az)),rho*Math.sin(angle(el))]}
+ function pointing(){if(requestedDirection)return requestedDirection.slice();let {theta,phi}=state;return [Math.sin(angle(theta))*Math.cos(angle(phi)),Math.sin(angle(theta))*Math.sin(angle(phi)),Math.cos(angle(theta))]}
+@@ -21,12 +26,12 @@ function line(g,a,b,col='#94a3b8',width=1,dash=[]){g.save();g.strokeStyle=col;g.
+ function circle(g,p,r,col,fill=true){g.beginPath();g.arc(...p,r,0,TWO);g[fill?'fillStyle':'strokeStyle']=col;fill?g.fill():g.stroke()}
+ function text(g,s,x,y,color='#334155',sz=12,align='left'){g.fillStyle=color;g.font=`${sz}px system-ui`;g.textAlign=align;g.fillText(s,x,y)}
+ function drawRadii(g,w,h,x){let M=Math.min(w,h)*.32,center=[w/2,h/2+8],vals=x.x;line(g,[center[0]-M-20,center[1]],[center[0]+M+20,center[1]],'#cbd5e1');line(g,[center[0],center[1]-M-20],[center[0],center[1]+M+20],'#cbd5e1');let pts=[[center[0]+vals[0]*M*2.3,center[1]],[center[0],center[1]-vals[2]*M*2.3],[center[0]-vals[1]*M*2.3,center[1]],[center[0],center[1]+vals[3]*M*2.3]];g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle='#e4eef0';g.fill();g.strokeStyle='#87b3b5';g.lineWidth=1.8;g.stroke();let names=['a','c','b','ρ'],colors=['#69509b','#c0783f','#14777b','#b8993c'];pts.forEach((p,i)=>{line(g,center,p,colors[i],3);circle(g,p,4,colors[i]);text(g,`${names[i]} ${vals[[0,2,1,3][i]].toFixed(3)}`,p[0]+(i===2?-7:8),p[1]+(i===1?-8:17),colors[i],11,i===2?'right':'left')});circle(g,center,3,'#1f2937');text(g,'link radii are parameter glyphs, not physical joint axes',w/2,h-14,'#697586',10,'center')}
+-function render(){let {a,b,c}=state;let p=point(),d=pointing(),query=atlas(a,b,c,norm(p)),S=shell(a,b,c,p,d),sol=ik(a,b,c,p,d),bands=intervalSet(a,b,c),alt=PointingMath.radialIntervals(a,b,c);let equal=bands.length===alt.length&&bands.every((x,i)=>x.every((v,j)=>Math.abs(v-alt[i][j])<1e-7));const isfull=query.full&&query.assembly,fmt=n=>n.toFixed(3);for(let k of Object.keys(limits))$('v_'+k).textContent=(`${state[k]}`).replace(/\.0+$/,'')+(k==='phi'||k==='theta'||k==='az'||k==='el'?'°':'');const cStatus=PointingMath.radialCoverage(a,b,c,p).toUpperCase()+' SPHERE';$('status').innerHTML=`<b style="color:${isfull?'#087e7f':'#b45b39'}">${cStatus}</b><div>Selected direction: ${S.feasible?'reachable':'unreachable'}</div><div>Wrist distance ${fmt(S.L)} in [${fmt(S.inner)}, ${fmt(S.outer)}]</div><div>Atlas / shell independent agreement: <strong>${equal?'PASS':'MISMATCH'}</strong></div>`;
++function render(){let {a,b,c}=state;let p=point(),d=pointing(),query=atlas(a,b,c,norm(p)),S=shell(a,b,c,p,d),sol=ik(a,b,c,p,d),bands=intervalSet(a,b,c),alt=PointingMath.radialIntervals(a,b,c);let equal=bands.length===alt.length&&bands.every((x,i)=>x.every((v,j)=>Math.abs(v-alt[i][j])<1e-7));const fmt=n=>n.toFixed(3),controlValue=n=>n!==0&&Math.abs(n)<1e-4?n.toExponential(2):(`${n}`).replace(/\.0+$/,'');for(let k of Object.keys(limits))$('v_'+k).textContent=controlValue(state[k])+(k==='phi'||k==='theta'||k==='az'||k==='el'?'°':'');const sphereState=PointingMath.directionCoverage(a,b,c,p),cStatus=sphereState.status.toUpperCase()+' SPHERE',statusColor={full:'#087e7f',partial:'#b45b39',none:'#9a3446',unknown:'#756516'}[sphereState.status],directionStatus=S.decision==='yes'?'reachable':S.decision==='unknown'?'unresolved inequality':'unreachable';$('status').innerHTML=`<b style="color:${statusColor}">${cStatus}</b><div>Selected direction: ${directionStatus}</div><div>Wrist distance ${fmt(S.L)} in [${fmt(S.inner)}, ${fmt(S.outer)}]</div><div>Atlas / shell independent agreement: <strong>${equal?'PASS':'MISMATCH'}</strong></div>`;
+ let C=ctx('arm');drawArm(C.x,C.w,C.h,a,b,c,p,d,sol);
+-if (!PointingLabPreview) $('armread').textContent=`O = (0,0,0) · P = (${p.map(fmt).join(', ')}) · ${sol.valid?'Verified 5R source pose':'No assembled pose for selected direction'}${sol.valid?' · FK Δp '+sol.positionError.toExponential(1)+' · Δd '+sol.pointingError.toExponential(1)+(sol.singular?' · singular representative':''):''}`;
++if (!PointingLabPreview) $('armread').textContent=`O = (0,0,0) · P = (${p.map(fmt).join(', ')}) · ${sol.valid&&sol.decision==='yes'?'Verified 5R source pose':sol.decision==='unknown'?'No verified pose · feasibility unresolved':'No assembled pose for selected direction'}${sol.valid&&sol.decision==='yes'?' · FK Δp '+sol.positionError.toExponential(1)+' · Δd '+sol.pointingError.toExponential(1)+(sol.singular?' · singular representative':''):''}`;
+ C=ctx('radii');drawRadii(C.x,C.w,C.h,query);$('radread').textContent=`Ordered normalized (a,b,c,ρ) = (${query.x.map(fmt).join(', ')}) · sum = 1`;
+ C=ctx('atlas');drawAtlas(C.x,C.w,C.h,query,a,b,c);$('atlasread').textContent=`u=${fmt(query.u)}, v=${fmt(query.v)}, w=${fmt(query.w)} · u≥0 & vw≤0: ${query.full?'yes':'no'} · geometric assemblability: ${query.assembly?'yes':'no'}`;
+ C=ctx('workspace');drawWorkspace(C.x,C.w,C.h);
+-$('sphereread').textContent=`Requested pointing (${d.map(fmt).join(', ')}) · ${S.feasible?'one feasible assembly exists':'no assembly for this direction'} · zero clearance means shell-limit contact, not necessarily a workspace boundary.`;}
++$('sphereread').textContent=`Requested pointing (${d.map(fmt).join(', ')}) · ${S.decision==='yes'?'one feasible assembly exists':S.decision==='unknown'?'an analytical inequality remains unresolved':'no assembly for this direction'} · exact equality is shell-limit contact, not necessarily a workspace boundary.`;}
+ window.addEventListener('resize',()=>render());
+ document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{beforeEdit('preset');physicalTarget=null;let v={default:[1,.8,.3,1],equal:[1,1,.3,.3],partial:[1,.8,.3,.3],empty:[2,.5,.2,1.5]}[btn.dataset.preset];['a','b','c','rho'].forEach((k,i)=>{state[k]=v[i];$(k).value=v[i]});state.az=0;state.el=0;$('az').value=0;$('el').value=0;render()}));
+diff --git a/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js b/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
+index d438b71..cb5705c 100644
+--- a/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
++++ b/docs/paper/interactive/pointing_lab/workspace_atlas/gallery.js
+@@ -17,6 +17,13 @@
+   const headings = ["Physical five-R arm","Reachable workspace","Full-pointing workspace","Combined cutaway"];
+   const modes = ["arm",...layers,"combined"];
+   const queryParams = new URLSearchParams(window.location.search);
++  let incomingRequest=null;
++  try { if(queryParams.has("uru02b"))incomingRequest=UruRequest.fromSearch(location.search); }
++  catch { incomingRequest=null; }
++  const incomingCase=incomingRequest&&cases.find(item=>item.lengths.every(
++    (value,index)=>Number(value)===incomingRequest.lengths[index]));
++  let preserveCustom=Boolean(incomingRequest&&!incomingCase);
++  const preservedLabel=incomingRequest?.geometry_id==="W"?"linked W control":"linked custom geometry";
+   const size = Number(queryParams.get("raster")) === 2 ? 512 : 256;
+   const printMode = queryParams.has("print");
+   const fmt = value => Number(value.toFixed(8)).toString();
+@@ -28,8 +35,8 @@
+     const values = (queryParams.get(name) || "").split(",").map(Number);
+     return values.length === 3 && values.every(Number.isFinite) ? values : null;
+   };
+-  const localTarget = printMode ? null : threeVector("target");
+-  const localDirection = printMode ? null : threeVector("direction");
++  const localTarget = printMode ? null : incomingRequest?.target || threeVector("target");
++  const localDirection = printMode ? null : incomingRequest?.direction || threeVector("direction");
+   const localDirectionNorm = localDirection && Math.hypot(...localDirection);
+ 
+   function element(tag, text, parent, classes) {
+@@ -50,14 +57,20 @@
+     g.setLineDash([]);
+   }
+ 
++  function routeRequest(state) {
++    if(preserveCustom&&incomingRequest)return incomingRequest;
++    const basis=incomingRequest||{};
++    return UruRequest.create({...basis,geometry_id:state.data.id,lengths:state.data.lengths,
++      target:state.target,direction:state.direction,profile:basis.profile||"free",
++      limits:basis.limits||[null,null,null,null,null],resolution:basis.resolution||52,
++      direction_count:basis.direction_count||54,evidence_id:"atlas-live-request"});
++  }
++  function limitURL(state) {
++    return "../uru.html"+UruRequest.toSearch(routeRequest(state))+"&view=atlas";
++  }
+   function link(state) {
+-    const params = new URLSearchParams({
+-      example: state.data.id,
+-      target: state.target.join(","),
+-      direction: state.direction.join(","),
+-    });
+     const url = new URL("../index.html", location.href);
+-    url.search = params;
++    url.search = UruRequest.toSearch(routeRequest(state)).slice(1);
+     return url;
+   }
+ 
+@@ -177,7 +190,10 @@
+     const source = reference ? "FK preset" : "Requested target";
+     queryLabel.textContent = `ρ ${rho.toFixed(3)} · ${coverage} · ${source}`;
+     open.href = link(state);
+-    if (active === state) $("open-lab").href = link(state);
++    if (active === state) {
++      $("open-lab").href = link(state);
++      $("open-limits").href=limitURL(state);
++    }
+   }
+ 
+   const camera = state => $("linked").checked ? linkedCamera : state.camera;
+@@ -188,13 +204,15 @@
+     schedule();
+   }
+ 
+-  function activate(state) {
++  function activate(state,userAction=true) {
++    if(userAction)preserveCustom=false;
+     if (active) active.row.dataset.active = "false";
+     active = state;
+     state.row.dataset.active = "true";
+     selection.value = state.data.id;
+     $("zoom").value = camera(state).zoom;
+     $("open-lab").href = link(state);
++    $("open-limits").href=limitURL(state);
+   }
+ 
+   function startDrawing(canvas) {
+@@ -248,9 +266,11 @@
+   function render(plate = false) {
+     requested = false;
+     const showingSampled = !plate && route.value === "sampled";
+-    status.textContent = showingSampled
++    const customNotice=preserveCustom
++      ? "The "+preservedLabel+" is preserved but is not substituted with a frozen atlas card. " : "";
++    status.textContent = customNotice+(showingSampled
+       ? "Sampled positive-volume boundaries · 0.08-unit grid spacing. Open cuts reveal the actual mesh. For isolated equality sets, choose Atlas-boundary tessellation."
+-      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.";
++      : "Exact radial sets with tessellated boundaries. Combined panels overlay reachable and full-pointing surfaces. Cutaways affect the display only.");
+     for (const state of states.values()) {
+       const {data,canvases,sectionCanvas,row} = state;
+       if (!plate && !visible.has(row)) continue;
+@@ -361,6 +381,7 @@
+   }
+ 
+   selection.onchange = () => {
++    preserveCustom=false;
+     activate(states.get(selection.value));
+     active.row.scrollIntoView({block:"start"});
+     schedule();
+@@ -378,7 +399,11 @@
+   [route,$("cutaway"),$("wire"),$("robot")].forEach(control => {control.onchange = schedule;});
+   $("download").onclick = exportSelected;
+   $("materials").onclick = () => download([WorkspaceGalleryData.material],"workspace.mtl");
+-  activate(states.get(queryParams.get("example")) || states.get("03"));
++  const requestedState=incomingCase&&states.get(incomingCase.id)||states.get(queryParams.get("example"));
++  activate(requestedState||states.values().next().value,false);
++  if(preserveCustom){
++    status.textContent="The "+preservedLabel+" is preserved in the request but is not substituted with a frozen atlas card. Open the limited Lab to inspect that exact geometry.";
++  }
+   if (localTarget && localDirectionNorm) $("back-lab").href = link(active);
+   const observer = new IntersectionObserver(entries => {
+     for (const {target,isIntersecting} of entries) {
+diff --git a/docs/paper/interactive/pointing_lab/workspace_atlas/index.html b/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
+index dc7f0e6..02df81a 100644
+--- a/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
++++ b/docs/paper/interactive/pointing_lab/workspace_atlas/index.html
+@@ -17,6 +17,7 @@
+   <div class="control-group">
+     <label for="example">Inspect case</label>
+     <select id="example"></select>
++    <a id="open-limits" class="action" href="../uru.html?view=atlas">Joint-limited atlas</a>
+     <a id="open-lab" class="action" href="../index.html">Open this query in the lab</a>
+   </div>
+   <div class="control-group">
+@@ -65,6 +66,9 @@
+ </main>
+ <script src="../pointing_math.js"></script>
+ <script src="../workspace_cases.js"></script>
++<script src="../uru_inverse.js"></script>
++<script src="../uru_position.js"></script>
++<script src="../uru_request.js"></script>
+ <script src="../articulated_robot.js"></script>
+ <script src="mesh_view.js"></script>
+ <script src="sampled_view.js"></script>
+diff --git a/src/grashof_workspace/pointing_families/leaves.py b/src/grashof_workspace/pointing_families/leaves.py
+index 15b0a36..d8d0486 100644
+--- a/src/grashof_workspace/pointing_families/leaves.py
++++ b/src/grashof_workspace/pointing_families/leaves.py
+@@ -27,6 +27,7 @@ from grashof_workspace.spatial_fourbar_solver.registry import (
+     definition_for,
+ )
+ 
++from .section_frame import FramedVirtualPose, SectionFrame, framed_virtual_pose
+ from .source import ARCHITECTURES, fk
+ 
+ Array = NDArray[np.float64]
+@@ -133,6 +134,12 @@ class VirtualPose:
+     def direction(self) -> Array:
+         return np.asarray(_rz(self.lam) @ _ry(self.beta) @ _Z, dtype=float)
+ 
++    @property
++    def normal(self) -> Array:
++        """Fixed normal of the legacy world-meridian section."""
++
++        return np.asarray(_rz(self.lam) @ _Y, dtype=float)
++
+ 
+ def virtual_pose(tool_rotation: Array, lam: float | None = None) -> VirtualPose:
+     """Lift one SO(3) orientation, optionally on a prescribed meridional leaf."""
+@@ -188,6 +195,16 @@ class FixedPositionParent:
+             raise ValueError("Source coordinates do not reach this fixed target")
+         return virtual_pose(state.rotation, lam)
+ 
++    def lift_in_frame(
++        self, q: Sequence[float] | Array, frame: SectionFrame
++    ) -> FramedVirtualPose:
++        """Lift source coordinates onto a named oriented section."""
++
++        state = fk(self.family, self.lengths, _angles(q, 5))
++        if np.linalg.norm(state.position - self.target) > self.scale * POSITION_TOLERANCE:
++            raise ValueError("Source coordinates do not reach this fixed target")
++        return framed_virtual_pose(state.rotation, frame)
++
+     def position_singular_values(self, q: Sequence[float] | Array) -> Array:
+         state = fk(self.family, self.lengths, _angles(q, 5))
+         jacobian = np.cross(state.axes, state.position - state.axis_points).T / self.scale
+@@ -197,6 +214,14 @@ class FixedPositionParent:
+         source = _angles(q, 5)
+         return _freeze(self, source, self.lift(source, lam))
+ 
++    def freeze_in_frame(
++        self, q: Sequence[float] | Array, frame: SectionFrame
++    ) -> FrozenChild:
++        """Freeze a new child whose geometry identity binds the section frame."""
++
++        source = _angles(q, 5)
++        return _freeze_in_frame(self, source, self.lift_in_frame(source, frame))
++
+ 
+ @dataclass(frozen=True, slots=True)
+ class LiftAudit:
+@@ -212,14 +237,22 @@ class FrozenChild:
+     parent: FixedPositionParent
+     geometry: SpatialFourBarGeometry
+     seed_q: tuple[float, ...]
+-    seed_virtual: VirtualPose
++    seed_virtual: VirtualPose | FramedVirtualPose
+ 
+     @property
+     def problem(self) -> FastLoopProblem:
+         return FastLoopProblem(self.geometry)
+ 
+-    def virtual_coordinates(self, x: Sequence[float] | Array) -> VirtualPose:
++    def virtual_coordinates(
++        self, x: Sequence[float] | Array
++    ) -> VirtualPose | FramedVirtualPose:
+         angles = _angles(x, 7)
++        if isinstance(self.seed_virtual, FramedVirtualPose):
++            return FramedVirtualPose(
++                self.seed_virtual.frame,
++                self.seed_virtual.beta - angles[1],
++                self.seed_virtual.alpha - angles[0],
++            )
+         return VirtualPose(
+             self.seed_virtual.lam,
+             self.seed_virtual.beta - angles[1],
+@@ -228,7 +261,12 @@ class FrozenChild:
+ 
+     def coordinates_from_source(self, q: Sequence[float] | Array) -> Array:
+         source = _angles(q, 5)
+-        virtual = self.parent.lift(source, self.seed_virtual.lam)
++        if isinstance(self.seed_virtual, FramedVirtualPose):
++            virtual: VirtualPose | FramedVirtualPose = self.parent.lift_in_frame(
++                source, self.seed_virtual.frame
++            )
++        else:
++            virtual = self.parent.lift(source, self.seed_virtual.lam)
+         reference_q = np.asarray(self.seed_q)
+         physical = source - reference_q
+         if self.parent.family == "D":
+@@ -294,12 +332,28 @@ def _freeze(parent: FixedPositionParent, q: Array, virtual: VirtualPose) -> Froz
+     return FrozenChild(parent, geometry, tuple(float(value) for value in q), virtual)
+ 
+ 
++def _freeze_in_frame(
++    parent: FixedPositionParent, q: Array, virtual: FramedVirtualPose
++) -> FrozenChild:
++    geometry = source_leaf_geometry(
++        parent.family,
++        parent.lengths,
++        parent.target,
++        q,
++        virtual,
++        geometry_id=(
++            f"pl_abcd_{parent.family.lower()}_source_leaf_frame_{virtual.frame.digest}"
++        ),
++    )
++    return FrozenChild(parent, geometry, tuple(float(value) for value in q), virtual)
++
++
+ def source_leaf_geometry(
+     family: str,
+     lengths: Vec3,
+     target: Vec3,
+     q: Array,
+-    virtual: VirtualPose,
++    virtual: VirtualPose | FramedVirtualPose,
+     *,
+     geometry_id: str,
+     spherical_frame: Array | None = None,
+@@ -313,7 +367,7 @@ def source_leaf_geometry(
+     state = fk(family, lengths, q)
+     definition = definition_for(ARCHITECTURES[family].child)
+     points = [np.asarray(target)]
+-    axes = [np.array((virtual.direction, _rz(virtual.lam) @ _Y))]
++    axes = [np.array((virtual.direction, virtual.normal))]
+     architecture = ARCHITECTURES[family]
+     for slot in range(len(architecture.groups)):
+         indices = [index for index, source_slot in enumerate(architecture.slots) if source_slot == slot]
+diff --git a/tests/test_pointing_families_source.py b/tests/test_pointing_families_source.py
+index 0956feb..7008625 100644
+--- a/tests/test_pointing_families_source.py
++++ b/tests/test_pointing_families_source.py
+@@ -92,6 +92,79 @@ def test_descriptor_scaling_role_and_origin(family):
+     assert origin.ground_zero and origin.azimuth == 0 and origin.scale == sum(LENGTHS)
+ 
+ 
++def test_uru_opening_example_has_both_physical_elbow_lifts_and_rescales():
++    lengths = np.array([1., .8, .3])
++    target = np.array([.3, 0., 0.])
++    direction = np.array([0., 1., 0.])
++    wrist = target - lengths[2] * direction
++    horizontal = np.hypot(wrist[0], wrist[1])
++    q1 = np.arctan2(wrist[1], wrist[0])
++    cosine = (wrist @ wrist - lengths[0]**2 - lengths[1]**2) / (
++        2 * lengths[0] * lengths[1]
++    )
++
++    lifts = []
++    for elbow_sign in (1, -1):
++        q3 = elbow_sign * np.arccos(cosine)
++        q2 = (np.arctan2(-wrist[2], horizontal)
++              - np.arctan2(lengths[1] * np.sin(q3),
++                           lengths[0] + lengths[1] * np.cos(q3)))
++        proximal = (
++            Rotation.from_rotvec(q1 * np.array([0., 0., 1.])).as_matrix()
++            @ Rotation.from_rotvec((q2 + q3) * np.array([0., 1., 0.])).as_matrix()
++        )
++        local = proximal.T @ direction
++        q4 = np.arctan2(local[1], local[0])
++        q5 = np.arctan2(-local[2], np.hypot(local[0], local[1]))
++        q = np.array([q1, q2, q3, q4, q5])
++        pose = fk("A", tuple(lengths), q)
++        independent_position, independent_direction, _ = poe_reference("A", lengths, q)
++        np.testing.assert_allclose(pose.position, target, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.direction, direction, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.position, independent_position, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.direction, independent_direction, atol=5e-15, rtol=0)
++        lifts.append(q)
++
++    assert lifts[0][2] > 0 > lifts[1][2]
++    for scale in (.01, 100.):
++        for q in lifts:
++            scaled = fk("A", tuple(scale * lengths), q)
++            np.testing.assert_allclose(scaled.position, scale * target, atol=5e-13, rtol=0)
++            np.testing.assert_allclose(scaled.direction, direction, atol=5e-15, rtol=0)
++
++    fold_direction = np.array([7 / 9, np.sqrt(32) / 9, 0.])
++    fold_wrist = target - lengths[2] * fold_direction
++    np.testing.assert_allclose(np.linalg.norm(fold_wrist), abs(lengths[0] - lengths[1]),
++                               atol=2e-16, rtol=0)
++    fold_lifts = []
++    for q3 in (np.pi, -np.pi):
++        q1 = np.arctan2(fold_wrist[1], fold_wrist[0])
++        q2 = (np.arctan2(-fold_wrist[2], np.hypot(*fold_wrist[:2]))
++              - np.arctan2(lengths[1] * np.sin(q3),
++                           lengths[0] + lengths[1] * np.cos(q3)))
++        proximal = (
++            Rotation.from_rotvec(q1 * np.array([0., 0., 1.])).as_matrix()
++            @ Rotation.from_rotvec((q2 + q3) * np.array([0., 1., 0.])).as_matrix()
++        )
++        local = proximal.T @ fold_direction
++        q4 = np.arctan2(local[1], local[0])
++        q5 = np.arctan2(-local[2], np.hypot(local[0], local[1]))
++        q = np.array([q1, q2, q3, q4, q5])
++        pose = fk("A", tuple(lengths), q)
++        independent_position, independent_direction, _ = poe_reference("A", lengths, q)
++        np.testing.assert_allclose(pose.position, target, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.direction, fold_direction, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.position, independent_position, atol=5e-15, rtol=0)
++        np.testing.assert_allclose(pose.direction, independent_direction, atol=5e-15, rtol=0)
++        fold_lifts.append(q)
++    assert fold_lifts[0][2] == np.pi and fold_lifts[1][2] == -np.pi
++    for scale in (.01, 100.):
++        for q in fold_lifts:
++            scaled = fk("A", tuple(scale * lengths), q)
++            np.testing.assert_allclose(scaled.position, scale * target, atol=5e-13, rtol=0)
++            np.testing.assert_allclose(scaled.direction, fold_direction, atol=5e-15, rtol=0)
++
++
+ @pytest.mark.skipif(shutil.which("node") is None, reason="Node is needed for browser source cross-check")
+ def test_browser_sources_match_independent_poe():
+     source = (

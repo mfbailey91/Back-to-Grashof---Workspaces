@@ -1,0 +1,10 @@
+test_alternate_uru_and_uur_witnesses (__main__.Controls.test_alternate_uru_and_uur_witnesses) ... ok
+test_ruu_height (__main__.Controls.test_ruu_height) ... ok
+test_ruu_isolated_rings (__main__.Controls.test_ruu_isolated_rings) ... ok
+test_uru_contacts (__main__.Controls.test_uru_contacts) ... ok
+test_uru_same_radius (__main__.Controls.test_uru_same_radius) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK

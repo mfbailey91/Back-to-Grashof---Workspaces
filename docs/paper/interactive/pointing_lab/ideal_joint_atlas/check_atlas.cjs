@@ -1,0 +1,198 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs/promises");
+const path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const {chromium}=require(process.env.PA_POINTING_PLAYWRIGHT||"playwright");
+const [input,output]=process.argv.slice(2);
+const entry=path.resolve(input),folder=output&&path.resolve(output);
+const tau=2*Math.PI;
+const identity=[[1,0,0],[0,1,0],[0,0,1]];
+const matrix=(a,b)=>a.map(row=>b[0].map((_,i)=>row.reduce((sum,v,j)=>sum+v*b[j][i],0)));
+function independent(lengths,angles){
+  let basis=identity,point=[0,0,0],n=0;
+  for(const [i,t] of angles.entries()){
+    const c=Math.cos(t),s=Math.sin(t);
+    const rotate=[0,3].includes(i)?[[c,-s,0],[s,c,0],[0,0,1]]:[[c,0,s],[0,1,0],[-s,0,c]];
+    basis=matrix(basis,rotate);
+    if([1,2,4].includes(i)){
+      point=point.map((v,index)=>v+lengths[n]*basis[index][0]);n++;
+    }
+  }
+  return {point,direction:basis.map(row=>row[0])};
+}
+const difference=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+function verify(data){
+  const pose=data.selected.pose;
+  assert.equal(data.selected.retained,false);
+  assert.equal(pose.angles.length,5);
+  const check=independent(data.lengths,pose.angles),scale=data.lengths.reduce((a,b)=>a+b,0);
+  assert(difference(check.point,data.target)/scale<=1e-10);
+  assert(difference(check.direction,pose.direction)<=1e-10);
+  return pose;
+}
+async function main(){
+  if(folder)await fs.mkdir(folder,{recursive:true});
+  const launch={headless:true};
+  if(process.env.PA_POINTING_CHROME)launch.executablePath=process.env.PA_POINTING_CHROME;
+  const browser=await chromium.launch(launch);
+  const result={browser:browser.version(),offline:true,checks:{},errors:[],network:[],captures:[]};
+  let page;
+  try{
+    const context=await browser.newContext({offline:true,acceptDownloads:true,viewport:{width:1440,height:1120}});
+    page=await context.newPage();
+    page.on("pageerror",e=>result.errors.push(e.message));
+    page.on("console",m=>{if(m.type()==="error")result.errors.push(m.text());});
+    page.on("request",r=>{if(/^(?:http|https):/.test(r.url()))result.network.push(r.url());});
+    const text=id=>page.locator("#"+id).innerText();
+    const attr=(id,name)=>page.locator("#"+id).getAttribute(name);
+    const click=id=>page.locator("#"+id).click();
+    const select=(id,value)=>page.locator("#"+id).selectOption(String(value));
+    const fill=(id,value)=>page.locator("#"+id).fill(String(value));
+    const request=async(j,t)=>{await select("joint",j);await fill("angle",t);await click("request-angle");};
+    async function exportSelection(){
+      const [download]=await Promise.all([page.waitForEvent("download",{timeout:9000}),click("export-query")]);
+      return JSON.parse(await fs.readFile(await download.path(),"utf8"));
+    }
+    async function capture(name){
+      if(!folder)return;
+      const png=name+".png";
+      await page.screenshot({path:path.join(folder,png),fullPage:true});result.captures.push(png);
+    }
+    await page.goto(pathToFileURL(entry).href);
+    assert.match(await page.title(),/Joint Rotatability Atlas/);
+    assert.equal(await page.locator("#joint-circles button").count(),5);
+    assert.equal(await text("tool-status"),"FULL");
+    assert.equal(await attr("joint-q3","data-state"),"ARCS");
+    assert.match(await text("joint-q3"),/2 pieces/);
+    assert.match(await text("guide-note"),/same radius|narrow arcs/);
+    assert.equal(await attr("robot","data-pose"),"valid");
+    const first=await exportSelection();
+    assert.deepEqual(first.lengths,[1,1,.25]);assert.deepEqual(first.target,[1.5,0,0]);
+    verify(first);
+    assert.deepEqual(await exportSelection(),first);
+    const robot=page.locator("#robot");
+    await robot.scrollIntoViewIfNeeded();
+    const pixels=await robot.evaluate(c=>c.toDataURL()),box=await robot.boundingBox();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+    await page.mouse.move(box.x+box.width/2+50,box.y+box.height/2-30,{steps:5});await page.mouse.up();
+    assert(await robot.evaluate((c,pixels)=>c.toDataURL()!==pixels,pixels),"orbit redraws the physical pose");
+    assert.equal(await attr("robot","data-pose"),"valid");
+    await click("camera-reset");
+    await capture("01b-w-tool-elbow");
+    for(let i=1;i<=5;i++){
+      await click(`joint-q${i}`);
+      assert.equal(await page.locator("#joint").inputValue(),String(i));
+      assert.equal(await attr("robot","data-pose"),"valid");
+      assert(+await attr("residual","data-value")<=1e-10);
+    }
+    await request(3,0);
+    assert.match(await text("angle-result"),/Excluded angle/);
+    assert.equal(await attr("robot","data-pose"),"retained");
+    await request(3,80);
+    assert.equal(await attr("robot","data-pose"),"valid");
+    const alternatives=await page.locator("#assembly option").count();assert(alternatives>=2);
+    const firstBranch=await text("pose-branch");await select("assembly",1);
+    assert(+await attr("residual","data-value")<=1e-10);
+    result.checks.w_angle_images={tool:"FULL",elbow:"ARCS",joint_requests:5,alternative_count:alternatives,first_branch:firstBranch};
+    await click("guide-next");
+    assert.equal(await page.locator("#case").inputValue(),"A02");
+    assert.equal(await text("query-radius"),"1.5");assert.equal(await attr("joint-q1","data-state"),"FULL");
+    await request(1,360);
+    const seam=await exportSelection(),seamPose=verify(seam);
+    assert(Math.abs(Math.atan2(Math.sin(seamPose.angles[0]),Math.cos(seamPose.angles[0])))<1e-10);
+    result.checks.periodic_seam=seamPose.angles[0];
+    await click("guide-motion");
+    assert.equal(await page.locator("#case").inputValue(),"T2");
+    assert.equal(await attr("joint-q2","data-state"),"FULL");
+    assert.match(await text("angle-motion"),/One-turn closed loop\s*YES/);
+    await click("play");await page.waitForFunction(()=>+document.querySelector("#trace-seek").value>0);
+    await click("play");
+    const last=await attr("trace-seek","max");
+    await page.locator("#trace-seek").evaluate((range,value)=>{range.value=value;range.dispatchEvent(new Event("input"));},last);
+    const t2=await exportSelection(),end=verify(t2);
+    assert.deepEqual(t2.path.winding,[0,1,-1,0,0]);
+    assert(Math.abs(end.angles[1]-t2.path.samples[0].angles[1]-tau)<1e-9);
+    assert.match(await text("motion-facts"),/Closed endpoint\s*YES/);
+    await capture("01b-t2-closed-turn");
+    await click("guide-next");
+    assert.equal(await page.locator("#case").inputValue(),"A05");
+    assert.equal(await attr("joint-q2","data-state"),"FULL");
+    assert.match(await text("angle-motion"),/Component covers the circle\s*NO/);
+    assert.match(await text("angle-motion"),/One-turn closed loop\s*NO/);
+    assert(await page.locator("#play").isDisabled());
+    assert.match(await text("component-note"),/two yaw strips/);
+    await request(2,0);const positive=verify(await exportSelection());
+    await request(2,180);const negative=verify(await exportSelection());
+    assert(Math.cos(positive.angles[0])*Math.cos(negative.angles[0])<0);
+    await capture("01b-a05-disconnected-pitch");
+    result.checks.pitch_comparison={T2:t2.path.winding,A05:"full image, disconnected yaw groups and no closed pitch turn"};
+    await click("guide-wrist");
+    assert.equal(await page.locator("#chart").inputValue(),"wrist");
+    assert.equal(await page.locator("#case").inputValue(),"A06");
+    const r=await text("query-radius");
+    assert.equal(await attr("joint-q4","data-state"),"FULL");assert.equal(await attr("joint-q5","data-state"),"ARCS");
+    await request(4,90);
+    const pole=verify(await exportSelection());assert(Math.abs(Math.cos(pole.angles[4]))<1e-10);
+    if(!(await page.locator("#play").isDisabled()))assert.match(await text("motion-facts"),/Stationary tool axis/);
+    await capture("01b-a06-axial-wrist");
+    await click("guide-next");
+    assert.equal(await page.locator("#case").inputValue(),"A07");
+    assert.equal(await text("query-radius"),r);assert.equal(await attr("joint-q5","data-state"),"FULL");
+    await capture("01b-a07-horizontal-wrist");
+    result.checks.wrist_elevation={radius:r,A06:"q4 FULL, q5 ARCS; quarter-turn yaw is at a pole",A07:"both FULL"};
+    await select("case","A08");
+    await fill("pair-q4",0);await fill("pair-q5",180);await click("request-pair");
+    assert.match(await text("angle-result"),/Excluded wrist pair.*ellipse/);
+    await fill("pair-q5",0);await click("request-pair");
+    assert.match(await text("angle-result"),/Verified wrist pair/);
+    await select("case","A09");
+    for(let i=1;i<=5;i++)assert.equal(await attr(`joint-q${i}`,"data-state"),"EMPTY");
+    assert.equal(await attr("robot","data-pose"),"none");
+    await select("case","A10");
+    assert.equal(await text("query-elevation"),"Origin");
+    assert.equal(await attr("joint-q3","data-state"),"FINITE");
+    await request(3,180);assert.match(await text("position-rank"),/singular position map/);
+    result.checks.contacts="crossed wrist pair excluded, unreachable image empty, zero-offset origin shows isolated singular elbow";
+    await select("case","A04");
+    await request(2,0);
+    const offPlane=verify(await exportSelection());
+    assert(Math.abs(Math.sin(offPlane.angles[0]))>.2);
+    await select("observable",2);await select("property","one_turn");
+    assert.match(await text("parameter-readout"),/UNKNOWN/);
+    const cases=await page.locator("#case option").evaluateAll(nodes=>nodes.map(node=>node.value));
+    for(const id of [...Array.from({length:10},(_,i)=>String(i+1).padStart(2,"0")),"W"]){
+      assert(cases.includes(id),`missing ideal arm ${id}`);
+      await select("case",id);
+      assert.match(await text("query-source"),/Reviewed/);
+    }
+    await fill("target-x",1000);await fill("target-y",0);await fill("target-z",0);
+    assert(await page.locator("#export-query").isDisabled());
+    assert.match(await text("query-error"),/Edits pending/);
+    await click("apply-target");
+    assert.equal(await page.locator("#case").inputValue(),"custom");
+    assert.equal(await text("tool-status"),"EMPTY");
+    assert.match(await text("query-source"),/Browser preview/);
+    assert.equal(await attr("robot","data-pose"),"none");
+    result.checks.off_plane_pitch={q1:offPlane.angles[0],residual:offPlane.residual};
+    await select("case","A08");
+    await fill("target-x","3.0000000000000001");await click("apply-target");
+    assert.equal(await text("tool-status"),"EMPTY");
+    assert.equal(await attr("joint-q3","data-state"),"EMPTY");
+    assert.equal(await attr("robot","data-pose"),"none");
+    result.checks.authored_boundary="3.0000000000000001 stays outside the exact authored reach boundary";
+    result.checks.ideal_arms=11;
+    result.checks.orbit_and_export="orbit changes presentation; repeated selected evidence is stable; pending edit cannot export";
+    assert.deepEqual(result.errors,[]);assert.deepEqual(result.network,[]);
+    result.status="PASS";
+    console.log("PASS offline 01B guided comparisons, selectable poses, torus seam, both charts, trace, reach, repeatable export");
+  }catch(e){
+    result.status="HELD";result.error=String(e.stack||e);
+    if(page&&folder)await page.screenshot({path:path.join(folder,"browser-failure.png"),fullPage:true}).catch(()=>{});
+    throw e;
+  }finally{
+    if(folder)await fs.writeFile(path.join(folder,"01b-browser.json"),JSON.stringify(result,null,2)+"\n");
+    await browser.close();
+  }
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

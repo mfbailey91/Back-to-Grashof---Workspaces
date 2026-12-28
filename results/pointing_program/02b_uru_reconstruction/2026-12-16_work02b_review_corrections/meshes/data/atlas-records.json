@@ -1,0 +1,3061 @@
+[
+  {
+    "id": "01",
+    "name": "Balanced proximal pair",
+    "lengths": [
+      1.2,
+      1.2,
+      0.6
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 45829,
+      "no": 11523,
+      "unknown": 18
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 77.72045246740042,
+      "possible_volume": 77.75111000536405,
+      "volume_gap": 0.03065753796363424,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 43998,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          1.8
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 24.429024474314232
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 24.391895028498478,
+      "limited_confirmed_candidate_volume": 77.72045246740042,
+      "limited_possible_candidate_volume": 77.75111000536405,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 24.391895028498478,
+        "reported_volume": 24.391895028498478,
+        "area": 40.684087818432275,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 24.3918950284983,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0016412529462057623,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 34376,
+        "triangles": 68744,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 77.72045246740042,
+        "reported_volume": 77.72045246740042,
+        "area": 121.26592463788269,
+        "boundary_components": [
+          {
+            "faces": 68600,
+            "signed_volume": 77.72553800215805,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 144,
+            "signed_volume": -0.005085534765784852,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.03547915508999011,
+          "vertex_violations": 38,
+          "centroid_violations": 96,
+          "vertex_over_budget": 10,
+          "centroid_over_budget": 55,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 411,
+          "no": 85,
+          "unknown": 16,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 34372,
+        "triangles": 68736,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 77.75111000536405,
+        "reported_volume": 77.75111000536405,
+        "area": 121.25619572046675,
+        "boundary_components": [
+          {
+            "faces": 68592,
+            "signed_volume": 77.75619554012063,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 144,
+            "signed_volume": -0.005085534765784852,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.03547915508999011,
+          "vertex_violations": 38,
+          "centroid_violations": 96,
+          "vertex_over_budget": 10,
+          "centroid_over_budget": 55,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "02",
+    "name": "Short terminal link",
+    "lengths": [
+      1.6,
+      1.2,
+      0.2
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 33173,
+      "no": 15127,
+      "unknown": 4
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 55.94952828045314,
+      "possible_volume": 55.95634106666728,
+      "volume_gap": 0.006812786214140942,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 32721,
+        "all_tested_candidate_nodes": 27,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0.2,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0.6,
+          2.6
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.06382520759426,
+      "ideal_full_pointing_exact_volume": 72.71739795509174
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.89198055713253,
+      "ideal_full_pointing_volume": 72.60687546206664,
+      "limited_confirmed_candidate_volume": 55.94952828045314,
+      "limited_possible_candidate_volume": 55.95634106666728,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.89198055713253,
+        "reported_volume": 112.89198055713253,
+        "area": 113.51362774033164,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -0.03345938961385229,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 72.60687546206664,
+        "reported_volume": 72.60687546206664,
+        "area": 89.4045386627373,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 73.51027898163402,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -0.903403519573957,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0023706987000755575,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 32908,
+        "triangles": 65812,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 55.94952828045314,
+        "reported_volume": 55.94952828045314,
+        "area": 112.62219902610751,
+        "boundary_components": [
+          {
+            "faces": 65812,
+            "signed_volume": 55.94952828044857,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.006500616141694171,
+          "vertex_violations": 742,
+          "centroid_violations": 1135,
+          "vertex_over_budget": 11,
+          "centroid_over_budget": 2,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 417,
+          "no": 62,
+          "unknown": 33,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 32908,
+        "triangles": 65812,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 55.95634106666728,
+        "reported_volume": 55.95634106666728,
+        "area": 112.62219902610751,
+        "boundary_components": [
+          {
+            "faces": 65812,
+            "signed_volume": 55.95634106666284,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.006500616141694171,
+          "vertex_violations": 742,
+          "centroid_violations": 1135,
+          "vertex_over_budget": 11,
+          "centroid_over_budget": 2,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "03",
+    "name": "Central island + shell",
+    "lengths": [
+      1.4,
+      1.1,
+      0.5
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 42068,
+      "no": 13678,
+      "unknown": 16
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 71.19225823633636,
+      "possible_volume": 71.21950938119292,
+      "volume_gap": 0.02725114485656377,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 40693,
+        "all_tested_candidate_nodes": 1,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.8,
+          2
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 31.39917137507878
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 31.351448068180673,
+      "limited_confirmed_candidate_volume": 71.19225823633636,
+      "limited_possible_candidate_volume": 71.21950938119292,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 15918,
+        "triangles": 31824,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 31.351448068180673,
+        "reported_volume": 31.351448068180673,
+        "area": 58.76590462661913,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 0.03345938961385187,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": 33.459389613853894,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -2.1414009352865464,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 2,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0018236143846730446,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 34250,
+        "triangles": 68496,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 71.19225823633636,
+        "reported_volume": 71.19225823633636,
+        "area": 119.30155564724022,
+        "boundary_components": [
+          {
+            "faces": 68496,
+            "signed_volume": 71.19225823632858,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.014037997982322803,
+          "vertex_violations": 166,
+          "centroid_violations": 329,
+          "vertex_over_budget": 56,
+          "centroid_over_budget": 130,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 404,
+          "no": 85,
+          "unknown": 23,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 34254,
+        "triangles": 68504,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 71.21950938119292,
+        "reported_volume": 71.21950938119292,
+        "area": 119.31128456465616,
+        "boundary_components": [
+          {
+            "faces": 68504,
+            "signed_volume": 71.21950938118505,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.014037997982322803,
+          "vertex_violations": 166,
+          "centroid_violations": 329,
+          "vertex_over_budget": 56,
+          "centroid_over_budget": 130,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "04",
+    "name": "Longer terminal link",
+    "lengths": [
+      1.2,
+      0.8,
+      1
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 51943,
+      "no": 9562,
+      "unknown": 0
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 88.34465031845589,
+      "possible_volume": 88.34465031845589,
+      "volume_gap": 0,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 48222,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          0.6
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 0.9047786842338602
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 0.9034035195739708,
+      "limited_confirmed_candidate_volume": 88.34465031845589,
+      "limited_possible_candidate_volume": 88.34465031845589,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0.9034035195739708,
+        "reported_volume": 0.9034035195739708,
+        "area": 4.520454202047998,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 0.9034035195739688,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0005470843154019578,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 32752,
+        "triangles": 65500,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 88.34465031845589,
+        "reported_volume": 88.34465031845589,
+        "area": 115.9120903527279,
+        "boundary_components": [
+          {
+            "faces": 65500,
+            "signed_volume": 88.3446503184481,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 435,
+          "no": 76,
+          "unknown": 1,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 32752,
+        "triangles": 65500,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 88.34465031845589,
+        "reported_volume": 88.34465031845589,
+        "area": 115.9120903527279,
+        "boundary_components": [
+          {
+            "faces": 65500,
+            "signed_volume": 88.3446503184481,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "05",
+    "name": "Narrow internal gap",
+    "lengths": [
+      1.1,
+      1,
+      0.9
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 51447,
+      "no": 9344,
+      "unknown": 0
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 87.39470337791668,
+      "possible_volume": 87.39470337791668,
+      "volume_gap": 0,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 48088,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 5.194099853935123
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 5.186205390146502,
+      "limited_confirmed_candidate_volume": 87.39470337791668,
+      "limited_possible_candidate_volume": 87.39470337791668,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 15918,
+        "triangles": 31824,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 5.186205390146502,
+        "reported_volume": 5.186205390146502,
+        "area": 38.67499706196204,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 2.1414009352865198,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": 7.22722815659175,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -4.182423701731864,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 2,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0010941686308039156,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 33058,
+        "triangles": 66112,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 87.39470337791668,
+        "reported_volume": 87.39470337791668,
+        "area": 117.36633986842546,
+        "boundary_components": [
+          {
+            "faces": 66112,
+            "signed_volume": 87.39470337791084,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 1.1102230246251565e-16,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 422,
+          "no": 86,
+          "unknown": 4,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 33058,
+        "triangles": 66112,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 87.39470337791668,
+        "reported_volume": 87.39470337791668,
+        "area": 117.36633986842546,
+        "boundary_components": [
+          {
+            "faces": 66112,
+            "signed_volume": 87.39470337791084,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 1.1102230246251565e-16,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "06",
+    "name": "Unequal proximal pair",
+    "lengths": [
+      1.9,
+      0.9,
+      0.2
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 30751,
+      "no": 15862,
+      "unknown": 23
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 51.80887966860422,
+      "possible_volume": 51.84819512238173,
+      "volume_gap": 0.03931545377751178,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 30415,
+        "all_tested_candidate_nodes": 22,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0.8,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          1.2,
+          2.6
+        ]
+      ],
+      "ideal_reachable_exact_volume": 110.95267494438191,
+      "ideal_full_pointing_exact_volume": 66.38394716545471
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 110.78403901145582,
+      "ideal_full_pointing_volume": 66.28305082503844,
+      "limited_confirmed_candidate_volume": 51.80887966860422,
+      "limited_possible_candidate_volume": 51.84819512238173,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 110.78403901145582,
+        "reported_volume": 110.78403901145582,
+        "area": 121.04771807707674,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -2.1414009352865464,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 66.28305082503844,
+        "reported_volume": 66.28305082503844,
+        "area": 102.9659012688761,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 73.51027898163402,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -7.227228156591656,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0023706987000755575,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 32132,
+        "triangles": 64260,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 51.80887966860422,
+        "reported_volume": 51.80887966860422,
+        "area": 109.36007397843504,
+        "boundary_components": [
+          {
+            "faces": 64260,
+            "signed_volume": 51.80887966860782,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.004428351437159916,
+          "vertex_violations": 1549,
+          "centroid_violations": 2342,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 412,
+          "no": 64,
+          "unknown": 36,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 32138,
+        "triangles": 64272,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 51.84819512238173,
+        "reported_volume": 51.84819512238173,
+        "area": 109.3628524335228,
+        "boundary_components": [
+          {
+            "faces": 64272,
+            "signed_volume": 51.84819512238519,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.004428351437159916,
+          "vertex_violations": 1549,
+          "centroid_violations": 2342,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "07",
+    "name": "Competing limits",
+    "lengths": [
+      1.6,
+      0.6,
+      0.8
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 46440,
+      "no": 13416,
+      "unknown": 0
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 78.9736367772493,
+      "possible_volume": 78.9736367772493,
+      "volume_gap": 0,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 43851,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0.2,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [],
+      "ideal_reachable_exact_volume": 113.06382520759426,
+      "ideal_full_pointing_exact_volume": 0
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.89198055713253,
+      "ideal_full_pointing_volume": 0,
+      "limited_confirmed_candidate_volume": 78.9736367772493,
+      "limited_possible_candidate_volume": 78.9736367772493,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.89198055713253,
+        "reported_volume": 112.89198055713253,
+        "area": 113.51362774033164,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -0.03345938961385229,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 33832,
+        "triangles": 67660,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 78.9736367772493,
+        "reported_volume": 78.9736367772493,
+        "area": 119.20079187262539,
+        "boundary_components": [
+          {
+            "faces": 67660,
+            "signed_volume": 78.97363677724753,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.013270160018954036,
+          "vertex_violations": 205,
+          "centroid_violations": 423,
+          "vertex_over_budget": 17,
+          "centroid_over_budget": 138,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 425,
+          "no": 85,
+          "unknown": 2,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 33832,
+        "triangles": 67660,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 78.9736367772493,
+        "reported_volume": 78.9736367772493,
+        "area": 119.20079187262539,
+        "boundary_components": [
+          {
+            "faces": 67660,
+            "signed_volume": 78.97363677724753,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.013270160018954036,
+          "vertex_violations": 205,
+          "centroid_violations": 423,
+          "vertex_over_budget": 17,
+          "centroid_over_budget": 138,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "08",
+    "name": "Terminal-dominated",
+    "lengths": [
+      0.9,
+      0.7,
+      1.4
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 56753,
+      "no": 6506,
+      "unknown": 0
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 96.59463075044728,
+      "possible_volume": 96.59463075044728,
+      "volume_gap": 0,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 51057,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          0.2
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 0.03351032163829113
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 0.033459389613851025,
+      "limited_confirmed_candidate_volume": 96.59463075044728,
+      "limited_possible_candidate_volume": 96.59463075044728,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0.033459389613851025,
+        "reported_volume": 0.033459389613851025,
+        "area": 0.5022726891164354,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 0.03345938961385187,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.00018236143846731,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 32962,
+        "triangles": 65920,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 96.59463075044728,
+        "reported_volume": 96.59463075044728,
+        "area": 115.77517722187625,
+        "boundary_components": [
+          {
+            "faces": 65920,
+            "signed_volume": 96.59463075043796,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 434,
+          "no": 78,
+          "unknown": 0,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 32962,
+        "triangles": 65920,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 96.59463075044728,
+        "reported_volume": 96.59463075044728,
+        "area": 115.77517722187625,
+        "boundary_components": [
+          {
+            "faces": 65920,
+            "signed_volume": 96.59463075043796,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0,
+          "vertex_violations": 0,
+          "centroid_violations": 0,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "09",
+    "name": "Exact equality control",
+    "lengths": [
+      1.5,
+      0.75,
+      0.75
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 46342,
+      "no": 13045,
+      "unknown": 17
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 78.68164448741176,
+      "possible_volume": 78.7093214314067,
+      "volume_gap": 0.027676943994947578,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 43946,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          0
+        ],
+        [
+          1.5,
+          1.5
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09733552923254,
+      "ideal_full_pointing_exact_volume": 0
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.9254399467527,
+      "ideal_full_pointing_volume": 0,
+      "limited_confirmed_candidate_volume": 78.68164448741176,
+      "limited_possible_candidate_volume": 78.7093214314067,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.9254399467527,
+        "reported_volume": 112.9254399467527,
+        "area": 113.01135505120324,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 33682,
+        "triangles": 67356,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 78.68164448741176,
+        "reported_volume": 78.68164448741176,
+        "area": 118.37939594814695,
+        "boundary_components": [
+          {
+            "faces": 66616,
+            "signed_volume": 78.7696217468756,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 740,
+            "signed_volume": -0.08797725946921166,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.020277805237944757,
+          "vertex_violations": 117,
+          "centroid_violations": 199,
+          "vertex_over_budget": 42,
+          "centroid_over_budget": 127,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 406,
+          "no": 98,
+          "unknown": 8,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 33598,
+        "triangles": 67188,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 78.7093214314067,
+        "reported_volume": 78.7093214314067,
+        "area": 117.94814857879116,
+        "boundary_components": [
+          {
+            "faces": 66448,
+            "signed_volume": 78.79729869087059,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 740,
+            "signed_volume": -0.08797725946921166,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.020277805237944757,
+          "vertex_violations": 117,
+          "centroid_violations": 199,
+          "vertex_over_budget": 42,
+          "centroid_over_budget": 127,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "10",
+    "name": "Very short terminal link",
+    "lengths": [
+      1.55,
+      1.4,
+      0.05
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 29093,
+      "no": 14383,
+      "unknown": 0
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 49.278575608660525,
+      "possible_volume": 49.278575608660525,
+      "volume_gap": 0,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 29070,
+        "all_tested_candidate_nodes": 260,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0.1,
+          3
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0.2,
+          2.9
+        ]
+      ],
+      "ideal_reachable_exact_volume": 113.09314673902776,
+      "ideal_full_pointing_exact_volume": 102.12689398289699
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 112.92125752304673,
+      "ideal_full_pointing_volume": 101.97167227190839,
+      "limited_confirmed_candidate_volume": 49.278575608660525,
+      "limited_possible_candidate_volume": 49.278575608660525,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 112.92125752304673,
+        "reported_volume": 112.92125752304673,
+        "area": 113.13692322346465,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 112.92543994675269,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -0.004182423701731536,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002735421577010122,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 10612,
+        "triangles": 21216,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 101.97167227190839,
+        "reported_volume": 101.97167227190839,
+        "area": 106.1051055758608,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 102.00513166153036,
+            "winding": "OUTER"
+          },
+          {
+            "faces": 10608,
+            "signed_volume": -0.03345938961385229,
+            "winding": "CAVITY"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 1,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.002644240857776037,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 32214,
+        "triangles": 64440,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 49.278575608660525,
+        "reported_volume": 49.278575608660525,
+        "area": 109.49023221184085,
+        "boundary_components": [
+          {
+            "faces": 64440,
+            "signed_volume": 49.278575608657796,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.005596542419344264,
+          "vertex_violations": 877,
+          "centroid_violations": 1458,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 430,
+          "no": 51,
+          "unknown": 31,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 32214,
+        "triangles": 64440,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 49.278575608660525,
+        "reported_volume": 49.278575608660525,
+        "area": 109.49023221184085,
+        "boundary_components": [
+          {
+            "faces": 64440,
+            "signed_volume": 49.278575608657796,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.006209999999999999,
+          "max_violation": 0.005596542419344264,
+          "vertex_violations": 877,
+          "centroid_violations": 1458,
+          "vertex_over_budget": 0,
+          "centroid_over_budget": 0,
+          "within_declared_budget": true
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.006209999999999999,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  },
+  {
+    "id": "W",
+    "name": "Work 02 control",
+    "lengths": [
+      1,
+      1,
+      0.25
+    ],
+    "frame": "base XYZ",
+    "joint_order": [
+      "q1_shoulder_yaw",
+      "q2_shoulder_pitch",
+      "q3_elbow",
+      "q4_wrist_yaw",
+      "q5_wrist_pitch"
+    ],
+    "profile": "five",
+    "profile_degrees": [
+      [
+        -60,
+        60
+      ],
+      [
+        -135,
+        120
+      ],
+      [
+        15,
+        145
+      ],
+      [
+        -165,
+        165
+      ],
+      [
+        -165,
+        165
+      ]
+    ],
+    "resolution": 52,
+    "position_solver": "deterministic wrist-pair reduction (no direction samples)",
+    "position_status": "NUMERICAL_WITNESS_RECONSTRUCTION",
+    "position_ledger": {
+      "yes": 38588,
+      "no": 13492,
+      "unknown": 20
+    },
+    "position_unresolved": "continuous wrist boxes without a witness remain UNKNOWN",
+    "position_envelopes": {
+      "confirmed_volume": 27.54126305233868,
+      "possible_volume": 27.555633773259487,
+      "volume_gap": 0.014370720920805269,
+      "role": "sampled node evidence only; neither envelope certifies whole cells"
+    },
+    "full_pointing": {
+      "status": "NO",
+      "set_class": "NONE",
+      "proof": "Global structural proof: every target misses a direction",
+      "profile_domain_certificate": true,
+      "general_profile_certificate": false
+    },
+    "containment": {
+      "full_subset_reach": true,
+      "limited_reach_subset_ideal": true,
+      "limited_full_subset_ideal_full": true
+    },
+    "reach_topology": {
+      "positive_boundary_components": 1,
+      "connected_joint_domain": true,
+      "status": "CONSISTENT",
+      "reason": null
+    },
+    "reach_quantitative_promotion": {
+      "status": "BLOCKED",
+      "blockers": [
+        "CONTINUOUS_CELL_COVERAGE_NOT_CERTIFIED",
+        "SHIFTED_REFINED_CONVERGENCE_NOT_ESTABLISHED",
+        "UNKNOWN_ENVELOPE_DIFFERENCE",
+        "PHYSICAL_REACH_CONTAINMENT_OVER_BUDGET",
+        "SAMPLED_POSITION_CONTRADICTION"
+      ],
+      "shifted_refined_convergence": {
+        "status": "NOT_ESTABLISHED",
+        "reason": "No independent shifted/refined whole-cell reconstruction is available"
+      },
+      "global_certificate_claimed": false
+    },
+    "sampled_diagnostics": [
+      {
+        "n": 52,
+        "directions": 54,
+        "any_hit_nodes": 37002,
+        "all_tested_candidate_nodes": 1339,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      },
+      {
+        "n": 52,
+        "directions": 126,
+        "any_hit_nodes": 37760,
+        "all_tested_candidate_nodes": 0,
+        "role": "historical finite-direction diagnostic; not a reach or full-pointing certificate"
+      }
+    ],
+    "analytical_reference": {
+      "ideal_reachable_intervals": [
+        [
+          0,
+          2.25
+        ]
+      ],
+      "ideal_full_pointing_intervals": [
+        [
+          0,
+          1.75
+        ]
+      ],
+      "ideal_reachable_exact_volume": 47.71293842639498,
+      "ideal_full_pointing_exact_volume": 22.44929750377706
+    },
+    "numerical_mesh_estimates": {
+      "ideal_reachable_volume": 47.6404199775356,
+      "ideal_full_pointing_volume": 22.41517702646695,
+      "limited_confirmed_candidate_volume": 27.54126305233868,
+      "limited_possible_candidate_volume": 27.555633773259487,
+      "limited_full_pointing_volume": 0,
+      "role": "new numerical estimates; not quantitative reach or topology certificates"
+    },
+    "mesh_audits": {
+      "ideal_reachable": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 47.6404199775356,
+        "reported_volume": 47.6404199775356,
+        "area": 63.56888721629686,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 47.640419977535835,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0020515661827573695,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.0046575,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "ideal_full": {
+        "vertices": 5306,
+        "triangles": 10608,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 22.41517702646695,
+        "reported_volume": 22.41517702646695,
+        "area": 38.45525276047813,
+        "boundary_components": [
+          {
+            "faces": 10608,
+            "signed_volume": 22.41517702646735,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0.0015956625865889418,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.0046575,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      },
+      "limited_reachable": {
+        "vertices": 34932,
+        "triangles": 69864,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 27.54126305233868,
+        "reported_volume": 27.54126305233868,
+        "area": 68.10966943787643,
+        "boundary_components": [
+          {
+            "faces": 69864,
+            "signed_volume": 27.541263052340657,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.0046575,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.0046575,
+          "max_violation": 0.008223901283149482,
+          "vertex_violations": 400,
+          "centroid_violations": 643,
+          "vertex_over_budget": 27,
+          "centroid_over_budget": 136,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": {
+          "role": "sampled contradiction check only; UNKNOWN is retained and this is not containment proof",
+          "sampled_triangle_centroids": 512,
+          "yes": 410,
+          "no": 74,
+          "unknown": 28,
+          "contradiction_observed": true
+        }
+      },
+      "limited_reachable_possible": {
+        "vertices": 34930,
+        "triangles": 69860,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 27.555633773259487,
+        "reported_volume": 27.555633773259487,
+        "area": 68.09518771364883,
+        "boundary_components": [
+          {
+            "faces": 69860,
+            "signed_volume": 27.55563377326122,
+            "winding": "OUTER"
+          }
+        ],
+        "positive_boundary_components": 1,
+        "cavity_components": 0,
+        "triangle_radial_audit": "BOUNDED",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.0046575,
+        "physical_reach_audit": {
+          "scope": "all vertices and all triangle centroids",
+          "declared_error_budget": 0.0046575,
+          "max_violation": 0.008223901283149482,
+          "vertex_violations": 400,
+          "centroid_violations": 643,
+          "vertex_over_budget": 27,
+          "centroid_over_budget": 136,
+          "within_declared_budget": false
+        },
+        "position_triangle_diagnostic": null
+      },
+      "limited_full": {
+        "vertices": 0,
+        "triangles": 0,
+        "closed": true,
+        "finite": true,
+        "nondegenerate": true,
+        "opposing_incidence": true,
+        "signed_volume": 0,
+        "reported_volume": 0,
+        "area": 0,
+        "boundary_components": [],
+        "positive_boundary_components": 0,
+        "cavity_components": 0,
+        "triangle_radial_audit": "EMPTY",
+        "max_radial_deviation": 0,
+        "max_ideal_containment_gap": 0,
+        "declared_chord_error_budget": 0.0046575,
+        "physical_reach_audit": null,
+        "position_triangle_diagnostic": null
+      }
+    }
+  }
+]

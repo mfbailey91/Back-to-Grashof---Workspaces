@@ -1,0 +1,9 @@
+control	before	after	status
+ten-arm sampled exclusions	310 explicit exclusions at 126 directions	preserved as sampled diagnostics; not used as the position solver	PASS
+W sampled exclusions	1339 explicit exclusions at 54 directions	preserved separately from the exact full-pointing proof	PASS
+five-stop full pointing	sampled exclusions did not prove the unsampled directions	PROVED_EMPTY	PASS
+five-stop reach	direction-sampled candidate surfaces	direct position witnesses with unresolved boxes kept UNKNOWN	PASS
+locked-q5 shell	zero-width sampled mesh had zero volume despite a reach witness	exact shell volume 47.647488579445195	PASS
+thin-shell highest resolution	raw reach 0.0052562791150605965; sampled full 0.10132941491445564	established 0.10132941491445564; relative error 0.0007164462769525475	PASS
+request identity	a rebuild path substituted 40/126 and could fall back to case 03	custom geometry preserved at 52/54	PASS
+authored yaw contacts	the two diagnostic decisions were reversed	exact contact YES and authored-decimal exclusion NO	PASS

@@ -1,0 +1,32 @@
+{
+  "case03": {
+    "checked": 1024,
+    "false_no": 0,
+    "first": null
+  },
+  "W": {
+    "checked": 1024,
+    "false_no": 0,
+    "first": null
+  },
+  "negative_sheet": {
+    "position": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "reported_missing": [
+      0.375,
+      -0.0,
+      -0.9270248108869579
+    ],
+    "actual": "NO",
+    "witness_degrees": null
+  },
+  "long_tool_shell": [
+    [
+      0.5,
+      3.5
+    ]
+  ]
+}

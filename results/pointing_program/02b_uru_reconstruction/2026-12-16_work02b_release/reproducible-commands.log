@@ -1,0 +1,6 @@
+PA_POINTING_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" NODE_PATH="<runtime node_modules>" PYTHONPATH=src MPLBACKEND=Agg python -B scripts/run_pointing_work02b.py "<fresh output in a path with spaces>" --kit "<actual kit>" --baseline-json "<section-0 baseline.json>"
+shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c DETERMINISTIC_SHA256SUMS
+python -B scripts/run_pointing_work02b.py <fresh-final-output> --kit <kit> --baseline-json <baseline.json> --compare-deterministic <rehearsal-output>
+unzip -t offline/Pointing_Lab_02B.zip
+open explorer/uru-02b.html

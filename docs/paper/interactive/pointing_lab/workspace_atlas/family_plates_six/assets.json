@@ -1,0 +1,87 @@
+{
+  "schema": "pointing-family-comparison-assets-v1",
+  "source": "families.html",
+  "query": {
+    "family": [
+      "F",
+      "G"
+    ],
+    "raster": 2
+  },
+  "renderer": "offline Chromium 158.0.8127.108",
+  "pixel_ratio": 2,
+  "case_count_per_family": 10,
+  "sourcesSha256": {
+    "families.html": "a3b614e16e7f4a0d3eb418d0aa73ed2b4afd327ab3b2aabb5c99bf8f25b43f0f",
+    "families_gallery.js": "d6cd060c2c3f5aa84f979e1b1eee6982ec05061c4e7d75dadd287d4cdaac7fbd",
+    "families_gallery.css": "32a807e646312f741b6246c51ce57c489d2892eb2f1129a21cc95d899863fd99",
+    "gallery.css": "5ae8e26dfe0cf86fa4d3a33d1d3dd293bd7aa75d08835817a437b818f07eaac6",
+    "mesh_view.js": "a2778e3fbc4d572b49ebaa5a87cf539714dc6163ac11cd689fb1862fcb96be23",
+    "sampled_view.js": "84326fbb5be83731347186ea80903923600c95e469475e3691be225030f8314d",
+    "../families_source.js": "2dcfe2d39e111307ffebe70f9c5f47ab9e8f118f8d6641b2bf7b287677c6d4ec",
+    "../families_robot.js": "4d36c0557e88c6bf136bca460665c11f16fed65c612a6ae6e41dbe7c477983d7",
+    "../families_workspace.js": "919675ddc6553443995d994fb68cfcfafa5e12e11589e924f7dee1090f4604e4",
+    "../families_bd.js": "97bb280c56be2dba6228d85ac566cb5b182019b01ac2bb97473026e3cbf86280",
+    "../families_c.js": "02ba1fc02987f0e47a8e3c07e2956925af3c3f08492b9a4707b37d132b8646b1",
+    "../families_c_map.js": "a6456552d5d0d9cf9f8668db0bd25dfa6134ce0a01a31fa12d5ee7b350b7f603",
+    "../families_f.js": "a38a34501082a94e3ed880093a3462bccccb830d448c3cf7150637bac5c2ae72",
+    "../families_g.js": "d76847912190f3a85a5cfc71c26e10738aee976be493f5f49b7bb0a0f53b8718",
+    "../live_workspace_mesh.js": "82c1ffb3a97e52ea62248148b2ffddb747fdc83941b8e66d3b306e88f6c49dae"
+  },
+  "assets": [
+    {
+      "family": "F",
+      "name": "F-plate-1.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "96b5374a640cb0baaaad8fb04ad6b2b7297d172de389833a0566005b649db8ab"
+    },
+    {
+      "family": "F",
+      "name": "F-plate-2.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "00a3e0ee502d9dcc4a45a6f5be0c699945ea22c23b03792076e0a4ad933f6fa6"
+    },
+    {
+      "family": "F",
+      "name": "F-cross-sections.png",
+      "width": 2000,
+      "height": 1126,
+      "sha256": "781036af9dbc6d17c9e9854124d07043186ca235e8c6e6c2579426fc873af5ce"
+    },
+    {
+      "family": "F",
+      "name": "F-comparison.pdf",
+      "pages": 3,
+      "sha256": "b6e00b5fab544a28124580da4ef1e7a44ceddb8b382b3c923740d23362bbee38"
+    },
+    {
+      "family": "G",
+      "name": "G-plate-1.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "939dff8d2242412f85c29513cd15c29f268a6f02ea1121d9ce8b5012c7e9fc84"
+    },
+    {
+      "family": "G",
+      "name": "G-plate-2.png",
+      "width": 2000,
+      "height": 2868,
+      "sha256": "b12e97af5cfbcb9dd34e24433966eaa8c574ae27703ab752de22616e4eb6cbe3"
+    },
+    {
+      "family": "G",
+      "name": "G-cross-sections.png",
+      "width": 2000,
+      "height": 1126,
+      "sha256": "60553b6745237b7416c35471cd451eb91b9c188ed8ee359d0e188a21cecaf01d"
+    },
+    {
+      "family": "G",
+      "name": "G-comparison.pdf",
+      "pages": 3,
+      "sha256": "b790e436df10be3a2dc915f625d724249decb74302a89ff4a543682dd2afa784"
+    }
+  ]
+}

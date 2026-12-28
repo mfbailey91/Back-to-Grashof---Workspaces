@@ -1,0 +1,201 @@
+{
+  "chrome": "158.0.8127.108",
+  "gifFrameDurationMs": 120,
+  "sourcesSha256": {
+    "index.html": "3200c36608247ddc0aea99a9aafc7b2a7981026101a40f5437750853fe7a804e",
+    "v3.css": "fba780f64a99d80910a1bbdac67c1c7bfd5b009a20636ce54c70fcbaf74635b2",
+    "pointing.css": "ba4c58d62f0a0cf6fe54cb75a770543fae6ea730758e2d21c595170bf6b26290",
+    "v2_preview.css": "f8b07d7ff4b51221066cc235922347f3d595447fc9d0d872ad0b6191325522c3",
+    "families.css": "2fc26c9533e4aaf2c9d17b881447ef8f966b93a13332a36cd93324028ac9fcb5",
+    "families_lab.js": "4497b96815c7456bf473b574ae996995a839f03c645274f8aed47ca93a7d2997",
+    "families_panels.js": "85d7bc22f62a2b2293ebccb4be4411077438405ac2375105940b90f794d0f105",
+    "families_draw.js": "92792fdb239b36943feef28e052b2d4e740a72199d2d224dd8aa45b970ccb94b",
+    "families_atlas.js": "746fba834e3d5c604d689af5b56f23887aceed6d27334aeb7cd44238dc915fba",
+    "families_robot.js": "4d36c0557e88c6bf136bca460665c11f16fed65c612a6ae6e41dbe7c477983d7",
+    "families_workspace.js": "919675ddc6553443995d994fb68cfcfafa5e12e11589e924f7dee1090f4604e4",
+    "families_source.js": "2dcfe2d39e111307ffebe70f9c5f47ab9e8f118f8d6641b2bf7b287677c6d4ec",
+    "families_sections.js": "ae3fb0f7702c4da38346f04a0db7e5c828ac4b2961183ac0ec4235bb37f99409",
+    "families_bd.js": "97bb280c56be2dba6228d85ac566cb5b182019b01ac2bb97473026e3cbf86280",
+    "families_c.js": "02ba1fc02987f0e47a8e3c07e2956925af3c3f08492b9a4707b37d132b8646b1",
+    "families_c_map.js": "a6456552d5d0d9cf9f8668db0bd25dfa6134ce0a01a31fa12d5ee7b350b7f603",
+    "families_evidence.js": "4d47e875d6f191ffcc3e488664554a7aab13fb7ef24fe5b5ae3b914f357de19d",
+    "pointing_math.js": "bb50b9b46283f4a3f39be09e016e08d9b34e39776fc635260e4986c7ac700e83",
+    "live_workspace_mesh.js": "82c1ffb3a97e52ea62248148b2ffddb747fdc83941b8e66d3b306e88f6c49dae",
+    "workspace_atlas/mesh_view.js": "a2778e3fbc4d572b49ebaa5a87cf539714dc6163ac11cd689fb1862fcb96be23",
+    "workspace_atlas/sampled_view.js": "84326fbb5be83731347186ea80903923600c95e469475e3691be225030f8314d",
+    "families_f.js": "a38a34501082a94e3ed880093a3462bccccb830d448c3cf7150637bac5c2ae72",
+    "families_g.js": "d76847912190f3a85a5cfc71c26e10738aee976be493f5f49b7bb0a0f53b8718",
+    "families_fg_evidence.js": "62f58f25a2c52d32ed6c0c33ca83354ccf8b0429f0ff601efd44078ab16bc93e"
+  },
+  "captures": {
+    "F": {
+      "entry": "?lab=v2&family=F",
+      "sphere": "PARTIAL",
+      "lengths": [
+        0.5,
+        1,
+        0.2
+      ],
+      "target": [
+        1.4,
+        0,
+        0
+      ],
+      "sweeps": [
+        {
+          "lambdaDegrees": 0,
+          "sectionStatus": "partial",
+          "sectionMethod": "Finite quartic section",
+          "lowerDegrees": 229.24863670432822,
+          "upperDegrees": 229.24863670432822,
+          "continuous": true,
+          "intervalCount": 2,
+          "unresolvedCount": 0,
+          "contactDegrees": [],
+          "statusLabel": "Partial",
+          "extentLabel": "229.2° of 360° · Finite quartic section"
+        },
+        {
+          "lambdaDegrees": 90,
+          "sectionStatus": "full",
+          "sectionMethod": "Finite quartic section",
+          "lowerDegrees": 360,
+          "upperDegrees": 360,
+          "continuous": true,
+          "intervalCount": 1,
+          "unresolvedCount": 0,
+          "contactDegrees": [],
+          "statusLabel": "Full",
+          "extentLabel": "360.0° of 360° · Finite quartic section"
+        }
+      ],
+      "planeFrames": 64,
+      "jointFrames": 60,
+      "articulationLengths": [
+        0.5,
+        1,
+        0.2
+      ],
+      "joints": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "printableBetaDegrees": 60
+    },
+    "G": {
+      "entry": "?lab=v2&family=G",
+      "sphere": "PARTIAL",
+      "lengths": [
+        1,
+        0.6,
+        0.6
+      ],
+      "target": [
+        1,
+        0,
+        0
+      ],
+      "sweeps": [
+        {
+          "lambdaDegrees": 0,
+          "sectionStatus": "full",
+          "sectionMethod": "Analytical RRS equality section",
+          "lowerDegrees": 360,
+          "upperDegrees": 360,
+          "continuous": true,
+          "intervalCount": 1,
+          "unresolvedCount": 0,
+          "contactDegrees": [],
+          "statusLabel": "Full",
+          "extentLabel": "360.0° of 360° · Analytical RRS equality section"
+        },
+        {
+          "lambdaDegrees": 90,
+          "sectionStatus": "partial",
+          "sectionMethod": "Analytical RRS equality section",
+          "lowerDegrees": 0,
+          "upperDegrees": 0,
+          "continuous": true,
+          "intervalCount": 0,
+          "unresolvedCount": 0,
+          "contactDegrees": [
+            0,
+            180
+          ],
+          "statusLabel": "Partial · isolated directions",
+          "extentLabel": "0.0° of 360° · Analytical RRS equality section"
+        }
+      ],
+      "planeFrames": 64,
+      "jointFrames": 60,
+      "articulationLengths": [
+        1,
+        0.6,
+        0.3
+      ],
+      "joints": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "printableBetaDegrees": 0
+    }
+  },
+  "recordedPoses": {
+    "count": 248,
+    "rawSha256": "e3a79597a8d5f7c0b62141218862caa456d01e1b04fd37079f7b73de43bdce68"
+  },
+  "artifacts": {
+    "F-plane-comparison.gif": {
+      "family": "F",
+      "widthPx": 965,
+      "heightPx": 702,
+      "frames": 64,
+      "frameDurationMs": 120,
+      "sha256": "2ab6a336744345edf431735f1d491d94ba0feadb013b6fa59a4af7e0b56f2b24"
+    },
+    "F-articulated-joint-demo.gif": {
+      "family": "F",
+      "widthPx": 965,
+      "heightPx": 614,
+      "frames": 60,
+      "frameDurationMs": 120,
+      "sha256": "d07b7a03b36fdfeb78a3370a06c54738597e0266186358dcadd6fd444e52bc32"
+    },
+    "F-pointing-slide.pdf": {
+      "family": "F",
+      "pages": 1,
+      "widthPt": 792.0,
+      "heightPt": 612.0,
+      "sha256": "632c2b5903c5e121731dd549b19f1710cba8bf32a857f19777e318c4e52d594d"
+    },
+    "G-plane-comparison.gif": {
+      "family": "G",
+      "widthPx": 965,
+      "heightPx": 702,
+      "frames": 64,
+      "frameDurationMs": 120,
+      "sha256": "ff2c98c2073a17f13df7b5c2421c41573d43eaf8ec03d69bd15fe8059cdb2704"
+    },
+    "G-articulated-joint-demo.gif": {
+      "family": "G",
+      "widthPx": 965,
+      "heightPx": 614,
+      "frames": 60,
+      "frameDurationMs": 120,
+      "sha256": "7d587d4f0d0d841a0bd6c2f50c6fe2f594e2854047166a738a377d671615344d"
+    },
+    "G-pointing-slide.pdf": {
+      "family": "G",
+      "pages": 1,
+      "widthPt": 792.0,
+      "heightPt": 612.0,
+      "sha256": "ebc5e6f1ea6c16c7272774d3f72aa83a2dfc575a72de4a0e24fa66e9eb44f8ca"
+    }
+  }
+}
