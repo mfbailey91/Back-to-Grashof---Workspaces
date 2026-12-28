@@ -33,7 +33,7 @@ ANCHORS = {
 }
 ANALYTICAL = ("analytical", "boundary", "boundary_reader", "geometry", "fidelity", "isolation", "partition", "patches")
 TOPOLOGY = ("topology", "topology_bounds", "topology_holds")
-SURFACE = ("fidelity", "section_areas", "surface", "surface_assets", "surface_controls", "surface_sections", "surface_study")
+SURFACE = ("fidelity", "section_areas", "surface", "surface_assets", "surface_controls", "surface_figures", "surface_sections", "surface_study")
 MODULES = {
     "analytical": ANALYTICAL,
     "topology": TOPOLOGY,
@@ -160,7 +160,7 @@ def build_lane(stage, args, directory):
         return family_module(stage).produce(args.previous,args.integration,args.kit,args.brief,
                                             args.baseline,args.plan,directory)
     if stage=="surface":
-        return family_module("surface_study").produce(args.previous,args.integration,args.kit,args.brief,
+        return family_module("surface_study").produce(args.previous,args.integration,args.kit,args.plan,
                                                       args.baseline,args.review,directory)
     atlas = import_module("uru_02g5_atlas")
     topology = args.output/"topology"
@@ -195,7 +195,7 @@ def read_lane(stage,args,directory):
     if stage=="analytical":
         return family_module(stage).verify(directory,source=(args.previous,args.integration,args.kit,args.brief,args.baseline,args.plan))
     if stage=="surface":
-        return family_module("surface_study").verify(args.previous,args.integration,args.kit,args.brief,
+        return family_module("surface_study").verify(args.previous,args.integration,args.kit,args.plan,
                                                      args.baseline,args.review,directory)
     atlas = import_module("uru_02g5_atlas")
     saved = records.read(directory/"atlas-verification.json")
@@ -230,7 +230,7 @@ def lane_identity(stage,args,authority):
             "dependencies": related, "runtime": runtime()}
 
 
-def checked_stage(stage,args,authority):
+def stage_record(stage,args,authority):
     directory = args.output/stage
     envelope = records.unseal(records.read(seal_path(args,stage)))
     identity = lane_identity(stage,args,authority)
@@ -238,9 +238,15 @@ def checked_stage(stage,args,authority):
             and envelope["identity"]==identity, f"{stage} source or inputs differ from verified stage")
     work = records.inventory(directory)
     require(envelope["files"]==work, f"{stage} installed file inventory changed")
+    return envelope
+
+
+def checked_stage(stage,args,authority):
+    envelope = stage_record(stage,args,authority)
+    directory = args.output/stage
     decision = read_lane(stage,args,directory)
     require(envelope["semantic_receipt"]==records.digest(decision)
-            and records.inventory(directory)==work,
+            and records.inventory(directory)==envelope["files"],
             f"{stage} independent semantic readback differs")
     if args.browser and stage=="delivery":
         live = import_module("uru_02g5_atlas").offline(directory,args.baseline,browser=True,replay=True,surface=surface_input(args))
@@ -266,7 +272,7 @@ def install(stage,args,authority):
                  "files": records.inventory(target), "semantic_receipt": records.digest(decision),
                  "source_head_at_start": head, "elapsed_seconds": perf_counter()-begin,
                  "prepared_payload": args.prepared_stage is not None,
-                 "scope": decision.get("decision",decision.get("status","in-lane-evidence"))
+                 "scope": decision.get("decision",decision.get("status",decision.get("qualification","in-lane-evidence")))
                            if isinstance(decision,dict) else "in-lane-evidence"}
         if isinstance(decision,dict) and "browser" in decision:
             stamp["browser"] = decision["browser"]
@@ -333,7 +339,7 @@ def archive_members(path, expected):
 
 
 def package(args, authority):
-    available = {stage: checked_stage(stage,args,authority) for stage in STAGES if (args.output/stage).is_dir()}
+    available = {stage: stage_record(stage,args,authority) for stage in STAGES if (args.output/stage).is_dir()}
     require(available,"no verified lanes to package")
     path = args.output/PACKAGE
     ledger = args.output/"SHA256SUMS"
