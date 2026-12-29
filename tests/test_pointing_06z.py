@@ -4,6 +4,7 @@ from fractions import Fraction as Q
 
 import numpy as np
 import pointing_06z as pilot
+import pytest
 
 from grashof_workspace.pointing_families.lwr06k import benchmark06z as bench
 from grashof_workspace.pointing_families.lwr06k import screws
@@ -80,3 +81,9 @@ def test_continuous_area_only_uses_exact_scope():
     assert pilot.prove_area(item)["upper_sr"] == "4*pi"
     item["voxel"] = {"center_mm":[0,0,0]}
     assert pilot.prove_area(item)["upper_sr"] == "0"
+
+def test_witness_readback_rejects_exact_outside_shoulder_cap():
+    item = {"voxel":{"center_mm":["346.4101615138",0,-590]},"tool":0,"task":"center"}
+    rays = ((Q(0),Q(0),Q(-1)),)
+    with pytest.raises(ValueError,match="contradicts a numerical witness"):
+        pilot._verify_heading_grades((item,rays,[False],[True]))
