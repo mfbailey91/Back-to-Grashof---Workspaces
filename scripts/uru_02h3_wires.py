@@ -3,7 +3,7 @@
 
 import argparse
 from collections import Counter, defaultdict
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from fractions import Fraction as Q
 from itertools import pairwise
 from math import dist
@@ -31,6 +31,25 @@ LIFT_TOLERANCE = 2e-12
 CANDIDATE_FIELDS = {"schema", "boundary_sha256", "physical_id", "level", "target_model_unit",
                     "vertices", "triangles", "triangle_faces", "triangle_uv", "vertex_ancestry",
                     "edges", "metrics"}
+
+
+@dataclass(frozen=True)
+class WireScope:
+    stage: str
+    case: str
+    physical_id: str | None = None
+    models_sha256: str | None = None
+
+    def schema(self, kind):
+        return "uru." + self.stage.lower().replace(".", "") + f".{kind}.v1"
+
+    def binding(self):
+        if self.models_sha256 is None:
+            return {}
+        return {"case": self.case, "models_sha256": self.models_sha256}
+
+
+ARM02 = WireScope(STAGE, "02-typical90")
 
 
 def check_seams(graph, profile, supports, seams, xyz):
@@ -128,12 +147,17 @@ def check_ancestry(candidate, shared):
                 raise ValueError("detached interior chart ancestry")
 
 
-def read_inputs(candidate_path, graph_path):
+def read_inputs(candidate_path, graph_path, *, scope=ARM02):
     boundary_packet = records.unseal(records.read(graph_path))
     graph = boundary_packet["graph"]
     physical = graph["model"]["physical"]
     arm02.reopen(graph, physical)
     profile = arm_support.bind(physical)
+    if scope.physical_id is None:
+        if graph["model"]["kind"] != "arm02-typical90":
+            raise ValueError("02H.3 wire reader requires the original Arm 02 analytical graph")
+    elif profile.identity != scope.physical_id:
+        raise ValueError("candidate graph differs from the selected ordered model")
     supports = {s["id"]: s for s in graph["supports"]}
     sealed = records.read(candidate_path)
     body = records.unseal(sealed)
@@ -164,12 +188,12 @@ def read_inputs(candidate_path, graph_path):
     return graph, profile, supports, body, xyz, faces, shared
 
 
-def write_wires(folder, level, xyz, faces):
-    return assets.candidate(folder, "02-typical90", "FL", level, Mesh(xyz, faces, np.empty((0, 3))))
+def write_wires(folder, level, xyz, faces, *, case=ARM02.case):
+    return assets.candidate(folder, case, "FL", level, Mesh(xyz, faces, np.empty((0, 3))))
 
 
-def descriptor(level, triangles_count):
-    key = f"02-typical90-FL-L{level}"
+def descriptor(level, triangles_count, *, case=ARM02.case):
+    key = f"{case}-FL-L{level}"
     return {"level": level, "key": key, "mesh": f"assets/{key}.js", "obj": f"assets/{key}.obj",
             "triangles": triangles_count}
 
@@ -210,10 +234,10 @@ def check_legacy_mapping(fmt, xyz, faces, realized, reread, coords):
         raise ValueError("literal OBJ coordinate differs from its contracted legacy encoding")
 
 
-def manifest_body(folder, item, candidate_path, candidate, shared):
+def manifest_body(folder, item, candidate_path, candidate, shared, *, scope=ARM02):
     material = str(Path(item["obj"]).with_suffix(".mtl"))
     return {
-        "schema": SCHEMA, "stage": STAGE, "wire": item,
+        "schema": scope.schema("wires"), "stage": scope.stage, "wire": item, **scope.binding(),
         "physical_id": candidate["physical_id"], "boundary_sha256": candidate["boundary_sha256"],
         "candidate_file_sha256": records.sha(candidate_path), "format_sha256": wire_hashes(folder, item),
         "obj_material": {"path": material, "sha256": records.sha(records.member(folder, material))},
@@ -280,10 +304,10 @@ def snapshot(profile, supports, body, coords, report, focus):
     return snapshots
 
 
-def audit_wire(profile, supports, body, coords, fmt, budget):
+def audit_wire(profile, supports, body, coords, fmt, budget, *, scope=ARM02):
     owners, faces = body["triangle_faces"], body["triangles"]
     audit = validation.audit(coords, faces, expected_shells=1, face_ancestry=owners, max_candidate_pairs=budget,
-                             stage=f"02H.3 {fmt}")
+                             stage=f"{scope.stage} {fmt}")
     topology = asdict(audit)
     topology["issue_counts"] = dict(Counter(issue.kind for issue in audit.issues))
     topology["issues"] = topology["issues"][:12]
@@ -304,11 +328,11 @@ def audit_wire(profile, supports, body, coords, fmt, budget):
     }
 
 
-def build(args):
-    _, _, _, data, xyz, faces, shared = read_inputs(args.candidate, args.graph)
+def build(args, *, scope=ARM02):
+    _, _, _, data, xyz, faces, shared = read_inputs(args.candidate, args.graph, scope=scope)
     attempt = Path(mkdtemp(prefix=f"{args.output.name}-attempt-", dir=args.output.parent))
-    item = write_wires(attempt, data["level"], xyz, faces)
-    receipt = records.sealed(manifest_body(attempt, item, args.candidate, data, shared))
+    item = write_wires(attempt, data["level"], xyz, faces, case=scope.case)
+    receipt = records.sealed(manifest_body(attempt, item, args.candidate, data, shared, scope=scope))
     records.write(attempt / "wire.json", receipt)
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -316,12 +340,13 @@ def build(args):
     return {"wire": item, "geometry": "PENDING_INDEPENDENT_AUDIT", "receipt_sha256": receipt["sha256"]}
 
 
-def verify(args):
-    _, profile, supports, data, xyz, faces, shared = read_inputs(args.candidate, args.graph)
+def verify(args, *, scope=ARM02):
+    _, profile, supports, data, xyz, faces, shared = read_inputs(args.candidate, args.graph, scope=scope)
     saved = records.unseal(records.read(records.member(args.output, "wire.json")))
     checked_hashes(args.output, saved)
-    item = descriptor(data["level"], len(faces))
-    if records.encoded(saved) != records.encoded(manifest_body(args.output, item, args.candidate, data, shared)):
+    item = descriptor(data["level"], len(faces), case=scope.case)
+    expected = manifest_body(args.output, item, args.candidate, data, shared, scope=scope)
+    if records.encoded(saved) != records.encoded(expected):
         raise ValueError("changed wire identity, transform, source or analytical trim receipt")
     receipts = {}
     formats = args.formats or REPRESENTATIONS
@@ -333,28 +358,32 @@ def verify(args):
         else:
             realized, reread, coords = decoded(args.output, item, fmt)
             check_legacy_mapping(fmt, xyz, faces, realized, reread, coords)
-        receipt = audit_wire(profile, supports, data, coords, fmt, args.max_candidate_pairs)
+        receipt = audit_wire(profile, supports, data, coords, fmt, args.max_candidate_pairs, scope=scope)
         receipt["source_delta_linf_model_units_estimate"] = float(np.max(np.abs(realized - xyz)))
         receipts[fmt] = receipt
     return {
-        "stage": STAGE, "schema": "uru.02h3.wire-audit.v1", "physical_id": data["physical_id"],
+        "stage": scope.stage, "schema": scope.schema("wire-audit"), "physical_id": data["physical_id"],
+        **scope.binding(),
         "level": data["level"], "candidate_file_sha256": saved["candidate_file_sha256"],
         "boundary_sha256": data["boundary_sha256"], "format_sha256": saved["format_sha256"],
         "records": receipts, "shared_incidence": shared,
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def command_parser(stage, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("action", choices=("build", "verify", "resume"))
-    parser.add_argument("--stage", choices=(STAGE,), required=True)
+    parser.add_argument("--stage", choices=(stage,), required=True)
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--graph", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--format", action="append", choices=REPRESENTATIONS, dest="formats")
     parser.add_argument("--max-candidate-pairs", type=int)
     parser.add_argument("--receipt", type=Path)
-    args = parser.parse_args()
+    return parser
+
+
+def execute(parser, args, *, scope=ARM02):
     should_build = args.action == "build" or (args.action == "resume" and not args.output.exists())
     if args.max_candidate_pairs is not None and args.max_candidate_pairs < 0:
         parser.error("pair budget must be nonnegative")
@@ -362,7 +391,7 @@ def main():
         raise FileExistsError(args.receipt)
     if should_build and args.output.exists():
         raise FileExistsError(args.output)
-    result = build(args) if should_build else verify(args)
+    result = build(args, scope=scope) if should_build else verify(args, scope=scope)
     if args.receipt:
         with args.receipt.open("xb") as stream:
             stream.write(records.encoded(records.sealed(result)))
@@ -371,6 +400,11 @@ def main():
                         "orientation": row["orientation"]}
                   for fmt, row in result["records"].items()}
     print(records.encoded(result).decode().strip())
+
+
+def main():
+    parser = command_parser(STAGE, __doc__)
+    execute(parser, parser.parse_args())
 
 
 if __name__ == "__main__":
