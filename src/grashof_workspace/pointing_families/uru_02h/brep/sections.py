@@ -116,17 +116,21 @@ def _primitive_locations(model,p,d,budget):
 
 
 def _cluster(positions, roots_):
-    extras = [(t,t,None) for t in positions]
+    anchors = set(positions)
+    extras = [(t,t,None) for t in anchors]
     candidates = [(root.lo,root.hi,(root,grade,ids)) for root,grade,ids in roots_]
     grouped = []
     for lo,hi,item in sorted(extras+candidates,key=lambda v:(v[0],v[1])):
         if grouped and lo <= grouped[-1][1]:
             old, right, contents = grouped[-1]
-            if item is not None:
-                contents.append(item)
-            grouped[-1] = (old,max(right,hi),contents)
-        else:
-            grouped.append((lo,hi,[] if item is None else [item]))
+            # Non-singleton root boxes may meet a rational panel boundary.
+            # Retain the anchor even when the root order remains unknown.
+            if not (lo == right and lo in anchors and (old != right or lo != hi)):
+                if item is not None:
+                    contents.append(item)
+                grouped[-1] = (old,max(right,hi),contents)
+                continue
+        grouped.append((lo,hi,[] if item is None else [item]))
     return grouped
 
 
@@ -150,7 +154,7 @@ def _event(band, marks, left, right, grade, p, d, arm):
         "parameter": _wire((lo,hi)), "location": enclosure, "dimension": 0,
         "left": left, "point": point, "right": right, "features": sorted(chosen),
         "supports": sorted(supports), "reflections": reflected,
-        "request": [name for t,name in marks if lo <= t <= hi],
+        "request": [name for t,name in marks if exact and t == lo],
         "unresolved_carriers": sorted({r.event for r,_,_ in items}) if not known_point and point != "NO" else [],
     }
 
@@ -177,7 +181,7 @@ def _strata(events):
             start = None
         if right == "YES" and (left != "YES" or point != "YES"):
             start = j
-        if point == "YES" and left != "YES" and right != "YES":
+        if point == "YES" and left in ("NO",OUTSIDE) and right in ("NO",OUTSIDE):
             contacts.append(j)
     return spans,contacts,unresolved
 
@@ -229,11 +233,17 @@ def line(graph, start, finish, *, root_budget=MAX_BUDGET):
 
             candidates, coincident = _primitive_locations(model,a,d,root_budget)
         groups = _cluster(positions,candidates)
-        cells = [OUTSIDE,*(grade(t,t) for t in ((x[1]+y[0])/2 for x,y in pairwise(groups))),OUTSIDE]
+        cells = [OUTSIDE]
+        for left,right in pairwise(groups):
+            lo,hi = left[1],right[0]
+            mid = (lo+hi)/2
+            cells.append(grade(mid,mid) if lo < hi else "OPEN")
+        cells.append(OUTSIDE)
         events = [_event(row,marks,cells[j],cells[j+1],grade,a,d,arm) for j,row in enumerate(groups)]
         # Keep true events and reflection bookkeeping. Remove dormant carrier
         # roots only when the independently evaluated section grade is uniform.
         events = [e for e in events if (e["request"] or e["features"] or e["reflections"]
+                                      or e["unresolved_carriers"]
                                       or not e["left"] == e["point"] == e["right"])]
     if a != p:
         events = _reverse(events)

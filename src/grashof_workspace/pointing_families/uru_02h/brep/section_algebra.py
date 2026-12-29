@@ -1,12 +1,13 @@
 """Rational real roots and directed enclosures for analytic wire sections."""
 
+from dataclasses import replace
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import pairwise
 from math import isqrt
 
 from ...uru_02f._predicate_math import Interval as I
-from ...uru_02g5.isolation import Root, isolate
+from ...uru_02g5.isolation import Root, horner, isolate, sign
 
 P = I.point
 RESOLUTION = Q(1, 2**112)
@@ -109,7 +110,7 @@ def _sturm_roots(name, poly, lo, hi, budget):
         budget -= 1
         if left <= right:
             continue
-        if left-right == 1 and b-a <= RESOLUTION and a not in exact and b not in exact:
+        if left-right == 1 and b-a <= RESOLUTION and lo < a < b < hi and a not in exact and b not in exact:
             roots.append(Root(name, a, b, True))
             continue
         m = (a+b)/2
@@ -133,15 +134,64 @@ def _quadratic(poly):
     return [mid] if determinant == 0 else [mid-half, mid+half]
 
 
+def _separate_boundary(root, poly, low, high, budget):
+    """Refine a certified box that still includes a rational segment anchor."""
+    lo, hi = root.lo, root.hi
+    if not root.unique or lo == hi or (lo > low and hi < high):
+        return root, budget
+    left, right = horner(poly, P(lo)), horner(poly, P(hi))
+    if left == P(0) or right == P(0):
+        contact = lo if left == P(0) else hi
+        return replace(root, lo=contact, hi=contact), budget
+    sl, sr = sign(left), sign(right)
+    if sl*sr < 0:
+        for anchor, from_left in ((low, True), (high, False)):
+            if anchor != (lo if from_left else hi):
+                continue
+            anchor_sign = sl if from_left else sr
+            scan = hi if from_left else lo
+            while budget:
+                mid = (anchor+scan)/2
+                value = horner(poly, P(mid))
+                budget -= 1
+                if value == P(0):
+                    return replace(root, lo=mid, hi=mid), budget
+                sm = sign(value)
+                if sm == anchor_sign:
+                    if from_left:
+                        lo = mid
+                    else:
+                        hi = mid
+                    break
+                if sm:
+                    if from_left:
+                        hi = mid
+                    else:
+                        lo = mid
+                # An uncertain midpoint cannot replace the certified
+                # bracket, but it is safe to probe closer to the anchor.
+                scan = mid
+    if lo == low or hi == high:
+        return replace(root, lo=lo, hi=hi, unique=False,
+                       reason="root ordering at segment anchor unresolved"), budget
+    return replace(root, lo=lo, hi=hi), budget
+
+
 def roots(name, intervals, low, high, budget):
     """Use exact Sturm counts for rational carriers and directed Bernstein otherwise."""
     if not all(c.lo == c.hi for c in intervals):
-        return isolate(name, intervals, low, high, RESOLUTION, budget=budget)[0]
+        boxes, used = isolate(name, intervals, low, high, RESOLUTION, budget=budget)
+        refined = []
+        remaining = max(0, budget-used)
+        for box in boxes:
+            box, remaining = _separate_boundary(box, intervals, low, high, remaining)
+            refined.append(box)
+        return refined
     poly = _trim(c.lo for c in intervals)
     if len(poly) < 2:
         return []
     if len(poly) < 4:
         values = _quadratic(poly)
-        if all(not (r.lo < low <= r.hi or r.lo <= high < r.hi) for r in values):
+        if all(r.lo == r.hi or not (low in r or high in r) for r in values):
             return [Root(name, v.lo, v.hi, True) for v in values if low <= v.lo <= v.hi <= high]
     return _sturm_roots(name, poly, low, high, budget)
