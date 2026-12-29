@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 from grashof_workspace.pointing_families.uru_02f5e.registry import make_profile, physical_id
 from grashof_workspace.pointing_families.uru_02g1.records import unique_object
 from grashof_workspace.pointing_families.uru_02g2 import records
+from grashof_workspace.pointing_families.uru_02g5 import boundary_reader
 from grashof_workspace.pointing_families.uru_02h import sections
 
 
@@ -86,7 +87,8 @@ def verify(path, models, requests, reference, check_reversal):
         for key in ("physical_id", "start", "finish"):
             if request[key] != body[key]:
                 raise ValueError(f"section request {request_id} differs in {key}")
-        if body["root_budget"] != request.get("root_budget", sections.DEFAULT_BUDGET):
+        requested_budget = request.get("root_budget", sections.DEFAULT_BUDGET)
+        if type(requested_budget) is not int or body["root_budget"] != requested_budget:
             raise ValueError("section differs from frozen request root budget")
         physical = models[request["physical_id"]]
         sections.reopen(physical, body)
@@ -96,6 +98,7 @@ def verify(path, models, requests, reference, check_reversal):
         summary["unresolved_events"] += sum(e["location"] == "UNRESOLVED" for e in body["events"])
         if reference is not None:
             old = reference[i]["packet"]
+            boundary_reader.reopen(physical, old)
             if any(body[key] != old[key] for key in ("physical_id", "start", "finish")) or not same_strata(body, old):
                 raise ValueError(f"historical section differs at {request_id}")
             summary["reference_matches"] += 1

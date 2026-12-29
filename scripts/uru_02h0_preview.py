@@ -84,30 +84,50 @@ def open_archive(archive_path, row, *, recover_to=None):
         open_archive(archive_path, row, recover_to=Path(folder) / "inspection")
 
 
+# Independent expectations for check_uru_02h0_preview.cjs. Checking a
+# self-reported subset cannot establish the complete offline regression.
+DOWNLOADS = {
+    "rear-equality.json": (["-1.4", "0", "1.6"], "YES", "NO"),
+    "rear-equality-reflected.json": (["-1.4", "0", "-1.6"], "YES", "NO"),
+    "rear-equality-exterior.json": (["-1.4000000000000000000000000001", "0", "1.6"], "NO", "NO"),
+    "cap-neighbor.json": (["-1.399", "0", "1.65"], "YES", "NO"),
+    "cap-neighbor-reflected.json": (["-1.399", "0", "-1.65"], "YES", "NO"),
+    "rear-y-gap.json": (["-.99", ".2", "1.6"], "YES", "NO"),
+    "rear-y-gap-reflected.json": (["-.99", "-.2", "1.6"], "YES", "NO"),
+    "full-pointing.json": (["-1", "0", "1.6"], "YES", "YES"),
+    "outside.json": (["3.000001", "0", "0"], "NO", "NO"),
+}
+
+
 def replay_downloads(folder, row):
     from grashof_workspace.pointing_families.uru_02h.point import verify_point
 
     result = records.read(folder / "browser.json")
-    if result["offline"] is not True or result["errors"] or result["remote"]:
+    if (result["offline"] is not True or result["errors"] != [] or result["remote"] != []
+            or not isinstance(result["browser"], str) or not result["browser"].strip()):
         raise ValueError("browser did not run cleanly offline")
+    if not isinstance(result["downloads"], list) or len(result["downloads"]) != len(DOWNLOADS):
+        raise ValueError("incomplete offline download roster")
     summary = []
     seen = set()
     for report in result["downloads"]:
         file = report["file"]
-        if Path(file).name != file or file in seen:
+        if file not in DOWNLOADS or file in seen:
             raise ValueError("invalid or duplicate download identifier")
+        if (report["submitted_tip"], report["reach"], report["full_pointing"]) != DOWNLOADS[file]:
+            raise ValueError("detached offline tip or expected grades")
         seen.add(file)
         download = records.member(folder, file)
         packet = records.read(download)
         readback = verify_point(packet, row, expected_tip=report["submitted_tip"])
+        if readback["status"] != "COMPLETE":
+            raise ValueError("incomplete offline witness or proof")
         if packet["reach"] != report["reach"] or packet["full_pointing"] != report["full_pointing"]:
             raise ValueError("the downloaded grade differs from browser evidence")
         summary.append({"file": file, "sha256": records.sha(download), "reach": packet["reach"],
                         "full_pointing": packet["full_pointing"], "tip": packet["tip"],
                         "status": readback["status"], "active_features": readback["active_features"],
                         "residuals": readback["residuals"]})
-    if not summary:
-        raise ValueError("no actual downloads to verify")
     return {"browser": result["browser"], "offline": True, "downloads": summary}
 
 

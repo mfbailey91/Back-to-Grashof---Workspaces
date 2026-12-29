@@ -1,8 +1,9 @@
 """Independent reader for the 02H.0 offline Typical90 point packet."""
 
 from fractions import Fraction
-from math import dist, hypot, isfinite
+from math import ceil, dist, floor, hypot, isfinite
 
+from ..uru_02f._predicate_math import Interval as I
 from ..uru_02f1.request import physical_input
 from ..uru_02f3.directions import verify_heading
 from ..uru_02f3.rays import parse_ray
@@ -70,7 +71,45 @@ def _meridian(profile, p):
     return radial_upper, in_chart and polar_lower >= 0 and polar_upper >= 0, sorted(owners), clearances
 
 
-def _grades(physical, p, profile, radial_upper, cap_admits):
+def _wire_full(profile, p, chart):
+    """Bind an ambiguous meridian readback to the submitted chart's 88-bit grade.
+
+    Used only to distinguish OPEN from a sharper grade. All decisive results
+    still require a separate physical proof from the clipped meridian reader.
+    """
+    grid = 2**88
+
+    def rounded(bound):
+        return I(Q(floor(grid*bound.lo), grid), Q(ceil(grid*bound.hi), grid))
+
+    def box(name):
+        return rounded(I(*map(Q, chart[name])))
+
+    a, b, c = profile.lengths
+    x, y, z = p
+    X, Y, Z, C = (rounded(I.point(v)) for v in (-x, abs(y), abs(z), c))
+    radius2 = sum(v*v for v in p)
+    r2 = rounded(X.square()) + rounded(Y.square()) + rounded(Z.square())
+    inner = r2 - rounded((box("fold") + C).square())
+    if radius2 > profile.outer**2 or inner.hi < 0:
+        return "NO"
+    u = (b*b + c*c - x*x - y*y - (abs(z)-a)**2)/(2*b)
+    h = rounded(box("cos")*X) + rounded(box("sin")*Y)
+    d = rounded(box("cos")*Y) - rounded(box("sin")*X)
+    if u >= c or h.hi <= 0:
+        angle = "YES"
+    elif d.hi <= 0 and h.lo > 0:
+        angle = "NO"
+    elif d.lo > 0:
+        U = rounded(I.point(max(Q(0), u)))
+        margin = rounded(d.square()) + rounded(U.square()) - rounded(C.square())
+        angle = "YES" if margin.lo >= 0 else "NO" if margin.hi < 0 and h.lo > 0 else "OPEN"
+    else:
+        angle = "OPEN"
+    return "OPEN" if inner.lo < 0 and angle != "NO" else angle
+
+
+def _grades(physical, p, profile, radial_upper, cap_admits, chart):
     reach, full = typical_verify.read_point(physical, p)
     if radial_upper < 0:
         return "NO", "NO"
@@ -84,8 +123,17 @@ def _grades(physical, p, profile, radial_upper, cap_admits):
         if reach == "NO":
             raise ValueError("closed polar branch conflicts with the independent meridian")
         reach = "YES"
-    if full != patches.classify(profile, p, reader=True):
+    sharp = patches.classify(profile, p, reader=True)
+    # The legacy meridian reader and the browser use lower-precision
+    # enclosures than the clipped patch reader. OPEN is a lack of separation,
+    # not a contradictory physical verdict. Preserve an honest unresolved
+    # packet and require independent support for every decisive assertion.
+    if full != "OPEN" and sharp != "OPEN" and full != sharp:
         raise ValueError("independent full-pointing readers disagree")
+    if full == "OPEN":
+        full = _wire_full(profile, p, chart)
+        if full != "OPEN" and full != sharp:
+            raise ValueError("unsupported full-pointing grade at chart precision")
     return reach, full
 
 
@@ -164,7 +212,7 @@ def verify_point(artifact, row, expected_tip=None):
     if list(map(str, p)) != packet["tip"] or expected_tip is not None and _tip(expected_tip) != p:
         raise ValueError("point receipt changed the exact authored tip")
     radius, cap, features, clearance = _meridian(profile, p)
-    reach, full = _grades(physical, p, profile, radius, cap)
+    reach, full = _grades(physical, p, profile, radius, cap, row["chart"])
     if (packet["reach"], packet["full_pointing"]) != (reach, full):
         raise ValueError("point receipt changed an independent physical grade")
     if packet["active_features"] != features or packet["clearance"] != clearance:

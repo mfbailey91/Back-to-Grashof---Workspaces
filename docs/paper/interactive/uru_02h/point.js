@@ -114,6 +114,26 @@
       }
     }
 
+    // In the rear yaw gap, intersect the radius-c wrist sphere with the
+    // nearer closed sagittal plane. The two radial extremes on that circle
+    // give constructive wrist candidates even when the heading cone is tiny.
+    // A candidate still has to pass the inverse, all stops and FK.
+    const c = lengths[2];
+    const yawGap = (180 - stops[0][1]) / DEG;
+    const normal = [-Math.sin(yawGap), (p[1] < 0 ? 1 : -1) * Math.cos(yawGap), 0];
+    const side = p[0] * normal[0] + p[1] * normal[1];
+    if (side > 0 && side <= c) {
+      const along = unit(p.map((value, i) => value - side * normal[i]));
+      const span = Math.sqrt((c - side) * (c + side));
+      if (along) {
+        for (const sign of [-1, 1]) {
+          const direction = unit(normal.map((value, i) => side * value + sign * span * along[i]));
+          const hit = solve(direction);
+          if (hit) return hit;
+        }
+      }
+    }
+
     const directions = [[-1, 0, 0], [1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     if (radial) directions.unshift(radial, radial.map(value => -value));
     for (let i = 0; i < 64; i++) {
@@ -140,7 +160,7 @@
     const canonical = values.map(A.exact);
     const tip = canonical.map(A.canonical);
     const p = canonical.map(A.number);
-    if (p.some(value => !Number.isFinite(value) || Math.abs(value) > 1e6))
+    if (canonical.some(([n, d]) => n < -1000000n * d || n > 1000000n * d))
       throw Error("Coordinates exceed the admitted point domain.");
     const exactLengths = row.physical.abc.map(A.exact);
     if (JSON.stringify(exactLengths.map(A.canonical)) !== JSON.stringify(row.chart.abc))

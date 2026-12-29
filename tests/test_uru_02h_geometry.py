@@ -52,6 +52,18 @@ def test_inverted_shell_and_chart_inversion():
     assert [(issue.kind, issue.faces) for issue in issues] == [("inverted-chart", (0,))]
 
 
+def test_uncertain_chart_does_not_mask_reversed_shell():
+    # First normal lies in the face. The other three agree with the reversed shell.
+    normals = [(1, 0, 0), (0, 1, 0), (-1, -1, -1), (1, 0, 0)]
+    observed = audit(TETRA, [face[::-1] for face in FACES], chart_normals=normals)
+    assert observed.verdict == "REJECT"
+    assert kinds(observed) == {"chart-undecided", "shell-orientation"}
+    assert observed.shells[0].depth == 0
+    control = audit(TETRA, FACES, chart_normals=[tuple(-v for v in n) for n in normals])
+    assert control.verdict == "PARTIAL"
+    assert kinds(control) == {"chart-undecided"}
+
+
 def test_vertex_link_must_be_one_cycle_even_when_no_edge_has_a_defect():
     vertices = TETRA + [(-2, 0, 0), (0, -2, 0), (0, 0, -2)]
     remap = [0, 4, 5, 6]

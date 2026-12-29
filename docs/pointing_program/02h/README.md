@@ -34,6 +34,51 @@ of candidate triangle pairs, geometric audits on complete control meshes and
 the ancestry of a failing export. The six registered failures remain holds for
 the affected wires. The 02G.5 coupled-profile ledger is a separate result.
 
+## Corrective review of the 02H.0 checkpoint
+
+The starting revision for this pass was `5498daeaeef6e7d91a12a38f79bc8a66763adae3`.
+The scope is unchanged. Historical 02G.5 and initial 02H.0 packets retain their
+original readers. Rebuild changed successor receipts from their exact requests.
+
+### Signed equatorial sections
+
+For constant negative x and |z| = a, write X = −x and Y = |y| on one signed
+half-line, C = cos(10°) and S = sin(10°). Where the entire request is strictly
+inside the radial shell and X < C(b−c), the rear sector up to d = 0 is legal
+because its radius is at most X/C. In the lateral chart with 0 < h < b, d < c
+and u > 0, the meridian residual factors by rotation into
+
+    (h−b)² + d² − c² = (Y−bS)² − D,     D = c² − (X−bC)².
+
+Strictly negative D proves one continuous span. Strictly positive D permits a
+gap only after proving both roots are interior, on the active branch and
+disjoint. The writer isolates the cosine by a triple-angle polynomial. The
+reader isolates the sine separately and completes the square. Both enclosures
+must agree. The width selector controls dispatch only. The symbolic tangent
+uses its own receipt. Unsupported cases use the general arrangement.
+
+The exact axial reduction keeps the radial boundaries and the coincident rear
+join. The polar tangent plane keeps the pole as a singleton if the request
+hits it. When a finite budget exhausts or a box absorbs an endpoint the
+general arrangement preserves both endpoints and holds the span OPEN.
+A historical section used for comparison must itself reopen.
+
+### Point and geometry evidence
+
+The signed wrist sphere intersects the limiting yaw plane in a circle. Its
+radial extrema give two additional candidate headings. The inverse and
+independent FK checks still enforce the physical stops. A finite-precision
+chart OPEN is incomplete. If the independent coarse reader is inconclusive,
+the chart's 88-bit interval calculation binds its recorded grade and the
+sharper physical reader must support any decisive answer. The fixed browser
+test requires the nine named queries, their expected grades and complete
+evidence for each. Individual queries can still use `verify_point`.
+
+Run the pinned six-pair geometry gate with `--require-baseline` and both prior
+paths. With that flag the roster, emitted faces, source trace, first failing
+step and final intersections must agree. Custom subset replays are diagnostics.
+No topology or whole-mesh acceptance follows from detecting the six pairs.
+
 ## Commands
 
 The original package stays outside the branch. Point the shell variables below
@@ -42,7 +87,7 @@ folder. Run from a clean 02H.0 worktree. The original 02G.5 worktree is used
 by the historical replay script.
 
 ```sh
-export PYTHONPATH="$PWD/src"
+export PYTHONPATH="$PWD/src:$PWD/scripts"
 export PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 parent="$PROJECT/outputs/uru_02g5_002"
@@ -54,6 +99,10 @@ python scripts/uru_02h_sections.py build \
 python scripts/uru_02h_sections.py verify \
   --models "$KIT/inputs/treatment_models.json" --requests "$KIT/inputs/cut_roster.json" \
   --packets "$OUTPUT/sections.jsonl" --baseline "$parent/analytical/boundary-cuts.jsonl" --reversal
+python scripts/uru_02h_geometry_replay.py --require-baseline --run "$parent" \
+  --roster "$KIT/evidence/uru_mesh_readback.json" \
+  --prior-run "$PROJECT/outputs/uru_02g2_handoff" \
+  --prior-kit "$PROJECT/outputs/uru_02g5_inputs_001/02g2-kit" > "$OUTPUT/crossings.json"
 python scripts/uru_02h0_preview.py build --stage 02H.0 \
   --parent-receipt "$parent/SHA256SUMS" --inputs "$parent/delivery/atlas/research-data.json" \
   --output "$OUTPUT/preview"

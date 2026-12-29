@@ -13,6 +13,7 @@ from ..uru_02f._predicate_math import Interval as I
 from ..uru_02g2 import records
 from ..uru_02g2 import triangles as V
 from ..uru_02g5 import boundary, boundary_reader, isolation, partition, patches
+from .sections_equator import near_tangent
 
 SCHEMA = "uru.02h.section.v1"
 DEFAULT_BUDGET = isolation.MAX_BOXES
@@ -35,20 +36,29 @@ class Location:
         )
 
 
-def _places(profile, p, q, budget, *, reader):
-    """Split at exact reflection parameters before isolating signed polynomials."""
+def _reflection_cuts(p, q):
     reflection = {Q(0): [], Q(1): []}
     for i, name in _REFLECTIONS:
         if p[i] != q[i]:
             position = -p[i] / (q[i] - p[i])
             if 0 <= position <= 1:
                 reflection.setdefault(position, []).append(name)
+    return reflection
 
+
+def _places(profile, p, q, budget, *, reader):
+    """Split at exact reflection parameters before isolating signed polynomials."""
+    reflection = _reflection_cuts(p, q)
     roots = set()
     width = partition.READER_WIDTH if reader else partition.WRITER_WIDTH
     if profile.shell != "EMPTY":
         for lo, hi in pairwise(sorted(reflection)):
             for name, polynomial in partition.primitives(profile, p, q, lo, hi, reader=reader).items():
+                if name == "middle-lateral" and p[:2] == q[:2] == (0, 0):
+                    # On the z-axis h = d = 0, so membership is radial.
+                    # The only active middle root has u = c. The exact
+                    # rear-cap equation already supplies that shared join.
+                    continue
                 found, _ = isolation.isolate(name, polynomial, lo, hi, width, budget=budget)
                 roots.update(found)
 
@@ -135,8 +145,55 @@ def _event_grade(location, left, right, band, features):
     return "OPEN"
 
 
+def _polar_plane(profile, p, q, *, reader):
+    """At |z| = outer, the radial inequality forces x = y = 0."""
+    cuts = _reflection_cuts(p, q)
+    direction = V.subtract(q[:2], p[:2])
+    if reader:
+        # Independently minimize squared distance to the axis.
+        t = -V.dot(p[:2], direction) / V.dot(direction, direction)
+    else:
+        axis = 0 if direction[0] else 1
+        t = -p[axis] / direction[axis]
+    pole = (Q(0), Q(0), p[2])
+    if 0 <= t <= 1 and V.segment_point(p, q, t) == pole:
+        cuts.setdefault(t, [])
+    events = []
+    for position, reflections in sorted(cuts.items()):
+        point = V.segment_point(p, q, position)
+        grade = patches.classify(profile, point, reader=reader)
+        # The pole also has h = d = 0 and u = c, the closed rear/middle join.
+        features = ["middle-lateral", "radial-outer", "rear-cap", "rear-join"] if point == pole else []
+        events.append(_event(Location(position, position, (), tuple(reflections)),
+                             OUTSIDE if position == 0 else "NO", grade,
+                             OUTSIDE if position == 1 else "NO", features))
+    return events
+
+
+def _needs_hold(locations):
+    # A box touching a request end cannot stand in for that exact end.
+    # Pending boxes may cover whole cells, even when grade_band is YES.
+    return (locations[0].hi != 0 or locations[-1].lo != 1 or
+            any(root.reason == "root-box budget" for cut in locations for root in cut.roots))
+
+
 def _ordinary(profile, p, q, budget, *, reader):
+    if profile.shell == "NONEMPTY" and p[2] == q[2] and abs(p[2]) == profile.outer:
+        return _polar_plane(profile, p, q, reader=reader)
     locations = _places(profile, p, q, budget, reader=reader)
+    # The independent forms can exhaust different budgets or separate a
+    # near-endpoint root at different widths. On |z| = a the reader also
+    # omits the inactive circle factor, so its own roots alone cannot
+    # detect every writer box touching an endpoint.
+    w = partition.WRITER_WIDTH
+    equator = p[2] == q[2] and abs(p[2]) == profile.a
+    check_both = budget < DEFAULT_BUDGET or equator or any(
+        0 < cut.lo <= w or 1 - w <= cut.hi < 1 for cut in locations
+    )
+    if _needs_hold(locations) or (check_both and _needs_hold(_places(profile, p, q, budget, reader=not reader))):
+        return [_event(Location(t, t, (), tuple(names)),
+                       OUTSIDE if t == 0 else "OPEN", "OPEN", OUTSIDE if t == 1 else "OPEN", [])
+                for t, names in sorted(_reflection_cuts(p, q).items())]
     cells = [OUTSIDE]
     for left, right in pairwise(locations):
         assert left.hi < right.lo
@@ -213,6 +270,16 @@ def _arrange(profile, p, q, budget, *, reader):
             for t, left, right in ((0, OUTSIDE, "OPEN"), (1, "OPEN", OUTSIDE))
         ]
     if profile.shell == "NONEMPTY" and budget == DEFAULT_BUDGET:
+        roots = near_tangent(profile, p, q, reader=reader)
+        if roots is not None:
+            cuts = _reflection_cuts(p, q)
+            events = [_event(Location(Q(0), Q(0), (), tuple(cuts[0])), OUTSIDE, "YES", "YES", [])]
+            for i, bound in enumerate(roots):
+                root = isolation.Root("middle-lateral", bound.lo, bound.hi, True)
+                events.append(_event(Location(bound.lo, bound.hi, (root,)),
+                                     "NO" if i else "YES", "YES", "YES" if i else "NO", [root.event]))
+            events.append(_event(Location(Q(1), Q(1), (), tuple(cuts[1])), "YES", "YES", OUTSIDE, []))
+            return "equatorial-circle", events
         scope = (boundary_reader.independent_rear(profile, p, q) if reader
                  else boundary.rear_scope(profile, p, q))
         if scope is not None:

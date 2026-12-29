@@ -262,7 +262,10 @@ def audit(
         if defect:
             issues.append(defect)
 
-    shells, orientation_issues = _shells(points, active, groups, not issues)
+    # An ambiguous external chart normal does not impede exact shell nesting.
+    # Keep intrinsic orientation failures visible even under that uncertainty.
+    safe_to_nest = all(issue.kind == "chart-undecided" for issue in issues)
+    shells, orientation_issues = _shells(points, active, groups, safe_to_nest)
     issues.extend(orientation_issues)
     uncertain = {"pair-budget", "nesting-unresolved", "chart-undecided"}
     verdict = "ACCEPT"

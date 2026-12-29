@@ -19,6 +19,19 @@ from grashof_workspace.pointing_families.uru_02g3 import endpoints
 from grashof_workspace.pointing_families.uru_02g5 import surface
 from grashof_workspace.pointing_families.uru_02h.validation import inspect_pair
 
+# The frozen 02G.5 release and its independent 02H planning-kit control roster.
+# Keep custom pair diagnostics separate from a full baseline regression.
+BASELINE_ROSTER = "88273efd1c9411d0499d379426b062f3631e74d63481dc62e60127bdc740983c"
+BASELINE_WIRE_SEAL = "06c4ba090b9eae8c8ca51404256ff22621d6d30bec237d6e2fc32d421c641fa2"
+BASELINE_PAIRS = {
+    "01/RL": (547822, 547848),
+    "01/RLP": (542780, 542806),
+    "06/R": (418656, 418618),
+    "06/RL": (374296, 374258),
+    "06/RP": (364785, 364747),
+    "06/RLP": (320459, 320421),
+}
+
 
 def file_digest(path):
     with path.open("rb") as stream:
@@ -244,6 +257,39 @@ def trace_case(case, physical, group, candidates):
             }
 
 
+def require_baseline_reports(reports):
+    """Reject omitted pairs or incomplete traces even if all available wires pass."""
+    if reports.keys() != BASELINE_PAIRS.keys():
+        raise ValueError("expected the six 02G.5 baseline cases")
+    for key, pair in BASELINE_PAIRS.items():
+        report = reports[key]
+        if tuple(report["face_pair"]) != pair:
+            raise ValueError(f"wrong baseline face pair for {key}")
+        if any(
+            (report[fmt]["intersection"] or {}).get("kind") != "strict-piercing"
+            for fmt in ("JS", "OBJ")
+        ):
+            raise ValueError(f"missing strict wire piercing for {key}")
+        source = report.get("pre_export", {})
+        trace = source.get("trace", [])
+        arm, treatment = key.split("/")
+        first = f"{treatment}/L3/1" if arm == "01" else "initial/endpoints/4"
+        observed = next((s for s in trace if s.get("intersection")), None)
+        if (
+            not observed
+            or trace[0]["stage"] != "initial/chart"
+            or observed["stage"] != first
+            or observed["intersection"]["kind"] != "strict-piercing"
+            or source["first_observed_defect_on_selected_ancestry"] != first
+            or trace[-1]["stage"] != "pre-export-final"
+            or tuple(trace[-1]["array_face_pair"]) != pair
+            or (source["final_defect"] or {}).get("kind") != "strict-piercing"
+            or source["final_defect"] != trace[-1].get("intersection")
+            or source["binary32_encoding_matches_JS"] is not True
+        ):
+            raise ValueError(f"missing or changed binary64 baseline trace for {key}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
@@ -255,12 +301,26 @@ def main():
     )
     parser.add_argument("--prior-run", type=Path)
     parser.add_argument("--prior-kit", type=Path)
+    parser.add_argument(
+        "--require-baseline",
+        action="store_true",
+        help="Require the pinned six-pair 02G.5 roster, both exports and binary64 ancestry",
+    )
     args = parser.parse_args()
     if bool(args.prior_run) != bool(args.prior_kit):
         parser.error("supply both prior paths to trace binary64 arrays")
-    roster = json.loads(args.roster.read_text())["cases"]
+    if args.require_baseline and not args.prior_run:
+        parser.error("--require-baseline requires --prior-run and --prior-kit")
+    roster_bytes = args.roster.read_bytes()
+    roster_sha = hashlib.sha256(roster_bytes).hexdigest()
+    if args.require_baseline and roster_sha != BASELINE_ROSTER:
+        raise ValueError("changed 02G.5 baseline roster")
+    roster = json.loads(roster_bytes)["cases"]
     surface_root = args.run / "surface"
     seal = surface_root / "wire-seal.json"
+    seal_sha = file_digest(seal)
+    if args.require_baseline and seal_sha != BASELINE_WIRE_SEAL:
+        raise ValueError("changed 02G.5 baseline wire seal")
     packets = records.unseal(records.read(seal))
     reports = {
         key: wire_observations(
@@ -277,12 +337,14 @@ def main():
         raise ValueError("a requested strict piercing was not recovered")
     if args.prior_run:
         trace_sources(reports, args.prior_run, args.prior_kit)
+    if args.require_baseline:
+        require_baseline_reports(reports)
     print(
         json.dumps(
             {
                 "scope": "Selected face pairs from actual wires and only their reconstructed ancestry",
-                "wire_seal_sha256": file_digest(seal),
-                "roster_sha256": file_digest(args.roster),
+                "wire_seal_sha256": seal_sha,
+                "roster_sha256": roster_sha,
                 "detected_per_format": len(reports),
                 "cases": reports,
             },

@@ -87,6 +87,109 @@ def test_development_root_budget_returns_reversible_explicit_hold():
     assert sections.reversed_packet(packet) == sections.cut(ARM, q, p, root_budget=0)
 
 
+@pytest.mark.parametrize("p,q,budget", (
+    (("4/5", 0, "23/10"), ("4/5", 0, "12/5"), 1),  # whole span is feasible
+    ((-1, 0, "8/5"), (-1, "3/10", "8/5"), 1),  # only the reader can separate the events
+    (("-99/100", "0.15089800062523", "81/50"), ("-99/100", "3/10", "81/50"),
+     sections.DEFAULT_BUDGET),  # writer root enclosure touches t = 0
+))
+def test_unseparated_boxes_never_replace_request_endpoints_or_create_contacts(p, q, budget):
+    packet = sections.reopen(ARM, sections.cut(ARM, p, q, root_budget=budget))
+    assert packet["status"] == "PARTIAL"
+    assert packet["unresolved"] == [["0", "1"]]
+    assert packet["contacts"] == packet["intervals"] == []
+    first, last = packet["events"][0], packet["events"][-1]
+    assert (first["request"], first["parameter"], first["left"]) == ("start", ["0", "0"], sections.OUTSIDE)
+    assert (last["request"], last["parameter"], last["right"]) == ("end", ["1", "1"], sections.OUTSIDE)
+    reverse = sections.reopen(ARM, sections.cut(ARM, q, p, root_budget=budget))
+    assert reverse == sections.reversed_packet(packet)
+
+
+def test_fully_admitted_span_recovers_at_normal_budget():
+    packet = sections.reopen(ARM, sections.cut(ARM, ("4/5", 0, "23/10"), ("4/5", 0, "12/5")))
+    assert packet["status"] == "ACCEPT" and packet["contacts"] == []
+    span, = packet["intervals"]
+    assert (span["start"], span["finish"], span["start_closed"], span["finish_closed"]) == (0, 1, True, True)
+
+
+def test_equatorial_inactive_factor_near_endpoint_does_not_break_replay():
+    physical = make_profile((Q(6, 5), Q(6, 5), Q(3, 5)), CLASSES["typical90"])
+    # At h < 0 the reader drops an inactive circle factor. Its root in
+    # the writer's first enclosure still prevents endpoint separation.
+    p, q = ("6/5", "0.3913451576031247", "6/5"), ("6/5", "2/5", "6/5")
+    packet = sections.reopen(physical, sections.cut(physical, p, q))
+    assert packet["status"] == "PARTIAL" and packet["unresolved"] == [["0", "1"]]
+    assert packet["intervals"] == packet["contacts"] == []
+    assert sections.reversed_packet(packet) == sections.reopen(physical, sections.cut(physical, q, p))
+
+
+@pytest.mark.parametrize("sign", (-1, 1))
+@pytest.mark.parametrize("start,finish,t,reflections", (
+    ((0, 0), ("1/10", 0), "0", []),
+    ((0, "-1/10"), (0, "1/5"), "1/3", ["y-sign"]),
+    (("-1/10", "-1/10"), ("1/5", "1/5"), "1/3", ["y-sign"]),
+))
+def test_polar_plane_tangency_preserves_all_incident_features(sign, start, finish, t, reflections):
+    z = sign * Q(13, 5)
+    p, q = (*start, z), (*finish, z)
+    packet = sections.reopen(ARM, sections.cut(ARM, p, q))
+    assert packet["status"] == "ACCEPT" and packet["intervals"] == []
+    index, = packet["contacts"]
+    event = packet["events"][index]
+    assert event["parameter"] == [t, t] and event["location"] == "EXACT"
+    assert event["reflections"] == reflections
+    assert event["features"] == ["middle-lateral", "radial-outer", "rear-cap", "rear-join"]
+    assert (event["left"], event["point"], event["right"]) == (
+        sections.OUTSIDE if t == "0" else "NO", "YES", "NO")
+    assert sections.reversed_packet(packet) == sections.reopen(ARM, sections.cut(ARM, q, p))
+
+
+def test_polar_plane_near_miss_retains_only_the_reflection():
+    x, z = Q(1, 10**50), Q(13, 5)
+    packet = sections.reopen(ARM, sections.cut(ARM, (x, -1, z), (x, 2, z)))
+    assert packet["status"] == "ACCEPT" and packet["contacts"] == packet["intervals"] == []
+    _, reflection, _ = packet["events"]
+    assert reflection["reflections"] == ["y-sign"] and reflection["features"] == []
+    assert reflection["point"] == "NO"
+
+
+@pytest.mark.parametrize("sign", (-1, 1))
+def test_signed_axial_span_from_origin_binds_the_inner_boundary_and_outer_join(sign):
+    p, q = (0, 0, 0), (0, 0, sign * 3)
+    packet = sections.reopen(ARM, sections.cut(ARM, p, q))
+    assert packet["status"] == "ACCEPT" and packet["contacts"] == []
+    span, = packet["intervals"]
+    assert span["start_closed"] and span["finish_closed"]
+    inner, outer = (packet["events"][span[label]] for label in ("start", "finish"))
+    assert (inner["features"], inner["left"], inner["point"], inner["right"]) == (
+        ["radial-inner"], "NO", "YES", "YES")
+    # Check the two rational sides of r = c + sqrt(a² + b² - sqrt(2) ab)
+    # using exact signs, independently of both square-root enclosures.
+    a, b, c = LENGTHS
+    lo, hi = (3 * Q(t) for t in inner["parameter"])
+    assert c < lo < hi and (hi - c)**2 < a*a + b*b
+    assert (a*a + b*b - (lo - c)**2)**2 > 2*a*a*b*b > (a*a + b*b - (hi - c)**2)**2
+    assert outer["parameter"] == ["13/15", "13/15"]
+    assert outer["features"] == ["middle-lateral", "radial-outer", "rear-cap", "rear-join"]
+    assert (outer["left"], outer["point"], outer["right"]) == ("YES", "YES", "NO")
+    assert sections.reversed_packet(packet) == sections.reopen(ARM, sections.cut(ARM, q, p))
+
+
+def test_full_axial_diameter_preserves_the_inner_gap_and_both_poles():
+    p, q = (0, 0, -3), (0, 0, 3)
+    packet = sections.reopen(ARM, sections.cut(ARM, p, q))
+    assert packet["status"] == "ACCEPT" and packet["contacts"] == []
+    low, high = packet["intervals"]
+    events = packet["events"]
+    assert events[low["start"]]["parameter"] == ["1/15", "1/15"]
+    assert events[high["finish"]]["parameter"] == ["14/15", "14/15"]
+    assert events[low["finish"]]["features"] == events[high["start"]]["features"] == ["radial-inner"]
+    origin, = events[low["finish"] + 1:high["start"]]
+    assert origin["parameter"] == ["1/2", "1/2"] and origin["reflections"] == ["z-reflection"]
+    assert origin["left"] == origin["point"] == origin["right"] == "NO"
+    assert sections.reversed_packet(packet) == sections.reopen(ARM, sections.cut(ARM, q, p))
+
+
 @pytest.mark.parametrize("y_sign,z_sign", ((1, 1), (-1, 1), (1, -1), (-1, -1)))
 @pytest.mark.parametrize("x,count", (("-0.98176930361464967", 1), ("-0.98176930361464968", 2), ("-0.99", 2)))
 def test_signed_near_onset_and_true_double_spans(x, count, y_sign, z_sign):

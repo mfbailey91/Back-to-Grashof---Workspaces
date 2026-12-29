@@ -185,3 +185,51 @@ def test_distinct_exact_neighbors_with_identical_binary64_coordinates():
         assert packet["reach"] == expected
         assert (packet["position_witness"] is not None) == (expected == "YES")
         verify_point(packet, row, expected_tip=tip)
+
+
+@pytest.mark.parametrize("scale", (Q(1, 1000), Q(1), Q(1000)))
+def test_clipped_sagittal_side_has_verified_poses_through_both_yaw_stops(scale):
+    from grashof_workspace.pointing_families.uru_02h.point import verify_point
+
+    row = row_for(scale)
+    # At y=z=0 the lateral limit is x=-c/sin(10°), between -1.152 and
+    # -1.151. Nearby tips exercise both yaw stops and both height signs.
+    inside = [(-1100, 0, 0), (-1151, 0, 0)]
+    inside.extend((x, y, z) for x in (-1100, -1151) for y in (-1, 1) for z in (-1, 1))
+    outside = [(-1152, 0, 0), (-1160, -1, 1), (-1160, 1, -1)]
+    tips = [[str(scale*Q(n, 1000)) for n in xyz] for xyz in inside + outside]
+    for i, (tip, packet) in enumerate(zip(tips, node_points(row, tips), strict=True)):
+        reopened = verify_point(packet, row, expected_tip=tip)
+        assert (reopened["full_pointing"], reopened["status"]) == ("NO", "COMPLETE")
+        if i < len(inside):
+            assert reopened["reach"] == "YES"
+            assert reopened["residuals"]["position"]["value"] < 2e-12*float(scale)
+            assert reopened["residuals"]["stop_margin"]["value"] >= 0
+            yaw = packet["position_witness"]["q_deg"][0]
+            assert yaw == pytest.approx(-170 if Q(tip[1]) < 0 else 170)
+        else:
+            assert reopened["reach"] == "NO"
+            assert packet["position_witness"] is None
+
+
+def test_unseparated_full_enclosure_stays_incomplete_and_rejects_opposite_claim():
+    from grashof_workspace.pointing_families.uru_02h.point import verify_point
+
+    row = row_for()
+    # The first coordinate lies just above the inner radial bound. The
+    # second point lies just inside the lateral boundary at z=a. The legacy
+    # meridian has OPEN for both, while the sharper reader can prove YES.
+    tips = [["1.33345046660348484163896", "0", "0"],
+            ["-0.98176930361464967123009", "0.20837781320031641862206", "1.6"]]
+    unresolved, resolved = node_points(row, tips)
+    for tip, packet, expected in zip(tips, (unresolved, resolved),
+                                     (("OPEN", "INCOMPLETE"), ("YES", "COMPLETE")), strict=True):
+        reopened = verify_point(packet, row, expected_tip=tip)
+        assert (reopened["full_pointing"], reopened["status"]) == expected
+        forged = dict(packet, full_pointing="NO", full_certificate=None, status="COMPLETE")
+        with pytest.raises(ValueError, match="physical grade"):
+            verify_point(sealed(forged), row, expected_tip=tip)
+    for packet, tip, replacement in ((unresolved, tips[0], resolved), (resolved, tips[1], unresolved)):
+        forged = dict(packet, **{key: replacement[key] for key in ("full_pointing", "status", "full_certificate")})
+        with pytest.raises(ValueError, match="physical grade"):
+            verify_point(sealed(forged), row, expected_tip=tip)
