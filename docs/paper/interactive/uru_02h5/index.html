@@ -59,8 +59,8 @@
       <label>Sign
         <select id="sign"><option value="entered">As entered</option><option value="positive">Positive</option><option value="negative">Negative</option></select>
       </label>
-      <label>Layer
-        <select id="layer"><option value="both">Reach and full pointing</option><option value="reach">Reach</option><option value="full">Full pointing</option></select>
+      <label class="layer-choice">Layer
+        <select id="layer"><option value="both">Reach + full pointing</option><option value="reach">Reach</option><option value="full">Full pointing</option></select>
       </label>
     </div>
     <div class="canvas-frame">
@@ -112,7 +112,7 @@
       <label>Format
         <select id="format"><option value="JS">JS</option><option value="OBJ">Literal OBJ</option></select>
       </label>
-      <label class="switch"><input type="checkbox" id="compare-formats">Overlay both formats</label>
+      <label class="switch"><input type="checkbox" id="compare-formats">Both formats</label>
     </div>
     <div class="metric-grid" id="mesh-evidence"></div>
     <div class="failure-controls">

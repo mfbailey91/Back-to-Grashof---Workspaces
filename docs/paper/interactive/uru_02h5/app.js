@@ -65,7 +65,15 @@
     const lengths = row.pointRow.physical.abc.map(number);
     const chosen = [...pose];
     const fk = G.fk(lengths, chosen);
-    const options = {center: [0.3,0,0.28], span: 2.65, plane: "orbit", angle: 34, quarter: false, transient: true};
+    const limits = xyz.map((_,i) => {
+      const values = fk.pivots.map(p=>p[i]);
+      return [Math.min(...values),Math.max(...values)];
+    });
+    const options = {
+      center:limits.map(([lo,hi])=>(lo+hi)/2),
+      span:Math.max(.85,Math.hypot(...limits.map(([lo,hi])=>hi-lo))*.59+.18),
+      plane:"orbit",angle:34,quarter:false,transient:true,
+    };
     const paint = (parts, model) => {
       if ($("case").value !== caseKey || pose.some((v,i) => v !== chosen[i])) return;
       G.draw(robot, parts, options);
@@ -211,7 +219,7 @@
       }
     }
     ctx.fillText(xyz[u], width-24,height/2+16);
-    ctx.fillText(xyz[v], width/2+6,21);
+    ctx.fillText(xyz[v], width/2+23,21);
     const outline = plane.known?.outline;
     if (layer !== "reach" && outline?.length) {
       const paths = Array.isArray(outline[0]?.[0]) ? outline : [outline];
