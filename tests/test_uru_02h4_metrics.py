@@ -24,8 +24,8 @@ def test_open_and_wrong_topology_do_not_become_fidelity_approval():
     correct = {"compared": 20, "within_historical_limits": True, "maximum_relative": 0., "p95_nearest_rank": 0.}
     base = {"unseen_lines": [{"grade": "PASS"}], "unseen_planes": [{"status": "ELIGIBLE", "loop_match": True}],
             "historical_lines": [], "historical_area_summary": correct, "unseen_area_summary": correct}
-    assert holdout.findings(base)["scientific_fitness"] == "PASS"
+    assert holdout.findings(base, expected_controls={})["scientific_fitness"] == "PASS"
     open_plane = {**base, "unseen_planes": [{"status": "REFERENCE_OPEN", "loop_match": None}]}
-    assert holdout.findings(open_plane)["scientific_fitness"] == "PARTIAL"
+    assert holdout.findings(open_plane, expected_controls={})["scientific_fitness"] == "PARTIAL"
     mismatch = {**base, "unseen_planes": [{"status": "ELIGIBLE", "loop_match": False}]}
-    assert holdout.findings(mismatch)["scientific_fitness"] == "FAIL"
+    assert holdout.findings(mismatch, expected_controls={})["scientific_fitness"] == "FAIL"

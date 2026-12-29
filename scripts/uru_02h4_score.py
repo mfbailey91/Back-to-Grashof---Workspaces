@@ -168,20 +168,27 @@ def line_reference(physical, graph, row):
     return {"request": row, "eligibility": "ELIGIBLE", "authority": payload}
 
 
+def historical_line_requests(case, archived):
+    if case != "02-typical90":
+        return []
+    contacts = {"lateral": "historical-connected", "genuine-gap": "historical-true-gap", "false-gap": "historical-false-gap"}
+    requests = [
+        {"request_id": row["request_id"], "family": contacts[row["group"]],
+         "historical_id": row["historical_id"], "start": row["reference"]["start"],
+         "finish": row["reference"]["finish"], "kind": "segment"}
+        for row in archived["lines"] if row["group"] in contacts
+    ]
+    if (Counter(row["family"] for row in requests) != {"historical-connected": 32, "historical-true-gap": 4,
+                                                      "historical-false-gap": 2}
+            or len({row["request_id"] for row in requests}) != len(requests)):
+        raise ValueError("Arm 02 longitudinal control roster changed")
+    return requests
+
+
 def case_references(work):
     case, physical, graph_path, archived, drawn = work
     graph = records.unseal(records.read(graph_path))["graph"] if graph_path else None
-    contacts = {"lateral": "historical-connected", "genuine-gap": "historical-true-gap", "false-gap": "historical-false-gap"}
-    old_lines = []
-    if case == "02-typical90":
-        for row in archived["lines"]:
-            if row["group"] in contacts:
-                old_lines.append({"request_id": row["request_id"], "family": contacts[row["group"]],
-                                  "historical_id": row["historical_id"], "start": row["reference"]["start"],
-                                  "finish": row["reference"]["finish"], "kind": "segment"})
-        if Counter(r["family"] for r in old_lines) != {"historical-connected": 32, "historical-true-gap": 4,
-                                                       "historical-false-gap": 2}:
-            raise ValueError("Arm 02 longitudinal control roster changed")
+    old_lines = historical_line_requests(case, archived)
     older = [row for row in archived["planes"] if row["source"] == "02G.5-plane-roster"]
     if len(older) != 33 or sum(r["historical_reference_present"] for r in older) != 20:
         raise ValueError("inherited section area denominator changed")
@@ -239,6 +246,7 @@ def measure_plane(mesh, item, scale):
     if item["overlap_grids"] is not None:
         difference = transfer_area.symmetric_difference(
             segments, item["overlap_grids"], area["reference_area_model2"], observed, open_chains=opens,
+            analytical_error=independent.get("estimated_error_model2") or 0.,
         )
     else:
         difference = {"status": "REFERENCE_OPEN", "reason": "No numerical slice-chord quadrature in this plane."}
@@ -422,10 +430,24 @@ def geometry_status(args, candidate, fmt, old):
     return check["status"], [{"path": key, "sha256": records.sha(args.run/key)}], "independent per-format gate"
 
 
-def findings(item):
-    """Report independent grades and keep ineligible and unresolved rows visible."""
+def findings(item, *, expected_controls):
+    """Grade against required frozen IDs and keep missing controls visible."""
     line = Counter(row["grade"] for row in item["unseen_lines"])
-    legacy_line = Counter((row["family"], row["grade"]) for row in item["historical_lines"])
+    received = {}
+    for row in item["historical_lines"]:
+        key = row["request_id"]
+        if key in received or key not in expected_controls:
+            raise ValueError("historical line request is duplicate or outside the frozen case roster")
+        if row["family"] != expected_controls[key]:
+            raise ValueError("historical line family differs from the frozen request")
+        received[key] = row["grade"]
+    required = {
+        "expected": len(expected_controls),
+        "missing": sorted(expected_controls.keys() - received.keys()),
+        "failed": sorted(key for key, grade in received.items() if grade == "FAIL"),
+        "unresolved": sorted(key for key, grade in received.items() if grade not in ("PASS", "FAIL")),
+    }
+    legacy_line = Counter((expected_controls[key], grade) for key, grade in received.items())
     plane = Counter(row["status"] for row in item["unseen_planes"])
     loop_misses = sum(row.get("loop_match") is False for row in item["unseen_planes"])
     reference_ready = sum(plane.values()) - plane["DUPLICATE"] == plane["ELIGIBLE"]
@@ -435,13 +457,13 @@ def findings(item):
                      if r.get("signed_error_model2") is not None]
     observed_xor = [r["symmetric_difference"]["model2_estimate"] for r in item["unseen_planes"]
                     if r.get("symmetric_difference", {}).get("model2_estimate") is not None]
-    refuted = line["FAIL"] or loop_misses or not historical["within_historical_limits"] or (
-        unseen["compared"] and not unseen["within_historical_limits"])
-    qualifications = sum(n for (family, grade),n in legacy_line.items()
-                         if family in ("historical-connected", "historical-true-gap") and grade != "PASS")
-    if refuted or qualifications:
+    refuted = (line["FAIL"] or loop_misses or required["failed"]
+               or (historical["compared"] and not historical["within_historical_limits"])
+               or (unseen["compared"] and not unseen["within_historical_limits"]))
+    if refuted:
         scientific = "FAIL"
-    elif not reference_ready or line["WIRE_OPEN"] or line["REFERENCE_OPEN"] or historical["compared"] != 20:
+    elif (required["missing"] or required["unresolved"] or not reference_ready
+          or line["WIRE_OPEN"] or line["REFERENCE_OPEN"] or historical["compared"] != 20):
         scientific = "PARTIAL"
     else:
         scientific = "PASS"
@@ -453,6 +475,7 @@ def findings(item):
         "connected_history_pass": legacy_line["historical-connected", "PASS"],
         "true_gap_history_pass": legacy_line["historical-true-gap", "PASS"],
         "historical_false_gaps_pass": legacy_line["historical-false-gap", "PASS"],
+        "historical_control_requirements": required,
         "mean_signed_area_bias_model2": sum(observed_bias)/len(observed_bias) if observed_bias else None,
         "maximum_symmetric_difference_model2_estimate": max(observed_xor, default=None),
     }
@@ -481,6 +504,11 @@ def summarize(args, state, roster):
     refs_sha, references = read_refs(args, roster)
     jobs, _ = model_jobs(state)
     old = corrected_geometry(args)
+    archived = state[2]["cases"]
+    required_controls = {
+        case: {row["request_id"]: row["family"] for row in historical_line_requests(case, archived[case])}
+        for case in CASES
+    }
     directory = args.run/"results/holdout"
     output_root = args.summary_output or args.run/"results"
     output_root.mkdir(exist_ok=True)
@@ -507,7 +535,7 @@ def summarize(args, state, roster):
         keys = ("method", "variant", "case", "level", "triangles")
         for fmt, item in score["formats"].items():
             geo, proofs, geo_scope = geometry_status(args, candidate, fmt, old)
-            measured = findings(item)
+            measured = findings(item, expected_controls=required_controls[row["case"]])
             qualified = geo == "ACCEPT" and measured["scientific_fitness"] == "PASS"
             output.append({"candidate": label, "format": fmt, **{k: candidate[k] for k in keys},
                            "geometry": geo, "geometry_proofs": proofs, "geometry_scope": geo_scope,
