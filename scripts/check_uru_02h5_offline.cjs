@@ -140,8 +140,11 @@ async function main() {
     assert.equal(pole.selection.layer,"full");
     assert.ok(pole.selection.section_id && pole.selection.section_sha256,"exact named signed pole record");
     await page.locator("#plane").selectOption("YZ");
+    await page.locator("#sign").selectOption("entered");
+    await page.locator("#offset").fill("1/7");
+    await page.locator("#offset").press("Tab");
     const openPlane = await save(page,artifacts,"arm02-open-plane.json",{case:"02-typical90",reach:"YES",full:"YES",
-      method:"analytical",section:null});
+      method:"analytical",section:null,offset:"1/7"});
     assert.equal(openPlane.presentation.sampled_section,true);
     assert.match(await page.locator("#section-status").innerText(),/sample|unavailable|open/i);
     artifacts.checks.push("signed exact contact and unsupported sampled plane remain distinct");
@@ -217,6 +220,10 @@ async function main() {
       await page.locator("#example").selectOption({index});
       await page.locator("#open-example").press("Enter");
       assert.equal(await page.locator("#example-evidence").isVisible(),true);
+      if (index === crossing) {
+        assert.equal(await page.locator("#example-evidence .crossing").isVisible(),true);
+        await page.screenshot({path:path.join(output,"recorded-crossing.png"),fullPage:true});
+      }
     }
     await page.screenshot({path:path.join(output,"recorded-failure.png"),fullPage:true});
     artifacts.checks.push("frozen crossing and polar failure panels open by keyboard");
