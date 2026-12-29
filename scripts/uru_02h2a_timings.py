@@ -213,7 +213,8 @@ def named_samples(archive, patterns):
 
 
 def external_orientation(paths):
-    return [(records.read(path), {"path": str(path.resolve()), "sha256": records.sha(path)}) for path in paths]
+    return [(records.read(path), {"archive": "02H.2A orientation inputs", "path": path.name,
+                                  "sha256": records.sha(path)}) for path in paths]
 
 
 def compute(h1, h0, orientation):
