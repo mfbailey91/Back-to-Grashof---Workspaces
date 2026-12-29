@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URU Pointing Workspace Research</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="analysis.js"></script>
+  <script defer src="uru_inverse.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="point.js"></script>
+  <script defer src="science.js"></script>
+  <script defer src="comparisons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <p class="project">Back to Grashof / URU</p>
+    <h1>Pointing Workspace Research</h1>
+    <p>Where can this arm point in every direction from one tip position?</p>
+  </div>
+  <label>Mechanism
+    <select id="case">
+      <option value="01-typical90">Arm 01 · Typical90</option>
+      <option value="02-typical90" selected>Arm 02 · Typical90</option>
+      <option value="06-typical90">Arm 06 · Typical90</option>
+    </select>
+  </label>
+</header>
+<main>
+  <section class="card robot-card" aria-labelledby="pose-title">
+    <div class="card-heading">
+      <div><h2 id="pose-title">Arm and joint limits</h2><p id="lengths"></p></div>
+      <output id="pose-status">Reference pose</output>
+    </div>
+    <canvas id="robot" width="640" height="328" aria-label="Articulated robot at the selected joint angles"></canvas>
+    <div id="joints" class="joint-list"></div>
+    <div class="actions">
+      <button type="button" id="use-pose">Inspect current pose tip</button>
+      <button type="button" id="use-witness" class="secondary">Load verified pose</button>
+    </div>
+  </section>
+  <section class="card workspace" aria-labelledby="workspace-title">
+    <div class="card-heading">
+      <div><h2 id="workspace-title">Workspace section</h2><p>Shoulder coordinates in model units</p></div>
+      <output id="renderer"></output>
+    </div>
+    <div class="controls">
+      <label>View
+        <select id="view"><option value="section">Section</option><option value="orbit">Diagnostic orbit</option></select>
+      </label>
+      <label>Plane
+        <select id="plane">
+          <option value="XZ">XZ</option><option value="XY">XY</option><option value="YZ">YZ</option>
+        </select>
+      </label>
+      <label id="offset-label">Y offset<input id="offset" value="0" inputmode="decimal"></label>
+      <label>Sign
+        <select id="sign"><option value="entered">As entered</option><option value="positive">Positive</option><option value="negative">Negative</option></select>
+      </label>
+      <label>Layer
+        <select id="layer"><option value="both">Reach and full pointing</option><option value="reach">Reach</option><option value="full">Full pointing</option></select>
+      </label>
+    </div>
+    <div class="canvas-frame">
+      <canvas id="section" width="850" height="470" aria-label="Analytical workspace section and selected tip"></canvas>
+    </div>
+    <ul class="legend">
+      <li><i class="reach-key"></i>Positional reach</li>
+      <li><i class="full-key"></i>Full pointing</li>
+      <li><i class="wire-key"></i>Diagnostic mesh</li>
+      <li id="second-wire-key" hidden><i class="alternate-key"></i>Paired format</li>
+      <li><i class="tip-key"></i>Inspected tip</li>
+    </ul>
+    <p id="section-status" class="caption" aria-live="polite"></p>
+  </section>
+  <section class="card evidence" aria-labelledby="evidence-title">
+    <div class="card-heading"><div><h2 id="evidence-title">Tip and physical evidence</h2><p>Closed joint limits · roll free</p></div></div>
+    <form id="tip-form" class="tip-controls">
+      <label>X<input name="X" id="tip-x" value="17/10" inputmode="text"></label>
+      <label>Y<input name="Y" id="tip-y" value="0" inputmode="text"></label>
+      <label>Z<input name="Z" id="tip-z" value="0" inputmode="text"></label>
+      <button id="check-tip">Check tip</button>
+    </form>
+    <div id="point-status" class="point-status" aria-live="polite"></div>
+    <p id="point-evidence" class="caption"></p>
+    <div class="actions">
+      <button type="button" id="show-inspection" class="secondary">Center section on tip</button>
+      <button type="button" id="export" class="secondary">Download inspection JSON</button>
+    </div>
+    <details open>
+      <summary>Active equations and scope</summary>
+      <div id="equations"></div>
+    </details>
+  </section>
+  <section class="card comparison" aria-labelledby="comparison-title">
+    <div class="card-heading"><div><h2 id="comparison-title">Mesh comparison and failure inspection</h2><p>Evidence from the frozen wire and section replays</p></div></div>
+    <div class="controls">
+      <label>Method
+        <select id="method">
+          <option value="analytical">Analytical section</option>
+          <option value="V">V · Cartesian voxel</option>
+          <option value="C">C · Frozen chart</option>
+          <option value="C1">C1 · Chart correction</option>
+          <option value="B">B · Boundary tessellation</option>
+        </select>
+      </label>
+      <label>Level
+        <select id="level"><option value="1">L1</option><option value="2">L2</option><option value="3" selected>L3</option></select>
+      </label>
+      <label>Format
+        <select id="format"><option value="JS">JS</option><option value="OBJ">Literal OBJ</option></select>
+      </label>
+      <label class="switch"><input type="checkbox" id="compare-formats">Overlay both formats</label>
+    </div>
+    <div class="metric-grid" id="mesh-evidence"></div>
+    <div class="failure-controls">
+      <label>Recorded example <select id="example"><option value="">Choose an example</option></select></label>
+      <button type="button" id="open-example" class="secondary" disabled>Inspect example</button>
+    </div>
+    <div id="example-evidence" class="example" hidden></div>
+  </section>
+</main>
+<footer><p>02H.5 research sheet · Calibrated Typical90 mechanisms · Diagnostic geometry and physical rulings have separate evidence.</p></footer>
+</body>
+</html>
