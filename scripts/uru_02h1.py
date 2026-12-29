@@ -21,7 +21,10 @@ VOXEL_LEVELS = (
     ("n48-mirror", 48, "alternate", 1, False, 0),
 )
 PACKAGE_FILES = ("REPORT.md", "LOCAL_REPLAY.md", "handoff.json", "claims.csv",
-                 "results/candidates.json", "results/matched-budgets.json")
+                 "results/candidates.json", "results/matched-budgets.json",
+                 "results/comparison/summary.json", "results/comparison/plane-errors.csv",
+                 "results/timing-summary.csv", "figures/02h1-comparison.png", "figures/02h1-area-errors.png",
+                 "verification/stage-decisions.json")
 
 
 def verify_wires(row, run, frozen):
