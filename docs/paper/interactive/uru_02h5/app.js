@@ -437,6 +437,7 @@
     tipFields(row.initialTip);
     describeEquations();
     checkTip();
+    showExample();
   }
 
   function centerTip() {
@@ -484,11 +485,59 @@
     mount.append(html("p","Verified piercing of faces "+item.face_pair.join(" and ")+". Projection is numerical."));
   }
 
+  function selectedExample() {
+    const value = $("example").value;
+    return value === "" ? null : examples[Number(value)];
+  }
+
+  function selectedWire(choice) {
+    const active = choice.method !== "analytical";
+    return {source_stage:active ? choice.candidate?.source_stage ?? null : null,
+      physical_id:row.pointRow.physical_id, candidate:active ? choice.candidate?.candidate ?? null : null,
+      method:choice.method, variant:active ? choice.candidate?.variant ?? null : null,
+      level:active ? choice.level:null, format:active ? choice.fmt:null,
+      wire_sha256:active ? choice.record?.wire_sha256 ?? null : null};
+  }
+
+  function inspectFailure(item, wire) {
+    if (!item || !Array.isArray(item.current_observations)) return null;
+    const matches = item.current_observations.filter(obs => item.current_request_id && obs.request_id===item.current_request_id &&
+      Object.keys(wire).every(key => wire[key]===obs[key]));
+    const observation = matches.length===1 ? matches[0] : null;
+    return {id:item.id, physical_id:item.physical_id, request_id:item.request_id,
+      current_request_id:item.current_request_id, status:observation ? "MATCHED" : "UNAVAILABLE", observation};
+  }
+
+  function observationTable(mount, rows, lane, archiveStage) {
+    const table = html("table");
+    table.dataset.evidenceLane = lane;
+    for (const obs of rows) {
+      const tr = html("tr");
+      const physical = obs.physical_grade ?? obs.analytical_grade ?? obs.grade;
+      const mesh = obs.mesh_grade ?? obs.wire_grade;
+      const gap = obs.mesh_open_gap_estimate ?? obs.gap_model_units ?? obs.gap_model_unit_estimate ??
+        obs.gaps_model_units_estimate?.reduce((s,x)=>s+number(x),0);
+      const method = [obs.method,obs.variant].filter(Boolean).join("/");
+      const label = html("th",[obs.source_stage ?? archiveStage,method,obs.level && "L"+obs.level,obs.format]
+        .filter(Boolean).join(" · ") || "Evidence");
+      label.title = [obs.candidate,obs.request_id,obs.wire_sha256].filter(Boolean).join(" | ");
+      if (obs.candidate) tr.dataset.candidate = obs.candidate;
+      if (obs.source_stage) tr.dataset.sourceStage = obs.source_stage;
+      if (obs.wire_sha256) tr.dataset.wireSha256 = obs.wire_sha256;
+      tr.append(label,
+        html("td",obs.physical_grade ? "Physical "+physical : "Agreement "+(obs.grade ?? "OPEN")),
+        html("td",mesh ? "Wire "+mesh : obs.span_count===null ? "Wire OPEN" : "Wire spans "+(obs.span_count ?? "—")),
+        html("td",gap === undefined ? "" : "Gap "+format(gap)));
+      table.append(tr);
+    }
+    mount.append(table);
+  }
+
   function showExample() {
-    const item = examples[Number($("example").value)];
+    const item = selectedExample();
     const mount = $("example-evidence");
     mount.replaceChildren();
-    mount.hidden = !item || $("example").value === "";
+    mount.hidden = !item;
     $("open-example").disabled = mount.hidden;
     if (mount.hidden) return;
     mount.append(html("strong", labelFor(item,Number($("example").value))));
@@ -498,29 +547,19 @@
     if (item.analytical_span_count!==undefined) {
       const exactGap = (item.gap_model_unit_estimates || []).reduce((s,pair)=>
         s+(Array.isArray(pair) ? pair.map(number).reduce((a,b)=>a+b,0)/pair.length : number(pair)),0);
-      mount.append(html("p","Analytical spans "+item.analytical_span_count+". Exact interior gap estimate "+
+      mount.append(html("p","Archived analytical spans "+item.analytical_span_count+". Exact interior gap estimate "+
         format(exactGap)+"."));
     }
-    const rows = item.observations ?? item.readbacks ?? item.formats;
+    const inspection = inspectFailure(item, selectedWire(currentRecord()));
+    const status = html("p",inspection?.observation ? "Current wire observation" : "Current wire observation unavailable.");
+    status.dataset.failureObservation = inspection?.status ?? "UNAVAILABLE";
+    mount.append(status);
+    if (inspection?.observation) observationTable(mount, [inspection.observation], "current");
+    const rows = item.historical_observations ?? item.observations ?? item.readbacks ?? item.formats;
     if (rows && Object.keys(rows).length) {
-      const table = html("table");
       const values = Array.isArray(rows) ? rows : Object.entries(rows).map(([format,x]) => ({format,...x}));
-      const choice = currentRecord();
-      const chosen = values.filter(obs=>obs.format === choice.fmt && obs.method === choice.method && obs.level === choice.level);
-      const excerpt = chosen.length ? chosen : values.filter(obs=>obs.method==="B" && obs.level===3).slice(0,3);
-      for (const obs of excerpt.length ? excerpt : values.slice(0,6)) {
-        const tr = html("tr");
-        const physical = obs.physical_grade ?? obs.analytical_grade ?? obs.grade;
-        const mesh = obs.mesh_grade ?? obs.wire_grade;
-        const gap = obs.mesh_open_gap_estimate ?? obs.gap_model_units ?? obs.gap_model_unit_estimate ??
-          obs.gaps_model_units_estimate?.reduce((s,x)=>s+number(x),0);
-        tr.append(html("th",[obs.method,obs.level && "L"+obs.level,obs.format].filter(Boolean).join(" ") || "Evidence"),
-          html("td",obs.physical_grade ? "Physical "+physical : "Agreement "+(obs.grade ?? "OPEN")),
-          html("td",mesh ? "Wire "+mesh : obs.span_count===null ? "Wire OPEN" : "Wire spans "+(obs.span_count ?? "—")),
-          html("td",gap === undefined ? "" : "Gap "+format(gap)));
-        table.append(tr);
-      }
-      mount.append(table);
+      mount.append(html("p","Historical comparisons"));
+      observationTable(mount, values, "historical", item.archive_stage);
     }
     const identities = [item.request_id ?? item.request, item.proof_sha256 ?? item.source_sha256].filter(v => typeof v === "string");
     if (identities.length) {
@@ -543,7 +582,7 @@
       id:item.request?.request_id ?? null,axes:"XY",offset:item.request?.plane?.offset,
       label:"Arm "+item.case.slice(0,2)+" · archived "+(item.sign<0 ? "lower" : "upper")+" cap"}));
     const polar = f.caps?.smallest_polar_mismatch;
-    const polarRows = polar ? [{...polar,label:"Arm 06 · smallest holdout polar false gap",
+    const polarRows = polar ? [{...polar,label:"Arm 06 · smallest holdout polar false gap",archive_stage:"02H.4",
       id:polar.request?.request_id,axes:"XY",tip:polar.observations?.[0]?.midpoint}] : [];
     const crossings = (f.crossings || []).map(item=>({...item,kind:"crossing",
       label:"Arm "+item.case.slice(0,2)+" · archived crossing "+item.face_pair.join(" / "),
@@ -555,8 +594,8 @@
   }
 
   function openExample() {
-    if ($("example").value === "") return;
-    const item = examples[Number($("example").value)];
+    const item = selectedExample();
+    if (!item) return;
     const key = item.case ?? item.model ?? item.profile;
     if (science.cases[key] && key !== $("case").value) {
       $("case").value = key;loadCase();
@@ -581,15 +620,17 @@
     if (!receipt) return;
     const plane = planeState(), choice = currentRecord();
     const active = choice.method !== "analytical";
+    const selected = selectedWire(choice);
+    const {wire_sha256,...wire} = selected;
+    const example = selectedExample();
     const packet = {
-      schema:"uru.02h5.inspection.v1",point:receipt,
-      selection:{case:$("case").value,physical_id:row.pointRow.physical_id,
+      schema:"uru.02h5.inspection.v2",point:receipt,
+      selection:{case:$("case").value,...wire,
         section_id:plane.known?.id ?? null,section_sha256:plane.known?.proof_sha256 ?? null,
-        method:choice.method,variant:active ? choice.candidate?.variant ?? null : null,
-        level:active ? choice.level:null,layer:$("layer").value,format:active ? choice.fmt:null,
-        mesh_sha256:active ? choice.record?.wire_sha256 ?? null : null},
+        layer:$("layer").value,mesh_sha256:wire_sha256},
+      failure_inspection:inspectFailure(example, selected),
       presentation:{plane:plane.plane,offset:plane.offset,view:$("view").value,
-        failure_id:$("example").value === "" ? null : examples[Number($("example").value)]?.id ?? null,
+        failure_id:example?.id ?? null,
         sampled_section:true, paired_format:$("compare-formats").checked && $("view").value==="section" &&
           $("layer").value!=="reach" && active, wire_observation:wireObservation},
     };

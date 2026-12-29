@@ -89,3 +89,66 @@ def test_literal_obj_hash_follows_actual_format_and_parent(control):
     catalog["parent_handoff_sha256"] = "e"*64
     with pytest.raises(ValueError, match="handoff"):
         verify_download(report, science, catalog)
+
+
+@pytest.fixture
+def failure_control(control):
+    science, report, catalog = control
+    chosen = report["selection"]
+    chosen.update(method="B", level=3, variant="B-rep", format="JS", mesh_sha256="b"*64,
+                  source_stage="02H.4", candidate="B-06-typical90-L3")
+    catalog["rows"][chosen["case"]]["B"]["3"].update(source_stage="02H.4", candidate=chosen["candidate"])
+    archived_request, current_request = "d"*64, "e"*64
+    observation = {key:chosen[key] for key in ("source_stage", "physical_id", "candidate", "method",
+                                                "variant", "level", "format")}
+    observation.update(request_id=current_request, wire_sha256=chosen["mesh_sha256"], grade="FAIL")
+    archived = dict(observation, source_stage="02H.3", request_id=archived_request, grade="PASS")
+    science["failures"] = {"onset":[{
+        "id":"test-line", "physical_id":chosen["physical_id"], "request_id":archived_request,
+        "current_request_id":current_request, "current_observations":[observation],
+        "historical_observations":[archived],
+    }]}
+    report["schema"] = "uru.02h5.inspection.v2"
+    report["presentation"]["failure_id"] = "test-line"
+    report["failure_inspection"] = {
+        "id":"test-line", "physical_id":chosen["physical_id"], "request_id":archived_request,
+        "current_request_id":current_request, "status":"MATCHED", "observation":dict(observation),
+    }
+    return science, report, catalog
+
+
+def test_failure_inspection_reopens_actual_wire_request_and_stage(failure_control):
+    science, report, catalog = failure_control
+    verified = verify_download(report, science, catalog)
+    assert verified["source_stage"] == "02H.4"
+    assert verified["failure_inspection"] == report["failure_inspection"]
+    assert verified["failure_inspection"]["observation"]["grade"] == "FAIL"
+
+
+@pytest.mark.parametrize("change", [
+    {"source_stage":"02H.3"}, {"request_id":"d"*64}, {"physical_id":"1"*64},
+    {"candidate":"B-L3"}, {"variant":"RL"}, {"format":"OBJ"}, {"level":2},
+    {"wire_sha256":"a"*64}, {"grade":"PASS"},
+])
+def test_failure_inspection_rejects_mutated_identity_or_grade(failure_control, change):
+    science, report, catalog = failure_control
+    report["failure_inspection"]["observation"].update(change)
+    with pytest.raises(ValueError, match="failure observation"):
+        verify_download(report, science, catalog)
+
+
+def test_missing_current_wire_cannot_borrow_archived_grade(failure_control):
+    science, report, catalog = failure_control
+    science["failures"]["onset"][0]["current_observations"][0]["wire_sha256"] = "a"*64
+    with pytest.raises(ValueError, match="failure observation"):
+        verify_download(report, science, catalog)
+    report["failure_inspection"].update(status="UNAVAILABLE", observation=None)
+    assert verify_download(report, science, catalog)["failure_inspection"]["status"] == "UNAVAILABLE"
+
+
+@pytest.mark.parametrize("change", [{"source_stage":"02H.3"}, {"candidate":"B-L3"}])
+def test_current_numerical_export_rejects_changed_source_candidate(failure_control, change):
+    science, report, catalog = failure_control
+    report["selection"].update(change)
+    with pytest.raises(ValueError, match="source stage or candidate"):
+        verify_download(report, science, catalog)

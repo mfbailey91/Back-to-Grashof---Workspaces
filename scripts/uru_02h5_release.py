@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "docs/paper/interactive"
 RESEARCH_DIR = "uru_02h5"
 STAGE = "02H.5"
+CORRECTIVE_STAGE = "02H.5A"
+CORRECTIVE_BASE = "ad4ec4174555133c8103a1a785c3f1a01993aeed"
 SCHEMA = "uru.02h5.offline-release.v1"
 PARENT_HEAD = "f75ff5e482f069d5b555056b1c8a7a6c26b4d1f5"
 PARENT_PIN = "b5447073da87608771dc78353384d62d0bd3037c70925c2899d147b4d8f0e709"
@@ -198,22 +200,38 @@ def contents(args):
     assets, arms = admitted_assets(args.frozen, parent)
     science, science_source = intake(args.science, "science")
     comparison, comparison_source = intake(args.comparisons, "comparisons")
+    catalog = records.unseal(records.read(comparison["comparisons.json"]))
+    correction = catalog.get("corrected_measurements")
+    if args.stage == CORRECTIVE_STAGE:
+        if not correction or correction["stage"] != CORRECTIVE_STAGE:
+            raise ValueError("02H.5A requires the corrected holdout replay")
+        holdout = comparison[catalog["links"]["holdout_matrix"]]
+        if records.sha(holdout) != correction["holdout_summary_sha256"]:
+            raise ValueError("corrected comparison summary is detached from the catalog")
+        corrected = records.unseal(records.read(holdout))
+        if corrected["references_file_sha256"] != correction["references_sha256"]:
+            raise ValueError("corrected comparison references are detached from the summary")
+    elif correction:
+        raise ValueError("corrected holdout replay requires stage 02H.5A")
     supports = {name: parent[original] for name, original in SUPPORTING_EVIDENCE.items()}
     for group in (assets, science, comparison, supports):
         if files.keys() & group.keys():
             raise ValueError("duplicate destination in offline deliverable")
         files.update(group)
     static_paths = check_entry(files["index.html"].read_text(), files)
-    manifest = records.sealed({
-        "schema": SCHEMA, "stage": STAGE, "parent_stage": "02H.4", "parent_commit": PARENT_HEAD,
+    payload = {
+        "schema": SCHEMA, "stage": args.stage, "parent_stage": "02H.4", "parent_commit": PARENT_HEAD,
         "parent_handoff_sha256": PARENT_PIN, "frozen_robot_inventory_sha256": FROZEN_LEDGER,
         "original_routes": legacy, "startup_dependencies": static_paths,
         "files": {name: records.sha(path) for name, path in files.items()}, "robots": arms,
         "inputs": {"science": science_source, "comparisons": comparison_source},
         "scope": {"default": "analytical sections", "mesh": "diagnostic overlays",
                   "continuous_fidelity": "held", "general_oblique_loop_topology": "open"},
-    })
-    return files, manifest
+    }
+    if correction:
+        payload["correction_base_commit"] = CORRECTIVE_BASE
+        payload["corrected_measurements"] = correction
+    return files, records.sealed(payload)
 
 
 def reopen(folder, files, manifest):
@@ -300,7 +318,7 @@ def reopen_browser_downloads(directory, site, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("build", "verify", "resume", "package"))
-    parser.add_argument("--stage", required=True, choices=(STAGE,))
+    parser.add_argument("--stage", required=True, choices=(STAGE, CORRECTIVE_STAGE))
     parser.add_argument("--parent-receipt", required=True, type=Path)
     parser.add_argument("--frozen", required=True, type=Path)
     parser.add_argument("--science", required=True, type=Path)
@@ -323,7 +341,7 @@ def main():
         reopen(args.output, files, manifest)
     if args.archive:
         package(args, files, manifest)
-    result = {"stage": STAGE, "action": args.action, "release_sha256": manifest["sha256"],
+    result = {"stage": args.stage, "action": args.action, "release_sha256": manifest["sha256"],
               "members": len(files)+1, "robots": sorted(manifest["robots"]),
               "archive_readback": args.archive is not None}
     if args.archive is not None:

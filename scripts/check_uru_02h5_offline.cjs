@@ -42,7 +42,7 @@ async function save(page, report, file, expected) {
   const [download] = await Promise.all([page.waitForEvent("download"),page.locator("#export").press("Enter")]);
   await download.saveAs(path.join(output,file));
   const packet = JSON.parse(await fs.readFile(path.join(output,file),"utf8"));
-  assert.equal(packet.schema,"uru.02h5.inspection.v1");
+  assert.equal(packet.schema,"uru.02h5.inspection.v2");
   assert.equal(packet.selection.case,expected.case);
   assert.equal(packet.point.reach,expected.reach);
   assert.equal(packet.point.full_pointing,expected.full);
@@ -57,6 +57,74 @@ async function save(page, report, file, expected) {
     full_pointing:packet.point.full_pointing,method:packet.selection.method,format:packet.selection.format,
     section_id:packet.selection.section_id,mesh_sha256:packet.selection.mesh_sha256});
   return packet;
+}
+
+async function inspectOnset(page, root, comparisons, artifacts) {
+  const find = name => page.evaluate(tag=>window.Uru02h5Science.failures.onset.findIndex(row=>row.id===tag),name);
+  const tag = "false-gap-first-pp";
+  await page.locator("#example").selectOption(String(await find(tag)));
+  await page.locator("#open-example").press("Enter");
+  const current = page.locator('#example-evidence [data-evidence-lane="current"] tr');
+  const archive = page.locator('#example-evidence [data-evidence-lane="historical"] tr');
+  const oldChart = archive.filter({hasText:/02H\.3 · C\/RL · L3 · JS/});
+  assert.equal(await oldChart.count(),1);
+  assert.match(await oldChart.innerText(),/Agreement PASS/);
+  const select = async method => {
+    await page.locator("#method").selectOption(method);
+    await page.locator("#level").selectOption("3");
+    await page.locator("#format").selectOption("JS");
+    await waitAttribute(page,"#section-status","data-mesh","shown");
+  };
+  for (const [method,grade] of [["C","FAIL"],["C1","PASS"],["B","PASS"]]) {
+    await select(method);
+    const mesh = comparisons.rows["02-typical90"][method]["3"];
+    const wire = mesh.formats.JS.wire_sha256;
+    assert.equal(await current.count(),1);
+    assert.equal(await current.getAttribute("data-candidate"),mesh.candidate);
+    assert.equal(await current.getAttribute("data-source-stage"),"02H.4");
+    assert.equal(await current.getAttribute("data-wire-sha256"),wire);
+    assert.match(await current.innerText(),new RegExp("Agreement "+grade));
+    const packet = await save(page,artifacts,`arm02-onset-${method}.json`,{case:"02-typical90",reach:"YES",full:"YES",
+      method,format:"JS",hash:wire});
+    assert.equal(packet.selection.source_stage,"02H.4");
+    assert.equal(packet.selection.candidate,mesh.candidate);
+    assert.equal(packet.failure_inspection.status,"MATCHED");
+    assert.equal(packet.failure_inspection.observation.grade,grade);
+    assert.equal(packet.failure_inspection.observation.wire_sha256,wire);
+    assert.equal(packet.failure_inspection.observation.candidate,mesh.candidate);
+    assert.equal(packet.failure_inspection.observation.request_id,packet.failure_inspection.current_request_id);
+    assert.notEqual(packet.failure_inspection.request_id,packet.failure_inspection.current_request_id);
+    if (method==="B") {
+      const oldBoundary = archive.filter({hasText:/02H\.3 · B\/B-rep · L3 · JS/});
+      assert.notEqual(await oldBoundary.getAttribute("data-wire-sha256"),wire);
+      await page.screenshot({path:path.join(root,"onset-h4-boundary.png"),fullPage:true});
+    }
+    if (method==="C") await page.screenshot({path:path.join(root,"onset-chart-r.png"),fullPage:true});
+  }
+  await page.evaluate(id=>{
+    const row = window.Uru02h5Science.failures.onset.find(item=>item.id===id)
+      .current_observations.find(obs=>obs.method==="B" && obs.level===3 && obs.format==="JS");
+    row.wire_sha256 = "0".repeat(64);
+  },tag);
+  await page.locator("#format").selectOption("OBJ");
+  await page.locator("#format").selectOption("JS");
+  await waitAttribute(page,"#example-evidence [data-failure-observation]","data-failure-observation","UNAVAILABLE");
+  assert.equal(await current.count(),0,"stale hashes cannot reuse a current or an archived observation");
+  const mesh = comparisons.rows["02-typical90"].B["3"];
+  await page.evaluate(([id,digest])=>{
+    const row = window.Uru02h5Science.failures.onset.find(item=>item.id===id)
+      .current_observations.find(obs=>obs.method==="B" && obs.level===3 && obs.format==="JS");
+    row.wire_sha256 = digest;
+  },[tag,mesh.formats.JS.wire_sha256]);
+  await page.locator("#example").selectOption(String(await find(`${tag}-reverse`)));
+  assert.equal(await current.count(),0);
+  await waitAttribute(page,"#example-evidence [data-failure-observation]","data-failure-observation","UNAVAILABLE");
+  const unavailable = await save(page,artifacts,"arm02-onset-unavailable.json",{case:"02-typical90",reach:"YES",full:"YES",
+    method:"B",format:"JS",hash:mesh.formats.JS.wire_sha256});
+  assert.equal(unavailable.failure_inspection.status,"UNAVAILABLE");
+  assert.equal(unavailable.failure_inspection.observation,null);
+  assert.equal(unavailable.failure_inspection.current_request_id,null);
+  artifacts.checks.push("single exact wire observation, separate historical variants and stages, stale hashes and missing readbacks");
 }
 
 function clean(report) {
@@ -208,6 +276,8 @@ async function main() {
     await page.locator("#layer").selectOption("both");
     await waitAttribute(page,"#section-status","data-mesh","shown");
     artifacts.checks.push("V, C, C1 and B lazy meshes, both formats and orbit do not decide physical status");
+
+    await inspectOnset(page, output, comparisons, artifacts);
 
     await page.locator("#method").selectOption("analytical");
     await page.locator("#view").selectOption("section");

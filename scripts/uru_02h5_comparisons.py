@@ -141,14 +141,14 @@ def data_js(payload):
     return f"window.Uru02h5Comparisons={text};\n".encode()
 
 
-def artifacts(args, handoff, verify):
+def artifacts(args, handoff, measurements, verify):
     target = args.output
     h4 = args.h4
     external = {
-        "holdout_csv": (h4, "results/holdout-summary.csv"),
-        "holdout_matrix": (h4, "results/holdout-summary.json"),
+        "holdout_csv": (measurements, "results/holdout-summary.csv"),
+        "holdout_matrix": (measurements, "results/holdout-summary.json"),
         "holdout_roster": (h4, "requests/holdout.json"),
-        "holdout_times": (h4, "results/holdout-timings.json"),
+        "holdout_times": (measurements, "results/holdout-timings.json"),
         "polar_counterexample": (h4, "verification/smallest-polar-mismatch.json"),
         "onset_counterexample": (args.h3, "verification/near-onset-counterexample.json"),
         "historic_crossings": (args.h0, "verification/clean-geometry.json"),
@@ -166,26 +166,53 @@ def artifacts(args, handoff, verify):
     return links
 
 
+def corrected_holdout(folder, original, original_refs):
+    """Check corrective metrics against the locked requests and representation inventory."""
+    summary = records.unseal(records.read(records.member(folder, "results/holdout-summary.json")))
+    path = records.member(folder, "requests/holdout-references.json")
+    refs = records.unseal(records.read(path))
+    if (summary["references_file_sha256"] != records.sha(path)
+            or refs["roster_file_sha256"] != original_refs["roster_file_sha256"]):
+        raise ValueError("corrective measurements use a different holdout roster")
+    if refs["cases"].keys() != original_refs["cases"].keys():
+        raise ValueError("corrective measurements change the registered mechanisms")
+    for case, prior in original_refs["cases"].items():
+        current = refs["cases"][case]
+        if current.keys() != prior.keys() or any(
+            [row["request"] for row in current[lane]] != [row["request"] for row in prior[lane]]
+            for lane in prior
+        ):
+            raise ValueError("corrective measurements change a physical request")
+    identity = ("candidate", "format", "case", "method", "variant", "level", "triangles", "geometry")
+    if ([tuple(row[key] for key in identity) for row in summary["representations"]]
+            != [tuple(row[key] for key in identity) for row in original["representations"]]):
+        raise ValueError("corrective measurements change a frozen representation")
+    return summary, refs
+
+
 def compile_comparisons(args, *, verify=False):
     output, h4 = args.output, args.h4
     handoff_path = records.member(h4, "handoff.json")
     handoff = records.read(handoff_path)
     if handoff["stage"] != "02H.4":
         raise ValueError("research diagnostics require the completed 02H.4 handoff")
-    summary = records.unseal(records.read(pinned(h4, "results/holdout-summary.json", handoff)))
-    refs = records.unseal(records.read(pinned(h4, "requests/holdout-references.json", handoff)))
+    original = records.unseal(records.read(pinned(h4, "results/holdout-summary.json", handoff)))
+    original_refs = records.unseal(records.read(pinned(h4, "requests/holdout-references.json", handoff)))
     frozen_rows = records.unseal(records.read(pinned(h4, "requests/candidate-freeze.json", handoff)))
     freeze = {(r["case"], r["level"]):r for r in frozen_rows["candidates"]}
+    replay = args.holdout_replay
+    measurements = h4 if replay is None else replay
+    summary, refs = (original, original_refs) if replay is None else corrected_holdout(replay, original, original_refs)
     if (len(summary["representations"]) != 147 or summary["observed_candidates"] != 69
             or summary["qualified_representations"] != 0
-            or summary["references_file_sha256"] != records.sha(h4/"requests/holdout-references.json")):
+            or summary["references_file_sha256"] != records.sha(measurements/"requests/holdout-references.json")):
         raise ValueError("release comparison inventory or scoped gate is inconsistent")
     indexed = {(r["case"], r["method"], r["variant"], r["level"], r["format"]):r
                for r in summary["representations"]}
     if len(indexed) != len(summary["representations"]):
         raise ValueError("duplicate reviewed format candidate")
     rows = {}
-    links = artifacts(args, handoff, verify)
+    links = artifacts(args, handoff, measurements, verify)
     manifests = {}
     for case in CASES:
         rows[case] = {}
@@ -197,14 +224,21 @@ def compile_comparisons(args, *, verify=False):
             for level in (1, 2, 3):
                 summaries = {fmt: indexed[case, method, variant, level, fmt] for fmt in FORMATS}
                 label = summaries["JS"]["candidate"]
-                source = records.member(h4, f"results/holdout/{label}.json")
+                score_key = f"results/holdout/{label}.json"
+                source = records.member(measurements, score_key)
                 digest = records.sha(source)
                 if any(row["candidate"] != label or row["score_file_sha256"] != digest for row in summaries.values()):
                     raise ValueError("archived scores do not apply to the selected format")
                 body = records.unseal(records.read(source))
                 candidate = body["candidate"]
-                if (candidate["case"], candidate["method"], candidate["variant"], candidate["level"]) != (
-                    case, method, variant, level
+                if body["references_file_sha256"] != summary["references_file_sha256"]:
+                    raise ValueError("wire observation is detached from the holdout references")
+                if replay is not None:
+                    archived = records.unseal(records.read(records.member(h4, score_key)))
+                    if candidate != archived["candidate"] or body["stage"] != archived["stage"]:
+                        raise ValueError("corrective measurements substitute a frozen wire")
+                if (body["stage"], candidate["case"], candidate["method"], candidate["variant"], candidate["level"]) != (
+                    handoff["stage"], case, method, variant, level
                 ) or any(row["triangles"] != candidate["triangles"] or row["qualified"] for row in summaries.values()):
                     raise ValueError("mesh identity or qualification label changed")
                 paths, origin, key = candidate_paths(candidate, args.h1, args.frozen, h4, freeze)
@@ -216,6 +250,7 @@ def compile_comparisons(args, *, verify=False):
                             if fmt == "OBJ" else "Original packed JS wire"), planes) for fmt in FORMATS}
                 rows[case][method][str(level)] = {
                     "candidate": label, "case": case, "method": method, "variant": variant, "level": level,
+                    "source_stage": body["stage"],
                     "physical_id": candidate["physical_id"], "triangles": candidate["triangles"],
                     "construction": candidate["status"], "formats": formats,
                     "budget_matches": summary["matching_triangle_budgets"].get(label),
@@ -230,6 +265,10 @@ def compile_comparisons(args, *, verify=False):
               "qualified_representations": 0, "default_mode": "analytical", "default_diagnostic_overlays": False,
               "historical_wire_slots_per_arm": 12, "full_comparison_representations": 147,
               "parent_handoff_sha256": records.sha(handoff_path)}
+    if replay is not None:
+        module["corrected_measurements"] = {"stage": "02H.5A",
+                                            "holdout_summary_sha256": records.sha(replay/"results/holdout-summary.json"),
+                                            "references_sha256": summary["references_file_sha256"]}
     data = records.sealed(module)
     json_hash = stage_bytes(output, Path("comparisons.json"), records.encoded(data), verify)
     js_hash = stage_bytes(output, Path("comparisons.js"), data_js(data), verify)
@@ -250,6 +289,7 @@ def main():
     parser.add_argument("action", choices=("build", "verify"))
     for name in ("h0", "h1", "h3", "h4", "frozen", "output"):
         parser.add_argument(f"--{name}", required=True, type=Path)
+    parser.add_argument("--holdout-replay", type=Path)
     args = parser.parse_args()
     if args.action == "build":
         args.output.mkdir()

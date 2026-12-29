@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from uru_02h2_plot import horizontal, meridian
+from uru_02h5_comparisons import FORMATS, VARIANTS
 
 from grashof_workspace.pointing_families.uru_02f._predicate_math import trig
 from grashof_workspace.pointing_families.uru_02f5e.model import pose_receipt
@@ -18,7 +19,8 @@ from grashof_workspace.pointing_families.uru_02h.brep import arm02, arm_support,
 from grashof_workspace.pointing_families.uru_02h.point import verify_point
 
 DATA_SCHEMA = "uru.02h5.science.v1"
-EXPORT_SCHEMA = "uru.02h5.inspection.v1"
+LEGACY_EXPORT_SCHEMA = "uru.02h5.inspection.v1"
+EXPORT_SCHEMA = "uru.02h5.inspection.v2"
 PARENT = "f75ff5e482f069d5b555056b1c8a7a6c26b4d1f5"
 G5_PIN = "d7ce17c10a07fa215bfff8fc77bac016732630f32cfb088ba045136302682c7f"
 DIRECTORY = "science.json"
@@ -30,6 +32,7 @@ METHODS = {"analytical", "V", "C", "C1", "B"}
 AXIS_NORMALS = {"XY":(0,0,1), "XZ":(0,1,0), "YZ":(1,0,0)}
 SELECTION_FIELDS = {"case", "physical_id", "section_id", "section_sha256", "method", "variant", "level",
                     "layer", "format", "mesh_sha256"}
+WIRE_FIELDS = ("source_stage", "physical_id", "candidate", "method", "variant", "level", "format")
 
 
 class Sources:
@@ -170,31 +173,105 @@ def read_case(sources, case, old):
                      "display":"Finite binary64 display sampling. Exact point queries use the outward reader."}}
 
 
+def _observation(stage, physical, request_id, candidate, row, fmt, wire, measured, grade):
+    if not isinstance(wire, str) or len(wire) != 64 or any(c not in "0123456789abcdef" for c in wire):
+        raise ValueError("line observation does not identify its exact wire bytes")
+    intervals = measured.get("intervals") or {}
+    return {"source_stage":stage, "physical_id":physical, "request_id":request_id,
+            "candidate":candidate, "method":row["method"], "variant":row["variant"], "level":row["level"],
+            "format":fmt, "wire_sha256":wire, "mesh_status":intervals.get("status", "UNAVAILABLE"),
+            "span_count":intervals.get("span_count"), "gaps_model_units_estimate":intervals.get("gap_width_model_unit_estimates"),
+            "grade":grade}
+
+
+def _segment_key(start, finish):
+    return tuple(tuple(map(Q, point)) for point in (start, finish))
+
+
+def _current_onset_observations(sources):
+    stage, case = "02H.4", "02-typical90"
+    refs_member = "requests/holdout-references.json"
+    refs = sources.data(stage, refs_member, sealed=True)
+    refs_sha = sources.provenance[stage]["members"][refs_member]
+    case_refs = refs["cases"][case]
+    indexed = {}
+    by_request = {}
+    for lane in ("historical_lines", "unseen_lines"):
+        for item in case_refs[lane]:
+            req = item["request"]
+            if item["eligibility"] == "DUPLICATE":
+                continue
+            key = _segment_key(req["start"], req["finish"])
+            identity = req["request_id"]
+            if key in indexed or identity in by_request:
+                raise ValueError("duplicate physical line or request ID in the scored roster")
+            indexed[key] = identity
+            by_request[identity] = []
+    summary = sources.data(stage, "results/holdout-summary.json", sealed=True)
+    selected = {}
+    for row in summary["representations"]:
+        if (row["case"] == case and VARIANTS.get(row["method"]) == row["variant"]
+                and row["format"] in FORMATS):
+            group = selected.setdefault(row["candidate"], {})
+            if row["format"] in group:
+                raise ValueError("duplicate format observation for this candidate")
+            group[row["format"]] = row
+    for label, scores in selected.items():
+        member = f"results/holdout/{label}.json"
+        packet = sources.data(stage, member, sealed=True)
+        candidate = packet["candidate"]
+        if ((packet["stage"], packet["label"], packet["references_file_sha256"], candidate["case"]) !=
+                (stage, label, refs_sha, case)):
+            raise ValueError("line observations bind a different candidate or reference roster")
+        for fmt, score in scores.items():
+            if any(score[field] != candidate[field] for field in ("method", "variant", "level")):
+                raise ValueError("line observations disagree with their scored candidate identity")
+            if score["score_file_sha256"] != sources.provenance[stage]["members"][member]:
+                raise ValueError("line observations do not bind the scored archive member")
+            measured = packet["formats"][fmt]
+            seen = set()
+            for lane in ("historical_lines", "unseen_lines"):
+                for row in measured[lane]:
+                    identity = row["request_id"]
+                    if identity not in by_request or identity in seen:
+                        raise ValueError("line observation substitutes or repeats a physical request")
+                    seen.add(identity)
+                    by_request[identity].append(_observation(
+                        stage, candidate["physical_id"], identity, label, candidate, fmt,
+                        candidate["format_sha256"][fmt], row.get("observed") or {}, row["grade"],
+                    ))
+    return indexed, by_request
+
+
 def onset(sources):
-    historical = sources.data("02H.3", "results/comparison/section-comparison.json", sealed=True)
+    stage = "02H.3"
+    historical = sources.data(stage, "results/comparison/section-comparison.json", sealed=True)
     selected = [row for row in (*historical["baseline"], *historical["boundary_meshes"])
-                if row["level"] == 3 and row["method"] in {"C","B"} and row.get("variant") not in {"RP","RLP"}]
+                if row["level"] == 3 and row["method"] in {"C", "B"} and row["variant"] not in {"RP", "RLP"}]
+    requests, observations = _current_onset_observations(sources)
     probes = []
     for descriptor in historical["line_requests"]:
         name = descriptor["tag"]
+        start, finish = descriptor["direction"]
         analytical = historical["analytical_lines"][name]
-        observations = []
+        exact = analytical["brep"]
+        physical, request_id = exact["physical_id"], exact["request_id"]
+        archive = []
         for row in selected:
             for fmt, score in row["measurements"].items():
                 measured = score["lines"][name]
-                intervals = measured["intervals"]
-                observations.append({"candidate":row["id"], "method":row["method"],
-                                     "variant":row.get("variant"), "level":row["level"], "format":fmt,
-                                     "mesh_status":intervals["status"], "span_count":intervals.get("span_count"),
-                                     "gaps_model_units_estimate":intervals.get("gap_width_model_unit_estimates"),
-                                     "grade":measured["score"].get("grade")})
-        exact = analytical["brep"]
-        probes.append({"id":name, "family":descriptor["family"], "start":descriptor["direction"][0],
-                       "finish":descriptor["direction"][1], "physical_id":exact["physical_id"],
-                       "request_id":exact["request_id"], "proof_sha256":exact["sha256"],
+                wire = (row.get("candidate_file_sha256") if fmt == "binary64" else
+                        row.get("format_sha256", {}).get(fmt) or score.get("wire_sha256"))
+                archive.append(_observation(stage, physical, request_id, row["id"], row, fmt, wire,
+                                            measured, measured["score"].get("grade")))
+        current_request = requests.get(_segment_key(start, finish))
+        current = [obs for obs in observations.get(current_request, []) if obs["physical_id"] == physical]
+        probes.append({"id":name, "family":descriptor["family"], "start":start, "finish":finish,
+                       "physical_id":physical, "request_id":request_id, "proof_sha256":exact["sha256"],
                        "analytical_span_count":analytical["span_count"],
                        "gap_model_unit_estimates":analytical["gap_model_unit_estimates"],
-                       "observations":observations})
+                       "current_request_id":current_request, "current_observations":current,
+                       "historical_observations":archive})
     return probes
 
 
@@ -311,11 +388,38 @@ def _read_selected_section(entry, selection, display):
             "section_dimension":body["dimension"], "section_unresolved":body["unresolved"]}
 
 
+def _failure_inspection(science, selection, failure_id):
+    failure = next((item for item in science.get("failures", {}).get("onset", ())
+                    if failure_id == item["id"]), None)
+    if failure is None:
+        return None
+    current_request = failure.get("current_request_id")
+    matches = [row for row in failure.get("current_observations", ())
+               if current_request and row["request_id"] == current_request
+               and row["wire_sha256"] == selection["mesh_sha256"]
+               and all(row[key] == selection[key] for key in WIRE_FIELDS)]
+    if len(matches) > 1:
+        raise ValueError("multiple line observations match the selected wire and request")
+    if matches:
+        observation, = matches
+    else:
+        observation = None
+    return {"id":failure_id, "physical_id":failure["physical_id"], "request_id":failure["request_id"],
+            "current_request_id":current_request, "status":"MATCHED" if observation else "UNAVAILABLE",
+            "observation":observation}
+
+
 def verify_download(packet, science, catalog=None):
-    if set(packet) != {"schema","point","selection","presentation"} or packet["schema"] != EXPORT_SCHEMA:
+    schema = packet.get("schema")
+    current = schema == EXPORT_SCHEMA
+    fields = {"schema", "point", "selection", "presentation"}
+    if current:
+        fields.add("failure_inspection")
+    if set(packet) != fields or schema not in {EXPORT_SCHEMA, LEGACY_EXPORT_SCHEMA}:
         raise ValueError("unexpected offline inspection schema or fields")
     selection = packet["selection"]
-    if not isinstance(selection, dict) or set(selection) != SELECTION_FIELDS:
+    expected_fields = SELECTION_FIELDS | ({"source_stage", "candidate"} if current else set())
+    if not isinstance(selection, dict) or set(selection) != expected_fields:
         raise ValueError("unexpected or missing offline selection fields")
     entry = science["cases"].get(selection.get("case"))
     if entry is None or selection.get("physical_id") != entry["pointRow"]["physical_id"]:
@@ -328,7 +432,8 @@ def verify_download(packet, science, catalog=None):
         raise ValueError("download references an unavailable comparison method")
     files = selection.get("mesh_sha256")
     if method == "analytical":
-        if any(selection[key] is not None for key in ("mesh_sha256","format","variant","level")):
+        if any(selection.get(key) is not None for key in ("mesh_sha256", "format", "variant", "level",
+                                                          "source_stage", "candidate")):
             raise ValueError("analytical authority cannot carry a mesh wire identity")
     else:
         if catalog is None or catalog["schema"] != "uru.02h5.research-comparisons.v1":
@@ -342,10 +447,20 @@ def verify_download(packet, science, catalog=None):
         if (entry["physical_id"] != row["physical_id"] or fmt is None
                 or fmt["wire_sha256"] != files or files is None):
             raise ValueError("download changed the published numerical wire identity")
+        if current:
+            identity = entry.get("source_stage"), entry.get("candidate")
+            if None in identity or (selection["source_stage"], selection["candidate"]) != identity:
+                raise ValueError("download changed the source stage or candidate of the selected wire")
     if selection.get("layer") not in {"both", "reach", "full"}:
         raise ValueError("invalid display layer")
-    return {"scientific_readback":checked, **section,
-            "method":method, "mesh_sha256":files, "presentation_authority":"display only"}
+    result = {"scientific_readback":checked, **section,
+              "method":method, "mesh_sha256":files, "presentation_authority":"display only"}
+    if current:
+        failure = _failure_inspection(science, selection, packet["presentation"].get("failure_id"))
+        if packet["failure_inspection"] != failure:
+            raise ValueError("download changed the failure observation or its physical request and wire identity")
+        result.update(source_stage=selection["source_stage"], candidate=selection["candidate"], failure_inspection=failure)
+    return result
 
 
 def main():

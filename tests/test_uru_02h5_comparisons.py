@@ -46,3 +46,34 @@ def test_verification_refuses_a_changed_offline_member(tmp_path):
     (target/relative).write_text('{"fidelity":"PASS"}\n')
     with pytest.raises(ValueError, match="detached offline"):
         view.stage_copy(target, relative, source, verify=True)
+
+
+def test_corrected_holdout_rejects_resealed_request_or_representation_substitution(tmp_path):
+    identity = {"candidate":"B-02-typical90-L3", "format":"JS", "case":"02-typical90",
+                "method":"B", "variant":"B-rep", "level":3, "triangles":24, "geometry":"ACCEPT"}
+    request = {"request_id":"point-request", "start":["0","0","0"], "finish":["1","0","0"]}
+    old_refs = {"roster_file_sha256":"c"*64, "cases":{identity["case"]:{
+        "historical_lines":[{"request":request, "eligibility":"REFERENCE_OPEN"}],
+    }}}
+    old_summary = {"representations":[identity]}
+    ref_file = tmp_path/"requests/holdout-references.json"
+    score_file = tmp_path/"results/holdout-summary.json"
+    for file in (ref_file, score_file):
+        file.parent.mkdir()
+
+    def reseal(refs, row):
+        records.write(ref_file, records.sealed(refs))
+        summary = {"references_file_sha256":records.sha(ref_file), "representations":[row]}
+        records.write(score_file, records.sealed(summary))
+
+    reseal(old_refs, identity)
+    assert view.corrected_holdout(tmp_path, old_summary, old_refs)[0]["representations"] == [identity]
+    changed = {**old_refs, "cases":{identity["case"]:{"historical_lines":[
+        {"request":{**request, "finish":["2","0","0"]}, "eligibility":"REFERENCE_OPEN"},
+    ]}}}
+    reseal(changed, identity)
+    with pytest.raises(ValueError, match="change a physical request"):
+        view.corrected_holdout(tmp_path, old_summary, old_refs)
+    reseal(old_refs, {**identity,"triangles":25})
+    with pytest.raises(ValueError, match="change a frozen representation"):
+        view.corrected_holdout(tmp_path, old_summary, old_refs)
