@@ -209,20 +209,22 @@ def build(staging, parent, workers):
     })
 
 
-def _verify_excluded(args):
+def _verify_heading_grades(args):
     from pointing_06k2_readback import exact_minimum
 
-    item,rays,excluded = args
-    accepted = 0
-    for d,rejected in zip(rays,excluded,strict=True):
-        if not rejected:
+    item,rays,excluded,witnessed = args
+    negatives = 0
+    for d,rejected,found in zip(rays,excluded,witnessed,strict=True):
+        if not (rejected or found):
             continue
         p = bench.surface_tip(item["voxel"]["center_mm"],d,item["task"])
         result = exact_minimum({"tip_mm":list(map(str,p)),"direction":list(map(str,d)),"tool_mm":item["tool"]})
-        if result["grade"] != "NO":
+        if rejected and result["grade"] != "NO":
             raise ValueError("independent Cartesian extremum does not verify saved exclusion")
-        accepted += 1
-    return accepted
+        if found and result["grade"] == "NO":
+            raise ValueError("independent Cartesian extremum contradicts a numerical witness")
+        negatives += int(rejected)
+    return negatives
 
 
 def verify(directory, parent, *, workers=4):
@@ -278,9 +280,11 @@ def verify(directory, parent, *, workers=4):
             if pos>1e-8 or angle>1e-10:
                 raise ValueError(f"pose FK mismatch in tensor case {count}")
             extrema[j] = np.maximum(extrema[j],(pos,angle))
+    negative_heading = np.any(head==NO,axis=1)
+    witnessed_heading = np.any(grade==YES,axis=(1,3))
+    replay = ((item,rays,no,yes) for item,no,yes in zip(items,negative_heading,witnessed_heading,strict=True))
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        negatives = sum(pool.map(_verify_excluded,((item,rays,np.any(flags==NO,axis=0))
-                                                    for item,flags in zip(items,head,strict=True)),chunksize=1))
+        negatives = sum(pool.map(_verify_heading_grades,replay,chunksize=1))
     return {"cases":len(items),"requests":int(np.prod(shape)//len(METHODS)),"witnesses":int(np.sum(grade==YES)),
             "independently_checked_excluded_headings":negatives,"held":len(science["held"]),
             "max_point_and_rotation_residuals":extrema.tolist(),"tensor_sha256":science["tensor_sha256"]}
