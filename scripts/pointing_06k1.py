@@ -2,9 +2,9 @@
 """Build and independently reopen the fixed-J1 scientific request roster."""
 
 import argparse
+import os
 from collections import Counter
 from fractions import Fraction as Q
-import os
 from pathlib import Path
 from random import Random
 from tempfile import mkdtemp
