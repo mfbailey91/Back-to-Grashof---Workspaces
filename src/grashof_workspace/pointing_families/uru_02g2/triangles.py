@@ -46,6 +46,7 @@ class TriangleMesh:
     faces: np.ndarray
     points: np.ndarray
     exact_tokens: list | None = None
+    exact_point_tokens: list | None = None
 
     def __post_init__(self):
         if (self.xyz.shape[1:] != (3,) or self.points.shape[1:] != (3,) or
@@ -62,6 +63,13 @@ class TriangleMesh:
         if self.exact_tokens is not None:
             return vector(self.exact_tokens[index])
         return vector(map(float, self.xyz[index]))
+
+    def point_coordinates(self):
+        """Coordinates as emitted, including literal OBJ decimals."""
+        rows = self.exact_point_tokens
+        if rows is None:
+            rows = (map(float, point) for point in self.points)
+        return map(vector, rows)
 
     def line_candidates(self, p, q):
         start, finish = np.asarray(p, dtype=float), np.asarray(q, dtype=float)
@@ -131,27 +139,33 @@ class TriangleMesh:
             return {1: "YES", 0: "NO"}.get(oriented, "OPEN")
         return "OPEN"
 
-    def edge(self, p, q, probes):
+    def edge(self, p, q, probes, *, contact_kinds=False):
         hits, coplanar = self.intersections(p, q)
         roots = sorted(t for t in hits if 0 < t < 1)
         cuts = [Q(0), *roots, Q(1)]
         cells = [self.membership(segment_point(p, q, (a+b)/2)) for a, b in zip(cuts[:-1], cuts[1:], strict=True)]
-        flips, contacts = [], []
+        flips, contacts, touches = [], [], []
         unresolved = bool(coplanar or "OPEN" in cells)
         for t, left, right in zip(roots, cells[:-1], cells[1:], strict=True):
             if "OPEN" in (left, right):
                 unresolved = True
             elif left != right:
                 flips.append(str(t))
+            elif contact_kinds and left == "YES":
+                touches.append(str(t))
             else:
                 contacts.append(str(t))
+        boundary_status = "OPEN" if unresolved else "OK"
         samples = []
         for t in probes:
             sample = "OPEN" if t in hits else self.membership(segment_point(p, q, t))
             samples.append([str(t), sample])
             unresolved |= sample == "OPEN"
-        return {"samples": samples, "crossings": flips, "contacts": contacts, "coplanar_candidates": coplanar,
-                "status": "OPEN" if unresolved else "OK", "endpoint_hits": [str(t) for t in hits if t in (0, 1)]}
+        result = {"samples": samples, "crossings": flips, "contacts": contacts, "coplanar_candidates": coplanar,
+                  "status": "OPEN" if unresolved else "OK", "endpoint_hits": [str(t) for t in hits if t in (0, 1)]}
+        if contact_kinds:
+            result.update(two_yes_tangencies=touches, boundary_status=boundary_status)
+        return result
 
 
 def wire_mesh(path, key):
@@ -200,8 +214,9 @@ def obj_mesh(path, tag):
     tokens = [vertices[i] for i in used]
     xyz = np.asarray(tokens, dtype=float).reshape(-1, 3)
     incidence = np.asarray([[local[v] for v in f] for f in faces], dtype=np.int64).reshape(-1, 3)
-    pts = np.asarray([vertices[i] for (i,) in points], dtype=float).reshape(-1, 3)
-    return TriangleMesh(xyz, incidence, pts, tokens)
+    point_tokens = [vertices[i] for (i,) in points]
+    pts = np.asarray(point_tokens, dtype=float).reshape(-1, 3)
+    return TriangleMesh(xyz, incidence, pts, tokens, point_tokens)
 
 
 def material_volume(mesh):

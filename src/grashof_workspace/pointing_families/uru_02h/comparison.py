@@ -1,9 +1,11 @@
 """Compare finite wire observations against typed physical sections."""
 
+from collections import Counter
 from fractions import Fraction as Q
 from itertools import pairwise
 from math import ceil, isfinite, sqrt
 
+from ..uru_02g2 import records
 from ..uru_02g2 import triangles as vec
 from ..uru_02g2.surface_checks import section, section_area, typical_area, typical_reference
 from ..uru_02g3.endpoints import IndexedWire
@@ -86,25 +88,55 @@ def archived_line(row):
     }
 
 
+def symbolic_tangent_line(graph, packet):
+    """Adapt a verified algebraic tangent without rounding its physical request."""
+    from .brep import symbolic
+
+    result = records.unseal(symbolic.reopen(graph, packet))
+    request = result["request"]
+    length = Q(request["finish_y"]) - Q(request["start_y"])
+    return {
+        "request": request, "length_squared": str(length**2), "brackets": [], "contacts": [],
+        "endpoint_contacts": [], "probes": [["0", "YES"], ["1", "YES"]], "status": result["status"],
+        "unresolved": result["unresolved"], "span_count": len(result["spans"]),
+        "two_yes_tangencies": [touch["parameter"] for touch in result["touches"]],
+        "proof_sha256": packet["sha256"], "authority": "02H.2-verified-symbolic-tangent",
+    }
+
+
+def _contact_balance(expected, actual):
+    remaining = sorted(map(Q, actual))
+    missed = 0
+    for lo, hi in sorted(expected):
+        match = next((i for i, value in enumerate(remaining) if lo <= value <= hi), None)
+        if match is None:
+            missed += 1
+        else:
+            remaining.pop(match)
+    return {"expected": len(expected), "observed": len(actual), "missed": missed, "extra": len(remaining)}
+
+
 def _contact_check(ref, wire):
-    wanted = list(map(_bracket, ref["contacts"]))
-    exterior = set(map(Q, ref["endpoint_contacts"]))
-    expected_interior = [(lo, hi) for lo, hi in wanted if (lo, hi) not in ((0, 0), (1, 1))]
-    actual_ends = set(map(Q, wire["endpoint_hits"]))
-    actual_interior = set(map(Q, wire["contacts"]))
-    missed = sum(not any(lo <= t <= hi for t in actual_interior) for lo, hi in expected_interior)
-    missed += len(exterior - actual_ends)
-    extra = sum(not any(lo <= t <= hi for lo, hi in expected_interior) for t in actual_interior)
-    extra += len(actual_ends - exterior)
-    return missed, extra
+    interior = [pair for pair in _known_contacts(ref) if pair not in ((0, 0), (1, 1))]
+    endpoints = [(Q(t), Q(t)) for t in ref["endpoint_contacts"]]
+    return {
+        "isolated": _contact_balance(interior, wire["contacts"]),
+        "endpoint": _contact_balance(endpoints, wire["endpoint_hits"]),
+        "two_yes": _contact_balance(list(map(_bracket, ref.get("two_yes_tangencies", ()))),
+                                    wire.get("two_yes_tangencies", ())),
+    }
+
+
+def _grades(grade):
+    return {"grade": grade, "membership_grade": grade, "incidence_grade": grade}
 
 
 def line_grade(ref, wire, scale, *, include_end_cells=True):
     """Both absolute and common minimum-positive-cell relative width gates."""
     if ref["status"] in ("DUPLICATE", "INAPPLICABLE"):
-        return {"grade": ref["status"]}
+        return _grades(ref["status"])
     if ref["status"] not in ("ACCEPT", "CONTACT") or any(g == "OPEN" for _, g in ref["probes"]):
-        return {"grade": "REFERENCE_OPEN"}
+        return _grades("REFERENCE_OPEN")
     roots = list(map(Q, wire["crossings"]))
     brackets = list(map(_bracket, ref["brackets"]))
     valid_brackets = all(0 <= lo <= hi <= 1 for lo, hi in brackets)
@@ -120,30 +152,33 @@ def line_grade(ref, wire, scale, *, include_end_cells=True):
     errors = [max(abs(r-lo), abs(r-hi)) for r, (lo, hi) in zip(roots, brackets)] if ordered else []
     signed = [r - (lo+hi)/2 for r, (lo, hi) in zip(roots, brackets)] if ordered else []
     error = max(errors, default=Q(0))
-    length_delta = vec.subtract(*map(vec.vector, (ref["finish"], ref["start"])))
-    length2 = vec.dot(length_delta, length_delta)
+    if "length_squared" in ref:
+        length2 = Q(ref["length_squared"])
+    else:
+        length_delta = vec.subtract(*map(vec.vector, (ref["finish"], ref["start"])))
+        length2 = vec.dot(length_delta, length_delta)
     absolute_pass = ordered and error**2 * length2 <= (Q(scale)/4000)**2
     local_pass = ordered and 10*error <= width
 
-    missed, extra = _contact_check(ref, wire)
-    contact_parameters = [*_known_contacts(ref), *[(Q(t), Q(t)) for t in ref["endpoint_contacts"]]]
-    required_probes = {Q(t): g for t, g in ref["probes"]
-                       if not any(lo <= Q(t) <= hi for lo, hi in contact_parameters)}
+    incidence = _contact_check(ref, wire)
+    missed = sum(it["missed"] for it in incidence.values())
+    extra = sum(it["extra"] for it in incidence.values())
+    required_probes = _membership_probes(ref)
     observed_probes = {Q(t): g for t, g in wire["samples"]}
     probes_match = all(observed_probes.get(t) == grade for t, grade in required_probes.items())
     known_mismatch = any(observed_probes.get(t) in CELLS and observed_probes[t] != grade
                          for t, grade in required_probes.items())
     untested_probes = any(observed_probes.get(t) not in CELLS for t in required_probes)
-    ambiguous_wire = bool(wire["coplanar_candidates"] or untested_probes)
-    ambiguous_wire |= wire["status"] != "OK"
-    if ambiguous_wire and not (known_mismatch or extra or (ordered and not (absolute_pass and local_pass))):
-        grade = "WIRE_OPEN"
-    elif ordered and absolute_pass and local_pass and probes_match and not missed and not extra and not ambiguous_wire:
-        grade = "PASS"
-    else:
-        grade = "FAIL"
+    crossings_pass = absolute_pass and local_pass
+    crossing_error = ordered and not crossings_pass
+    boundary_open = bool(wire["coplanar_candidates"] or wire.get("boundary_status", wire["status"]) != "OK")
+    membership = _channel(known_mismatch or crossing_error, boundary_open or untested_probes,
+                          crossings_pass and probes_match)
+    boundary = _channel(extra or crossing_error, boundary_open, crossings_pass and not missed)
+    grade = next(item for item in ("FAIL", "WIRE_OPEN", "PASS") if item in (membership, boundary))
     return {
-        "grade": grade, "ordered_crossings_match": ordered, "absolute_pass": absolute_pass,
+        "grade": grade, "membership_grade": membership, "incidence_grade": boundary,
+        "contact_counts": incidence, "ordered_crossings_match": ordered, "absolute_pass": absolute_pass,
         "local_pass": local_pass, "probe_match": probes_match, "missed_contacts": missed,
         "extra_contacts": extra, "reference_crossings": len(brackets), "wire_crossings": len(roots),
         "local_width_parameter": str(width), "maximum_error_parameter_upper": str(error) if ordered else None,
@@ -156,11 +191,24 @@ def _known_contacts(ref):
     return tuple(map(_bracket, ref["contacts"]))
 
 
+def _membership_probes(ref):
+    known = (*_known_contacts(ref), *map(_bracket, ref.get("two_yes_tangencies", ())),
+             *((Q(t), Q(t)) for t in ref["endpoint_contacts"]))
+    return {Q(t): grade for t, grade in ref["probes"] if not any(lo <= Q(t) <= hi for lo, hi in known)}
+
+
+def _channel(contradiction, incomplete, holds):
+    if contradiction:
+        return "FAIL"
+    if incomplete:
+        return "WIRE_OPEN"
+    return "PASS" if holds else "FAIL"
+
+
 def _point_parameters(points, p, q):
     direction = vec.subtract(q, p)
     axis = next(i for i, d in enumerate(direction) if d)
-    for point in points:
-        coords = tuple(Q(float(v)) for v in point)
+    for coords in points:
         t = (coords[axis]-p[axis]) / direction[axis]
         if 0 <= t <= 1 and vec.segment_point(p, q, t) == coords:
             yield t
@@ -168,17 +216,23 @@ def _point_parameters(points, p, q):
 
 def observe_line(index, mesh, reference):
     p, q = map(vec.vector, (reference["start"], reference["finish"]))
-    contacts = [*_known_contacts(reference), *[(Q(t), Q(t)) for t in reference["endpoint_contacts"]]]
-    params = [Q(t) for t, _ in reference["probes"] if not any(lo <= Q(t) <= hi for lo, hi in contacts)]
+    params = tuple(_membership_probes(reference))
     if index is not None:
-        result = index.edge(p, q, params)
+        result = index.edge(p, q, params, contact_kinds=True)
     else:
         # A wire with no faces occupies no positive-length intervals.
         result = {"crossings": [], "contacts": [], "endpoint_hits": [], "coplanar_candidates": 0,
+                  "two_yes_tangencies": [], "boundary_status": "OK",
                   "samples": [[str(t), "NO"] for t in params], "status": "OK"}
-    for t in _point_parameters(mesh.points, p, q):
+    belongs_to_boundary = {*map(Q, result["crossings"]), *map(Q, result["two_yes_tangencies"])}
+    point_counts = Counter(_point_parameters(mesh.point_coordinates(), p, q))
+    for t, count in point_counts.items():
         field = "endpoint_hits" if t in (0, 1) else "contacts"
-        result[field] = list(map(str, sorted({t, *map(Q, result[field])})))
+        already_observed = list(map(Q, result[field]))
+        # One marker may coincide with a geometric event. Repeated point
+        # primitives remain visible even when they share a coordinate.
+        extra = count - int(t in belongs_to_boundary or t in already_observed)
+        result[field] = list(map(str, sorted([*already_observed, *([t] * extra)])))
     return result
 
 
