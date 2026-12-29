@@ -482,6 +482,8 @@ def summarize(args, state, roster):
     jobs, _ = model_jobs(state)
     old = corrected_geometry(args)
     directory = args.run/"results/holdout"
+    output_root = args.summary_output or args.run/"results"
+    output_root.mkdir(exist_ok=True)
     output = []
     timings = {}
     rejected = []
@@ -532,7 +534,7 @@ def summarize(args, state, roster):
             near[method] = {"nearest": other, "ratio": min(tris, peer["triangles"])/max(tris, peer["triangles"]),
                             "nominal_level": [label for label, item in choices if item["level"] == source["candidate"]["level"]]}
         proportions[label] = near
-    emit(args.run/"results/holdout-summary.json", {
+    emit(output_root/"holdout-summary.json", {
         "schema": SCIENCE, "stage": STAGE, "references_file_sha256": refs_sha,
         "expected_candidates": len(jobs), "observed_candidates": len(timings),
         "scoped_unavailable_candidates": rejected, "representations": output,
@@ -541,12 +543,12 @@ def summarize(args, state, roster):
         "qualified_representations": sum(row["qualified"] for row in output),
         "smallest_recorded_unseen_b_mesh_topology_mismatch": smallest, "matching_triangle_budgets": proportions,
     })
-    emit(args.run/"results/holdout-timings.json", {"schema": SCIENCE, "stage": STAGE, "rows": timings})
+    emit(output_root/"holdout-timings.json", {"schema": SCIENCE, "stage": STAGE, "rows": timings})
     first = ("candidate", "method", "variant", "case", "level", "triangles", "format", "geometry",
              "scientific_fitness", "qualified", "unseen_line_attempts", "unseen_plane_attempts",
              "connected_history_pass", "true_gap_history_pass", "historical_false_gaps_pass",
              "known_loop_mismatches", "mean_signed_area_bias_model2", "maximum_symmetric_difference_model2_estimate")
-    with (args.run/"results/holdout-summary.csv").open("x", newline="") as stream:
+    with (output_root/"holdout-summary.csv").open("x", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow((*first, "line_pass", "line_fail", "line_open", "line_inapplicable",
                          "area_scored", "area_open", "historical_area_scored",
@@ -571,6 +573,7 @@ def main():
     parser.add_argument("--seed-file", type=Path)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--summary-output", type=Path)
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
