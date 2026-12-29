@@ -97,23 +97,13 @@ def _branch(sign, wx, wz, radius_sq, k, disc, wrist, direction, radius3_sq, rota
     return dict(row, grade="YES", reason="physical-lift", lift=lift)
 
 
-def solve(tip_mm, direction, *, q1_deg=0, tool_mm=118):
-    """Evaluate a normalized heading at a prefix-local tip.
-
-    Frame coordinates are specified before the immutable Rz(q1) rotation.
-    Proof intervals apply in that frame. Returned physical joints are world
-    shoulder motor positions with the literal signed prefix.
-    """
-    prefix, c = Q(q1_deg), Q(tool_mm)
-    low, high = model.STOPS_DEG[0]
-    if not low <= prefix <= high:
-        raise ValueError("fixed J1 is outside its closed travel")
-    if c < 0:
-        raise ValueError("negative inline offset")
+def unit_direction(direction):
     ray, length = heading(direction)
-    unit = tuple(divide(Interval.point(v), length) for v in ray)
-    tip = rational_vector(tip_mm)
-    wrist = tuple(Interval.point(p)-v.scale(c) for p, v in zip(tip, unit, strict=True))
+    return tuple(divide(Interval.point(v), length) for v in ray)
+
+
+def _solve_local_intervals(tip, unit, prefix, c):
+    wrist = tuple(p-v.scale(c) for p, v in zip(tip, unit, strict=True))
     wx, wy, wz = wrist
     planar_sq = wx.square()+wz.square()
     spatial_sq = planar_sq+wy.square()
@@ -146,3 +136,40 @@ def solve(tip_mm, direction, *, q1_deg=0, tool_mm=118):
     else:
         grade, reason = "OPEN", "elbow-alternatives-unresolved"
     return dict(result, grade=grade, reason=reason, branches=rows)
+
+
+def _settings(q1_deg, tool_mm):
+    prefix, tool = Q(q1_deg), Q(tool_mm)
+    low, high = model.STOPS_DEG[0]
+    if not low <= prefix <= high:
+        raise ValueError("fixed J1 is outside its closed travel")
+    if tool < 0:
+        raise ValueError("negative inline offset")
+    return prefix, tool
+
+
+def solve(tip_mm, direction, *, q1_deg=0, tool_mm=118):
+    """Evaluate a normalized heading at a prefix-local tip.
+
+    Frame coordinates are specified before the immutable Rz(q1) rotation.
+    Proof intervals apply in that frame. Returned physical joints are world
+    shoulder motor positions with the literal signed prefix.
+    """
+    prefix, tool = _settings(q1_deg, tool_mm)
+    local_tip = tuple(map(Interval.point, rational_vector(tip_mm)))
+    return _solve_local_intervals(local_tip, unit_direction(direction), prefix, tool)
+
+
+def solve_world(tip_mm, direction, *, q1_deg=0, tool_mm=118):
+    """Evaluate the same exact world-frame request at a selected signed prefix."""
+    prefix, tool = _settings(q1_deg, tool_mm)
+    cosine, sine = trig(prefix, True)
+
+    def inverse_rotate(vector):
+        x, y, z = vector
+        return cosine*x+sine*y, cosine*y-sine*x, z
+
+    world_tip = tuple(map(Interval.point, rational_vector(tip_mm)))
+    local_tip = inverse_rotate(world_tip)
+    local_unit = inverse_rotate(unit_direction(direction))
+    return _solve_local_intervals(local_tip, local_unit, prefix, tool)
