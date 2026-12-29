@@ -77,3 +77,24 @@ def test_exhaustion_does_not_assert_physical_exclusion():
         "attempts": 0,
         "termination": "elbow-floor",
     }
+
+
+def test_rounded_shoulder_contact_cannot_create_a_false_pose_witness():
+    # At z=-590 mm the elbow must have z=-200 mm and the forearm must point
+    # vertically down. At y=0 this forces |x|=200 sqrt(3), an irrational value.
+    tip, direction = (Q("346.4101615138"), 0, -590), (0, 0, -1)
+    result = reference_candidates(tip, direction, tool_mm=0)
+    assert result["grade"] == "NO"
+    assert result["termination"] == "shoulder-cap"
+    assert result["candidates"] == []
+    unproved = reference_candidates(tip, direction, tool_mm=0, exact_circle_exclusion=False)
+    assert unproved["grade"] == "OPEN" and unproved["candidates"] == []
+
+    inside = (*tip[:2], Q("-589.999999999"))
+    admitted = reference_candidates(inside, direction, tool_mm=0)
+    assert admitted["grade"] == "YES"
+    for q in admitted["candidates"]:
+        assert all(lo <= joint <= hi for joint, (lo, hi) in zip(q, model.STOPS_DEG, strict=True))
+        verified = screws.forward(q, tool_mm=0)
+        np.testing.assert_allclose(verified.tip, np.asarray(inside, dtype=float), atol=1e-8, rtol=0)
+        np.testing.assert_allclose(verified.direction, direction, atol=1e-10, rtol=0)

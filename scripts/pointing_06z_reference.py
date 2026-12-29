@@ -168,6 +168,7 @@ def reference_candidates(p_mm, d, *, tool_mm, candidate_budget=8, exact_circle_e
             "termination": "site-budget-zero",
         }
     s2 = float(wrist @ wrist)
+    boundary = None
     if min(abs(s2 - RADIAL_FLOOR2), abs(s2 - RADIAL_CEILING2)) < 1e-7:
         boundary = _exclusion(p_mm, d, tool_mm, exact_circle=exact_circle_exclusion)
         if boundary["grade"] != "YES":
@@ -181,8 +182,11 @@ def reference_candidates(p_mm, d, *, tool_mm, candidate_budget=8, exact_circle_e
     examined = set()
     for elbow in _elbow_sites(wrist, direction, candidate_budget):
         attempts += 1
-        if abs(float((wrist - elbow) @ direction) - LENGTH_B * WRIST_STOP_COSINE) < 1e-9:
-            boundary = _exclusion(p_mm, d, tool_mm, exact_circle=exact_circle_exclusion)
+        shoulder_margin = float(elbow[2]) + LENGTH_A / 2
+        wrist_margin = float((wrist - elbow) @ direction) - LENGTH_B * WRIST_STOP_COSINE
+        if min(abs(shoulder_margin), abs(wrist_margin)) < 1e-8:
+            if boundary is None:
+                boundary = _exclusion(p_mm, d, tool_mm, exact_circle=exact_circle_exclusion)
             if boundary["grade"] == "NO":
                 return {
                     "grade": "NO",
@@ -233,5 +237,3 @@ def reference_candidates(p_mm, d, *, tool_mm, candidate_budget=8, exact_circle_e
         "attempts": attempts,
         "termination": proof["extremum"] if proof["grade"] == "NO" else "unresolved search",
     }
-
-
