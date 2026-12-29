@@ -77,6 +77,7 @@ def area_plot(run, models, output):
         axis.grid(alpha=.2, linewidth=.5)
     axes[0].set_ylabel("Relative area error (%)")
     axes[0].set_yscale("symlog", linthresh=.01)
+    axes[0].set_ylim(bottom=0)
     axes[0].legend(loc="upper center", fontsize=7, frameon=True)
     fig.suptitle("Historical axial area errors · L3 emitted JS sections")
     fig.savefig(output, dpi=175)
