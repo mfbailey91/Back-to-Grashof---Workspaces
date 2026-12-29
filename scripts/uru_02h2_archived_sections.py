@@ -11,6 +11,8 @@ from grashof_workspace.pointing_families.uru_02g2 import records
 from grashof_workspace.pointing_families.uru_02h.brep import sections
 from grashof_workspace.pointing_families.uru_02h.brep.section_algebra import P, yaw
 
+NEAR_TANGENT_ARCHIVE_ID = "1dcb03ca87d507218db64b002835c03ca6b66fbd2879cb9ce720089d03b58dca"
+
 
 def _events(packet):
     return [i for i,event in enumerate(packet["events"]) if event["features"] or event["request"] not in ([],"interior")]
@@ -61,11 +63,12 @@ def _read_archived(path):
         yield json.loads(raw)
 
 
-def _rows(graph, previous):
+def _rows(graph, previous, layout):
     identity = graph["model"]["physical_id"]
     summaries = {}
     for group in ("registered","review","limits"):
-        path = records.member(previous,f"results/sections-{group}.jsonl")
+        filename = f"{group}.jsonl" if layout == "corrected" else f"results/sections-{group}.jsonl"
+        path = records.member(previous, filename)
         result, dispositions = [],Counter()
         for row in _read_archived(path):
             frozen = row["packet"]
@@ -91,7 +94,12 @@ def _rows(graph, previous):
 
 
 def _limit_sign(graph, limits):
-    precise, = [r["section"] for r in limits["requests"] if r["observed"] == "narrowed_incomplete_reference"]
+    [row] = [r for r in limits["requests"] if r["reference_request_id"] == NEAR_TANGENT_ARCHIVE_ID]
+    precise = row["section"]
+    if (row["observed"] not in {"narrowed_incomplete_reference", "exact_strata_agreement"}
+            or precise["status"] != "ACCEPT" or len(precise["intervals"]) != 1
+            or precise["contacts"] or not all(precise["intervals"][0][k] for k in ("start_closed", "finish_closed"))):
+        raise ValueError("near-tangent request must reopen as one closed span")
     p,q = [tuple(map(Q,precise["request"][k])) for k in ("start","finish")]
     a,b,c = map(Q,graph["model"]["physical"]["abc"])
     C,_ = yaw()
@@ -109,10 +117,11 @@ def main():
     parser.add_argument("operation",choices=("build","verify"))
     parser.add_argument("--graph",required=True,type=Path)
     parser.add_argument("--predecessor",required=True,type=Path)
+    parser.add_argument("--reference-layout", choices=("historical", "corrected"), default="historical")
     parser.add_argument("--output",required=True,type=Path)
     args = parser.parse_args()
     graph = records.unseal(records.read(args.graph))["graph"]
-    rows = _rows(graph,args.predecessor)
+    rows = _rows(graph,args.predecessor,args.reference_layout)
     wire = records.sealed({"schema":"uru.02h2.archived-line-replay.v1", "graph_sha256":records.digest(graph),
                            "rosters":rows,"near_tangent":_limit_sign(graph,rows["limits"])})
     summary = {name:{"count":group["count"],"dispositions":group["dispositions"]}
