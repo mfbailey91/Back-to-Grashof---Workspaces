@@ -23,6 +23,7 @@ from grashof_workspace.pointing_families.uru_02h.validation.predicates import as
 
 STAGE = "02H.3"
 SCHEMA = "uru.02h3.wires.v1"
+CANDIDATE_SCHEMA = "uru.02h3.brep-mesh.v1"
 REPRESENTATIONS = ("source", "JS", "OBJ")
 LIMIT = 2_000_000
 DIVISORS = (1000, 4000, 16000)
@@ -111,6 +112,22 @@ def check_triangle_lifts(graph, profile, supports, candidate, xyz):
             "unique_chart_samples": len(local), "evidence_type": "indexed incidence and finite lift observations"}
 
 
+def check_ancestry(candidate, shared):
+    own = candidate["vertex_ancestry"]
+    expected = {vertex: {"kind": "graph-vertex", "id": event}
+                for event, vertex in shared["global_vertex_ids"].items()}
+    for trim, samples in candidate["edges"].items():
+        for index, t in zip(samples["vertices"][1:-1], samples["parameters"][1:-1], strict=True):
+            expected[index] = {"kind": "trim", "edge": trim, "parameter": t}
+    if any(own[i] != record for i, record in expected.items()):
+        raise ValueError("detached shared trim or graph-vertex ancestry")
+    for face, indices, uv in zip(candidate["triangle_faces"], candidate["triangles"],
+                                 candidate["triangle_uv"], strict=True):
+        for i, coordinate in zip(indices, uv, strict=True):
+            if i not in expected and own[i] != {"kind": "face", "face": face, "uv": coordinate}:
+                raise ValueError("detached interior chart ancestry")
+
+
 def read_inputs(candidate_path, graph_path):
     boundary_packet = records.unseal(records.read(graph_path))
     graph = boundary_packet["graph"]
@@ -120,13 +137,13 @@ def read_inputs(candidate_path, graph_path):
     supports = {s["id"]: s for s in graph["supports"]}
     sealed = records.read(candidate_path)
     body = records.unseal(sealed)
-    if body.keys() != CANDIDATE_FIELDS or (
+    if body.keys() != CANDIDATE_FIELDS or body["schema"] != CANDIDATE_SCHEMA or (
             body["boundary_sha256"], body["physical_id"]) != (records.digest(graph), profile.identity):
         raise ValueError("candidate detached from the analytical graph or physical model")
     level = body["level"]
     if type(level) is not int or level not in (1, 2, 3):
         raise ValueError("unknown candidate level")
-    if Q(body["target_model_unit"]) != sum(profile.lengths) / DIVISORS[level-1]:
+    if body["target_model_unit"] != str(sum(profile.lengths) / DIVISORS[level-1]):
         raise ValueError("candidate selector differs from its recorded model units")
     xyz = np.asarray(body["vertices"], dtype="<f8")
     faces = np.asarray(body["triangles"], dtype=np.int64)
@@ -142,6 +159,7 @@ def read_inputs(candidate_path, graph_path):
     if len(np.unique(faces)) != len(xyz):
         raise ValueError("candidate contains unused or missing source vertex IDs")
     shared = check_seams(graph, profile, supports, body["edges"], xyz)
+    check_ancestry(body, shared)
     shared.update(check_triangle_lifts(graph, profile, supports, body, xyz))
     return graph, profile, supports, body, xyz, faces, shared
 

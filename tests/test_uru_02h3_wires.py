@@ -83,6 +83,27 @@ def test_curved_boundary_seam_vertices_are_shared_and_ordered():
         wire.check_seams(graph, profile, supports, broken, np.asarray(xyz))
 
 
+def test_ancestry_cannot_be_assigned_to_the_wrong_face_or_trim():
+    candidate = {
+        "vertex_ancestry": [{"kind": "graph-vertex", "id": "corner"},
+                            {"kind": "trim", "edge": "joint", "parameter": "1/2"},
+                            {"kind": "face", "face": "inner", "uv": [.1, .2]}],
+        "edges": {"joint": {"vertices": [0, 1, 0], "parameters": ["0", "1/2", "1"]}},
+        "triangle_faces": ["inner"], "triangles": [[0, 1, 2]],
+        "triangle_uv": [[[0, 0], [1, 1], [.1, .2]]],
+    }
+    shared = {"global_vertex_ids": {"corner": 0}}
+    wire.check_ancestry(candidate, shared)
+    false = deepcopy(candidate)
+    false["vertex_ancestry"][1]["parameter"] = "1/3"
+    with pytest.raises(ValueError, match="detached shared trim"):
+        wire.check_ancestry(false, shared)
+    false = deepcopy(candidate)
+    false["vertex_ancestry"][2]["face"] = "outer"
+    with pytest.raises(ValueError, match="detached interior chart"):
+        wire.check_ancestry(false, shared)
+
+
 def test_oriented_plane_uses_analytic_cap_side():
     graph = arm02.build(arm02.physical_card())
     profile = arm_support.bind(graph["model"]["physical"])
