@@ -1,4 +1,4 @@
-"""Exact-support and trim incidence model for the Arm 02 full-pointing region."""
+"""Exact-support and trim incidence model for the calibrated Typical90 full-pointing regions."""
 
 from collections import defaultdict
 from fractions import Fraction as Q
@@ -6,10 +6,11 @@ from math import dist
 
 from ...uru_02g2 import records
 from . import arm_support as geometry
-from . import incidence
+from . import coverage, incidence
 from .arm_support import physical_card
 
 SCHEMA = "uru.02h2.arm02-brep.v1"
+TRANSFER_SCHEMA = "uru.02h4.typical90-brep.v1"
 SIGNS = ("n", "p")
 RADII = ("inner", "outer")
 DOMAIN = ["0", "1"]
@@ -173,25 +174,30 @@ def _faces(supports, edges):
 
 def build(physical):
     profile = geometry.bind(physical)
+    case = geometry.physical_case(physical)
+    original = case == "02-typical90"
+    if not original:
+        coverage.certify_transfer(physical)
     proof = geometry.domain_proof(profile)
     supports = geometry.support_records(profile)
     edges = _edges()
     faces = _faces({r["id"]: r for r in supports}, {r["id"]: r for r in edges})
     sine2 = profile.a*profile.c/(profile.b*profile.outer)
     return {
-        "schema": SCHEMA,
+        "schema": SCHEMA if original else TRANSFER_SCHEMA,
         "model": {
-            "kind": "arm02-typical90", "physical_id": profile.identity,
-            "physical": physical_card(), "frame": "shoulder-xyz", "units": "model",
+            "kind": "arm02-typical90" if original else "typical90", "physical_id": profile.identity,
+            "physical": physical_card(case), "frame": "shoulder-xyz", "units": "model",
             "task": "full-pointing", "closed": True, "chart_guards": proof,
             "inner_radius": {"exact": "sqrt(a²+b²-sqrt(2) a b)+c", "enclosure": profile.inner.json()},
             "outer_radius": str(profile.outer),
             "angular_constant": {"angle_degrees": "10", "squared_norm": "1",
                                  "isolation": "cos(30deg)=4cos³(10deg)-3cos(10deg)"},
-            "predecessor": "02H.1 analytical scope at 08eb3944d528e82f03cd5b872cca7b05fcec2282",
+            "predecessor": ("02H.1 analytical scope at 08eb3944d528e82f03cd5b872cca7b05fcec2282" if original
+                            else "02H.3 verified B-rep at 1da9b82"),
         },
         "supports": supports, "vertices": _vertices(profile), "edges": edges, "faces": faces,
-        "shells": [{"id": "arm02-full-pointing", "faces": [face["id"] for face in faces], "depth": 0,
+        "shells": [{"id": f"arm{case[:2]}-full-pointing", "faces": [face["id"] for face in faces], "depth": 0,
                     "closure": "CLOSED", "euler": 2, "orientation": "outward",
                     "topology": "two radial disks joined by the trimmed lateral annulus"}],
         "strata": [

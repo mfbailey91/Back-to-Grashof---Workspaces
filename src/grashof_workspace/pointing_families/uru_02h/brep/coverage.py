@@ -1,8 +1,9 @@
-"""Global strip and clipping inequalities for the calibrated Arm 02 shape."""
+"""Global strip and clipping inequalities for the calibrated Typical90 shapes."""
 
 from fractions import Fraction as Q
 
 from ...uru_02g5 import patches
+from . import arm_support
 
 
 def strip_polynomial(lengths, radius, cosine):
@@ -15,16 +16,29 @@ def strip_polynomial(lengths, radius, cosine):
 
 
 def certify(physical):
+    """Read the historical Arm 02 coverage proof, including unit rescaling."""
+    profile = patches.bind(physical)
+    if (profile.a/profile.c, profile.b/profile.c) != (Q(8), Q(6)) or profile.shell != "NONEMPTY":
+        raise ValueError("coverage scope is the admitted Arm 02 pilot shape")
+    return _certify(profile, transfer=False)
+
+
+def certify_transfer(physical):
+    """Read coverage for one of the three literal calibrated Typical90 cards."""
+    case = arm_support.physical_case(physical)
+    if case == "02-typical90":
+        return certify(physical)
+    return _certify(arm_support.bind(physical), transfer=True)
+
+
+def _certify(profile, *, transfer):
     """Bind the complete signed radial-domain inequalities to the physical card.
 
     The interval lower end comes from the inherited outward radial enclosure.
     The monotonic and factorized inequalities hold for every real r and w in
     the stated ranges, including the limiting outer corner.
     """
-    profile = patches.bind(physical)
     a, b, c = profile.lengths
-    if (a/c, b/c) != (Q(8), Q(6)) or profile.shell != "NONEMPTY":
-        raise ValueError("coverage scope is the admitted Arm 02 pilot shape")
     low = profile.inner.lo
     outer = profile.outer
     rear_radius = b-c
@@ -32,15 +46,20 @@ def certify(physical):
     min_height = (low*low + a*a - b*b - c*c)/(2*a)
     margin = k*min_height - (c*c-k*k)
     if not (0 < a-rear_radius < low <= profile.inner.hi < outer == a+rear_radius
-            and k < c and min_height > 0 and margin > 0):
+            and 0 < k <= c and min_height > 0 and margin > 0):
         raise ValueError("global strip inequalities are not separated")
-    if not 2*a*c/(b*low) < Q(1, 2):
+    notch_ratio_upper = 2*a*c/(b*low)
+    # The notch boundary azimuth is 170°−asin(d_eff/rho). For a
+    # strictly rearward notch it suffices that asin(d_eff/rho)<80°.
+    # Monotonicity of asin reduces this to the exact squared inequality.
+    limit = patches.rear_angles()[0].square().lo if transfer else Q(1, 2)
+    if not notch_ratio_upper < limit:
         raise ValueError("the removed angular disk does not stay in the negative-X hemisphere")
     pole_deficit = a*c/(b*outer)
     if not (0 < pole_deficit < 1 and strip_polynomial((a, b, c), outer, 1) == 0
             and strip_polynomial((a, b, c), outer, 0) > 0):
         raise ValueError("outer pole cancellation failed")
-    return {
+    answer = {
         "schema": "uru.02h2.arm02-coverage.v1",
         "physical_id": profile.identity, "frame": "shoulder XYZ", "units": "model",
         "authority": "closed calibrated Typical90 chart and exact rational inequalities",
@@ -80,3 +99,19 @@ def certify(physical):
             "local_disk_coordinates": "radial stereographic chart (y,z)/(r+x), with excluded -X center",
         },
     }
+    if transfer:
+        extrema_margin = 3*margin-(c*c-k*k)
+        if extrema_margin <= 0:
+            raise ValueError("the supported middle trim extrema guard could not be transferred")
+        answer["schema"] = "uru.02h4.typical90-coverage.v1"
+        answer["angular_clip"].update({
+            "d_eff_squared_over_rho_squared_upper": str(notch_ratio_upper),
+            "cosine_10_degrees_squared_lower": str(limit),
+            "rear_range_bound": "d_eff/rho < cos(10deg) implies omitted azimuth has x < 0",
+            "bound_source": "r−Z >= (b/a)(c−u) below t1; the low strip attains its largest ratio at u=0",
+            "radial_disk_star_shaped": "Along a ray in YZ in the rear hemisphere, h is nonnegative and d and Z increase. "
+                                       "The removed region ends at a single boundary point in that angular direction.",
+        })
+        answer["middle_strip"]["middle_trim_extrema_monotonic_margin"] = str(extrema_margin)
+        answer["pole"]["local_link_guards"] = arm_support.domain_proof(profile)
+    return answer

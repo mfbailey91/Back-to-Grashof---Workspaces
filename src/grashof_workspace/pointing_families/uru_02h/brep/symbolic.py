@@ -23,6 +23,8 @@ def circle_tangent(graph, start_y, finish_y, *, y_sign=1, z_sign=1):
     if not 0 <= lo < hi <= Q(3, 10):
         raise ValueError("outside the exact equatorial tangent window")
     physical = graph["model"]["physical"]
+    if graph["model"]["kind"] != "arm02-typical90":
+        raise ValueError("the archived equatorial tangent request binds the Arm 02 graph")
     arm02.reopen(graph, physical)
     profile = patches.bind(physical)
     a, b, c = profile.lengths

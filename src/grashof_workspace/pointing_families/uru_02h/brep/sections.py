@@ -8,13 +8,13 @@ from itertools import pairwise
 from ...uru_02g2 import records
 from ...uru_02g2.sections.wire import vector
 from ...uru_02g5.isolation import plus, scale
+from .arm_support import ARM_KINDS
 from .section_algebra import P, roots
 from .section_arm import SectionModel, nonnegative, require, square, squared_sum, vector_band
 
 SCHEMA = "uru.02h2.brep-section.v1"
 OUTSIDE = "OUTSIDE_REQUEST"
 MAX_BUDGET = 8192
-_ARM = "arm02-typical90"
 
 
 def _wire(values):
@@ -27,7 +27,7 @@ def _validated(data):
 
     graph = json.loads(data)
     model = graph["model"]
-    if model["kind"] == _ARM:
+    if model["kind"] in ARM_KINDS:
         arm02.reopen(graph,model["physical"])
     else:
         primitives.reopen(graph)
@@ -210,7 +210,7 @@ def line(graph, start, finish, *, root_budget=MAX_BUDGET):
     a,b = sorted((p,q))
     d = tuple(y-x for x,y in zip(a,b,strict=True))
     model = graph["model"]
-    arm = SectionModel.arm(model["physical"]) if model["kind"] == _ARM else None
+    arm = SectionModel.arm(model["physical"]) if model["kind"] in ARM_KINDS else None
     marks = [(Q(0),"start"),(Q(1),"finish")]
     if root_budget == 0:
         events = [_event((t,t,[]),marks,left,right,lambda *_:"OPEN",a,d,arm)

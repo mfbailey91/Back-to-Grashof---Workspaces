@@ -3,6 +3,7 @@
 from fractions import Fraction as Q
 
 from ...uru_02g2.sections.wire import Plane, cross, dot
+from .arm_support import ARM_KINDS
 from .section_algebra import I, P, sqrt_point
 from .section_arm import SectionModel
 
@@ -200,7 +201,7 @@ def restriction(graph, normal, offset):
         result = _sphere(model,plane.normal,center,distance,n2)
     elif kind == "ring-torus":
         result = _torus(model["parameters"],plane.normal,plane.offset)
-    elif kind == "arm02-typical90":
+    elif kind in ARM_KINDS:
         result = _arm(SectionModel.arm(model["physical"]),graph,plane.normal,plane.offset,center,distance)
     else:
         raise ValueError(f"unknown plane section kind {kind!r}")

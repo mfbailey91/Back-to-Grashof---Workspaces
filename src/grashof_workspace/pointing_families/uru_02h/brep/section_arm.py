@@ -1,12 +1,12 @@
-"""Independent signed support restrictions for Arm 02 exact sections."""
+"""Independent signed support restrictions for calibrated Typical90 exact sections."""
 
 from dataclasses import dataclass, replace
 from fractions import Fraction as Q
 from itertools import pairwise
 
 from ...uru_02f._predicate_math import Interval as I
-from ...uru_02g5 import patches
 from ...uru_02g5.isolation import Root, plus, product, scale
+from . import arm_support
 from .section_algebra import P, roots, sqrt_interval, yaw
 
 
@@ -62,10 +62,8 @@ class SectionModel:
 
     @classmethod
     def arm(cls, physical):
-        profile = patches.bind(physical)
+        profile = arm_support.bind(physical)
         a, b, c = profile.lengths
-        if (a, b, c) != (Q(8,5), Q(6,5), Q(1,5)) or profile.shell != "NONEMPTY":
-            raise ValueError("section is outside the admitted Arm 02 Typical90 shell")
         lower = sqrt_interval(P(a*a+b*b)-sqrt_interval(P(2)).scale(a*b))+P(c)
         return cls(a,b,c,lower,profile.outer)
 

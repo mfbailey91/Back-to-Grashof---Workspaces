@@ -1,4 +1,4 @@
-"""Signed Typical90 support charts and exact domain inequalities for Arm 02."""
+"""Signed support charts and exact domain inequalities for calibrated Typical90 arms."""
 
 from fractions import Fraction as Q
 from math import cos, isfinite, pi, sin, sqrt
@@ -9,16 +9,28 @@ from ...uru_02g5 import patches
 
 P = I.point
 C, S = cos(pi/18), sin(pi/18)
+CASES = {"01-typical90": ("6/5", "6/5", "3/5"), "02-typical90": ("8/5", "6/5", "1/5"),
+         "06-typical90": ("19/10", "9/10", "1/5")}
+ARM_KINDS = frozenset(("arm02-typical90", "typical90"))
 
 
-def physical_card():
-    return make_profile(("8/5", "6/5", "1/5"), CLASSES["typical90"])
+def physical_card(case="02-typical90"):
+    return make_profile(CASES[case], CLASSES["typical90"])
+
+
+def physical_case(physical):
+    identity = physical_id(physical)
+    for case in CASES:
+        if identity == physical_id(physical_card(case)):
+            return case
+    raise ValueError("analytical B-rep requires one of the three admitted Typical90 physical cards")
 
 
 def bind(physical):
     profile = patches.bind(physical)
-    if profile.identity != physical_id(physical_card()) or profile.shell != "NONEMPTY":
-        raise ValueError("Arm 02 B-rep requires the exact calibrated Typical90 model")
+    physical_case(physical)
+    if profile.shell != "NONEMPTY":
+        raise ValueError("the admitted boundary requires a nonempty radial shell")
     return profile
 
 
@@ -101,7 +113,7 @@ def domain_proof(profile):
         "pole_link_squared_radius_monotonic_margin": b*c*(2*ell-near)-a*near*(outer+ell),
     }
     if outer != a+ell or any(value <= 0 for value in checks.values()):
-        raise ValueError("Arm 02 chart domains or positive pole link did not close")
+        raise ValueError("Typical90 chart domains or positive pole link did not close")
     return {key: str(value) for key, value in checks.items()}
 
 

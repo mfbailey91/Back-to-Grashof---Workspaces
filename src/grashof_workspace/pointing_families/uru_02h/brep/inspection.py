@@ -1,4 +1,4 @@
-"""Independent finite checks of exposed Arm 02 chart neighborhoods."""
+"""Independent finite checks of exposed calibrated Typical90 chart neighborhoods."""
 
 from fractions import Fraction as Q
 from itertools import product
@@ -6,7 +6,7 @@ from math import asin, cos, pi, radians, sin, sqrt
 
 from ...uru_02f5e.typical_verify import read_point
 from ...uru_02g5 import patches
-from .coverage import certify
+from .coverage import certify_transfer
 
 
 def _coordinates(radius, height, theta, y_sign=1, z_sign=1):
@@ -24,7 +24,7 @@ def _sample(profile, physical, p, expected):
 
 def exposure_controls(physical):
     """Test regular signed interiors independently of the exported trim curves."""
-    certify(physical)
+    certify_transfer(physical)
     profile = patches.bind(physical)
     a, b, c = map(float, profile.lengths)
     ri = float((profile.inner.lo+profile.inner.hi)/2)
