@@ -44,7 +44,8 @@ def meridian_grade(x, y, z, a, b, c, inner2, outer2):
     return hypot(h, hz)+sqrt(max(0., c*c-d*d)) <= b
 
 
-def width(x, model, intercept, slope):
+def slice_intervals(x, model, intercept, slope):
+    """Independent meridian intervals in y on one fixed-x plane chord."""
     a, b, c, inner, outer = model
     z0 = intercept[0]+intercept[1]*x
     # x and z before a fixed-y slice; R² is a quadratic in y.
@@ -53,7 +54,7 @@ def width(x, model, intercept, slope):
     radial[0] -= outer*outer
     bound = roots(radial, -outer-1, outer+1)
     if len(bound) != 2:
-        return 0.
+        return []
     lo, hi = sorted(bound)
     knots = [lo, hi]
     if lo < 0 < hi:
@@ -61,7 +62,7 @@ def width(x, model, intercept, slope):
     if slope and lo < -z0/slope < hi:
         knots.append(-z0/slope)
     sorted_knots = sorted(set(knots))
-    widths = []
+    intervals = []
     for start, end in zip(sorted_knots, sorted_knots[1:]):
         mid = (start+end)*.5
         sy, sz = (-1 if mid<0 else 1), (-1 if z0+slope*mid<0 else 1)
@@ -82,8 +83,12 @@ def width(x, model, intercept, slope):
                 continue
             y = (low+high)*.5
             if meridian_grade(x,y,z0+slope*y,a,b,c,inner*inner,outer*outer):
-                widths.append(high-low)
-    return sum(widths)
+                intervals.append((low, high))
+    return intervals
+
+
+def width(x, model, intercept, slope):
+    return sum(high-low for low, high in slice_intervals(x, model, intercept, slope))
 
 
 def integrated_area(physical, plane):
