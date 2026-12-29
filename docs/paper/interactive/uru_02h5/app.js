@@ -9,7 +9,7 @@
   const scripts = new Map(), decoded = new Map(), robots = new Map();
   const canvas = $("section"), ctx = canvas.getContext("2d");
   const bitmap = document.createElement("canvas"), mask = bitmap.getContext("2d");
-  let row, receipt, pose, manualPose = false, renderEpoch = 0;
+  let row, receipt, pose, manualPose = false, renderEpoch = 0, wireObservation = null;
   let examples = [];
 
   const html = (tag, text) => {
@@ -269,10 +269,47 @@
     for (const p of section.points) {
       ctx.beginPath();ctx.arc(...pointOnCanvas(p,plane),3,0,2*Math.PI);ctx.fill();
     }
+    return section;
+  }
+
+  function sectionMembership(section, plane, tip) {
+    const [u,v] = plane.basis, x = tip[u], y = tip[v], epsilon = 1e-8;
+    const ends = new Map();
+    const key = p => [u,v].map(i=>Math.round(p[i]/epsilon)).join(",");
+    let parity = false;
+    for(const [a,b] of section.segments) {
+      const dx=b[u]-a[u], dy=b[v]-a[v], size=Math.hypot(dx,dy);
+      if (size<=epsilon) return "OPEN";
+      if (Math.abs(dx*(y-a[v])-dy*(x-a[u]))<=epsilon*size &&
+          (x-a[u])*(x-b[u])+(y-a[v])*(y-b[v])<=epsilon*epsilon) return "OPEN";
+      for(const p of [a,b]) ends.set(key(p),(ends.get(key(p))||0)+1);
+      if ((a[v]>y)!==(b[v]>y) && x<a[u]+dx*(y-a[v])/dy) parity=!parity;
+    }
+    if (section.points.some(p=>Math.hypot(p[u]-x,p[v]-y)<=epsilon)
+        || !ends.size || [...ends.values()].some(count=>count!==2)) return "OPEN";
+    return parity ? "YES":"NO";
+  }
+
+  function compareTipOnWire(section, plane, choice) {
+    if (!receipt) return;
+    const status = $("wire-point-status");
+    status.hidden = false;
+    if (receipt.tip[plane.basis[2]]!==plane.offset) {
+      status.textContent = "Center the section on this tip to see its numerical wire comparison.";
+      return;
+    }
+    const wire = choice.record.geometry==="ACCEPT" ? sectionMembership(section,plane,receipt.tip.map(number)) : "OPEN";
+    const analytical = receipt.full_pointing;
+    const agreement = wire==="OPEN" || analytical==="OPEN" ? "OPEN" : wire===analytical ? "AGREES":"DISAGREES";
+    wireObservation = {wire,analytical,agreement,scope:"finite browser closed-section parity"};
+    status.textContent = "Numerical "+choice.fmt+" wire "+wire+" · physical full pointing "+analytical+
+      " · comparison "+agreement+".";
   }
 
   function render() {
     const epoch = ++renderEpoch, choice = currentRecord();
+    wireObservation = null;
+    $("wire-point-status").hidden = true;
     canvas.dataset.view = $("view").value;
     let plane;
     try {
@@ -283,11 +320,13 @@
     }
     meshEvidence(choice, plane);
     const orbit = canvas.dataset.view === "orbit";
+    const reachOnly = $("layer").value==="reach";
     const alternateFormat = choice.fmt === "JS" ? "OBJ":"JS";
     const alternatePath = choice.candidate?.formats?.[alternateFormat]?.asset;
-    const showBoth = !orbit && choice.method !== "analytical" && $("compare-formats").checked && alternatePath;
-    $("compare-formats").disabled = orbit || choice.method === "analytical";
+    const showBoth = !reachOnly && !orbit && choice.method !== "analytical" && $("compare-formats").checked && alternatePath;
+    $("compare-formats").disabled = reachOnly || orbit || choice.method === "analytical";
     $("second-wire-key").hidden = !showBoth;
+    $("wire-key").hidden = reachOnly;
     paintSection(plane);
     drawTip(plane);
     const partial = plane.known
@@ -295,9 +334,9 @@
       : "Arbitrary offset displayed by sampling. Exact loop incidence is unavailable here.";
     const status = $("section-status");
     status.dataset.mesh = "off";
-    status.textContent = (orbit ? "Select a diagnostic method to orbit its measured mesh. " : "")+
+    status.textContent = (reachOnly ? "Qualified 3D reach solid unavailable. " : orbit ? "Select a diagnostic method to orbit its measured mesh. " : "")+
       "Shading samples the analytical predicates. "+partial;
-    if (!choice.record?.asset) return;
+    if (reachOnly || !choice.record?.asset) return;
     status.dataset.mesh = "loading";
     status.textContent = "Opening the saved "+choice.fmt+" diagnostic mesh.";
     const path = choice.record.asset;
@@ -313,14 +352,16 @@
           query:receipt ? receipt.tip.map(number) : null,
         });
       } else {
-        paintWire(mesh,plane);
+        const section = paintWire(mesh,plane);
         if (alternate) paintWire(alternate,plane,true);
         drawTip(plane);
+        compareTipOnWire(section,plane,choice);
       }
       status.dataset.mesh = "shown";
       status.textContent = choice.method+" L"+choice.level+" "+choice.fmt+
         (alternate ? " paired with "+alternateFormat : "")+
-        " diagnostic. Browser geometry is a numerical preview. "+(orbit ? "Qualified 3D reach solid unavailable." : partial);
+        " diagnostic. "+(alternate && path===alternatePath ? "Both formats share this numerical browser projection. " :
+          "Browser geometry is a numerical preview. ")+(orbit ? "Qualified 3D reach solid unavailable." : partial);
     }).catch(error => {
       if (epoch !== renderEpoch) return;
       status.dataset.mesh = "unavailable";
@@ -549,7 +590,8 @@
         mesh_sha256:active ? choice.record?.wire_sha256 ?? null : null},
       presentation:{plane:plane.plane,offset:plane.offset,view:$("view").value,
         failure_id:$("example").value === "" ? null : examples[Number($("example").value)]?.id ?? null,
-        sampled_section:true, paired_format:$("compare-formats").checked && $("view").value==="section" && active},
+        sampled_section:true, paired_format:$("compare-formats").checked && $("view").value==="section" &&
+          $("layer").value!=="reach" && active, wire_observation:wireObservation},
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)+"\n"],{type:"application/json"}));
     const link = html("a");

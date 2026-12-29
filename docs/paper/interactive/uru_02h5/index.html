@@ -69,7 +69,7 @@
     <ul class="legend">
       <li><i class="reach-key"></i>Positional reach</li>
       <li><i class="full-key"></i>Full pointing</li>
-      <li><i class="wire-key"></i>Diagnostic mesh</li>
+      <li id="wire-key"><i class="wire-key"></i>Full-pointing mesh diagnostic</li>
       <li id="second-wire-key" hidden><i class="alternate-key"></i>Paired format</li>
       <li><i class="tip-key"></i>Inspected tip</li>
     </ul>
@@ -85,6 +85,7 @@
     </form>
     <div id="point-status" class="point-status" aria-live="polite"></div>
     <p id="point-evidence" class="caption"></p>
+    <p id="wire-point-status" class="caption" aria-live="polite" hidden></p>
     <div class="actions">
       <button type="button" id="show-inspection" class="secondary">Center section on tip</button>
       <button type="button" id="export" class="secondary">Download inspection JSON</button>
