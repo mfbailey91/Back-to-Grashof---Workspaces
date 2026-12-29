@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
+from functools import partial
 from itertools import pairwise
 from math import atan, ceil, cos, dist, hypot, isfinite, pi, sin, sqrt, tan
 
@@ -113,13 +114,14 @@ def _extrema(profile, edge):
 
 
 class Builder:
-    def __init__(self, graph, level):
+    def __init__(self, graph, level, grade_poles):
         arm02.reopen(graph, graph["model"]["physical"])
         self.graph = graph
         self.profile, self.supports = arm02._geometry(graph)
         self.level = level
         self.target = sum(self.profile.lengths)/DENOMINATORS[level]
         self.angle = sqrt(8/DENOMINATORS[level])
+        self.grade_poles = grade_poles
         self.vertices = []
         self.lineage = []
         self.triangles = []
@@ -165,8 +167,18 @@ class Builder:
                 radial.append(key)
             else:
                 counterpart.setdefault(curve["side"], []).append(key)
-            schedules[key] = _selector(lambda t, edge=edge: self.edge_point(edge, t), sorted(seeds),
-                                       float(self.target), 2*self.angle)
+            evaluator = partial(self.edge_point, edge)
+            base = _selector(evaluator, sorted(seeds), float(self.target), 2*self.angle)
+            if self.grade_poles and key in radial:
+                graded = set(base)
+                # Fixed dyadic grading in polar radius, independent of all test planes.
+                for k in range(4, 9):
+                    depth = Q(1, 4**k)
+                    graded.add(1-depth)
+                    if depth <= Q(1, 64*DENOMINATORS[self.level]):
+                        break
+                base = _selector(evaluator, sorted(graded), float(self.target), 2*self.angle)
+            schedules[key] = base
         groups = [radial, *counterpart.values()]
         for group in groups:
             common = tuple(sorted({t for key in group for t in schedules[key]}))
@@ -213,12 +225,15 @@ class Builder:
         steps = ceil(max(theta for _, _, theta in poloidal)/sqrt(8*float(self.target)/radius))
         center = (self.vertex(self.lift(owner, (0., 0.)), {"kind": "face", "face": owner, "uv": [0., 0.]}), (0., 0.))
         prior = None
-        for j in range(1, steps+1):
+        fractions = {Q(j, steps) for j in range(1, steps+1)}
+        if self.grade_poles:
+            fractions.update(1-Q(1, steps*2**k) for k in range(1,4))
+        for fraction in sorted(fractions):
             current = rim
-            if j < steps:
+            if fraction < 1:
                 current = []
                 for u, v, theta in poloidal:
-                    rho = tan((j/steps)*theta/2)
+                    rho = tan(float(fraction)*theta/2)
                     uv = (rho*u, rho*v)
                     index = self.vertex(self.lift(owner, uv), {"kind": "face", "face": owner, "uv": uv})
                     current.append((index, uv))
@@ -284,10 +299,10 @@ class Builder:
                 "vertex_ancestry": self.lineage, "edges": self.boundary}
 
 
-def build(graph, level):
+def build(graph, level, *, grade_poles=False):
     if type(level) is not int or level not in DENOMINATORS:
         raise ValueError("choose one of the three mesh selector levels")
-    body = Builder(graph, level).body()
+    body = Builder(graph, level, grade_poles).body()
     body["metrics"] = inspect(graph, body)
     return records.sealed(body)
 
