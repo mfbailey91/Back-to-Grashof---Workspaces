@@ -16,7 +16,8 @@ from ..uru_02g5 import surface
 
 C10, S10 = cos(radians(10)), sin(radians(10))
 ROUND_LIMIT = 16
-POLICY = "typical90-shared-chart-midpoints-and-fold-veto.v1"
+LEGACY_POLICY = "typical90-shared-chart-midpoints-and-fold-veto.v1"
+POLICY = "typical90-shared-chart-midpoints-and-fold-veto.v2"
 SIDES = re.compile(r"(?:side|lateral)-(-?1)-(-?1)-(low|middle)")
 OTHER = re.compile(r"(rear|inner|outer)-(-?1)(?:-(.*))?")
 
@@ -269,21 +270,45 @@ def _select_children(chart, verts, parents, sides, labels):
     return assembled, folds, diagonal_changes
 
 
+def _fold_witness(chart, layer, stitched, assembled, affected, parents, labels, dirty, folded):
+    local_row = int(np.flatnonzero(folded)[0])
+    index = int(dirty[local_row])
+    local = next(children[np.flatnonzero(ids == local_row)[0]]
+                 for ids, children in assembled if local_row in ids)
+    triangles = stitched[local]
+
+    def altitudes(points):
+        values = child_quality(chart, points, np.repeat(labels[index], len(local)))
+        return [float(value) if np.isfinite(value) else None for value in values]
+
+    index_global = affected[index]
+    return {"parent_id": int(layer.ids[index_global]), "seed_id": int(layer.seed[index_global]),
+            "chart": str(labels[index]), "parent": stitched[parents[index]].tolist(),
+            "proposed_children": triangles.tolist(), "source_signed_altitudes": altitudes(triangles),
+            "binary32_signed_altitudes": altitudes(triangles.astype("<f4"))}
+
+
 def refine(chart, layer, requested):
     """Commit conforming, admissible splits and leave rejected parents intact."""
     edges = sorted(requested)
     log = {"requested_edges": len(edges), "accepted_edges": 0, "off_trim_edges": 0,
            "fold_veto_edges": 0, "rejected_parent_seeds": [], "rejected_parent_ids": [],
-           "first_veto": None, "first_off_trim": None, "changed_diagonals": 0}
+           "vetoed_edges": [], "veto_passes": 0, "first_veto": None,
+           "first_off_trim": None, "changed_diagonals": 0}
     if not edges:
         return layer, log
     pairs = np.asarray(edges, dtype=int)
     incident = np.asarray([requested[e] for e in edges], dtype=int)
-    if incident.shape != (len(edges), 2) or np.any(incident[:, 0] == incident[:, 1]):
+    if (incident.shape != (len(edges), 2) or np.any(incident[:, 0] == incident[:, 1])
+            or np.any(incident < 0) or np.any(incident >= len(layer.faces))):
         raise ValueError("each split needs two distinct physical owners")
     current = len(layer.vertices)
+    if np.any(pairs[:, 0] < 0) or np.any(pairs[:, 0] >= pairs[:, 1]) or np.any(pairs[:, 1] >= current):
+        raise ValueError("marked split does not name a canonical edge")
     vertices, keep = midpoints(chart, layer.vertices[pairs], layer.labels[incident])
     log["off_trim_edges"] = int((~keep).sum())
+    reasons = np.full(len(edges), "", dtype=object)
+    reasons[~keep] = "off-trim"
     if not np.all(keep):
         i = int(np.flatnonzero(~keep)[0])
         log["first_off_trim"] = {
@@ -300,57 +325,55 @@ def refine(chart, layer, requested):
     face_code = face_edge[:, :, 0]*current+face_edge[:, :, 1]
     lookup = np.searchsorted(edge_code, face_code).clip(max=len(edges)-1)
     belongs = (edge_code[lookup] == face_code)
-    if np.count_nonzero(belongs) != 2*len(pairs):
+    local_incident = np.searchsorted(affected, incident)
+    if (np.count_nonzero(belongs) != 2*len(pairs)
+            or not np.all(np.any(face_code[local_incident] == edge_code[:, None, None], axis=2))):
         raise ValueError("marked split detached from its two faces")
     parents = layer.faces[affected]
     labels = layer.labels[affected]
     stitched = np.vstack((layer.vertices, vertices))
     rejected = set()
-    for _ in range(ROUND_LIMIT):
-        if not np.any(keep):
-            assembled, changes = [], 0
-            break
-        active = np.where(belongs & keep[lookup], lookup+current, -1)
-        assembled, folds, changes = _select_children(chart, stitched, parents, active, labels)
+    dirty = np.arange(len(affected))
+    while len(dirty):
+        active = np.where(belongs[dirty] & keep[lookup[dirty]], lookup[dirty]+current, -1)
+        assembled, folds, _ = _select_children(chart, stitched, parents[dirty], active, labels[dirty])
         if not np.any(folds):
             break
-        rejected.update(affected[folds].tolist())
-        bad = active[folds][active[folds] >= 0]-current
-        log["fold_veto_edges"] += len(np.unique(bad))
+        bad = np.unique(active[folds][active[folds] >= 0]-current)
+        if not len(bad):
+            raise ValueError("a fold veto must name at least one currently active split")
         if log["first_veto"] is None:
-            i = int(np.flatnonzero(folds)[0])
-            local = next(children[np.flatnonzero(ids == i)[0]] for ids, children in assembled if i in ids)
-            def finite(values):
-                return [float(value) if np.isfinite(value) else None for value in values]
-
-            log["first_veto"] = {
-                "parent_id": int(layer.ids[affected[i]]), "seed_id": int(layer.seed[affected[i]]),
-                "chart": str(labels[i]), "parent": stitched[parents[i]].tolist(),
-                "proposed_children": stitched[local].tolist(),
-                "source_signed_altitudes": finite(child_quality(
-                    chart, stitched[local], np.repeat(labels[i], len(local))
-                )),
-                "binary32_signed_altitudes": finite(child_quality(
-                    chart, stitched[local].astype("<f4"), np.repeat(labels[i], len(local))
-                )),
-            }
+            log["first_veto"] = _fold_witness(
+                chart, layer, stitched, assembled, affected, parents, labels, dirty, folds
+            )
+        # An edge is one transaction for both incident parents. Only those parents can
+        # change after its veto. Every pass removes an active edge, so local
+        # propagation terminates independently of the construction round limit.
+        rejected.update(incident[bad].ravel().tolist())
+        log["veto_passes"] += 1
         keep[bad] = False
-    else:
-        keep[:] = False
-        assembled, changes = [], 0
-        log["guard_termination"] = "split-veto propagation budget exhausted"
+        reasons[bad] = "fold-veto"
+        dirty = np.unique(local_incident[bad])
 
     rejected_ids = sorted(rejected)
     log["rejected_parent_ids"] = layer.ids[rejected_ids].tolist()
     log["rejected_parent_seeds"] = np.unique(layer.seed[rejected_ids]).tolist()
+    log["fold_veto_edges"] = int(np.count_nonzero(reasons == "fold-veto"))
+    if len(layer.faces)+2*keep.sum() > surface.MAX_TRIANGLES:
+        reasons[keep] = "triangle-budget"
+        keep[:] = False
+        log["guard_termination"] = "triangle budget exhausted"
+    log["vetoed_edges"] = [
+        {"edge": list(edges[i]), "reason": reasons[i], "parent_ids": layer.ids[incident[i]].tolist(),
+         "seed_ids": layer.seed[incident[i]].tolist()} for i in np.flatnonzero(~keep)
+    ]
     log["accepted_edges"] = int(keep.sum())
-    log["changed_diagonals"] = changes
     if not np.any(keep):
         return layer, log
-    if len(layer.faces)+2*keep.sum() > surface.MAX_TRIANGLES:
-        log["accepted_edges"] = 0
-        log["guard_termination"] = "triangle budget exhausted"
-        return layer, log
+    active = np.where(belongs & keep[lookup], lookup+current, -1)
+    assembled, folds, log["changed_diagonals"] = _select_children(chart, stitched, parents, active, labels)
+    if np.any(folds):
+        raise ValueError("a shared split still folds after local veto propagation")
 
     new = np.concatenate([children.reshape(-1, 3) for _, children in assembled])
     source = np.concatenate([np.repeat(affected[ids], children.shape[1]) for ids, children in assembled])
@@ -373,16 +396,23 @@ def refine(chart, layer, requested):
     return output, log
 
 
-def build(physical, registered_segments, level):
+def initial_layer(chart):
+    """Recover the original C1 seed independently of a stored lineage."""
+    resolution = typical.LEVELS[-1] if chart.lengths == (Q(6, 5), Q(6, 5), Q(3, 5)) else DENSE_LEVELS[-1]
+    seed, labels = typical.boundary(chart, resolution)
+    ids = np.arange(len(seed.faces), dtype=np.int32)
+    return surface.Layer(seed.vertices, seed.faces, np.asarray(labels), ids,
+                         np.full(len(ids), -1, dtype=np.int32), ids, len(ids), (), seed.points)
+
+
+def build(physical, registered_segments, level, *, observe_seed=None):
     """Run one C1 treatment at the named level, beginning at the frozen seed."""
     if level not in (1, 2, 3):
         raise ValueError("C1 has three nominal levels")
     chart = typical.bind(physical)
-    resolution = typical.LEVELS[-1] if chart.lengths == (Q(6, 5), Q(6, 5), Q(3, 5)) else DENSE_LEVELS[-1]
-    seed, labels = typical.boundary(chart, resolution)
-    ids = np.arange(len(seed.faces), dtype=np.int32)
-    layer = surface.Layer(seed.vertices, seed.faces, np.asarray(labels), ids,
-                          np.full(len(ids), -1, dtype=np.int32), ids, len(ids), (), seed.points)
+    layer = initial_layer(chart)
+    if observe_seed is not None:
+        observe_seed(layer)
     segments = np.asarray(registered_segments, dtype=float)
     _, b, c = chart.lengths
     transcript = []
