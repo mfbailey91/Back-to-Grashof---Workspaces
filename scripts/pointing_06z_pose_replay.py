@@ -9,7 +9,8 @@ from time import perf_counter
 
 import numpy as np
 
-from grashof_workspace.pointing_families.lwr06k import benchmark06z as bench, model, pose_ik, screws
+from grashof_workspace.pointing_families.lwr06k import benchmark06z as bench
+from grashof_workspace.pointing_families.lwr06k import model, pose_ik, screws
 from grashof_workspace.pointing_families.uru_02g2 import records
 
 METHODS = ("direction-circle-plus-roll", "independent-pose-reference")
